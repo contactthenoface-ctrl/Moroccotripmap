@@ -172,7 +172,7 @@
             </div>
 
             <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
-        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="index.html">
             <div class="flex items-center gap-3">
                 <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                 <span data-i18n="nav.home">Home</span>
@@ -273,45 +273,459 @@
         </div>
 
         <!-- Overview Section -->
-        <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 border-t border-sable/10">
-            <div class="mb-8">
-                <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="chefchaouen_page.daytrips.badge">Day Trips</span>
-                <h2 class="text-3xl font-bold text-vert" data-i18n="chefchaouen_page.daytrips.title">Day Trips from Chefchaouen</h2>
-                <p class="text-sm text-sombre/70 mt-1 max-w-xl" data-i18n="chefchaouen_page.daytrips.subtitle"> waterfalls, coastal towns and historic routes around the Rif Mountains.</p>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-3xl">
+                <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-4" data-i18n="chefchaouen_page.overview.title">Welcome to the Blue Pearl</h2>
+                <p class="text-sombre/80 leading-relaxed text-base mb-4" data-i18n="chefchaouen_page.overview.p1">
+                    Chefchaouen is world-famous for its striking palette of blue-washed buildings tucked into the dramatic peaks of the Rif Mountains. Founded in 1471 as a fortress, this tranquil mountain town offers a peaceful retreat from Morocco's bustling imperial cities.
+                </p>
+                <p class="text-sombre/80 leading-relaxed text-base" data-i18n="chefchaouen_page.overview.p2">
+                    Wander through winding cobblestone alleys, relax in vibrant squares with mint tea, watch the sunset over the valley from the Spanish Mosque, or trek through the lush natural trails of Talassemtane National Park.
+                </p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <a href="places/chefchaouen-places/akchour.html" class="relative h-48 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Akchour waterfalls and God's Bridge near Chefchaouen" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" src="images/home/city-chefchaouen.webp" loading="lazy"/>
-                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/20 to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.akchour.title">Akchour Waterfalls</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.akchour.desc">Turquoise mountain pools, hiking trails, and God's Bridge in the Rif hills.</p>
+        </section>
+
+        <!-- Must-Visit Places Section (9 Places) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-sable/10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="chefchaouen_page.places.badge">Must-See</span>
+                    <h2 class="text-3xl font-bold text-vert" data-i18n="chefchaouen_page.places.title">Top Places to Visit in Chefchaouen</h2>
+                </div>
+                <p class="text-sm text-sombre/70 max-w-md" data-i18n="chefchaouen_page.places.subtitle">Iconic blue alleyways, historic kasbahs, and scenic mountain viewpoints.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Place Outa el Hammam -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/outa-el-hammam.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Place Outa el Hammam" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/outa-el-hammam.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.outa.tag">Main Square</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.outa.title">Place Outa el Hammam</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.outa.desc">The vibrant central square lined with outdoor cafés, dominated by the red-walled Kasbah and Grand Mosque.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
                     </div>
                 </a>
-                <a href="tetouan.html" class="relative h-48 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Tetouan Andalusian medina near Chefchaouen" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" src="images/home/city-tetouan.webp" loading="lazy"/>
-                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/20 to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                
+                <!-- 2. Chefchaouen Kasbah -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/kasbah-chefchaouen.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Chefchaouen Kasbah and gardens" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/kasbah.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.kasbah.tag">History & Museum</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.kasbah.title">Chefchaouen Kasbah</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.kasbah.desc">A 15th-century fortress featuring lush Andalusian gardens, an ethnographic museum, and panoramic tower views.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 3. Akchour Waterfalls -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/akchour.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Akchour Waterfalls" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/akchour.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.akchour.tag">Nature Excursion</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.akchour.title">Akchour Waterfalls & God's Bridge</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.akchour.desc">Stunning river hikes, emerald pools, and natural rock arches in Talassemtane National Park.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 4. Spanish Mosque -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/mosquee-espagnole.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="View over Chefchaouen from the Spanish Mosque" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/spanish-mosque.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.mosquee.tag">Panoramas</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.mosquee.title">Spanish Mosque (Bouzafar)</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.mosquee.desc">A hilltop mosque offering the ultimate sunset view over the entire blue medina and surrounding valley.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 5. Médina Bleue -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/medina-bleue.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Blue Medina streets" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/blue-streets.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.medina.tag">Architecture</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.medina.title">La Médina Bleue</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.medina.desc">Wander through the iconic labyrinth of blue-washed streets, artisan shops, and picturesque corners.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 6. Bab El Ain -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/bab-el-ain.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Bab El Ain gate" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/bab-el-ain.webp"
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.bab_ain.tag">Historic Gate</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.bab_ain.title">Bab El Ain</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.bab_ain.desc">One of the main historic entrance gates leading into the enchanting blue alleys of the medina.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 7. Parc Talassemtane -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/parc-talassemtane.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Talassemtane National Park" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/talassemtane.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.talassemtane.tag">National Park</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.talassemtane.title">Talassemtane National Park</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.talassemtane.desc">Protected Rif mountain reserve featuring rare Spanish fir forests, deep canyons, and hiking trails.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 8. Place El Haouta -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/place-el-haouta.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Place El Haouta" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/el-haouta.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.haouta.tag">Quiet Square</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.haouta.title">Place El Haouta</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.haouta.desc">A picturesque, intimate square inside the medina featuring an old mosaic fountain and peaceful atmosphere.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+
+                <!-- 9. Ras El Maa -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="places/chefchaouen-places/ras-el-maa.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Ras El Maa spring" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/ras-el-maa.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.places.ras_maa.tag">Natural Spring</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.places.ras_maa.title">Ras El Maa Spring</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2" data-i18n="chefchaouen_page.places.ras_maa.desc">A refreshing mountain spring just outside the medina walls where watermills turn and locals relax.</p>
+                        <span class="mt-auto pt-4 text-xs font-semibold text-sable group-hover:text-vert transition flex items-center gap-1" data-i18n="chefchaouen_page.places.explore">Explore place →</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Itinerary -->
+        <section class="itinerary-section">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider"><span data-i18n="chefchaouen_page.itinerary.badge">Planning</span></span>
+                <h2 class="text-3xl font-bold text-vert"><span data-i18n="chefchaouen_page.itinerary.title">Suggested 3-Day Itinerary</span></h2>
+                <p class="text-sm text-sombre/70 max-w-2xl mx-auto mt-2"><span data-i18n="chefchaouen_page.itinerary.subtitle">A relaxed schedule to capture the best photography spots and mountain landscapes.</span></p>
+            </div>
+            <div class="itinerary-tabs">
+                <button class="tab-btn active" data-i18n="chefchaouen_page.detailed_itinerary.day1_tab" onclick="openDay(event,'day1')">Day 1 — The Blue Medina</button>
+                <button class="tab-btn" data-i18n="chefchaouen_page.detailed_itinerary.day2_tab" onclick="openDay(event,'day2')">Day 2 — Akchour &amp; Flavors</button>
+                <button class="tab-btn" data-i18n="chefchaouen_page.detailed_itinerary.day3_tab" onclick="openDay(event,'day3')">Day 3 — Artisans &amp; Ras El Maa</button>
+            </div>
+            <div class="tab-content active" id="day1">
+                <div class="day-card">
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day1_m">Morning — Place Outa el Hammam &amp; the Kasbah</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day1_md">Start in the main square, visit the Kasbah and its gardens, then wander into the blue alleys while the light is soft and the streets are quiet.</p>
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day1_a">Afternoon — Lost in the Blue Alleys</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day1_ad">Take your time in the medina’s lanes, stopping at small shops and cafés. Enjoy mint tea on the square and keep the camera ready for every corner.</p>
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day1_e">Evening — Sunset at the Spanish Mosque</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day1_ed">Hike up to the Spanish Mosque for panoramic views over the blue rooftops at golden hour, then walk back down for dinner in the medina.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="day2">
+                <div class="day-card">
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day2_m">Morning — Akchour Waterfalls</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day2_md">Take an early grand taxi to Akchour for a scenic river walk through Talassemtane National Park, with the Little Waterfall or the God’s Bridge trail if you have the energy.</p>
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day2_a">Afternoon — Return &amp; Local Cheese</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day2_ad">Head back to town in the afternoon and taste the region’s famous goat cheese, along with fresh bread and olives from a local vendor.</p>
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day2_e">Evening — Rooftop Dinner</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day2_ed">Finish the day with a traditional dinner on a rooftop terrace overlooking the medina lights.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="day3">
+                <div class="day-card">
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day3_m">Morning — <span data-i18n="chefchaouen_page.places.ras_maa.title">Ras El Maa Spring</span></h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day3_md">Walk to the Ras El Maa spring at the edge of the medina, where locals gather, wash and relax by the water.</p>
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day3_a">Afternoon — Weavers &amp; Handmade Crafts</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day3_ad">Visit local weavers and craft shops to see woven blankets, wool goods and handmade products being made, and buy directly from the artisans.</p>
+                    <h3 data-i18n="chefchaouen_page.detailed_itinerary.day3_e">Evening — Relaxed Departure</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed" data-i18n="chefchaouen_page.detailed_itinerary.day3_ed">Enjoy a last mint tea in the square before heading on to your next destination.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION HÉBERGEMENTS HYBRIDE : COUPS DE CŒUR + BANNIÈRE BOOKING -->
+        <!-- ========================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="chefchaouen_page.stays.badge">Selection &amp; Tips</span>
+                    <h2 class="text-3xl font-bold text-vert mt-1" data-i18n="chefchaouen_page.stays.title">Where to stay in Chefchaouen? Our Favorites</h2>
+                </div>
+                <p class="text-sm text-sombre/70 max-w-md" data-i18n="chefchaouen_page.stays.subtitle">
+                    From luxurious riads with spas to charming mountainside boutique hotels, here are our top picks.
+                </p>
+            </div>
+
+            <!-- Top Pick Grid (3 Targeted Cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+                
+                <!-- Pick 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="images/chefchaouen/el-haouta.webp" alt="Lina Ryad & Spa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.stays.card1.badge">
+                            ★ Luxury Riad & Spa
+                        </span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre" data-i18n="chefchaouen_page.stays.card1.name">Lina Ryad & Spa</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow" data-i18n="chefchaouen_page.stays.card1.desc">
+                            An exquisite luxury riad featuring an indoor pool, spa facilities, and elegant rooms overlooking the blue medina.
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert" data-i18n="chefchaouen_page.stays.card1.location">Blue Medina</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=Lina+Ryad+Spa+Chefchaouen" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline" data-i18n="chefchaouen_page.stays.book">
+                                Book →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pick 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="images/chefchaouen/hotel-dar-jasmine.webp" alt="Dar Jasmine Boutique Hotel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-sable text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.stays.card2.badge">
+                            ★ Mountain View Boutique
+                        </span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre" data-i18n="chefchaouen_page.stays.card2.name">Dar Jasmine Boutique Hotel</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow" data-i18n="chefchaouen_page.stays.card2.desc">
+                            A stunning hillside boutique hotel with a pool, lush garden, and breathtaking panoramic views over Chefchaouen.
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert" data-i18n="chefchaouen_page.stays.card2.location">Spanish Mosque Area</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=Dar+Jasmine+Chefchaouen" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline" data-i18n="chefchaouen_page.stays.book">
+                                Book →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pick 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="images/chefchaouen/hotel-casa-perleta.webp" alt="Casa Perleta" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-sombre text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider" data-i18n="chefchaouen_page.stays.card3.badge">
+                            ★ Andalusian Guesthouse
+                        </span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre" data-i18n="chefchaouen_page.stays.card3.name">Casa Perleta</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow" data-i18n="chefchaouen_page.stays.card3.desc">
+                            A charming, intimate guesthouse blending traditional Andalusian style with warm hospitality and a wonderful terrace.
+                        </p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert" data-i18n="chefchaouen_page.stays.card3.location">Bab El Souk</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=Casa+Perleta+Chefchaouen" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline" data-i18n="chefchaouen_page.stays.book">
+                                Book →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOOKING REDIRECTION BANNER -->
+            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <div class="max-w-xl text-start z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="chefchaouen_page.booking_banner.badge">
+                        Over 200+ properties across Chefchaouen
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-tight" data-i18n="chefchaouen_page.booking_banner.title">
+                        Explore all stays in Chefchaouen
+                    </h3>
+                    <p class="text-creme/80 mt-2 text-sm leading-relaxed" data-i18n="chefchaouen_page.booking_banner.desc">
+                        Compare real-time rates, read verified guest reviews, and enjoy free cancellation on traditional dars, riads, and mountain guesthouses.
+                    </p>
+                </div>
+
+                <div class="w-full md:w-auto shrink-0 z-10 text-center">
+                    <a href="https://www.booking.com/city/ma/chefchaouen.html" 
+                       target="_blank" 
+                       rel="noopener sponsored" 
+                       class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-7 py-3.5 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+                       <span data-i18n="chefchaouen_page.booking_banner.btn">View all stays on Booking.com</span>
+                       <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                       </svg>
+                    </a>
+                    <p class="text-[11px] text-creme/60 mt-2" data-i18n="chefchaouen_page.booking_banner.guarantee">✓ Best price guarantee &amp; secure booking</p>
+                </div>
+
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+
+        </section>
+        
+        <!-- Where to Eat Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between">
+                <div>
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="chefchaouen_page.eat.badge">Gastronomy</span>
+                    <h2 class="text-3xl font-bold text-vert mt-1" data-i18n="chefchaouen_page.eat.title">Best Restaurants &amp; Cafés</h2>
+                </div>
+                <p class="text-xs text-sombre/60 mt-2 md:mt-0" data-i18n="chefchaouen_page.eat.subtitle">Authentic Northern Moroccan dishes, goat cheese, and rooftop views</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Bab Ssour -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="images/chefchaouen/restau-bab-ssour.webp" alt="Restaurant Bab Ssour Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.6</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase" data-i18n="chefchaouen_page.eat.ssour.tag">Traditional Moroccan</span>
+                                <span class="text-xs text-gray-400" data-i18n="chefchaouen_page.eat.ssour.loc">Medina Alleyway</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.eat.ssour.title">Bab Ssour</h3>
+                            <p class="text-xs text-sombre/70 mt-2" data-i18n="chefchaouen_page.eat.ssour.desc">Cozy multi-story restaurant serving home-cooked Tagines, fresh salads, and local specialties.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 2. Restaurant Sofia -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="images/chefchaouen/el-haouta.webp" alt="Restaurant Sofia Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.5</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase" data-i18n="chefchaouen_page.eat.sofia.tag">Home Cooking</span>
+                                <span class="text-xs text-gray-400" data-i18n="chefchaouen_page.eat.sofia.loc">Near Outa el Hammam</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.eat.sofia.title">Restaurant Sofia</h3>
+                            <p class="text-xs text-sombre/70 mt-2" data-i18n="chefchaouen_page.eat.sofia.desc">Family-run eatery known for heartwarming pastillas, tajines, and friendly hospitality.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 3. Restaurant Aladdin -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="images/chefchaouen/restau-aladdin.webp" alt="Restaurant Aladdin" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.2</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase" data-i18n="chefchaouen_page.eat.aladdin.tag">Outa Hammam Panorama</span>
+                                <span class="text-xs text-gray-400" data-i18n="chefchaouen_page.eat.aladdin.loc">Main Square</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition" data-i18n="chefchaouen_page.eat.aladdin.title">Restaurant Aladdin</h3>
+                            <p class="text-xs text-sombre/70 mt-2" data-i18n="chefchaouen_page.eat.aladdin.desc">Arabo-Andalusian palace offering panoramic Kasbah views from three rooftop terraces.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Practical Travel Tips -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h2 class="text-2xl font-bold text-vert mb-6" data-i18n="chefchaouen_page.tips.title">Practical Tips for Visiting Chefchaouen</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div class="bg-white p-5 rounded-xl border border-sable/10">
+                    <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span data-i18n="chefchaouen_page.tips.shoes.title">Steep Alleyways & Shoes</span>
+                    </h3>
+                    <p class="text-sombre/70 text-xs leading-relaxed" data-i18n="chefchaouen_page.tips.shoes.desc">Wear comfortable walking shoes with good grip — the cobblestone steps and blue streets can be steep and slippery.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-sable/10">
+                    <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h0.93a2 2 0 001.664-.89l0.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l0.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+                        <span data-i18n="chefchaouen_page.tips.photo.title">Photography Etiquette</span>
+                    </h3>
+                    <p class="text-sombre/70 text-xs leading-relaxed" data-i18n="chefchaouen_page.tips.photo.desc">Always ask permission before taking close-up photos of locals, especially elders and children in the medina.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-sable/10">
+                    <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span data-i18n="chefchaouen_page.tips.cash.title">Cash & ATMs</span>
+                    </h3>
+                    <p class="text-sombre/70 text-xs leading-relaxed" data-i18n="chefchaouen_page.tips.cash.desc">Most small shops, cafés, and local Dars only accept cash (Moroccan Dirham MAD). ATMs are available near Place Outa el Hammam.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day Trips from Chefchaouen -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/10">
+            <div class="mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="chefchaouen_page.daytrips.badge">Beyond the Blue Streets</span>
+                <h2 class="text-3xl font-bold text-vert" data-i18n="chefchaouen_page.daytrips.title">Best Day Trips from Chefchaouen</h2>
+                <p class="text-sm text-sombre/70 mt-1 max-w-xl" data-i18n="chefchaouen_page.daytrips.subtitle">Discover waterfalls, national parks, and coastal mountain roads nearby.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition">
+                    <img alt="Akchour Waterfalls" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/talassemtane.webp"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.akchour.title">Akchour Waterfalls & Bridge</h3>
+                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.akchour.desc">Emerald pools, river hikes, and the natural rock arch of God's Bridge (45 min drive).</p>
+                    </div>
+                </div>
+                <div class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition">
+                    <img alt="Tetouan Medina" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/daytrip-tetouan.webp"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
                         <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.tetouan.title">Tetouan Medina</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.tetouan.desc">UNESCO-listed Andalusian medina and artisan heritage (~1.5h by car).</p>
+                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.tetouan.desc">UNESCO-listed Andalusian medina with rich artisan heritage (1h30 drive).</p>
                     </div>
-                </a>
-                <a href="tangier.html" class="relative h-48 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Tangier coastal city and Strait of Gibraltar" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" src="images/chefchaouen/daytrip-tangier.webp" loading="lazy"/>
-                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/20 to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.tangier.title">Tangier</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.tangier.desc">Atlantic and Mediterranean port city on the Strait of Gibraltar (~2.25h).</p>
+                </div>
+                <div class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition">
+                    <img alt="Oued Laou Beach" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/ras-el-maa.webp"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.ouedlaou.title">Mediterranean Coast (Oued Laou)</h3>
+                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.ouedlaou.desc">Pebble beaches and turquoise waters of the Mediterranean coast (1h15 drive).</p>
                     </div>
-                </a>
-                <a href="fes.html" class="relative h-48 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Fes historic medina and cultural heritage" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition duration-500" src="images/home/city-fes.webp" loading="lazy"/>
-                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/20 to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.fes.title">Fes</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.fes.desc">Imperial city, medieval medina, and historic craft traditions (~3.5–4h).</p>
+                </div>
+                <div class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition">
+                    <img alt="Tangier coast" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/chefchaouen/daytrip-tangier.webp"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold" data-i18n="chefchaouen_page.daytrips.tanger.title">Tangier - Gateway to Africa</h3>
+                        <p class="text-xs text-white/80 mt-1" data-i18n="chefchaouen_page.daytrips.tanger.desc">Combine your journey with the legendary coastal city on the Strait of Gibraltar (2h15 drive).</p>
                     </div>
-                </a>
+                </div>
             </div>
         </section>
 

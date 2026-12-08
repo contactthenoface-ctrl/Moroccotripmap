@@ -1,4 +1,4 @@
-// --- Données globales du site (Villes + Lieux + Where to stay + Where to eat) ---
+// --- Données globales du site : Villes + Places uniquement (sans Where to stay ni Where to eat) ---
 const searchData = [
     // --- 1. VILLES / DESTINATIONS ---
     { name: "Marrakech", arabicName: "مراكش", type: "Ville", url: "marrakech.html", tags: ["marrakech", "medina", "palaces", "desert", "imperial", "riad", "مراكش", "مدينة"] },
@@ -52,8 +52,12 @@ function normalizeStr(str) {
         .trim();
 }
 
-// Charge l'index complet généré depuis les pages (places, where to stay, where to eat)
-(function loadFullSearchIndex() {
+function isAllowedType(typeStr) {
+    const t = normalizeStr(typeStr);
+    return t === "ville" || t === "lieu";
+}
+
+(function loadPlacesSearchIndex() {
     const scriptEl = document.querySelector('script[src*="js/search.js"]');
     let basePrefix = "";
     if (scriptEl && scriptEl.getAttribute("src")) {
@@ -72,6 +76,7 @@ function normalizeStr(str) {
             );
             extraItems.forEach(item => {
                 if (!item || !item.name || !item.url) return;
+                if (!isAllowedType(item.type)) return;
                 const resolvedUrl = (!item.url.startsWith("http") && basePrefix)
                     ? basePrefix + item.url.replace(/^\.\//, "")
                     : item.url;
@@ -81,7 +86,7 @@ function normalizeStr(str) {
                     globalSearchCatalog.push({
                         name: item.name,
                         arabicName: item.arabicName || "",
-                        type: item.type || "Lieu",
+                        type: "Lieu",
                         url: resolvedUrl,
                         city: item.city || "",
                         tags: Array.isArray(item.tags) ? item.tags : []
@@ -89,12 +94,9 @@ function normalizeStr(str) {
                 }
             });
         })
-        .catch(() => {
-            // Garde searchData en repli si le fetch échoue
-        });
+        .catch(() => {});
 })();
 
-// --- Logique de recherche globale ---
 document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchInput');
     const resultsContainer = document.getElementById('searchResults');
@@ -115,28 +117,21 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             const filtered = globalSearchCatalog.filter(item => {
+                if (!isAllowedType(item.type)) return false;
                 const nameMatch = normalizeStr(item.name).includes(input);
                 const arMatch = item.arabicName && item.arabicName.includes(rawInput);
                 const cityMatch = item.city && normalizeStr(item.city).includes(input);
-                const typeMatch = item.type && normalizeStr(item.type).includes(input);
                 const tagMatch = Array.isArray(item.tags) && item.tags.some(tag => normalizeStr(tag).includes(input));
-                return nameMatch || arMatch || cityMatch || typeMatch || tagMatch;
+                return nameMatch || arMatch || cityMatch || tagMatch;
             });
 
             if (filtered.length > 0) {
                 filtered.slice(0, 14).forEach(item => {
                     const link = document.createElement('a');
                     link.href = item.url;
-                    if (item.url.startsWith("http")) {
-                        link.target = "_blank";
-                        link.rel = "noopener noreferrer";
-                    }
                     link.className = "block px-4 py-3 hover:bg-creme hover:text-vert transition border-b border-gray-100 last:border-none flex justify-between items-center gap-3";
 
-                    const typeBadge = item.type
-                        ? `<span class="text-[10px] font-bold bg-sable/20 text-sable px-2 py-0.5 rounded uppercase shrink-0">${item.type}</span>`
-                        : '';
-
+                    const typeBadge = `<span class="text-[10px] font-bold bg-sable/20 text-sable px-2 py-0.5 rounded uppercase shrink-0">${item.type}</span>`;
                     const cityMeta = item.city
                         ? `<span class="text-[11px] text-gray-400 ml-2">${item.city}</span>`
                         : '';

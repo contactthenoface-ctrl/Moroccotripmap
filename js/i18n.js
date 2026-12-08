@@ -44,7 +44,7 @@ function getNestedTranslation(object, path) {
 
 async function fetchJson(url) {
     try {
-        const response = await fetch(url, { cache: 'default' });
+        const response = await fetch(url, { cache: 'no-store' });
         if (!response.ok) return null;
         return await response.json();
     } catch (e) {

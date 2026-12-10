@@ -791,36 +791,43 @@
                 <p class="text-sm text-sombre/70 mt-1 max-w-xl" data-i18n="zagora_page.daytrips.subtitle">Nearby cities and desert stops available in our guides.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <a href="ouarzazate.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Ouarzazate near Zagora" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-ouarzazate.webp"/>
-                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
-                    <div class="absolute bottom-4 left-4 right-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="zagora_page.daytrips.tiout.title">Ouarzazate</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="zagora_page.daytrips.tiout.desc">Gateway north along the Draa Valley — kasbahs and film studios.</p>
-                    </div>
-                </a>
+                <!-- 1. Merzouga -->
                 <a href="merzouga.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Merzouga Dunes near Zagora" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-merzouga.webp"/>
+                    <img alt="Merzouga" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-merzouga.webp" loading="lazy" onerror="this.onerror=null;this.src='images/home/city-zagora.webp';"/>
                     <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
                     <div class="absolute bottom-4 left-4 right-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="zagora_page.daytrips.antiatlas.title">Merzouga</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="zagora_page.daytrips.antiatlas.desc">Erg Chebbi dunes and desert camps for deeper Saharan nights.</p>
+                        <h3 class="text-base font-bold group-hover:text-sable transition" data-i18n="zagora_page.daytrips.merzouga.title">Merzouga</h3>
+                        <p class="text-xs text-white/80 mt-1 line-clamp-2" data-i18n="zagora_page.daytrips.merzouga.desc">High Erg Chebbi sand dunes, desert camps, and wide Sahara horizons.</p>
                     </div>
                 </a>
+
+                <!-- 2. Ouarzazate -->
+                <a href="ouarzazate.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
+                    <img alt="Ouarzazate" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-ouarzazate.webp" loading="lazy" onerror="this.onerror=null;this.src='images/home/city-zagora.webp';"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold group-hover:text-sable transition" data-i18n="zagora_page.daytrips.ouarzazate.title">Ouarzazate</h3>
+                        <p class="text-xs text-white/80 mt-1 line-clamp-2" data-i18n="zagora_page.daytrips.ouarzazate.desc">Crossroads of the Draa and Dadès valleys known for kasbahs and desert plateau vistas.</p>
+                    </div>
+                </a>
+
+                <!-- 3. Tinghir -->
                 <a href="tinghir.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Tinghir Oasis and Gorges near Zagora" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-tinghir.webp"/>
+                    <img alt="Tinghir" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-tinghir.webp" loading="lazy" onerror="this.onerror=null;this.src='images/home/city-zagora.webp';"/>
                     <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
                     <div class="absolute bottom-4 left-4 right-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="zagora_page.daytrips.taliouine.title">Tinghir</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="zagora_page.daytrips.taliouine.desc">Lush palm grove and canyon routes to the northeast.</p>
+                        <h3 class="text-base font-bold group-hover:text-sable transition" data-i18n="zagora_page.daytrips.tinghir.title">Tinghir</h3>
+                        <p class="text-xs text-white/80 mt-1 line-clamp-2" data-i18n="zagora_page.daytrips.tinghir.desc">Lush palm grove and gateway toward the Todra Gorge and canyon trails.</p>
                     </div>
                 </a>
+
+                <!-- 4. Erfoud -->
                 <a href="erfoud.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
-                    <img alt="Erfoud Oasis near Zagora" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-erfoud.webp"/>
+                    <img alt="Erfoud" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="images/home/city-erfoud.webp" loading="lazy" onerror="this.onerror=null;this.src='images/home/city-zagora.webp';"/>
                     <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
                     <div class="absolute bottom-4 left-4 right-4 text-white">
-                        <h3 class="text-base font-bold" data-i18n="zagora_page.daytrips.agadir.title">Erfoud</h3>
-                        <p class="text-xs text-white/80 mt-1" data-i18n="zagora_page.daytrips.agadir.desc">Tafilalet oasis town and fossil hub on the eastern desert route.</p>
+                        <h3 class="text-base font-bold group-hover:text-sable transition" data-i18n="zagora_page.daytrips.erfoud.title">Erfoud</h3>
+                        <p class="text-xs text-white/80 mt-1 line-clamp-2" data-i18n="zagora_page.daytrips.erfoud.desc">Tafilalet oasis town famed for fossil workshops, dates, and desert access.</p>
                     </div>
                 </a>
             </div>

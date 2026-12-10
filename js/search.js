@@ -9,6 +9,8 @@ const searchData = [
     { name: "Agadir", arabicName: "أكادير", type: "Ville", url: "agadir.html", tags: ["agadir", "beach", "resort", "sun", "ocean", "أكادير"] },
     { name: "Tangier", arabicName: "طنجة", type: "Ville", url: "tanger.html", tags: ["tangier", "tanger", "strait", "gateway", "north", "طنجة"] },
     { name: "Ouarzazate", arabicName: "ورزازات", type: "Ville", url: "ouarzazate.html", tags: ["ouarzazate", "desert", "kasbah", "cinematic", "sahara", "ورزازات"] },
+    { name: "Kenitra", arabicName: "القنيطرة", type: "Ville", url: "kenitra.html", tags: ["kenitra", "gharba", "atlantic", "mehdiya", "lac sidi boughaba", "القنيطرة", "المهدية"] },
+    { name: "Sale", arabicName: "سلا", type: "Ville", url: "sale.html", tags: ["sale", "salé", "bouregreg", "atlantic", "medina", "سلا"] },
     { name: "Rabat", arabicName: "الرباط", type: "Ville", url: "rabat.html", tags: ["rabat", "capital", "imperial", "gardens", "الرباط"] },
     { name: "Meknes", arabicName: "مكناس", type: "Ville", url: "meknes.html", tags: ["meknes", "imperial", "gates", "roman", "volubilis", "مكناس"] },
     { name: "Tetouan", arabicName: "تطوان", type: "Ville", url: "tetouan.html", tags: ["tetouan", "mediterranean", "andalusian", "rif", "تطوان"] },

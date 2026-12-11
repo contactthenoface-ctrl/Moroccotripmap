@@ -18,7 +18,7 @@ const searchData = [
     { name: "El Jadida", arabicName: "الجديدة", type: "Ville", url: "el-jadida.html", tags: ["el jadida", "jadida", "portuguese", "fort", "الجديدة"] },
     { name: "Taroudant", arabicName: "تارودانت", type: "Ville", url: "taroudant.html", tags: ["taroudant", "souss", "ramparts", "souks", "تارودانت"] },
     { name: "Boujdour", arabicName: "بوجدور", type: "Ville", url: "boujdour.html", tags: ["boujdour", "bojador", "atlantic", "sahara", "southern provinces", "بوجدور"] },
-  { name: "Smara", arabicName: "السمارة", type: "Ville", url: "smara.html", tags: ["smara", "esmara", "sahara", "desert", "southern provinces", "السمارة"] },
+    { name: "Smara", arabicName: "السمارة", type: "Ville", url: "smara.html", tags: ["smara", "esmara", "sahara", "desert", "southern provinces", "السمارة"] },
     { name: "Dakhla", arabicName: "الداخلة", type: "Ville", url: "dakhla.html", tags: ["dakhla", "lagoon", "kitesurf", "south", "sahara", "الداخلة"] },
     { name: "Al Hoceima", arabicName: "الحسيمة", type: "Ville", url: "al-hoceima.html", tags: ["al hoceima", "hoceima", "turquoise", "mediterranean", "beach", "الحسيمة"] },
     { name: "Nador", arabicName: "الناظور", type: "Ville", url: "nador.html", tags: ["nador", "mar chica", "lagoon", "mediterranean", "الناظور"] },

@@ -898,6 +898,69 @@
   </script>
 
   <script src="js/i18n.js"></script>
+
+  <script>
+  (function () {
+    function getNested(obj, path) {
+      return path.split('.').reduce(function (acc, k) {
+        return (acc && typeof acc === 'object' && k in acc) ? acc[k] : undefined;
+      }, obj);
+    }
+
+    function applySmaraTranslations(lang) {
+      var supported = ['en', 'fr', 'es', 'ar'];
+      if (supported.indexOf(lang) === -1) lang = 'en';
+
+      fetch('js/translations/' + lang + '/smara_page.json', { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          var root = data.smara_page || data;
+
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var attr = el.getAttribute('data-i18n');
+            if (!attr || attr.indexOf('smara_page.') !== 0) return;
+            var keyPath = attr.replace(/^smara_page\./, '');
+            var val = getNested(root, keyPath);
+            if (typeof val === 'string') {
+              el.textContent = val;
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+            var spec = el.getAttribute('data-i18n-attr');
+            if (!spec) return;
+            spec.split(',').forEach(function (pair) {
+              var parts = pair.trim().split(':');
+              if (parts.length !== 2) return;
+              var targetAttr = parts[0].trim();
+              var key = parts[1].trim();
+              if (key.indexOf('smara_page.') !== 0) return;
+              var val = getNested(root, key.replace(/^smara_page\./, ''));
+              if (typeof val === 'string') {
+                el.setAttribute(targetAttr, val);
+              }
+            });
+          });
+        })
+        .catch(function () {});
+    }
+
+    var origSwitch = window.switchLanguage;
+    window.switchLanguage = function (lang) {
+      if (typeof origSwitch === 'function') {
+        origSwitch(lang);
+      }
+      applySmaraTranslations(lang);
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var savedLang = localStorage.getItem('preferred_lang') || document.documentElement.getAttribute('lang') || 'en';
+      applySmaraTranslations(savedLang);
+    });
+  })();
+  </script>
+
   <script src="js/search.js"></script>
 
   <!-- Bouton Retour en haut -->

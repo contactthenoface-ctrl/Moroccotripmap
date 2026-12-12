@@ -79,11 +79,23 @@
             <span id="current-lang-label">EN</span>
             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
-          <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
-            <button onclick="switchLanguage('en')" type="button" class="w-full px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">English</button>
-            <button onclick="switchLanguage('fr')" type="button" class="w-full px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">Français</button>
-            <button onclick="switchLanguage('es')" type="button" class="w-full px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">Español</button>
-            <button onclick="switchLanguage('ar')" type="button" class="w-full px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">العربية</button>
+          <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-36 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
+            <button onclick="switchLanguage('en')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s-en"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-en"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s-en)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+              <span>English</span>
+            </button>
+            <button onclick="switchLanguage('fr')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>
+              <span>Français</span>
+            </button>
+            <button onclick="switchLanguage('es')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
+              <span>Español</span>
+            </button>
+            <button onclick="switchLanguage('ar')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>
+              <span>العربية</span>
+            </button>
           </div>
         </div>
 
@@ -328,6 +340,67 @@
   </script>
 
   <script src="../js/i18n.js"></script>
+  <script>
+    (function () {
+      function getByPath(obj, path) {
+        return path.split('.').reduce(function (acc, k) {
+          return (acc && acc[k] !== undefined) ? acc[k] : undefined;
+        }, obj);
+      }
+
+      function applyDictToDOM(dict) {
+        if (!dict) return;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          var val = getByPath(dict, key);
+          if (typeof val === 'string') {
+            el.textContent = val;
+          }
+        });
+        document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+          var spec = el.getAttribute('data-i18n-attr') || '';
+          spec.split(',').forEach(function (pair) {
+            var parts = pair.split(':');
+            if (parts.length === 2) {
+              var attr = parts[0].trim();
+              var key = parts[1].trim();
+              var val = getByPath(dict, key);
+              if (typeof val === 'string') {
+                el.setAttribute(attr, val);
+              }
+            }
+          });
+        });
+        if (dict.blog_page && dict.blog_page.seo && dict.blog_page.seo.title) {
+          document.title = dict.blog_page.seo.title;
+        }
+      }
+
+      window.loadBlogPageTranslations = function (lang) {
+        var safeLang = ['en', 'fr', 'es', 'ar'].indexOf(lang) !== -1 ? lang : 'en';
+        fetch('../js/translations/' + safeLang + '/blog_page.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data) applyDictToDOM(data);
+          })
+          .catch(function () {});
+      };
+
+      var prevSwitch = window.switchLanguage;
+      window.switchLanguage = function (lang) {
+        if (typeof prevSwitch === 'function') {
+          prevSwitch.call(this, lang);
+        }
+        window.loadBlogPageTranslations(lang);
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var lang = 'en';
+        try { lang = localStorage.getItem('preferred_lang') || 'en'; } catch (e) {}
+        window.loadBlogPageTranslations(lang);
+      });
+    })();
+  </script>
   <script src="../js/search.js"></script>
 </body>
 </html>

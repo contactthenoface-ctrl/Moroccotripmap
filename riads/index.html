@@ -1376,28 +1376,33 @@
             function syncBannerDirection() {
                 var banner = document.getElementById('stays-booking-banner');
                 if (!banner) return;
-                var textEl = banner.querySelector('[data-i18n="stays_page.banner.title"]');
-                var txt = textEl ? textEl.textContent : '';
+                var textBox = banner.querySelector('.max-w-xl');
+                var labelEl = document.getElementById('current-lang-label');
                 var langAttr = (document.documentElement.getAttribute('lang') || '').toLowerCase();
-                var isArabic = langAttr === 'ar' || /[\u0600-\u06FF]/.test(txt);
+                var labelTxt = labelEl ? labelEl.textContent.trim().toLowerCase() : '';
+                var isArabic = langAttr === 'ar' || labelTxt === 'ar';
+
                 banner.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
+                if (textBox) {
+                    textBox.classList.toggle('text-right', isArabic);
+                    textBox.classList.toggle('text-left', !isArabic);
+                }
             }
+
             document.addEventListener('DOMContentLoaded', function () {
                 syncBannerDirection();
-                setTimeout(syncBannerDirection, 120);
-                setTimeout(syncBannerDirection, 500);
+                setTimeout(syncBannerDirection, 150);
+                setTimeout(syncBannerDirection, 600);
             });
-            document.addEventListener('click', function () {
-                setTimeout(syncBannerDirection, 80);
+
+            window.addEventListener('load', syncBannerDirection);
+
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('[onclick*="switchLanguage"]')) {
+                    setTimeout(syncBannerDirection, 50);
+                    setTimeout(syncBannerDirection, 250);
+                }
             });
-            var origSwitch = window.switchLanguage;
-            if (typeof origSwitch === 'function') {
-                window.switchLanguage = function (lang) {
-                    var res = origSwitch.apply(this, arguments);
-                    setTimeout(syncBannerDirection, 80);
-                    return res;
-                };
-            }
         })();
     </script>
 

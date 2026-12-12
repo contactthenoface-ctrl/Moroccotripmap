@@ -199,11 +199,11 @@
   </header>
 
   <main id="article-main" class="flex-grow">
-    <!-- Hero -->
-    <div class="relative h-[380px] sm:h-[460px] flex items-end">
-      <img alt="Azilal, Ouzoud Falls, and the Central High Atlas" class="absolute inset-0 w-full h-full object-cover" src="../images/home/city-azilal.webp" data-i18n-attr="alt:blog_azilal.hero.image_alt" />
-      <div class="absolute inset-0 bg-gradient-to-t from-sombre via-sombre/45 to-transparent"></div>
-      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full text-white">
+    <!-- Hero aligned with azilal.html design & random ../images/azilal/*.webp -->
+    <div class="relative h-[400px] sm:h-[480px] lg:h-[520px] flex items-end">
+      <img id="blog-hero-img" alt="Azilal, Ouzoud Falls and the High Atlas mountains" class="absolute inset-0 w-full h-full object-cover" src="../images/azilal/ouzoud-falls-01.webp" data-i18n-attr="alt:blog_azilal.hero.image_alt" />
+      <div class="absolute inset-0 bg-gradient-to-t from-sombre via-sombre/40 to-transparent"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full text-white">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
           <a class="hover:text-white transition" href="../index.html" data-i18n="blog_azilal.breadcrumb.home">Home</a>
           <span>/</span>
@@ -211,24 +211,21 @@
           <span>/</span>
           <span class="text-white" data-i18n="blog_azilal.breadcrumb.current">Azilal</span>
         </div>
-
-        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold mb-3">
-          <span class="bg-vert text-white px-3 py-1 rounded-full" data-i18n="blog_azilal.meta.category">City Guides</span>
-          <span class="text-creme/90" data-i18n="blog_azilal.meta.read_time">5 min read</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight" data-i18n="blog_azilal.hero.title">Azilal &amp; Central High Atlas: Ouzoud, Bin el Ouidane &amp; Aït Bouguemez</h1>
-        <p class="text-base sm:text-lg text-creme/90 mt-3 font-light" data-i18n="blog_azilal.hero.subtitle">How to organize two or three unforgettable days between waterfalls, mountain lakes, Berber valleys, and UNESCO geological heritage.</p>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-3 leading-tight" data-i18n="blog_azilal.hero.title">Azilal &amp; Central High Atlas: Ouzoud, Bin el Ouidane &amp; Aït Bouguemez</h1>
+        <p class="text-base sm:text-xl text-creme/90 max-w-2xl font-light" data-i18n="blog_azilal.hero.subtitle">How to organize two or three unforgettable days between waterfalls, mountain lakes, Berber valleys, and UNESCO geological heritage.</p>
       </div>
     </div>
 
     <!-- Article Body -->
-    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
 
-      <!-- Key Takeaways Box -->
+      <!-- Meta & Key Takeaways -->
       <div class="bg-white rounded-2xl border border-sable/20 p-6 sm:p-8 shadow-sm">
-        <span class="text-xs font-bold uppercase tracking-wider text-sable" data-i18n="blog_azilal.summary.badge">At a Glance</span>
-        <h2 class="text-xl font-bold text-vert mt-1 mb-4" data-i18n="blog_azilal.summary.title">Why Put Azilal on Your Morocco Itinerary?</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-sable/10 text-xs font-bold">
+          <span class="bg-vert text-white px-3 py-1 rounded-full" data-i18n="blog_azilal.meta.category">City Guides</span>
+          <span class="text-sable uppercase tracking-wider" data-i18n="blog_azilal.meta.read_time">5 min read</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-vert mb-4" data-i18n="blog_azilal.summary.title">Why Put Azilal on Your Morocco Itinerary?</h2>
         <div class="grid sm:grid-cols-3 gap-4 text-sm">
           <div class="bg-creme/60 rounded-xl p-4">
             <p class="text-xs font-bold uppercase text-sable" data-i18n="blog_azilal.summary.k1_label">Ideal Duration</p>
@@ -251,33 +248,59 @@
         <p data-i18n="blog_azilal.content.intro_2">Unlike busy coastal hubs or imperial medinas, the Azilal region rewards a slower pace. Whether you come for half-day walks among olive groves, multi-day Atlas treks, or fossil sites inside the M'Goun UNESCO Global Geopark, planning your route in advance makes the trip effortless.</p>
       </div>
 
-      <!-- Section 1 -->
-      <section class="space-y-4">
+      <!-- Section 1: Cards with ../images/azilal/*.webp -->
+      <section class="space-y-6">
         <h2 class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="blog_azilal.content.s1_title">1. Suggested 3-Day Itinerary Around Azilal</h2>
-        <div class="space-y-4">
-          <div class="bg-white rounded-2xl border border-sable/15 p-5 sm:p-6">
-            <h3 class="text-lg font-bold text-sombre mb-1.5" data-i18n="blog_azilal.content.day1_title">Day 1: Ouzoud Falls &amp; Olive Valley Walks</h3>
-            <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.day1_text">Arrive early at Ouzoud Falls (about 30 km from Azilal) before midday crowds gather. Follow the shaded trail down to the basin, spot Barbary macaques in the trees without feeding them, and continue on a guided walk through the surrounding olive groves and Oued El Abid gorge.</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-sable/15 p-5 sm:p-6">
-            <h3 class="text-lg font-bold text-sombre mb-1.5" data-i18n="blog_azilal.content.day2_title">Day 2: Azilal Town, M'Goun Geopark Museum &amp; Bin el Ouidane</h3>
-            <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.day2_text">Start your morning at the M'Goun Geopark Museum on Avenue Hassan II to understand the region's geology and dinosaur tracks. If your visit falls on weekly souk day, stroll through the market before driving 30 minutes to Bin el Ouidane Lake for kayaking, paddleboarding, or sunset views over the red-and-green hills.</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-sable/15 p-5 sm:p-6">
-            <h3 class="text-lg font-bold text-sombre mb-1.5" data-i18n="blog_azilal.content.day3_title">Day 3: Aït Bouguemez (Happy Valley) or Demnate &amp; Imi n'Ifri</h3>
-            <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.day3_text">Head deeper into the High Atlas on the paved road to Tabant in the Aït Bouguemez Valley (around 80 km from Azilal), famous for apple orchards, barley fields, and village-to-village trails between 1,800 and 2,400 meters. Alternatively, loop toward Demnate to walk under the Imi n'Ifri natural rock arch and see the fossilized dinosaur footprints at Iouaridène.</p>
-          </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col group">
+            <div class="relative h-48 overflow-hidden bg-creme">
+              <img src="../images/azilal/ouzoud-valley-01.webp" alt="Ouzoud Falls and Valley" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" data-img-fallbacks="../images/azilal/ouzoud-falls-02.webp,../images/home/city-azilal.webp" />
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="text-lg font-bold text-sombre mb-2" data-i18n="blog_azilal.content.day1_title">Day 1: Ouzoud Falls &amp; Olive Valley Walks</h3>
+              <p class="text-xs sm:text-sm text-sombre/80 leading-relaxed flex-grow" data-i18n="blog_azilal.content.day1_text">Arrive early at Ouzoud Falls (about 30 km from Azilal) before midday crowds gather. Follow the shaded trail down to the basin, spot Barbary macaques in the trees without feeding them, and continue on a guided walk through the surrounding olive groves and Oued El Abid gorge.</p>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col group">
+            <div class="relative h-48 overflow-hidden bg-creme">
+              <img src="../images/azilal/bin-el-ouidane-01.webp" alt="Bin el Ouidane Lake and Azilal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" data-img-fallbacks="../images/azilal/azilal-town-01.webp,../images/azilal/geopark-museum-01.webp,../images/home/city-azilal.webp" />
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="text-lg font-bold text-sombre mb-2" data-i18n="blog_azilal.content.day2_title">Day 2: Azilal Town, M'Goun Geopark Museum &amp; Bin el Ouidane</h3>
+              <p class="text-xs sm:text-sm text-sombre/80 leading-relaxed flex-grow" data-i18n="blog_azilal.content.day2_text">Start your morning at the M'Goun Geopark Museum on Avenue Hassan II to understand the region's geology and dinosaur tracks. If your visit falls on weekly souk day, stroll through the market before driving 30 minutes to Bin el Ouidane Lake for kayaking, paddleboarding, or sunset views over the red-and-green hills.</p>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col group">
+            <div class="relative h-48 overflow-hidden bg-creme">
+              <img src="../images/azilal/ait-bouguemez-01.webp" alt="Aït Bouguemez Valley and Imi n'Ifri" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" data-img-fallbacks="../images/azilal/imi-n-ifri-01.webp,../images/azilal/dinosaur-tracks-01.webp,../images/home/city-azilal.webp" />
+            </div>
+            <div class="p-5 flex flex-col flex-grow">
+              <h3 class="text-lg font-bold text-sombre mb-2" data-i18n="blog_azilal.content.day3_title">Day 3: Aït Bouguemez (Happy Valley) or Demnate &amp; Imi n'Ifri</h3>
+              <p class="text-xs sm:text-sm text-sombre/80 leading-relaxed flex-grow" data-i18n="blog_azilal.content.day3_text">Head deeper into the High Atlas on the paved road to Tabant in the Aït Bouguemez Valley (around 80 km from Azilal), famous for apple orchards, barley fields, and village-to-village trails between 1,800 and 2,400 meters. Alternatively, loop toward Demnate to walk under the Imi n'Ifri natural rock arch and see the fossilized dinosaur footprints at Iouaridène.</p>
+            </div>
+          </article>
+
         </div>
       </section>
 
-      <!-- Section 2 -->
-      <section class="space-y-4">
-        <h2 class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="blog_azilal.content.s2_title">2. Transport &amp; Practical Advice on the Road</h2>
-        <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.s2_p1">While shared grand taxis and regional buses connect Azilal with Béni Mellal and Marrakech, renting a car or hiring a private driver gives you far greater flexibility to link Ouzoud, Bin el Ouidane, and Aït Bouguemez without waiting for connections.</p>
-        <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.s2_p2">Mountain weather changes quickly, especially above 1,800 meters: bring sturdy walking shoes with good grip for damp stones near Ouzoud, carry sufficient water, and pack a warm layer for cool evenings even in late spring.</p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="../transport/index.html" class="inline-flex items-center gap-2 bg-white border border-sable/30 hover:border-vert text-vert font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition" data-i18n="blog_azilal.content.link_transport">Compare Transport &amp; Car Rental →</a>
-          <a href="../gastronomy/" class="inline-flex items-center gap-2 bg-white border border-sable/30 hover:border-vert text-vert font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition" data-i18n="blog_azilal.content.link_gastronomy">Discover Moroccan Gastronomy →</a>
+      <!-- Section 2: Practical Advice + Craft/Food Card -->
+      <section class="bg-white rounded-2xl border border-sable/15 p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="relative h-52 md:h-full min-h-[200px] rounded-xl overflow-hidden bg-creme">
+            <img src="../images/azilal/azilal-rugs-01.webp" alt="Azilal weaving cooperatives and local crafts" class="w-full h-full object-cover" loading="lazy" data-img-fallbacks="../images/azilal/eat-berbere-amazigh.webp,../images/home/city-azilal.webp" />
+          </div>
+          <div class="md:col-span-2 space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="blog_azilal.content.s2_title">2. Transport &amp; Practical Advice on the Road</h2>
+            <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.s2_p1">While shared grand taxis and regional buses connect Azilal with Béni Mellal and Marrakech, renting a car or hiring a private driver gives you far greater flexibility to link Ouzoud, Bin el Ouidane, and Aït Bouguemez without waiting for connections.</p>
+            <p class="text-sm sm:text-base text-sombre/80 leading-relaxed" data-i18n="blog_azilal.content.s2_p2">Mountain weather changes quickly, especially above 1,800 meters: bring sturdy walking shoes with good grip for damp stones near Ouzoud, carry sufficient water, and pack a warm layer for cool evenings even in late spring.</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="../transport/index.html" class="inline-flex items-center gap-2 bg-creme border border-sable/30 hover:border-vert text-vert font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition" data-i18n="blog_azilal.content.link_transport">Compare Transport &amp; Car Rental →</a>
+              <a href="../gastronomy/" class="inline-flex items-center gap-2 bg-creme border border-sable/30 hover:border-vert text-vert font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition" data-i18n="blog_azilal.content.link_gastronomy">Discover Moroccan Gastronomy →</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -291,9 +314,9 @@
         <a href="../azilal.html" class="shrink-0 bg-sable hover:bg-[#b08a52] text-sombre font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-md transition" data-i18n="blog_azilal.cta.btn">Open Azilal Guide →</a>
       </div>
 
-      <!-- Mini FAQ -->
+      <!-- Enriched FAQ (6 Questions) -->
       <section class="pt-4 border-t border-sable/15 space-y-4">
-        <h2 class="text-2xl font-bold text-vert" data-i18n="blog_azilal.faq.title">Quick FAQ Before You Go</h2>
+        <h2 class="text-2xl font-bold text-vert" data-i18n="blog_azilal.faq.title">Frequently Asked Questions About Azilal</h2>
         <div class="space-y-3">
           <details class="bg-white rounded-2xl border border-sable/15 p-5 group">
             <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
@@ -302,12 +325,45 @@
             </summary>
             <p class="text-sm text-sombre/75 mt-3 leading-relaxed" data-i18n="blog_azilal.faq.a1">Yes, Ouzoud is roughly 2.5 to 3 hours from Marrakech by road, though staying one or two nights in the Azilal area lets you add Bin el Ouidane Lake and Aït Bouguemez at a relaxed pace.</p>
           </details>
+
           <details class="bg-white rounded-2xl border border-sable/15 p-5 group">
             <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
               <span data-i18n="blog_azilal.faq.q2">Is the road to Aït Bouguemez paved?</span>
               <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
             </summary>
             <p class="text-sm text-sombre/75 mt-3 leading-relaxed" data-i18n="blog_azilal.faq.a2">Yes, the mountain road from Azilal to Tabant in the Aït Bouguemez Valley is paved, making it accessible with a standard rental car in normal weather conditions.</p>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+              <span data-i18n="blog_azilal.faq.q3">How should I behave around Barbary macaques at Ouzoud Falls?</span>
+              <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed" data-i18n="blog_azilal.faq.a3">Keep a respectful distance, never feed the monkeys, and keep snacks or plastic bags zipped inside your daypack so wildlife stays healthy and natural.</p>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+              <span data-i18n="blog_azilal.faq.q4">Do I need a mountain guide to hike in Aït Bouguemez or see dinosaur tracks?</span>
+              <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed" data-i18n="blog_azilal.faq.a4">Hiring a local guide through your guesthouse or the M'Goun Geopark Museum is strongly recommended for multi-village treks and for locating fossilized tracks around Iouaridène and Demnate.</p>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+              <span data-i18n="blog_azilal.faq.q5">What should I pack for Azilal and the surrounding valleys?</span>
+              <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed" data-i18n="blog_azilal.faq.a5">Pack breathable layers, sun protection, a reusable water bottle, and sturdy shoes with good tread for steep steps and damp trails near waterfalls and gorges.</p>
+          </details>
+
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 group">
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+              <span data-i18n="blog_azilal.faq.q6">Should I carry cash in Azilal and nearby villages?</span>
+              <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed" data-i18n="blog_azilal.faq.a6">Yes, carry enough Moroccan dirhams in cash for rural cafés, local guides, weaving cooperatives, and weekly souks, as card terminals are limited outside larger hotels.</p>
           </details>
         </div>
       </section>
@@ -317,7 +373,7 @@
         <a href="index.html" class="inline-flex items-center gap-2 text-sm font-bold text-vert hover:underline" data-i18n="blog_azilal.back_to_blog">← Back to all blog articles</a>
       </div>
 
-    </article>
+    </div>
   </main>
 
   <!-- Footer -->
@@ -367,6 +423,9 @@
     </div>
   </footer>
 
+  <script src="../js/i18n.js"></script>
+  <script src="../js/search.js"></script>
+
   <script>
     function toggleMobileCategories() {
       var dropdown = document.getElementById('mobile-categories-dropdown');
@@ -376,6 +435,44 @@
     }
 
     (function () {
+      var HERO_POOL = [
+        '../images/azilal/ouzoud-falls-01.webp',
+        '../images/azilal/ouzoud-falls-02.webp',
+        '../images/azilal/bin-el-ouidane-01.webp',
+        '../images/azilal/ait-bouguemez-01.webp',
+        '../images/azilal/imi-n-ifri-01.webp',
+        '../images/azilal/azilal-town-01.webp'
+      ];
+
+      function initHeroRandomImage() {
+        var heroImg = document.getElementById('blog-hero-img');
+        if (!heroImg) return;
+        var idx = Math.floor(Math.random() * HERO_POOL.length);
+        var chosen = HERO_POOL[idx];
+        var fallbacks = HERO_POOL.filter(function (_, i) { return i !== idx; }).concat(['../images/home/city-azilal.webp']);
+        var fIdx = 0;
+        heroImg.onerror = function () {
+          if (fIdx < fallbacks.length) {
+            heroImg.src = fallbacks[fIdx++];
+          } else {
+            heroImg.onerror = null;
+          }
+        };
+        heroImg.src = chosen;
+      }
+
+      function initCardFallbacks() {
+        document.querySelectorAll('img[data-img-fallbacks]').forEach(function (img) {
+          var list = (img.getAttribute('data-img-fallbacks') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          var i = 0;
+          img.addEventListener('error', function () {
+            if (i < list.length) {
+              img.src = list[i++];
+            }
+          });
+        });
+      }
+
       var FLAG_SVGS = {
         en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
         fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
@@ -384,6 +481,7 @@
       };
 
       function getByPath(obj, path) {
+        if (!obj || !path) return undefined;
         return path.split('.').reduce(function (acc, k) {
           return (acc && acc[k] !== undefined) ? acc[k] : undefined;
         }, obj);
@@ -394,7 +492,9 @@
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var key = el.getAttribute('data-i18n');
           var val = getByPath(dict, key);
-          if (typeof val === 'string') el.textContent = val;
+          if (typeof val === 'string') {
+            el.textContent = val;
+          }
         });
         document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
           var spec = el.getAttribute('data-i18n-attr') || '';
@@ -402,7 +502,9 @@
             var parts = pair.split(':');
             if (parts.length === 2) {
               var val = getByPath(dict, parts[1].trim());
-              if (typeof val === 'string') el.setAttribute(parts[0].trim(), val);
+              if (typeof val === 'string') {
+                el.setAttribute(parts[0].trim(), val);
+              }
             }
           });
         });
@@ -411,14 +513,17 @@
         }
       }
 
-      function loadBlogArticleTranslations(lang) {
+      window.loadBlogArticleTranslations = function (lang) {
         var safeLang = ['en', 'fr', 'es', 'ar'].indexOf(lang) !== -1 ? lang : 'en';
-        fetch('../js/translations/' + safeLang + '/blog_azilal.json', { cache: 'no-store' })
+        return fetch('../js/translations/' + safeLang + '/blog_azilal.json', { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) { if (data) applyDictToDOM(data); })
+          .then(function (data) {
+            if (data) applyDictToDOM(data);
+          })
           .catch(function () {});
-      }
+      };
 
+      var prevSwitch = window.switchLanguage;
       window.switchLanguage = function (lang) {
         if (!lang) lang = 'en';
         try { localStorage.setItem('preferred_lang', lang); } catch (e) {}
@@ -440,11 +545,20 @@
         var mainEl = document.getElementById('article-main');
         if (mainEl) mainEl.setAttribute('dir', rtl ? 'rtl' : 'ltr');
 
-        if (typeof changeLanguage === 'function') changeLanguage(lang);
-        loadBlogArticleTranslations(lang);
+        if (typeof changeLanguage === 'function') {
+          changeLanguage(lang);
+        } else if (typeof prevSwitch === 'function' && prevSwitch !== window.switchLanguage) {
+          prevSwitch.call(this, lang);
+        }
+
+        window.loadBlogArticleTranslations(lang);
+        setTimeout(function () { window.loadBlogArticleTranslations(lang); }, 250);
       };
 
       document.addEventListener('DOMContentLoaded', function () {
+        initHeroRandomImage();
+        initCardFallbacks();
+
         var langButton = document.getElementById('lang-menu-button');
         var langDropdown = document.getElementById('lang-menu-dropdown');
         if (langButton && langDropdown) {
@@ -459,14 +573,12 @@
             }
           });
         }
+
         var lang = 'en';
         try { lang = localStorage.getItem('preferred_lang') || 'en'; } catch (e) {}
         window.switchLanguage(lang);
       });
     })();
   </script>
-
-  <script src="../js/i18n.js"></script>
-  <script src="../js/search.js"></script>
 </body>
 </html>

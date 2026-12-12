@@ -1421,7 +1421,7 @@
 
         <!-- BANNIÈRE TRANSPORT AFFILIATION -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+            <div id="transport-booking-banner" class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="max-w-xl text-left z-10">
                     <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="transport_page.banner.badge">Hassle-Free Airport Transfers &amp; Car Hire</span>
                     <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight" data-i18n="transport_page.banner.title">Book Private Airport Transfers &amp; Rental Cars</h3>
@@ -1625,6 +1625,72 @@
             }
         });
     </script>
+
+    <!-- Transport RTL Sync -->
+    <script>
+        (function () {
+            function isArabicActive() {
+                var label = document.getElementById('current-lang-label');
+                var lbl = label ? label.textContent.trim().toLowerCase() : '';
+                var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+                var htmlDir = (document.documentElement.getAttribute('dir') || '').toLowerCase();
+                if (lbl === 'ar' || htmlLang === 'ar' || htmlDir === 'rtl') return true;
+                var bannerTitle = document.querySelector('#transport-booking-banner [data-i18n="transport_page.banner.title"]');
+                if (bannerTitle && /[\u0600-\u06FF]/.test(bannerTitle.textContent || '')) return true;
+                return false;
+            }
+
+            function applyTransportRTL() {
+                var rtl = isArabicActive();
+                document.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                if (rtl) {
+                    document.documentElement.setAttribute('lang', 'ar');
+                }
+
+                var banner = document.getElementById('transport-booking-banner');
+                if (banner) {
+                    banner.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                    var textCol = banner.querySelector('.max-w-xl');
+                    if (textCol) {
+                        textCol.classList.toggle('text-right', rtl);
+                        textCol.classList.toggle('text-left', !rtl);
+                    }
+                }
+
+                var mainEl = document.querySelector('main');
+                if (mainEl) {
+                    mainEl.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                applyTransportRTL();
+                setTimeout(applyTransportRTL, 120);
+                setTimeout(applyTransportRTL, 400);
+                setTimeout(applyTransportRTL, 900);
+            });
+
+            window.addEventListener('load', applyTransportRTL);
+
+            var origSwitch = window.switchLanguage;
+            if (typeof origSwitch === 'function') {
+                window.switchLanguage = function (lang) {
+                    var res = origSwitch.apply(this, arguments);
+                    setTimeout(applyTransportRTL, 60);
+                    setTimeout(applyTransportRTL, 250);
+                    return res;
+                };
+            }
+
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('[onclick*="switchLanguage"]')) {
+                    setTimeout(applyTransportRTL, 60);
+                    setTimeout(applyTransportRTL, 250);
+                }
+            });
+        })();
+    </script>
+    <!-- /Transport RTL Sync -->
 
     <!-- i18n & Global Search Scripts -->
     <script src="../js/i18n.js"></script>

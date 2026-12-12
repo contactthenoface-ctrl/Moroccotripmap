@@ -1145,7 +1145,7 @@
 
         <!-- BANNIÈRE BOOKING AFFILIATION -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+            <div id="stays-booking-banner" class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="max-w-xl text-left z-10">
                     <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="stays_page.banner.badge">Compare 10,000+ Verified Properties</span>
                     <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight" data-i18n="stays_page.banner.title">Find Your Perfect Stay on Booking.com</h3>
@@ -1367,6 +1367,37 @@
             });
             window.addEventListener('resize', function () { goTo(current()); });
             sync();
+        })();
+    </script>
+
+
+    <script>
+        (function () {
+            function syncBannerDirection() {
+                var banner = document.getElementById('stays-booking-banner');
+                if (!banner) return;
+                var textEl = banner.querySelector('[data-i18n="stays_page.banner.title"]');
+                var txt = textEl ? textEl.textContent : '';
+                var langAttr = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+                var isArabic = langAttr === 'ar' || /[\u0600-\u06FF]/.test(txt);
+                banner.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                syncBannerDirection();
+                setTimeout(syncBannerDirection, 120);
+                setTimeout(syncBannerDirection, 500);
+            });
+            document.addEventListener('click', function () {
+                setTimeout(syncBannerDirection, 80);
+            });
+            var origSwitch = window.switchLanguage;
+            if (typeof origSwitch === 'function') {
+                window.switchLanguage = function (lang) {
+                    var res = origSwitch.apply(this, arguments);
+                    setTimeout(syncBannerDirection, 80);
+                    return res;
+                };
+            }
         })();
     </script>
 

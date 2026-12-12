@@ -75,6 +75,7 @@
       <div class="flex items-center gap-2 sm:gap-4">
         <div class="relative inline-block text-left" id="lang-menu-container">
           <button id="lang-menu-button" type="button" class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
             <span id="current-lang-label">EN</span>
             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
@@ -117,6 +118,11 @@
     <!-- Hero -->
     <section class="bg-vert text-creme py-14 sm:py-20 border-b border-sable/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
+          <a class="hover:text-white transition" href="../index.html" data-i18n="blog_page.breadcrumb.home">Home</a>
+          <span>/</span>
+          <span class="text-white" data-i18n="blog_page.breadcrumb.blog">Blog</span>
+        </div>
         <span class="inline-block text-xs font-bold uppercase tracking-wider text-sable mb-2" data-i18n="blog_page.hero.badge">Editorial &amp; Local Guides</span>
         <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white" data-i18n="blog_page.hero.title">Morocco Travel Blog</h1>
         <p class="text-creme/85 text-base sm:text-lg mt-3 max-w-2xl font-light" data-i18n="blog_page.hero.subtitle">Articles organized by destination city and travel category to help you plan every stop across Morocco.</p>
@@ -255,17 +261,66 @@
       if (searchInput) searchInput.addEventListener('input', filterArticles);
       if (citySelect) citySelect.addEventListener('change', filterArticles);
 
+      var FLAG_SVGS = {
+        en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+        fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
+        es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
+        ar: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>'
+      };
+
       var origSwitch = window.switchLanguage;
       window.switchLanguage = function (lang) {
-        if (typeof origSwitch === 'function') origSwitch.apply(this, arguments);
+        if (!lang) lang = 'en';
+        try { localStorage.setItem('preferred_lang', lang); } catch (e) {}
+
+        var langLabel = document.getElementById('current-lang-label');
+        var langButton = document.getElementById('lang-menu-button');
+        var langDropdown = document.getElementById('lang-menu-dropdown');
+
+        if (langLabel) langLabel.textContent = lang.toUpperCase();
+        if (langButton && FLAG_SVGS[lang]) {
+          var svgEl = langButton.querySelector('svg');
+          if (svgEl) {
+            svgEl.outerHTML = FLAG_SVGS[lang];
+          } else {
+            langButton.insertAdjacentHTML('afterbegin', FLAG_SVGS[lang]);
+          }
+        }
+        if (langDropdown) langDropdown.classList.add('hidden');
+
         document.documentElement.setAttribute('lang', lang);
         document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-        if (typeof changeLanguage === 'function') changeLanguage(lang);
-        setTimeout(function () { syncRTL(); filterArticles(); }, 100);
+
+        if (typeof changeLanguage === 'function') {
+          changeLanguage(lang);
+        } else if (typeof origSwitch === 'function' && origSwitch !== window.switchLanguage) {
+          origSwitch.apply(this, arguments);
+        }
+
+        setTimeout(function () { syncRTL(); filterArticles(); }, 80);
+        setTimeout(function () { syncRTL(); filterArticles(); }, 250);
       };
 
       document.addEventListener('DOMContentLoaded', function () {
-        var lang = localStorage.getItem('preferred_lang') || 'en';
+        var langButton = document.getElementById('lang-menu-button');
+        var langDropdown = document.getElementById('lang-menu-dropdown');
+
+        if (langButton && langDropdown) {
+          langButton.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            langDropdown.classList.toggle('hidden');
+          });
+
+          document.addEventListener('click', function (e) {
+            if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+              langDropdown.classList.add('hidden');
+            }
+          });
+        }
+
+        var lang = 'en';
+        try { lang = localStorage.getItem('preferred_lang') || 'en'; } catch (e) {}
         window.switchLanguage(lang);
         filterArticles();
       });

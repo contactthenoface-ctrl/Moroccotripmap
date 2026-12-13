@@ -369,6 +369,15 @@
         });
       });
 
+      
+      window.addEventListener('languageChanged', function (e) {
+        var l = (e && e.detail && e.detail.lang) || document.documentElement.getAttribute('lang') || 'en';
+        fetch('../js/translations/' + l + '/blog_index.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d && typeof applyBlogDict === 'function') applyBlogDict(d, l); })
+          .catch(function () {});
+      });
+
       var savedLang = 'en';
       try {
         savedLang = localStorage.getItem('preferred_lang') || localStorage.getItem('mtm_lang') || 'en';
@@ -376,5 +385,6 @@
       switchLanguage(savedLang);
     });
   </script>
+  <script src="../js/i18n.js"></script>
 </body>
 </html>

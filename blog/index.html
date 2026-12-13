@@ -1,481 +1,145 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" dir="ltr" lang="en">
+<html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
-
-  <link rel="preconnect" href="https://fontsgoogleapiscom" />
-  <link rel="preconnect" href="https://fontsgstaticcom" crossorigin />
-  <link href="https://fontsgoogleapiscom/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/stylecss" />
-
-  <title data-i18n="blog_pageseotitle">Travel Blog: Morocco Guides, Tips &amp; City Stories | MoroccoTripMap</title>
-  <meta name="description" content="Explore travel articles by city and category across Morocco: transport tips, stays, gastronomy, and local guides." data-i18n-attr="content:blog_pageseodescription" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Travel Blog | MoroccoTripMap" data-i18n-attr="content:blog_pageseoog_title" />
-  <meta property="og:description" content="Guides, practical tips, and city stories from Morocco." data-i18n-attr="content:blog_pageseoog_description" />
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://wwww3org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 1.5C7.44 1.5 3.75 5.19 3.75 9.75c0 6.12 7.13 12.24 7.72 12.73a.85.85 0 0 0 1.06 0c.59-.49 7.72-6.61 7.72-12.73C20.25 5.19 16.56 1.5 12 1.5Zm0 11.63a3.38 3.38 0 1 1 0-6.76 3.38 3.38 0 0 1 0 6.76Z'/></svg>" />
-
-  <script>
-    tailwindconfig = {
-      theme: {
-        extend: {
-          colors: {
-            creme: '#F9F6F0',
-            vert: '#185336',
-            sable: '#C29B62',
-            sombre: '#1A1A1A',
-          },
-          borderRadius: {
-            'xl': '1rem',
-            '2xl': '1.5rem',
-            '3xl': '2rem',
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="blog_index.seo.title">Blog Voyage Maroc : guides, conseils &amp; itinéraires | MoroccoTripMap</title>
+  <meta name="description" content="Articles classés par ville et par thématique de voyage pour préparer chaque étape au Maroc avec MoroccoTripMap." data-i18n-content="blog_index.seo.description">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
   <style>
-    body { font-family: 'Outfit', sans-serif; overflow-x: clip; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   </style>
 </head>
-<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
-
-  <!-- Header -->
-  <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a class="flex items-center gap-3 group shrink-0" href="../indexhtml">
-        <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" src="../images/logowebp" />
+<body class="bg-stone-50 text-stone-900 min-h-screen flex flex-col">
+  <!-- Barre supérieure simple et propre -->
+  <header class="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="../index.html" class="flex items-center gap-2 text-lg font-bold tracking-tight text-emerald-900">
+        <span>MoroccoTripMap</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
-        <a class="hover:text-vert transition" href="../destinationshtml" data-i18n="navdestinations">Destinations</a>
-        <div class="relative inline-block text-left" id="categories-menu-container">
-          <button onclick="documentgetElementById('categories-menu-dropdown')classListtoggle('hidden')" class="flex items-center gap-1.5 hover:text-vert transition" type="button">
-            <span data-i18n="navcategories">Categories</span>
-            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </button>
-          <div id="categories-menu-dropdown" class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/indexhtml" data-i18n="navcat_stays">Stays &amp; Riads</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../gastronomy/" data-i18n="navcat_gastronomy">Gastronomy</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/indexhtml" data-i18n="navcat_experiences">Experiences</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinationshtml" data-i18n="navcat_museums">Monuments &amp; Museums</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/indexhtml" data-i18n="navcat_transport">Transport &amp; Rental</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../programmes/indexhtml" data-i18n="navcat_itineraries">Itineraries</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/indexhtml" data-i18n="navcat_guides">Travel Guides</a>
-          </div>
-        </div>
-        <a class="hover:text-vert transition" href="../guides/histoirehtml" data-i18n="navhistory">Market</a>
-        <a class="text-vert font-bold transition" href="indexhtml" data-i18n="navblog">Blog</a>
-        <a class="hover:text-vert transition" href="../contacthtml" data-i18n="navcontact">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <a href="../index.html" class="hover:text-emerald-800" data-i18n="blog_index.nav.home">Accueil</a>
+        <a href="../destinations.html" class="hover:text-emerald-800" data-i18n="blog_index.nav.destinations">Destinations</a>
+        <a href="../gastronomy/" class="hover:text-emerald-800" data-i18n="blog_index.nav.gastronomy">Gastronomie</a>
+        <a href="./" class="text-emerald-800 font-semibold" data-i18n="blog_index.nav.blog">Blog</a>
+        <a href="../contact.html" class="hover:text-emerald-800" data-i18n="blog_index.nav.contact">Contact</a>
       </nav>
-
-      <div class="flex items-center gap-2 sm:gap-4">
-        <div class="relative inline-block text-left" id="lang-menu-container">
-          <button id="lang-menu-button" type="button" class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition">
-            <svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
-            <span id="current-lang-label">EN</span>
-            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </button>
-          <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-36 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
-            <button onclick="switchLanguage('en')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
-              <svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s-en"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-en"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s-en)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
-              <span>English</span>
-            </button>
-            <button onclick="switchLanguage('fr')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
-              <svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>
-              <span>Français</span>
-            </button>
-            <button onclick="switchLanguage('es')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
-              <svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
-              <span>Español</span>
-            </button>
-            <button onclick="switchLanguage('ar')" type="button" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-start">
-              <svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>
-              <span>العربية</span>
-            </button>
-          </div>
-        </div>
-
-        <button onclick="documentgetElementById('mobile-menu')classListtoggle('hidden')" id="mobile-menu-btn" class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition" type="button">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-        </button>
+      <div class="flex items-center gap-1 rounded-full border border-stone-200 bg-stone-100 p-1 text-xs font-semibold">
+        <button type="button" data-lang-btn="fr" class="lang-btn rounded-full px-2.5 py-1 transition">FR</button>
+        <button type="button" data-lang-btn="en" class="lang-btn rounded-full px-2.5 py-1 transition">EN</button>
+        <button type="button" data-lang-btn="es" class="lang-btn rounded-full px-2.5 py-1 transition">ES</button>
+        <button type="button" data-lang-btn="ar" class="lang-btn rounded-full px-2.5 py-1 transition">AR</button>
       </div>
-    </div>
-
-    <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
-      <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
-        <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="mobile_menulanguage_title">Language / Langue</span>
-        <div class="flex gap-2">
-          <button onclick="switchLanguage('en')" type="button" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">EN</button>
-          <button onclick="switchLanguage('fr')" type="button" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">FR</button>
-          <button onclick="switchLanguage('es')" type="button" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">ES</button>
-          <button onclick="switchLanguage('ar')" type="button" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">AR</button>
-        </div>
-      </div>
-
-      <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
-        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../indexhtml">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-            <span data-i18n="navhome">Home</span>
-          </div>
-          <span class="text-xs text-gray-400">→</span>
-        </a>
-        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinationshtml">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6"></path></svg>
-            <span data-i18n="navcities">Cities &amp; Destinations</span>
-          </div>
-          <span class="text-xs text-gray-400">→</span>
-        </a>
-        <div>
-          <button onclick="toggleMobileCategories()" type="button" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left">
-            <div class="flex items-center gap-3">
-              <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
-              <span data-i18n="navcategories">Categories</span>
-            </div>
-            <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </button>
-          <div id="mobile-categories-dropdown" class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm">
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/indexhtml" data-i18n="navcat_stays">Stays &amp; Riads</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../gastronomy/" data-i18n="navcat_gastronomy">Gastronomy</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/indexhtml" data-i18n="navcat_experiences">Experiences</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinationshtml" data-i18n="navcat_museums">Monuments &amp; Museums</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/indexhtml" data-i18n="navcat_transport">Transport &amp; Rental</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../programmes/indexhtml" data-i18n="navcat_itineraries">Itineraries</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/indexhtml" data-i18n="navcat_guides">Travel Guides</a>
-          </div>
-        </div>
-        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoirehtml">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-            <span data-i18n="navhistory">Market of Morocco</span>
-          </div>
-          <span class="text-xs text-gray-400">→</span>
-        </a>
-        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl bg-white/80 text-vert font-semibold" href="indexhtml">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-            <span data-i18n="navblog">Blog</span>
-          </div>
-          <span class="text-xs text-gray-400">→</span>
-        </a>
-        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contacthtml">
-          <div class="flex items-center gap-3">
-            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-            <span data-i18n="navcontact">Contact</span>
-          </div>
-          <span class="text-xs text-gray-400">→</span>
-        </a>
-      </nav>
     </div>
   </header>
 
-  <main id="blog-main" class="flex-grow">
+  <main class="flex-1">
     <!-- Hero -->
-    <section class="bg-vert text-creme py-14 sm:py-20 border-b border-sable/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
-          <a class="hover:text-white transition" href="../indexhtml" data-i18n="blog_pagebreadcrumbhome">Home</a>
-          <span>/</span>
-          <span class="text-white" data-i18n="blog_pagebreadcrumbblog">Blog</span>
-        </div>
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-sable mb-2" data-i18n="blog_pageherobadge">Editorial &amp; Local Guides</span>
-        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white" data-i18n="blog_pageherotitle">Morocco Travel Blog</h1>
-        <p class="text-creme/85 text-base sm:text-lg mt-3 max-w-2xl font-light" data-i18n="blog_pageherosubtitle">Articles organized by destination city and travel category to help you plan every stop across Morocco.</p>
+    <section class="bg-emerald-900 text-white py-12 sm:py-16 px-4 sm:px-6">
+      <div class="mx-auto max-w-4xl text-center space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-300" data-i18n="blog_index.hero.badge">GUIDES ÉDITORIAUX &amp; LOCAUX</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight" data-i18n="blog_index.hero.title">Blog Voyage Maroc</h1>
+        <p class="mx-auto max-w-2xl text-sm sm:text-base text-emerald-100 leading-relaxed" data-i18n="blog_index.hero.subtitle">Articles organisés par ville de destination et catégorie de voyage pour préparer chaque étape au Maroc</p>
       </div>
     </section>
 
-    <!-- Filters & Search -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4">
-      <div class="bg-white rounded-2xl border border-sable/20 p-4 sm:p-6 shadow-sm space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="md:col-span-2">
-            <input id="blog-search-input" type="search" class="w-full rounded-xl border border-sable/30 bg-creme/40 px-4 py-2.5 text-sm text-sombre focus:outline-none focus:border-vert" placeholder="Search articles or cities..." data-i18n-attr="placeholder:blog_pagefilterssearch_placeholder" / data-i18n-placeholder="blog_index.filters.search_placeholder">
-          </div>
-          <div>
-            <select id="blog-city-select" class="w-full rounded-xl border border-sable/30 bg-creme/40 px-4 py-2.5 text-sm font-medium text-sombre focus:outline-none focus:border-vert">
-              <option value="all" data-i18n="blog_pagefiltersall_cities">All Cities</option>
-              <option value="azilal" data-i18n="blog_pagecitiesazilal">Azilal</option>
-            </select>
-          </div>
+    <!-- Filtres & État vide (prêt pour les futurs articles rédigés un par un) -->
+    <section class="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-6">
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="grid gap-3 sm:grid-cols-3">
+          <input id="blog-search" type="search" placeholder="Rechercher un article ou une ville..." data-i18n-placeholder="blog_index.filters.search_placeholder" class="sm:col-span-2 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm focus:border-emerald-700 focus:outline-none">
+          <select id="blog-city-filter" class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none">
+            <option value="all" data-i18n="blog_index.filters.all_cities">Toutes les villes</option>
+          </select>
         </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sable/10">
-          <div id="blog-category-tabs" class="flex flex-wrap gap-2">
-            <button type="button" data-category="all" class="blog-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-vert text-white transition" data-i18n="blog_pagefiltersall_categories">All Categories</button>
-            <button type="button" data-category="guides" class="blog-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-sombre border border-sable/20 hover:border-vert transition" data-i18n="blog_pagecategoriesguides">City Guides</button>
-            <button type="button" data-category="transport" class="blog-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-sombre border border-sable/20 hover:border-vert transition" data-i18n="blog_pagecategoriestransport">Transport</button>
-            <button type="button" data-category="stays" class="blog-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-sombre border border-sable/20 hover:border-vert transition" data-i18n="blog_pagecategoriesstays">Stays &amp; Riads</button>
-            <button type="button" data-category="gastronomy" class="blog-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-creme text-sombre border border-sable/20 hover:border-vert transition" data-i18n="blog_pagecategoriesgastronomy">Gastronomy</button>
-          </div>
-          <span id="blog-count-label" class="text-xs font-semibold text-sombre/60"></span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" class="cat-btn rounded-full bg-emerald-800 px-4 py-1.5 text-xs font-semibold text-white" data-i18n="blog_index.filters.all_categories">Toutes les catégories</button>
+          <button type="button" data-cat="city-guides" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_city_guides">Guides villes</button>
+          <button type="button" data-cat="transport" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_transport">Transport</button>
+          <button type="button" data-cat="gastronomy" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_gastronomy">Gastronomie</button>
+          <button type="button" data-cat="stays" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_stays_riads">Hébergements &amp; Riads</button>
         </div>
       </div>
-    </section>
 
-    <!-- Articles Grid -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div id="blog-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="blog-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
 
-        <!-- Article Card Template (Azilal example using ../images/home/city-azilalwebp) -->
-        
-
-      </div>
-
-      <div id="blog-empty-state" class="hidden text-center py-14 bg-white rounded-2xl border border-sable/15 mt-6">
-        <p class="text-base font-semibold text-sombre/80" data-i18n="blog_pagefiltersno_results">No articles match your current filter.</p>
+      <div id="blog-empty" class="rounded-2xl border border-stone-200 bg-white p-10 text-center shadow-sm space-y-2">
+        <p class="text-base font-bold text-stone-900" data-i18n="blog_index.empty.title">Aucun article publié pour le moment</p>
+        <p class="text-sm text-stone-600" data-i18n="blog_index.empty.message">Aucun article ne correspond à votre filtre actuel.</p>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-      <div>
-        <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
-        <p class="text-xs text-creme/80 leading-relaxed" data-i18n="footerabout_text">
-          Discover. Plan. Experience Morocco.<br/>
-          The premier tourism directory and cultural travel guide for visitors exploring Morocco.
-        </p>
-      </div>
-      <div>
-        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider" data-i18n="footerrecommended_title">Recommended Pages</h4>
-        <ul class="text-xs space-y-2 text-creme/80">
-          <li><a class="hover:text-white transition" href="../azilalhtml" data-i18n="azilal_pagefooter_link">Azilal Travel Guide</a></li>
-          <li><a class="hover:text-white transition" href="../sidi-ifnihtml" data-i18n="footerlink_sidi_ifni">Sidi Ifni Travel Guide</a></li>
-          <li><a class="hover:text-white transition" href="../tiznithtml" data-i18n="footerlink_tiznit">Tiznit Travel Guide</a></li>
-          <li><a class="hover:text-white transition" href="../agadirhtml" data-i18n="footerlink_agadir">Agadir Travel Guide</a></li>
-          <li><a class="hover:text-white transition" href="indexhtml" data-i18n="footerlink_blog">Travel Blog &amp; Tips</a></li>
-          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinationshtml" data-i18n="footerlink_all_destinations">All Destinations →</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider" data-i18n="footercategories_title">Travel Categories</h4>
-        <ul class="text-xs space-y-2 text-creme/80">
-          <li><a class="hover:text-white transition" href="../riads/indexhtml" data-i18n="footerlink_stays">Authentic Riads &amp; Hotels</a></li>
-          <li><a class="hover:text-white transition" href="../gastronomy/" data-i18n="footerlink_restaurants">Moroccan Gastronomy &amp; Food</a></li>
-          <li><a class="hover:text-white transition" href="../experiences/indexhtml" data-i18n="footerlink_experiences">Desert Tours &amp; Activities</a></li>
-          <li><a class="hover:text-white transition" href="../transport/indexhtml" data-i18n="footerlink_transport">Transport &amp; Rental Cars</a></li>
-          <li><a class="hover:text-white transition" href="../programmes/indexhtml" data-i18n="footerlink_itineraries">Circuits &amp; Itineraries</a></li>
-          <li><a class="hover:text-white transition" href="indexhtml" data-i18n="footerlink_blog">Travel Blog &amp; Tips</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider" data-i18n="footerconnect_title">Connect</h4>
-        <p class="text-xs text-creme/80 mb-3" data-i18n="footeryoutube_text">Follow our YouTube channel for video travel guides:</p>
-        <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtubecom/@moroccotripmap" rel="noopener noreferrer" target="_blank">
-          <svg class="w-4 h-4 rtl:rotate-180" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-          @moroccotripmap
-        </a>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
-      <p data-i18n="footercopyright">© MoroccoTripMap. All rights reserved.</p>
-      <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseocom" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
-    </div>
+  <footer class="border-t border-stone-200 bg-white py-6 text-center text-xs text-stone-500">
+    <p>MoroccoTripMap © <span id="year"></span> — <span data-i18n="blog_index.footer.rights">Tous droits réservés.</span></p>
   </footer>
 
+  <script src="../js/i18n.js"></script>
   <script>
     (function () {
-      var activeCategory = 'all';
-      windowtoggleMobileCategories = function () {
-        var dropdown = documentgetElementById('mobile-categories-dropdown');
-        var arrow = documentgetElementById('categories-arrow');
-        if (dropdown) dropdownclassListtoggle('hidden');
-        if (arrow) arrowclassListtoggle('rotate-180');
-      };
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-
-      function isArabic() {
-        var lbl = (documentgetElementById('current-lang-label') && documentgetElementById('current-lang-label')textContent || '')trim()toLowerCase();
-        var lang = (documentdocumentElementgetAttribute('lang') || '')toLowerCase();
-        return lbl === 'ar' || lang === 'ar';
-      }
-
-      function syncRTL() {
-        var rtl = isArabic();
-        documentdocumentElementsetAttribute('dir', rtl ? 'rtl' : 'ltr');
-        var mainEl = documentgetElementById('blog-main');
-        if (mainEl) mainElsetAttribute('dir', rtl ? 'rtl' : 'ltr');
-      }
-
-      function filterArticles() {
-        var q = ((documentgetElementById('blog-search-input') && documentgetElementById('blog-search-input')value) || '')trim()toLowerCase();
-        var city = (documentgetElementById('blog-city-select') && documentgetElementById('blog-city-select')value) || 'all';
-        var cards = documentquerySelectorAll('blog-article-card');
-        var visible = 0;
-
-        cardsforEach(function (card) {
-          var cat = cardgetAttribute('data-category') || '';
-          var cty = cardgetAttribute('data-city') || '';
-          var txt = (cardtextContent || '')toLowerCase();
-          var matchCat = (activeCategory === 'all' || cat === activeCategory);
-          var matchCity = (city === 'all' || cty === city);
-          var matchQuery = (!q || txtindexOf(q) !== -1 || ctyindexOf(q) !== -1);
-          var show = matchCat && matchCity && matchQuery;
-          cardclassListtoggle('hidden', !show);
-          if (show) visible++;
-        });
-
-        var emptyEl = documentgetElementById('blog-empty-state');
-        if (emptyEl) emptyElclassListtoggle('hidden', visible > 0);
-
-        var countEl = documentgetElementById('blog-count-label');
-        if (countEl) countEltextContent = visible + ' / ' + cardslength;
-      }
-
-      documentquerySelectorAll('blog-cat-btn')forEach(function (btn) {
-        btnaddEventListener('click', function () {
-          activeCategory = btngetAttribute('data-category') || 'all';
-          documentquerySelectorAll('blog-cat-btn')forEach(function (b) {
-            var selected = b === btn;
-            bclassListtoggle('bg-vert', selected);
-            bclassListtoggle('text-white', selected);
-            bclassListtoggle('font-bold', selected);
-            bclassListtoggle('bg-creme', !selected);
-            bclassListtoggle('text-sombre', !selected);
-          });
-          filterArticles();
-        });
-      });
-
-      var searchInput = documentgetElementById('blog-search-input');
-      var citySelect = documentgetElementById('blog-city-select');
-      if (searchInput) searchInputaddEventListener('input', filterArticles);
-      if (citySelect) citySelectaddEventListener('change', filterArticles);
-
-      var FLAG_SVGS = {
-        en: '<svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
-        fr: '<svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
-        es: '<svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
-        ar: '<svg xmlns="http://wwww3org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm shrink-0"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>'
-      };
-
-      var origSwitch = windowswitchLanguage;
-      windowswitchLanguage = function (lang) {
-        if (!lang) lang = 'en';
-        try { localStoragesetItem('preferred_lang', lang); } catch (e) {}
-
-        var langLabel = documentgetElementById('current-lang-label');
-        var langButton = documentgetElementById('lang-menu-button');
-        var langDropdown = documentgetElementById('lang-menu-dropdown');
-
-        if (langLabel) langLabeltextContent = langtoUpperCase();
-        if (langButton && FLAG_SVGS[lang]) {
-          var svgEl = langButtonquerySelector('svg');
-          if (svgEl) {
-            svgElouterHTML = FLAG_SVGS[lang];
-          } else {
-            langButtoninsertAdjacentHTML('afterbegin', FLAG_SVGS[lang]);
-          }
-        }
-        if (langDropdown) langDropdownclassListadd('hidden');
-
-        documentdocumentElementsetAttribute('lang', lang);
-        documentdocumentElementsetAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-
-        if (typeof changeLanguage === 'function') {
-          changeLanguage(lang);
-        } else if (typeof origSwitch === 'function' && origSwitch !== windowswitchLanguage) {
-          origSwitchapply(this, arguments);
-        }
-
-        setTimeout(function () { syncRTL(); filterArticles(); }, 80);
-        setTimeout(function () { syncRTL(); filterArticles(); }, 250);
-      };
-
-      documentaddEventListener('DOMContentLoaded', function () {
-        var langButton = documentgetElementById('lang-menu-button');
-        var langDropdown = documentgetElementById('lang-menu-dropdown');
-
-        if (langButton && langDropdown) {
-          langButtonaddEventListener('click', function (e) {
-            epreventDefault();
-            estopPropagation();
-            langDropdownclassListtoggle('hidden');
-          });
-
-          documentaddEventListener('click', function (e) {
-            if (!langButtoncontains(etarget) && !langDropdowncontains(etarget)) {
-              langDropdownclassListadd('hidden');
-            }
-          });
-        }
-
-        var lang = 'en';
-        try { lang = localStoragegetItem('preferred_lang') || 'en'; } catch (e) {}
-        windowswitchLanguage(lang);
-        filterArticles();
-      });
-    })();
-  </script>
-
-  <script src="../js/i18njs"></script>
-  <script>
-    (function () {
-      function getByPath(obj, path) {
-        return pathsplit('.')reduce(function (acc, k) {
+      function getNested(obj, path) {
+        return path.split('.').reduce(function (acc, k) {
           return (acc && acc[k] !== undefined) ? acc[k] : undefined;
         }, obj);
       }
 
-      function applyDictToDOM(dict) {
-        if (!dict) return;
-        documentquerySelectorAll('[data-i18n]')forEach(function (el) {
-          var key = elgetAttribute('data-i18n');
-          var val = getByPath(dict, key);
-          if (typeof val === 'string') {
-            eltextContent = val;
-          }
+      function applyTranslations(dict, lang) {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var val = getNested(dict, el.getAttribute('data-i18n'));
+          if (typeof val === 'string') el.textContent = val;
         });
-        documentquerySelectorAll('[data-i18n-attr]')forEach(function (el) {
-          var spec = elgetAttribute('data-i18n-attr') || '';
-          specsplit(',')forEach(function (pair) {
-            var parts = pairsplit(':');
-            if (partslength === 2) {
-              var attr = parts[0]trim();
-              var key = parts[1]trim();
-              var val = getByPath(dict, key);
-              if (typeof val === 'string') {
-                elsetAttribute(attr, val);
-              }
-            }
-          });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          var val = getNested(dict, el.getAttribute('data-i18n-placeholder'));
+          if (typeof val === 'string') el.setAttribute('placeholder', val);
         });
-        if (dictblog_page && dictblog_pageseo && dictblog_pageseotitle) {
-          documenttitle = dictblog_pageseotitle;
+
+        document.querySelectorAll('[data-i18n-content]').forEach(function (el) {
+          var val = getNested(dict, el.getAttribute('data-i18n-content'));
+          if (typeof val === 'string') el.setAttribute('content', val);
+        });
+
+        var titleEl = document.querySelector('title[data-i18n]');
+        if (titleEl) {
+          var tVal = getNested(dict, titleEl.getAttribute('data-i18n'));
+          if (typeof tVal === 'string') document.title = tVal;
         }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-lang-btn') === lang;
+          btn.className = 'lang-btn rounded-full px-2.5 py-1 transition ' + (
+            active ? 'bg-emerald-800 text-white' : 'text-stone-700 hover:bg-stone-200'
+          );
+        });
       }
 
-      windowloadBlogPageTranslations = function (lang) {
-        var safeLang = ['en', 'fr', 'es', 'ar']indexOf(lang) !== -1 ? lang : 'en';
-        fetch('../js/translations/' + safeLang + '/blog_pagejson', { cache: 'no-store' })
-          then(function (r) { return rok ? rjson() : null; })
-          then(function (data) {
-            if (data) applyDictToDOM(data);
-          })
-          catch(function () {});
-      };
+      function loadLang(lang) {
+        var supported = ['fr', 'en', 'es', 'ar'];
+        if (supported.indexOf(lang) === -1) lang = 'fr';
+        try { localStorage.setItem('mtm_lang', lang); } catch (e) {}
+        var url = '../js/translations/' + lang + '/blog_index.json';
+        fetch(url, { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) { applyTranslations(data, lang); })
+          .catch(function () { applyTranslations({}, lang); });
+      }
 
-      var prevSwitch = windowswitchLanguage;
-      windowswitchLanguage = function (lang) {
-        if (typeof prevSwitch === 'function') {
-          prevSwitchcall(this, lang);
-        }
-        windowloadBlogPageTranslations(lang);
-      };
-
-      documentaddEventListener('DOMContentLoaded', function () {
-        var lang = 'en';
-        try { lang = localStoragegetItem('preferred_lang') || 'en'; } catch (e) {}
-        windowloadBlogPageTranslations(lang);
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadLang(btn.getAttribute('data-lang-btn'));
+        });
       });
+
+      var savedLang = 'fr';
+      try { savedLang = localStorage.getItem('mtm_lang') || 'fr'; } catch (e) {}
+      loadLang(savedLang);
     })();
   </script>
-  <script src="../js/searchjs"></script>
 </body>
 </html>

@@ -251,8 +251,7 @@
   <section id="marrakech-food-faq" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-5">
       <div>
-        <span class="text-xs font-bold text-sable uppercase tracking-wider">SEO &amp; PRACTICAL FAQ</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-vert mt-1" data-i18n="marrakech_food_guide.faq.title">Frequently Asked Questions · Marrakech Food</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="marrakech_food_guide.faq.title">Frequently Asked Questions · Marrakech Food</h2>
         <p class="text-sm text-sombre/75 mt-1" data-i18n="marrakech_food_guide.faq.subtitle"></p>
       </div>
       <div class="space-y-3">
@@ -269,9 +268,17 @@
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a3"></p>
         </details>
         <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q4_pre"></summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q4"></summary>
+          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a4"></p>
+        </details>
+        <details class="rounded-2xl border border-sable/20 bg-creme/40">
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q5"></summary>
+          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a5"></p>
+        </details>
+        <details class="rounded-2xl border border-sable/20 bg-creme/40">
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q6"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
-            <span data-i18n="marrakech_food_guide.faq.q4_pre"></span><a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.q4_marrakech"></a><span data-i18n="marrakech_food_guide.faq.q4_mid1"></span><a href="../places/marrakech-places/jemaa-el-fnaa.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a4_jemaa"></a><span data-i18n="marrakech_food_guide.faq.q4_mid2"></span><a href="../riads/" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a4_riads"></a><span data-i18n="marrakech_food_guide.faq.q4_mid3"></span><a href="../gastronomy/" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a4_gastronomy"></a><span data-i18n="marrakech_food_guide.faq.a4_end"></span>
+            <span data-i18n="marrakech_food_guide.faq.a6_pre"></span><a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_marrakech"></a><span data-i18n="marrakech_food_guide.faq.a6_mid1"></span><a href="../places/marrakech-places/jemaa-el-fnaa.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_jemaa"></a><span data-i18n="marrakech_food_guide.faq.a6_mid2"></span><a href="../riads/" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_riads"></a><span data-i18n="marrakech_food_guide.faq.a6_mid3"></span><a href="../gastronomy/" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_gastronomy"></a><span data-i18n="marrakech_food_guide.faq.a6_end"></span>
           </p>
         </details>
       </div>
@@ -638,12 +645,12 @@
     img.setAttribute('src', list[idx % list.length]);
   }
 
-  function getProgramByCombo(lang, budget, diet, area) {
+  function buildCards(lang, budget, diet, area) {
     var isAr = lang === 'ar';
     var isFr = lang === 'fr';
     var isEs = lang === 'es';
 
-    var morningBase = isAr
+    var morning = isAr
       ? 'فطور في مقهى محلي: مسمن، سفنج أو خبز طازج مع شاي بالنعناع أو قهوة.'
       : isFr
       ? 'Petit-déjeuner dans la médina : msemen, sfenj ou pain chaud, thé à la menthe ou café.'
@@ -651,7 +658,7 @@
       ? 'Desayuno local: msemen, sfenj o pan recién hecho con té a la menta o café.'
       : 'Local morning start: msemen, sfenj or warm bread with mint tea or coffee.';
 
-    var lunchByBudget = {
+    var lunchMap = {
       street: isAr
         ? 'غداء اقتصادي (~70 درهماً): طاجن في المدينة العتيقة أو حريرة مع مقبلات.'
         : isFr
@@ -660,7 +667,7 @@
         ? 'Comida económica (~70 MAD): tagine en la medina o harira con entrantes.'
         : 'Casual lunch (~70 MAD): medina tagine or hearty harira and small plates.',
       mid: isAr
-        ? 'غداء في أتاي كافيه أو لو جاردان أو كافيه كلوك (حسب التوفر).'
+        ? 'غداء في أتاي كافيه، لو جاردان أو كافيه كلوك حسب مسارك.'
         : isFr
         ? 'Déjeuner chez Atay Café, Le Jardin ou Cafe Clock selon votre parcours.'
         : isEs
@@ -673,35 +680,35 @@
         : isEs
         ? 'Comida marroquí cuidada en Dar Moha o mesa de lujo (con reserva).'
         : 'Refined Moroccan lunch at Dar Moha or upscale hotel dining (book ahead).'
-    }[budget] || lunchByBudget;
+    };
 
-    var dinnerByBudget = {
+    var dinnerMap = {
       street: isAr
         ? 'عشاء في عربات جامع الفنا: مشاوي، عصير برتقال طازج ومشوي قرب شيز لمين (اختيار العربات المزدحمة).'
         : isFr
-        ? 'Soirée aux stands de Jemaa el-Fnaa : brochettes, jus d'orange frais et méchoui près de Chez Lamine (stands très fréquentés).'
+        ? 'Soirée aux stands de Jemaa el-Fnaa : brochettes, jus d\'orange frais et méchoui près de Chez Lamine.'
         : isEs
-        ? 'Noche en los puestos de Jemaa el-Fnaa: brochetas, zumo natural y mechui cerca de Chez Lamine (puestos concurridos).'
-        : 'Evening stalls around Jemaa el-Fnaa: grilled skewers, fresh orange juice & mechoui near Chez Lamine (busy stalls).',
+        ? 'Noche en los puestos de Jemaa el-Fnaa: brochetas, zumo natural y mechui cerca de Chez Lamine.'
+        : 'Evening stalls around Jemaa el-Fnaa: grilled skewers, fresh orange juice & mechoui near Chez Lamine.',
       mid: isAr
         ? 'عشاء (~180 درهماً فأكثر للشخص) في نوماد، لميدة أو تيراس دي إيبيس (حجز مسبق).'
         : isFr
-        ? 'Dîner (~180 MAD+ / pers.) chez Nomad, L'Mida ou Terrasse des Épices (réservation conseillée).'
+        ? 'Dîner (~180 MAD+ / pers.) chez Nomad, L\'Mida ou Terrasse des Épices (réservation conseillée).'
         : isEs
-        ? 'Cena (~180 MAD+ / pers.) en Nomad, L'Mida o Terrasse des Épices (mejor reservar).'
-        : 'Sit-down dinner (~180 MAD+ / person) at Nomad, L'Mida, or Terrasse des Épices (book ahead).',
+        ? 'Cena (~180 MAD+ / pers.) en Nomad, L\'Mida o Terrasse des Épices (mejor reservar).'
+        : 'Sit-down dinner (~180 MAD+ / person) at Nomad, L\'Mida, or Terrasse des Épices (book ahead).',
       splurge: isAr
         ? 'عشاء فاخر في الرويال منصور أو المأمونية أو مطعم عصري في جليز مثل بلوس 61 أو صحبي صحبي.'
         : isFr
-        ? 'Dîner d'exception au Royal Mansour ou à La Mamounia, ou table contemporaine à Guéliz (Plus 61 / Sahbi Sahbi).'
+        ? 'Dîner d\'exception au Royal Mansour ou à La Mamounia, ou table contemporaine à Guéliz (Plus 61 / Sahbi Sahbi).'
         : isEs
         ? 'Cena de lujo en Royal Mansour o La Mamounia, o cocina contemporánea en Guéliz (Plus 61 / Sahbi Sahbi).'
         : 'Fine dining at Royal Mansour or La Mamounia, or contemporary Guéliz dining (Plus 61 or Sahbi Sahbi).'
-    }[budget] || dinnerByBudget;
+    };
 
-    var dietTip = {
+    var dietMap = {
       classic: isAr
-        ? 'أطباق حلال (بدون كحول)؛ نقد بالدرهم للإكرامية (~10% في المطاعم أو بضعة دراهم في المقاهي).'
+        ? 'أطباق حلال (بدون كحول)؛ احتفظ بنقد بالدرهم للإكرامية (~10% في المطاعم أو بضعة دراهم في المقاهي).'
         : isFr
         ? 'Cuisine halal (sans alcool) ; liquide en dirhams pour les pourboires (~10 % à table ou quelques MAD au café).'
         : isEs
@@ -724,19 +731,19 @@
       kids: isAr
         ? 'مناسب للأطفال: طاجن دجاج خفيف، كفتة، مسمن وعصير برتقال؛ وتجنّب الحلويات المكشوفة غير المضمونة.'
         : isFr
-        ? 'Spécial famille : tajine doux au poulet, kefta, msemen et jus d'orange ; éviter les douceurs exposées à l'air libre.'
+        ? 'Spécial famille : tajine doux au poulet, kefta, msemen et jus d\'orange ; éviter les douceurs exposées.'
         : isEs
-        ? 'Ideal con niños: tagine suave de pollo, kefta, msemen y zumo natural; evita dulces expuestos sin comprobar.'
-        : 'Kid-friendly: mild chicken tagine, kefta, msemen & fresh orange juice; skip unverified sitting-out cart sweets.'
-    }[diet] || dietTip;
+        ? 'Ideal con niños: tagine suave de pollo, kefta, msemen y zumo natural; evita dulces expuestos.'
+        : 'Kid-friendly: mild chicken tagine, kefta, msemen & fresh orange juice; skip unverified cart sweets.'
+    };
 
-    var areaTip = {
+    var areaMap = {
       medina: isAr
         ? 'الحي: المدينة العتيقة قرب جامع الفنا — تنقل مشياً وانتبه لأوقات الإغلاق بين الغداء والعشاء.'
         : isFr
         ? 'Quartier : Médina près de Jemaa el-Fnaa — déplacements à pied et vigilance sur les horaires coupés.'
         : isEs
-        ? 'Zona: Medina cerca de Jemaa el-Fna — a pie y atenta a los horarios partidos.'
+        ? 'Zona: Medina cerca de Jemaa el-Fna — a pie y atento a los horarios partidos.'
         : 'Neighborhood: Medina near Jemaa el-Fna — walkable; watch split hours between lunch and dinner.',
       gueliz: isAr
         ? 'الحي: جليز — وصول سريع بالتاكسي إلى المدينة العتيقة والعودة المريحة مساءً.'
@@ -752,9 +759,14 @@
         : isEs
         ? 'Zona: Hivernage — entorno tranquilo y acceso directo en taxi a la medina y restaurantes.'
         : 'Neighborhood: Hivernage — calm base with straightforward taxis to the medina and dinner spots.'
-    }[area] || areaTip;
+    };
 
-    var dayTitles = isAr
+    var lunch = lunchMap[budget] || lunchMap.mid;
+    var dinner = dinnerMap[budget] || dinnerMap.mid;
+    var dietNote = dietMap[diet] || dietMap.classic;
+    var areaNote = areaMap[area] || areaMap.medina;
+
+    var titles = isAr
       ? ['اليوم 1 — المدينة العتيقة وجامع الفنا', 'اليوم 2 — الطنجية والمشوي والأسطح', 'اليوم 3 — جليز والرياض ولمسات أخيرة']
       : isFr
       ? ['Jour 1 — Médina & Jemaa el-Fnaa', 'Jour 2 — Tanjia, Méchoui & Terrasses', 'Jour 3 — Guéliz, Riads & Dernières Saveurs']
@@ -762,31 +774,31 @@
       ? ['Día 1 — Medina y Jemaa el-Fnaa', 'Día 2 — Tanjia, Mechui y Azoteas', 'Día 3 — Guéliz, Riads y Últimos Sabores']
       : ['Day 1 — Medina & Jemaa el-Fnaa', 'Day 2 — Tanjia, Mechoui & Rooftops', 'Day 3 — Guéliz, Riads & Final Tastings'];
 
-    var lblMorning = isAr ? 'الصباح' : (isFr ? 'Matin' : (isEs ? 'Mañana' : 'Morning'));
-    var lblLunch = isAr ? 'الغداء' : (isFr ? 'Déjeuner' : (isEs ? 'Comida' : 'Lunch'));
-    var lblDinner = isAr ? 'العشاء' : (isFr ? 'Dîner' : (isEs ? 'Cena' : 'Dinner'));
-    var lblHint = isAr ? 'اضغط للفتح أو الإغلاق' : (isFr ? 'Déplier / replier' : (isEs ? 'Desplegar / plegar' : 'Expand / collapse'));
+    var lm = isAr ? 'الصباح' : (isFr ? 'Matin' : (isEs ? 'Mañana' : 'Morning'));
+    var ll = isAr ? 'الغداء' : (isFr ? 'Déjeuner' : (isEs ? 'Comida' : 'Lunch'));
+    var ld = isAr ? 'العشاء' : (isFr ? 'Dîner' : (isEs ? 'Cena' : 'Dinner'));
+    var hint = isAr ? 'اضغط للفتح أو الإغلاق' : (isFr ? 'Déplier / replier' : (isEs ? 'Desplegar / plegar' : 'Expand / collapse'));
 
-    var day2Lunch = isAr
+    var d2Lunch = isAr
       ? 'طنجية مراكشية مطهوة ببطء أو مشوي في زقاق المشوي، أو تجربة في مركز أمل.'
       : isFr
-      ? 'Tanjia mijotée ou méchoui dans l'allée du Méchoui, ou découverte culinaire chez Amal.'
+      ? 'Tanjia mijotée ou méchoui dans l\'allée du Méchoui, ou découverte culinaire chez Amal.'
       : isEs
       ? 'Tanjia cocinada a fuego lento o mechui en el callejón del Mechui, o cocina en Amal.'
       : 'Slow-cooked tanjia or mechoui in Mechoui alley, or traditional cooking at Amal.';
 
-    var day3Dinner = isAr
+    var d3Dinner = isAr
       ? 'أمسية في فناء رياض أو سطح هادئ مع التحقق من أوقات العمل.'
       : isFr
-      ? 'Soirée dans un patio de riad ou en terrasse en vérifiant les horaires d'ouverture.'
+      ? 'Soirée dans un patio de riad ou en terrasse en vérifiant les horaires d\'ouverture.'
       : isEs
       ? 'Noche en patio de riad o azotea comprobando los horarios de apertura.'
       : 'Evening in a riad courtyard or rooftop while checking split opening hours.';
 
     return [
-      { title: dayTitles[0], m: morningBase, l: lunchByBudget, d: dinnerByBudget, diet: dietTip, area: areaTip, hint: lblHint, lm: lblMorning, ll: lblLunch, ld: lblDinner },
-      { title: dayTitles[1], m: morningBase, l: day2Lunch, d: dinnerByBudget, diet: dietTip, area: areaTip, hint: lblHint, lm: lblMorning, ll: lblLunch, ld: lblDinner },
-      { title: dayTitles[2], m: morningBase, l: lunchByBudget, d: day3Dinner, diet: dietTip, area: areaTip, hint: lblHint, lm: lblMorning, ll: lblLunch, ld: lblDinner }
+      { title: titles[0], m: morning, l: lunch, d: dinner, diet: dietNote, area: areaNote, hint: hint, lm: lm, ll: ll, ld: ld },
+      { title: titles[1], m: morning, l: d2Lunch, d: dinner, diet: dietNote, area: areaNote, hint: hint, lm: lm, ll: ll, ld: ld },
+      { title: titles[2], m: morning, l: lunch, d: d3Dinner, diet: dietNote, area: areaNote, hint: hint, lm: lm, ll: ll, ld: ld }
     ];
   }
 
@@ -798,7 +810,7 @@
     var d = (document.getElementById('pref-diet') && document.getElementById('pref-diet').value) || 'classic';
     var a = (document.getElementById('pref-area') && document.getElementById('pref-area').value) || 'medina';
 
-    var cards = getProgramByCombo(lang, b, d, a);
+    var cards = buildCards(lang, b, d, a);
     box.innerHTML = cards.map(function (c, i) {
       return (
         '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (i === 0 ? ' open' : '') + '>' +

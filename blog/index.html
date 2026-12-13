@@ -386,5 +386,163 @@
     });
   </script>
   <script src="../js/i18n.js"></script>
+
+<script>
+(function () {
+  var ARTICLES = [];
+  var SELECTED_CAT = 'all';
+
+  function langNow() {
+    var l = document.documentElement.getAttribute('lang') || 'en';
+    return ['en', 'fr', 'es', 'ar'].indexOf(l) !== -1 ? l : 'en';
+  }
+
+  function pickText(obj, lang) {
+    if (!obj) return '';
+    if (typeof obj === 'string') return obj;
+    return obj[lang] || obj.en || obj.fr || '';
+  }
+
+  function getArticleHero(art) {
+    if (!art) return '../images/home/city-marrakech.webp';
+    if (art.hero_image) return art.hero_image;
+    var mode = art.hero_source || 'city';
+    var cityImg = art.city_hero || (art.city ? '../images/home/city-' + art.city + '.webp' : '../images/home/city-marrakech.webp');
+    var topicImg = art.topic_hero || (art.city ? '../images/' + art.city + '/' + (art.slug || 'guide').replace('.html', '') + '.webp' : cityImg);
+    return mode === 'topic' ? topicImg : cityImg;
+  }
+
+  function getFallbackHero(art) {
+    var cityImg = (art && art.city_hero) || (art && art.city ? '../images/home/city-' + art.city + '.webp' : '../images/home/city-marrakech.webp');
+    return (art && art.topic_hero) || cityImg;
+  }
+
+  function syncCities(list, lang) {
+    var sel = document.getElementById('city-select');
+    if (!sel) return;
+    var prev = sel.value || 'all';
+    var allOpt = sel.querySelector('option[value="all"]');
+    var allText = allOpt ? allOpt.textContent : 'All Cities';
+
+    var map = {};
+    list.forEach(function (a) {
+      if (a.city) map[a.city] = pickText(a.city_label, lang) || a.city;
+    });
+
+    sel.innerHTML = '';
+    var o0 = document.createElement('option');
+    o0.value = 'all';
+    o0.setAttribute('data-i18n', 'blog_index.filters.all_cities');
+    o0.textContent = allText;
+    sel.appendChild(o0);
+
+    Object.keys(map).sort().forEach(function (slug) {
+      var opt = document.createElement('option');
+      opt.value = slug;
+      opt.textContent = map[slug];
+      sel.appendChild(opt);
+    });
+
+    sel.value = map[prev] ? prev : 'all';
+  }
+
+  function updateList() {
+    var grid = document.getElementById('articles-grid');
+    var empty = document.getElementById('empty-state');
+    var counter = document.getElementById('articles-counter');
+    if (!grid) return;
+
+    var lang = langNow();
+    var qEl = document.getElementById('search-input');
+    var cEl = document.getElementById('city-select');
+    var q = ((qEl && qEl.value) || '').trim().toLowerCase();
+    var city = (cEl && cEl.value) || 'all';
+
+    var matches = ARTICLES.filter(function (a) {
+      var okCat = SELECTED_CAT === 'all' || a.category === SELECTED_CAT;
+      var okCity = city === 'all' || a.city === city;
+      var hay = [
+        pickText(a.title, lang),
+        pickText(a.excerpt, lang),
+        pickText(a.city_label, lang),
+        a.city || '',
+        pickText(a.category_label, lang),
+        a.category || ''
+      ].join(' ').toLowerCase();
+      var okQ = !q || hay.indexOf(q) !== -1;
+      return okCat && okCity && okQ;
+    });
+
+    if (counter) {
+      counter.textContent = matches.length + '/' + ARTICLES.length;
+    }
+
+    if (!matches.length) {
+      grid.innerHTML = '';
+      if (empty) empty.classList.remove('hidden');
+      return;
+    }
+
+    if (empty) empty.classList.add('hidden');
+
+    grid.innerHTML = matches.map(function (a) {
+      var title = pickText(a.title, lang) || a.slug;
+      var excerpt = pickText(a.excerpt, lang);
+      var cityLbl = pickText(a.city_label, lang) || a.city || '';
+      var catLbl = pickText(a.category_label, lang) || a.category || '';
+      var readLbl = pickText(a.reading_time, lang);
+      var img = getArticleHero(a);
+      var altImg = getFallbackHero(a);
+      var href = a.url || a.slug;
+
+      return (
+        '<a href="' + href + '" class="group bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm hover:shadow-md transition flex flex-col">' +
+          '<div class="relative h-48 overflow-hidden bg-creme">' +
+            '<img src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src=\'' + altImg + '\';" />' +
+            (catLbl ? '<span class="absolute top-3 left-3 text-xs font-bold bg-vert/95 text-white px-3 py-1 rounded-full">' + catLbl + '</span>' : '') +
+          '</div>' +
+          '<div class="p-5 flex flex-col flex-grow">' +
+            '<div class="flex items-center justify-between text-xs text-sable font-semibold mb-2">' +
+              '<span>' + cityLbl + '</span>' +
+              '<span>' + readLbl + '</span>' +
+            '</div>' +
+            '<h2 class="text-lg font-bold text-sombre group-hover:text-vert transition mb-2">' + title + '</h2>' +
+            '<p class="text-sm text-sombre/75 leading-relaxed flex-grow">' + excerpt + '</p>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var qEl = document.getElementById('search-input');
+    var cEl = document.getElementById('city-select');
+    if (qEl) qEl.addEventListener('input', updateList);
+    if (cEl) cEl.addEventListener('change', updateList);
+
+    document.querySelectorAll('.filter-cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        SELECTED_CAT = btn.getAttribute('data-filter-cat') || 'all';
+        updateList();
+      });
+    });
+
+    window.addEventListener('languageChanged', function () {
+      syncCities(ARTICLES, langNow());
+      updateList();
+    });
+
+    fetch('articles.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        ARTICLES = Array.isArray(rows) ? rows : [];
+        syncCities(ARTICLES, langNow());
+        updateList();
+      })
+      .catch(function () { updateList(); });
+  });
+})();
+</script>
+
 </body>
 </html>

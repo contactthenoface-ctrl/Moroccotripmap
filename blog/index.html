@@ -248,17 +248,17 @@
     </div>
   </footer>
 
-  <script>
+    <script>
     function toggleMobileCategories() {
-      const dropdown = document.getElementById('mobile-categories-dropdown');
-      const arrow = document.getElementById('categories-arrow');
+      var dropdown = document.getElementById('mobile-categories-dropdown');
+      var arrow = document.getElementById('categories-arrow');
       if (dropdown) {
         dropdown.classList.toggle('hidden');
         if (arrow) arrow.classList.toggle('rotate-180');
       }
     }
 
-    const FLAG_SVGS = {
+    var FLAG_SVGS = {
       en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s-2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
       fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
       es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
@@ -305,7 +305,10 @@
 
     function switchLanguage(lang) {
       if (!FLAG_SVGS[lang]) lang = 'en';
-      try { localStorage.setItem('preferred_lang', lang); } catch (e) {}
+      try {
+        localStorage.setItem('preferred_lang', lang);
+        localStorage.setItem('mtm_lang', lang);
+      } catch (e) {}
 
       var langLabel = document.getElementById('current-lang-label');
       var langButton = document.getElementById('lang-menu-button');
@@ -322,14 +325,25 @@
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
       if (typeof changeLanguage === 'function') {
-        changeLanguage(lang);
+        try { changeLanguage(lang); } catch (e) {}
       }
 
-      fetch('../js/translations/' + lang + '/blog_index.json', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) { if (data) applyBlogDict(data, lang); })
-        .catch(function () {});
+      var jsonUrl = '../js/translations/' + lang + '/blog_index.json';
+      fetch(jsonUrl, { cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          applyBlogDict(data, lang);
+          setTimeout(function () { applyBlogDict(data, lang); }, 120);
+        })
+        .catch(function (err) {
+          console.warn('[blog_index i18n] erreur chargement:', jsonUrl, err);
+        });
     }
+
+    window.switchLanguage = switchLanguage;
 
     document.addEventListener('DOMContentLoaded', function () {
       var langButton = document.getElementById('lang-menu-button');
@@ -356,11 +370,11 @@
       });
 
       var savedLang = 'en';
-      try { savedLang = localStorage.getItem('preferred_lang') || 'en'; } catch (e) {}
+      try {
+        savedLang = localStorage.getItem('preferred_lang') || localStorage.getItem('mtm_lang') || 'en';
+      } catch (e) {}
       switchLanguage(savedLang);
     });
   </script>
-
-  <script src="../js/i18n.js"></script>
 </body>
 </html>

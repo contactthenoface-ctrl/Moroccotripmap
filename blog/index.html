@@ -1,94 +1,181 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="blog_index.seo.title">Blog Voyage Maroc : guides, conseils &amp; itinéraires | MoroccoTripMap</title>
-  <meta name="description" content="Articles classés par ville et par thématique de voyage pour préparer chaque étape au Maroc avec MoroccoTripMap." data-i18n-content="blog_index.seo.description">
+  <title data-i18n="blog_index.seo.title">مدونة السفر إلى المغرب | MoroccoTripMap</title>
+  <meta name="description" content="مقالات منظمة حسب المدينة الوجهة وفئة السفر لمساعدتك على تخطيط كل محطة في المغرب." data-i18n-content="blog_index.seo.description">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../css/style.css">
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --mtm-green: #14532d;
+      --mtm-green-dark: #0f3f22;
+      --mtm-cream: #f5f2eb;
+      --mtm-gold: #b45309;
+    }
+    body {
+      background-color: var(--mtm-cream);
+      color: #1c1917;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", sans-serif;
+    }
   </style>
 </head>
-<body class="bg-stone-50 text-stone-900 min-h-screen flex flex-col">
-  <!-- Barre supérieure simple et propre -->
-  <header class="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-      <a href="../index.html" class="flex items-center gap-2 text-lg font-bold tracking-tight text-emerald-900">
-        <span>MoroccoTripMap</span>
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
-        <a href="../index.html" class="hover:text-emerald-800" data-i18n="blog_index.nav.home">Accueil</a>
-        <a href="../destinations.html" class="hover:text-emerald-800" data-i18n="blog_index.nav.destinations">Destinations</a>
-        <a href="../gastronomy/" class="hover:text-emerald-800" data-i18n="blog_index.nav.gastronomy">Gastronomie</a>
-        <a href="./" class="text-emerald-800 font-semibold" data-i18n="blog_index.nav.blog">Blog</a>
-        <a href="../contact.html" class="hover:text-emerald-800" data-i18n="blog_index.nav.contact">Contact</a>
-      </nav>
-      <div class="flex items-center gap-1 rounded-full border border-stone-200 bg-stone-100 p-1 text-xs font-semibold">
-        <button type="button" data-lang-btn="fr" class="lang-btn rounded-full px-2.5 py-1 transition">FR</button>
-        <button type="button" data-lang-btn="en" class="lang-btn rounded-full px-2.5 py-1 transition">EN</button>
-        <button type="button" data-lang-btn="es" class="lang-btn rounded-full px-2.5 py-1 transition">ES</button>
-        <button type="button" data-lang-btn="ar" class="lang-btn rounded-full px-2.5 py-1 transition">AR</button>
+<body class="min-h-screen flex flex-col">
+  <!-- Header fidèle au style MoroccoTripMap -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-[#f5f2eb]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2.5">
+        <button id="menu-toggle" type="button" aria-label="Menu" class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-stone-800 shadow-sm border border-stone-200/70">
+          <span class="text-lg leading-none">☰</span>
+        </button>
+        <div class="relative">
+          <button id="lang-dropdown-btn" type="button" class="flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-stone-800 shadow-sm border border-stone-200/70">
+            <span id="lang-chevron">⌄</span>
+            <span id="current-lang-label">AR</span>
+            <span id="current-lang-flag">🇲🇦</span>
+          </button>
+          <div id="lang-dropdown-menu" class="hidden absolute mt-2 w-32 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-lg z-50">
+            <button type="button" data-select-lang="fr" class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100">
+              <span>FR</span><span>🇫🇷</span>
+            </button>
+            <button type="button" data-select-lang="en" class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100">
+              <span>EN</span><span>🇬🇧</span>
+            </button>
+            <button type="button" data-select-lang="es" class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100">
+              <span>ES</span><span>🇪🇸</span>
+            </button>
+            <button type="button" data-select-lang="ar" class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100">
+              <span>AR</span><span>🇲🇦</span>
+            </button>
+          </div>
+        </div>
       </div>
+
+      <a href="../index.html" class="flex flex-col items-end leading-none">
+        <span class="flex items-center gap-1.5 text-lg font-extrabold tracking-tight text-[#14532d]">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#14532d] text-amber-300 text-xs">📍</span>
+          <span>Morocco<span class="text-amber-700">TripMap</span></span>
+        </span>
+      </a>
     </div>
+
+    <!-- Menu mobile déroulant -->
+    <nav id="mobile-nav" class="hidden border-t border-stone-200 bg-white px-4 py-3 text-sm font-medium text-stone-800 space-y-2">
+      <a href="../index.html" class="block py-1 hover:text-[#14532d]" data-i18n="blog_index.nav.home">الرئيسية</a>
+      <a href="../destinations.html" class="block py-1 hover:text-[#14532d]" data-i18n="blog_index.nav.destinations">الوجهات</a>
+      <a href="../gastronomy/" class="block py-1 hover:text-[#14532d]" data-i18n="blog_index.nav.gastronomy">المطبخ المغربي</a>
+      <a href="./" class="block py-1 font-bold text-[#14532d]" data-i18n="blog_index.nav.blog">المدونة</a>
+      <a href="../contact.html" class="block py-1 hover:text-[#14532d]" data-i18n="blog_index.nav.contact">تواصل معنا</a>
+    </nav>
   </header>
 
   <main class="flex-1">
-    <!-- Hero -->
-    <section class="bg-emerald-900 text-white py-12 sm:py-16 px-4 sm:px-6">
-      <div class="mx-auto max-w-4xl text-center space-y-3">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amber-300" data-i18n="blog_index.hero.badge">GUIDES ÉDITORIAUX &amp; LOCAUX</p>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight" data-i18n="blog_index.hero.title">Blog Voyage Maroc</h1>
-        <p class="mx-auto max-w-2xl text-sm sm:text-base text-emerald-100 leading-relaxed" data-i18n="blog_index.hero.subtitle">Articles organisés par ville de destination et catégorie de voyage pour préparer chaque étape au Maroc</p>
+    <!-- Hero vert foncé avec fil d'Ariane BLOG / HOME -->
+    <section class="bg-[#14532d] text-white px-5 py-9 sm:py-12">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-4 flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-stone-200/90">
+          <a href="./" class="underline decoration-amber-400/80 underline-offset-4 hover:text-amber-300" data-i18n="blog_index.breadcrumb.blog">BLOG</a>
+          <span class="text-stone-400">/</span>
+          <a href="../index.html" class="hover:text-amber-300" data-i18n="blog_index.breadcrumb.home">HOME</a>
+        </div>
+
+        <p class="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-400 mb-2" data-i18n="blog_index.hero.badge">EDITORIAL &amp; LOCAL GUIDES</p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3" data-i18n="blog_index.hero.title">Morocco Travel Blog</h1>
+        <p class="max-w-2xl text-sm sm:text-base text-stone-100/95 leading-relaxed" data-i18n="blog_index.hero.subtitle">Articles organized by destination city and travel category to help you plan every stop across Morocco</p>
       </div>
     </section>
 
-    <!-- Filtres & État vide (prêt pour les futurs articles rédigés un par un) -->
-    <section class="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-6">
-      <div class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-4">
-        <div class="grid gap-3 sm:grid-cols-3">
-          <input id="blog-search" type="search" placeholder="Rechercher un article ou une ville..." data-i18n-placeholder="blog_index.filters.search_placeholder" class="sm:col-span-2 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm focus:border-emerald-700 focus:outline-none">
-          <select id="blog-city-filter" class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none">
-            <option value="all" data-i18n="blog_index.filters.all_cities">Toutes les villes</option>
+    <!-- Bloc Recherche & Filtres -->
+    <section class="mx-auto max-w-4xl px-4 -mt-3 sm:mt-6 space-y-6 pb-12">
+      <div class="rounded-3xl bg-white p-5 sm:p-6 shadow-sm border border-stone-200/70 space-y-4">
+        <input id="search-input" type="search" placeholder="Search articles or cities..." data-i18n-placeholder="blog_index.filters.search_placeholder" class="w-full rounded-2xl border border-stone-200 bg-stone-50/40 px-4 py-3 text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#14532d] focus:bg-white focus:outline-none">
+
+        <div class="relative">
+          <select id="city-select" class="w-full appearance-none rounded-2xl border border-stone-200 bg-stone-50/40 px-4 py-3 text-sm font-medium text-stone-800 focus:border-[#14532d] focus:bg-white focus:outline-none">
+            <option value="all" data-i18n="blog_index.filters.all_cities">All Cities</option>
           </select>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-cat="all" class="cat-btn rounded-full bg-emerald-800 px-4 py-1.5 text-xs font-semibold text-white" data-i18n="blog_index.filters.all_categories">Toutes les catégories</button>
-          <button type="button" data-cat="city-guides" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_city_guides">Guides villes</button>
-          <button type="button" data-cat="transport" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_transport">Transport</button>
-          <button type="button" data-cat="gastronomy" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_gastronomy">Gastronomie</button>
-          <button type="button" data-cat="stays" class="cat-btn rounded-full bg-stone-100 px-4 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-200" data-i18n="blog_index.filters.cat_stays_riads">Hébergements &amp; Riads</button>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button type="button" data-filter-cat="all" class="filter-cat-btn rounded-full bg-[#14532d] px-4 py-2 text-xs font-bold text-white shadow-sm" data-i18n="blog_index.filters.all_categories">All Categories</button>
+          <button type="button" data-filter-cat="transport" class="filter-cat-btn rounded-full bg-[#f5f2eb] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-200/70" data-i18n="blog_index.filters.cat_transport">Transport</button>
+          <button type="button" data-filter-cat="city-guides" class="filter-cat-btn rounded-full bg-[#f5f2eb] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-200/70" data-i18n="blog_index.filters.cat_city_guides">City Guides</button>
+          <button type="button" data-filter-cat="gastronomy" class="filter-cat-btn rounded-full bg-[#f5f2eb] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-200/70" data-i18n="blog_index.filters.cat_gastronomy">Gastronomy</button>
+          <button type="button" data-filter-cat="stays" class="filter-cat-btn rounded-full bg-[#f5f2eb] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-200/70" data-i18n="blog_index.filters.cat_stays_riads">Stays &amp; Riads</button>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <span id="articles-counter" class="text-xs font-semibold tracking-wider text-stone-400">0/0</span>
         </div>
       </div>
 
-      <div id="blog-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <!-- Grille vide prête pour les futurs articles -->
+      <div id="articles-grid" class="grid gap-6 sm:grid-cols-2"></div>
 
-      <div id="blog-empty" class="rounded-2xl border border-stone-200 bg-white p-10 text-center shadow-sm space-y-2">
-        <p class="text-base font-bold text-stone-900" data-i18n="blog_index.empty.title">Aucun article publié pour le moment</p>
-        <p class="text-sm text-stone-600" data-i18n="blog_index.empty.message">Aucun article ne correspond à votre filtre actuel.</p>
+      <!-- Carte état vide -->
+      <div id="empty-state" class="rounded-3xl bg-white p-8 sm:p-10 text-center shadow-sm border border-stone-200/70 space-y-2">
+        <p class="text-sm sm:text-base font-medium text-stone-600" data-i18n="blog_index.empty.message">No articles match your current filter.</p>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-stone-200 bg-white py-6 text-center text-xs text-stone-500">
-    <p>MoroccoTripMap © <span id="year"></span> — <span data-i18n="blog_index.footer.rights">Tous droits réservés.</span></p>
+  <!-- Footer vert foncé -->
+  <footer class="bg-[#14532d] text-stone-200 py-10 px-5 mt-auto">
+    <div class="mx-auto max-w-4xl space-y-6 text-sm">
+      <div>
+        <p class="text-lg font-extrabold text-white">Morocco<span class="text-amber-400">TripMap</span></p>
+        <p class="mt-2 text-xs leading-relaxed text-stone-300" data-i18n="blog_index.footer.about">Explore. Plan. Experience Morocco. The premier travel and cultural guide for visitors discovering Morocco.</p>
+      </div>
+      <div class="border-t border-white/15 pt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-300">
+        <span>© <span id="footer-year"></span> MoroccoTripMap. <span data-i18n="blog_index.footer.rights">All rights reserved.</span></span>
+        <span>Created by <a href="../index.html" class="underline hover:text-white">Kamliseo</a></span>
+      </div>
+    </div>
   </footer>
 
-  <script src="../js/i18n.js"></script>
   <script>
     (function () {
-      document.getElementById('year').textContent = new Date().getFullYear();
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      var flags = { fr: '🇫🇷', en: '🇬🇧', es: '🇪🇸', ar: '🇲🇦' };
+      var labels = { fr: 'FR', en: 'EN', es: 'ES', ar: 'AR' };
+
+      var dropdownBtn = document.getElementById('lang-dropdown-btn');
+      var dropdownMenu = document.getElementById('lang-dropdown-menu');
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+
+      if (dropdownBtn && dropdownMenu) {
+        dropdownBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          dropdownMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', function () {
+          dropdownMenu.classList.add('hidden');
+        });
+      }
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          mobileNav.classList.toggle('hidden');
+        });
+      }
 
       function getNested(obj, path) {
-        return path.split('.').reduce(function (acc, k) {
-          return (acc && acc[k] !== undefined) ? acc[k] : undefined;
+        return path.split('.').reduce(function (acc, key) {
+          return (acc && acc[key] !== undefined) ? acc[key] : undefined;
         }, obj);
       }
 
-      function applyTranslations(dict, lang) {
+      function applyLang(dict, lang) {
         document.documentElement.lang = lang;
         document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+        var lbl = document.getElementById('current-lang-label');
+        var flg = document.getElementById('current-lang-flag');
+        if (lbl) lbl.textContent = labels[lang] || lang.toUpperCase();
+        if (flg) flg.textContent = flags[lang] || '🇲🇦';
 
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var val = getNested(dict, el.getAttribute('data-i18n'));
@@ -110,35 +197,42 @@
           var tVal = getNested(dict, titleEl.getAttribute('data-i18n'));
           if (typeof tVal === 'string') document.title = tVal;
         }
-
-        document.querySelectorAll('.lang-btn').forEach(function (btn) {
-          var active = btn.getAttribute('data-lang-btn') === lang;
-          btn.className = 'lang-btn rounded-full px-2.5 py-1 transition ' + (
-            active ? 'bg-emerald-800 text-white' : 'text-stone-700 hover:bg-stone-200'
-          );
-        });
       }
 
-      function loadLang(lang) {
-        var supported = ['fr', 'en', 'es', 'ar'];
-        if (supported.indexOf(lang) === -1) lang = 'fr';
+      function loadLanguage(lang) {
+        if (!labels[lang]) lang = 'ar';
         try { localStorage.setItem('mtm_lang', lang); } catch (e) {}
         var url = '../js/translations/' + lang + '/blog_index.json';
         fetch(url, { cache: 'no-store' })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-          .then(function (data) { applyTranslations(data, lang); })
-          .catch(function () { applyTranslations({}, lang); });
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) { applyLang(data, lang); })
+          .catch(function () { applyLang({}, lang); });
       }
 
-      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      document.querySelectorAll('[data-select-lang]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          loadLang(btn.getAttribute('data-lang-btn'));
+          var chosen = btn.getAttribute('data-select-lang');
+          if (dropdownMenu) dropdownMenu.classList.add('hidden');
+          loadLanguage(chosen);
         });
       });
 
-      var savedLang = 'fr';
-      try { savedLang = localStorage.getItem('mtm_lang') || 'fr'; } catch (e) {}
-      loadLang(savedLang);
+      // Gestion visuelle du filtre catégories
+      document.querySelectorAll('.filter-cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-cat-btn').forEach(function (b) {
+            b.className = 'filter-cat-btn rounded-full bg-[#f5f2eb] px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-200/70';
+          });
+          btn.className = 'filter-cat-btn rounded-full bg-[#14532d] px-4 py-2 text-xs font-bold text-white shadow-sm';
+        });
+      });
+
+      var initialLang = 'ar';
+      try { initialLang = localStorage.getItem('mtm_lang') || 'ar'; } catch (e) {}
+      loadLanguage(initialLang);
     })();
   </script>
 </body>

@@ -907,54 +907,7 @@
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}else{boot();}
 })();
 </script>
-<script>
-(function () {
-  var POOL = [
-    "../images/marrakech/palais-bahia.webp",
-    "../images/marrakech/el-badi-palace.webp",
-    "../images/marrakech/dar-el-bacha-museum.webp",
-    "../images/marrakech/musee-marrakech.webp",
-    "../images/marrakech/maison-photographie-marrakech.webp",
-    "../images/marrakech/monde-arts-parure.webp",
-    "../images/marrakech/musee-musique-marrakech.webp",
-    "../images/marrakech/musee-yves-saint-laurent.webp",
-    "../images/marrakech/musee-pierre-berge-berbere.webp",
-    "../images/marrakech/macaal-marrakech.webp"
-  ];
 
-  function step(key, len) {
-    if (!len || len <= 1) return 0;
-    try {
-      var prev = parseInt(localStorage.getItem(key) || "-1", 10);
-      var nxt = (isNaN(prev) ? 0 : prev + 1) % len;
-      localStorage.setItem(key, String(nxt));
-      return nxt;
-    } catch (e) { return 0; }
-  }
-
-  function rotateHeroAndCards() {
-    var hero = document.getElementById("article-hero-img");
-    if (hero) {
-      var hIdx = step("mtm_pm_hero_rot", POOL.length);
-      hero.onerror = function () { hero.onerror = null; hero.src = "../images/marrakech/hero.webp"; };
-      hero.src = POOL[hIdx];
-    }
-    var base = step("mtm_pm_cards_rot", POOL.length);
-    var imgs = document.querySelectorAll("main img[data-pm-rot]");
-    Array.prototype.forEach.call(imgs, function (im, i) {
-      if (im.closest("header, nav, footer")) return;
-      im.onerror = function () { im.onerror = null; im.src = "../images/marrakech/hero.webp"; };
-      im.src = POOL[(base + i) % POOL.length];
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", rotateHeroAndCards);
-  } else {
-    rotateHeroAndCards();
-  }
-})();
-</script>
 <script src="../js/blog-city-related.js" defer></script>
 <script src="../js/blog-inline-linker.js" defer></script>
 <script>
@@ -1330,6 +1283,56 @@
     window.__mtmDescLinksObs = new MutationObserver(function () { setTimeout(applyDescLinks, 50); });
     window.__mtmDescLinksObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
   }
+})();
+</script>
+
+<script>
+(function () {
+  var CARD_MEDIA = {"p1_title": {"target": "../images/marrakech/palais-bahia.webp", "src": "../images/marrakech/palais-bahia.webp", "size": 104136}, "p2_title": {"target": "../images/marrakech/el-badi-palace.webp", "src": "../images/marrakech/el-badi-palace.webp", "size": 72560}, "p3_title": {"target": "../images/marrakech/dar-el-bacha-museum.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "m4_title": {"target": "../images/marrakech/musee-marrakech.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "m5_title": {"target": "../images/marrakech/maison-photographie-marrakech.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "m6_title": {"target": "../images/marrakech/monde-arts-parure.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "m7_title": {"target": "../images/marrakech/musee-musique-marrakech.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "o8_title": {"target": "../images/marrakech/musee-yves-saint-laurent.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "o9_title": {"target": "../images/marrakech/musee-pierre-berge-berbere.webp", "src": "../images/marrakech/hero.webp", "size": 0}, "o10_title": {"target": "../images/marrakech/macaal-marrakech.webp", "src": "../images/marrakech/hero.webp", "size": 0}};
+  var FALLBACK_IMG = "../images/marrakech/hero.webp";
+
+  function applyExactCardImages() {
+    var articles = document.querySelectorAll("main article > section article, main article article");
+    Array.prototype.forEach.call(articles, function (art) {
+      if (art.closest("#more-marrakech-articles, [data-city-related]")) return;
+      var titleEl = art.querySelector("h3[data-i18n], h3");
+      if (!titleEl) return;
+      var key = titleEl.getAttribute("data-i18n") ||
+        (titleEl.querySelector("[data-i18n]") && titleEl.querySelector("[data-i18n]").getAttribute("data-i18n")) || "";
+      var leaf = key.split(".").pop() || "";
+      var cfg = CARD_MEDIA[leaf];
+      if (!cfg) return;
+
+      var img = art.querySelector("img");
+      if (!img) return;
+
+      img.removeAttribute("data-pm-rot");
+      img.removeAttribute("data-rot-img");
+      img.onerror = function () {
+        img.onerror = null;
+        img.src = FALLBACK_IMG;
+      };
+      if (img.getAttribute("src") !== cfg.src) {
+        img.src = cfg.src;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyExactCardImages();
+      setTimeout(applyExactCardImages, 200);
+      setTimeout(applyExactCardImages, 600);
+    });
+  } else {
+    applyExactCardImages();
+    setTimeout(applyExactCardImages, 200);
+    setTimeout(applyExactCardImages, 600);
+  }
+  window.addEventListener("load", function () {
+    applyExactCardImages();
+    setTimeout(applyExactCardImages, 300);
+  });
 })();
 </script>
 

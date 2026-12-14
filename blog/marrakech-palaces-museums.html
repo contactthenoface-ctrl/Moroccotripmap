@@ -1201,5 +1201,59 @@
 })();
 </script>
 
+<script>
+(function () {
+  var CARD_HREFS = {"p1_title": "../places/marrakech-places/palais-bahia.html", "p2_title": "../places/marrakech-places/palais-el-badi.html", "p3_title": "../places/marrakech-places/el-bacha-museum.html", "m4_title": "../marrakech.html", "m5_title": "../marrakech.html", "m6_title": "../marrakech.html", "m7_title": "../marrakech.html", "o8_title": "../places/marrakech-places/jardin-majorelle.html", "o9_title": "../places/marrakech-places/jardin-majorelle.html", "o10_title": "../marrakech.html"};
+
+  function wireClickableCards() {
+    var articles = document.querySelectorAll("main article > section article, main article article");
+    Array.prototype.forEach.call(articles, function (art) {
+      if (art.closest("#more-marrakech-articles, [data-city-related]")) return;
+      var titleEl = art.querySelector("h3[data-i18n]");
+      if (!titleEl) return;
+      var i18nKey = titleEl.getAttribute("data-i18n") || "";
+      var leaf = i18nKey.split(".").pop() || "";
+      var targetHref = CARD_HREFS[leaf];
+      if (!targetHref) return;
+
+      // Transformer le titre en lien propre s'il ne l'est pas déjà
+      if (!titleEl.querySelector("a")) {
+        var txt = titleEl.textContent || "";
+        var aTitle = document.createElement("a");
+        aTitle.href = targetHref;
+        aTitle.setAttribute("data-i18n", i18nKey);
+        aTitle.className = "hover:text-sable underline decoration-sable/40 underline-offset-4 transition";
+        aTitle.textContent = txt;
+        titleEl.textContent = "";
+        titleEl.appendChild(aTitle);
+      }
+
+      // Rendre la carte cliquable lorsqu'on clique hors d'un lien <a> existant
+      if (!art.dataset.mtmCardLinkWired) {
+        art.dataset.mtmCardLinkWired = "1";
+        art.style.cursor = "pointer";
+        art.classList.add("hover:border-sable/60", "transition");
+        art.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest("a, button, summary")) return;
+          if (window.getSelection && String(window.getSelection()).trim().length > 0) return;
+          window.location.href = targetHref;
+        });
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      wireClickableCards();
+      setTimeout(wireClickableCards, 250);
+    });
+  } else {
+    wireClickableCards();
+    setTimeout(wireClickableCards, 250);
+  }
+  window.addEventListener("load", function () { setTimeout(wireClickableCards, 300); });
+})();
+</script>
+
 </body>
 </html>

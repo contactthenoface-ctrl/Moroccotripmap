@@ -930,10 +930,9 @@
   };
 
   var cityKeys = ["marrakech", "fes"];
-  var totalArticlesCount = 6;
-  var articleCities = {
-    "fes-vs-marrakech.html": ["fes", "marrakech"]
-  };
+  var articlesData = [];
+  var totalCount = 6;
+  var INJECT_ID = "mtm-city-injected-results";
 
   function getLang() {
     var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
@@ -965,30 +964,26 @@
     return out;
   }
 
-  function addCityKey(rawKey) {
-    if (!rawKey) return;
-    var norm = fold(rawKey);
-    var direct = KNOWN_CITIES.find(function (c) { return c.key === norm; });
-    if (direct) {
-      if (cityKeys.indexOf(direct.key) === -1) cityKeys.push(direct.key);
-      return direct.key;
+  function addCityKey(raw) {
+    if (!raw) return "";
+    var n = fold(raw);
+    var d = KNOWN_CITIES.find(function (c) { return c.key === n; });
+    if (d) {
+      if (cityKeys.indexOf(d.key) === -1) cityKeys.push(d.key);
+      return d.key;
     }
-    var matches = extractKeys(rawKey);
-    if (matches.length) {
-      matches.forEach(function (k) {
-        if (cityKeys.indexOf(k) === -1) cityKeys.push(k);
-      });
-      return matches[0];
+    var m = extractKeys(raw);
+    if (m.length) {
+      m.forEach(function (k) { if (cityKeys.indexOf(k) === -1) cityKeys.push(k); });
+      return m[0];
     }
-    if (norm && cityKeys.indexOf(norm) === -1) {
-      cityKeys.push(norm);
-    }
-    return norm;
+    if (n && cityKeys.indexOf(n) === -1) cityKeys.push(n);
+    return n;
   }
 
   function getCityLabel(key, lc) {
-    var found = KNOWN_CITIES.find(function (c) { return c.key === key; });
-    if (found) return found.labels[lc] || found.labels.en || found.key;
+    var f = KNOWN_CITIES.find(function (c) { return c.key === key; });
+    if (f) return f.labels[lc] || f.labels.en || f.key;
     return key.charAt(0).toUpperCase() + key.slice(1);
   }
 
@@ -1011,211 +1006,236 @@
     return null;
   }
 
+  function getSearchInput() {
+    return document.querySelector('input[type="search"], input[type="text"], input[placeholder*="Rechercher"], input[placeholder*="Search"]');
+  }
+
   function ensureOptions(sel) {
     if (!sel) return;
     var lc = getLang();
     var current = sel.value || "all";
-
     var wanted = [{ value: "all", text: ALL_LABELS[lc] || ALL_LABELS.en }];
     cityKeys.forEach(function (k) {
       wanted.push({ value: k, text: getCityLabel(k, lc) });
     });
 
-    var needsRebuild = false;
-    if (sel.options.length !== wanted.length) {
-      needsRebuild = true;
-    } else {
+    var diff = sel.options.length !== wanted.length;
+    if (!diff) {
       for (var i = 0; i < wanted.length; i++) {
-        var opt = sel.options[i];
-        if (!opt || opt.value !== wanted[i].value || opt.text !== wanted[i].text) {
-          needsRebuild = true;
+        var o = sel.options[i];
+        if (!o || o.value !== wanted[i].value || o.text !== wanted[i].text) {
+          diff = true;
           break;
         }
       }
     }
-
-    if (needsRebuild) {
+    if (diff) {
       sel.innerHTML = wanted.map(function (w) {
         return '<option value="' + w.value + '">' + w.text + '</option>';
       }).join("");
-      var hasCurrent = wanted.some(function (w) { return w.value === current; });
-      sel.value = hasCurrent ? current : "all";
+      sel.value = wanted.some(function (w) { return w.value === current; }) ? current : "all";
     }
   }
 
-  function getArticleCards() {
-    var links = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
-    var seen = [];
-    var entries = [];
-
-    links.forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.indexOf("http") === 0 || href.indexOf("#") === 0) return;
-      var clean = href.split("?")[0].split("#")[0];
-      var slug = clean.split("/").filter(Boolean).pop() || "";
-      if (!slug.endsWith(".html") || slug === "index.html") return;
-
-      var card = a.closest("article");
-      if (!card) {
-        var parent = a.parentElement;
-        while (parent && parent !== document.body && parent.tagName !== "MAIN") {
-          if (parent.querySelectorAll("a[href]").length === 1 && (parent.innerText || "").trim().length > 25) {
-            card = parent;
-            break;
-          }
-          parent = parent.parentElement;
-        }
-      }
-      if (!card || seen.indexOf(card) !== -1) return;
-      seen.push(card);
-
-      var keys = articleCities[slug] || extractKeys(slug + " " + (card.innerText || ""));
-      if (keys.length) {
-        keys.forEach(function (k) { addCityKey(k); });
-        articleCities[slug] = keys;
-      }
-      entries.push({ slug: slug, card: card, keys: keys });
-    });
-
-    return entries;
+  function pickText(field, lc) {
+    if (!field) return "";
+    if (typeof field === "string") return field;
+    return field[lc] || field.en || field.fr || field.es || field.ar || "";
   }
 
-  function updateCounterAndEmptyState(visibleCount, chosenCity) {
-    var tot = totalArticlesCount || 6;
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("p, span, div"));
+  function findEmptyBox() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("p, div, span, h2, h3"));
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.children.length > 0) continue;
+      var low = fold(el.textContent || "");
+      if (
+        low.indexOf("aucun article ne correspond") !== -1 ||
+        low.indexOf("no articles match") !== -1 ||
+        low.indexOf("ningun articulo coincide") !== -1 ||
+        low.indexOf("لا توجد مقالات مطابقة") !== -1
+      ) {
+        return el.closest("section, div") || el;
+      }
+    }
+    return null;
+  }
 
+  function updateCounterText(count) {
+    var tot = totalCount || 6;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("p, span, div"));
     nodes.forEach(function (el) {
       if (el.children.length > 0) return;
-      var txt = (el.textContent || "").trim();
-      if (/^\d+\s*\/\s*\d+$/.test(txt)) {
-        el.textContent = visibleCount + "/" + tot;
-      }
-      var lower = fold(txt);
-      if (
-        lower.indexOf("aucun article ne correspond") !== -1 ||
-        lower.indexOf("no articles match") !== -1 ||
-        lower.indexOf("ningun articulo coincide") !== -1 ||
-        lower.indexOf("لا توجد مقالات مطابقة") !== -1
-      ) {
-        var box = el.closest("section, div");
-        if (box && box !== document.body && box.tagName !== "MAIN") {
-          box.style.display = (chosenCity !== "all" && visibleCount > 0) ? "none" : "";
-        } else {
-          el.style.display = (chosenCity !== "all" && visibleCount > 0) ? "none" : "";
-        }
+      var t = (el.textContent || "").trim();
+      if (/^\d+\s*\/\s*\d+$/.test(t)) {
+        el.textContent = count + "/" + tot;
       }
     });
   }
 
-  function applyCitySelection() {
-    var sel = getCitySelect();
-    var chosen = (sel && sel.value) || "all";
-    var entries = getArticleCards();
-    if (!entries.length) return;
+  function clearInjected() {
+    var prev = document.getElementById(INJECT_ID);
+    if (prev && prev.parentNode) prev.parentNode.removeChild(prev);
+  }
 
-    if (chosen === "all") {
-      entries.forEach(function (e) { e.card.style.display = ""; });
+  function renderMatchedCards(matches, lc) {
+    var emptyBox = findEmptyBox();
+    var targetParent = (emptyBox && emptyBox.parentNode) || document.querySelector("main") || document.body;
+    clearInjected();
+
+    var wrap = document.createElement("div");
+    wrap.id = INJECT_ID;
+    wrap.className = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6";
+
+    wrap.innerHTML = matches.map(function (art) {
+      var title = pickText(art.title, lc);
+      var excerpt = pickText(art.excerpt, lc);
+      var catLabel = pickText(art.category_label, lc);
+      var cityLbl = pickText(art.city_label, lc) || getCityLabel("fes", lc);
+      var imgSrc = (Array.isArray(art.hero_images) && art.hero_images[0]) || art.topic_hero || art.city_hero || "../images/fes/fes-medina.webp";
+      var href = "./" + (art.slug || art.url || "fes-vs-marrakech.html");
+
+      return (
+        '<a href="' + href + '" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">' +
+          '<div class="h-48 overflow-hidden bg-creme">' +
+            '<img src="' + imgSrc + '" alt="' + title.replace(/"/g, "&quot;") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null;this.src='../images/home/city-fes.webp';" />' +
+          '</div>' +
+          '<div class="p-5 flex-grow flex flex-col justify-between space-y-3">' +
+            '<div class="space-y-2">' +
+              '<div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-sable">' +
+                '<span>' + cityLbl + '</span>' +
+                (catLabel ? '<span>' + catLabel + '</span>' : '') +
+              '</div>' +
+              '<h3 class="text-lg font-bold text-vert group-hover:text-sable transition">' + title + '</h3>' +
+              '<p class="text-sm text-sombre/75 leading-relaxed">' + excerpt + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join("");
+
+    if (emptyBox && emptyBox.parentNode) {
+      emptyBox.style.display = "none";
+      emptyBox.parentNode.insertBefore(wrap, emptyBox);
+    } else {
+      targetParent.appendChild(wrap);
+    }
+    updateCounterText(matches.length);
+  }
+
+  function articleMatchesQuery(art, selectedCity, queryText) {
+    var lc = getLang();
+    var blob = [
+      art.slug || "",
+      art.url || "",
+      art.city || "",
+      Array.isArray(art.cities) ? art.cities.join(" ") : "",
+      pickText(art.city_label, lc),
+      pickText(art.title, lc),
+      pickText(art.excerpt, lc)
+    ].join(" ");
+
+    var keys = extractKeys(blob);
+    if (Array.isArray(art.cities)) {
+      art.cities.forEach(function (c) {
+        var k = addCityKey(c);
+        if (k && keys.indexOf(k) === -1) keys.push(k);
+      });
+    }
+    if (art.city) {
+      var k0 = addCityKey(art.city);
+      if (k0 && keys.indexOf(k0) === -1) keys.push(k0);
+    }
+
+    var cityOk = !selectedCity || selectedCity === "all" || keys.indexOf(selectedCity) !== -1;
+    var q = fold(queryText);
+    var queryOk = !q || fold(blob).indexOf(q) !== -1;
+    return cityOk && queryOk;
+  }
+
+  function evaluateCustomFilter() {
+    var sel = getCitySelect();
+    var inp = getSearchInput();
+    var selectedCity = (sel && sel.value) || "all";
+    var queryText = (inp && inp.value) || "";
+    var lc = getLang();
+
+    if (selectedCity === "all" && !fold(queryText)) {
+      clearInjected();
+      var eb = findEmptyBox();
+      if (eb) eb.style.display = "";
       return;
     }
 
-    var matchedCount = 0;
-    entries.forEach(function (e) {
-      var keys = e.keys && e.keys.length ? e.keys : extractKeys(e.slug + " " + (e.card.innerText || ""));
-      var isMatch = keys.indexOf(chosen) !== -1;
-      e.card.style.display = isMatch ? "" : "none";
-      if (isMatch) matchedCount++;
+    if (!articlesData.length) return;
+
+    var matches = articlesData.filter(function (art) {
+      return articleMatchesQuery(art, selectedCity, queryText);
     });
 
-    updateCounterAndEmptyState(matchedCount, chosen);
+    if (matches.length > 0) {
+      renderMatchedCards(matches, lc);
+    }
   }
 
-  function loadJsonData() {
+  function loadJson() {
     if (!window.fetch) return;
     fetch("./articles.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (list) {
         if (!Array.isArray(list) || !list.length) return;
-        totalArticlesCount = list.length;
+        articlesData = list;
+        totalCount = list.length;
         list.forEach(function (art) {
           if (!art) return;
-          var slug = art.slug || art.url || "";
-          var keys = [];
-
-          if (Array.isArray(art.cities)) {
-            art.cities.forEach(function (c) {
-              var k = addCityKey(c);
-              if (k && keys.indexOf(k) === -1) keys.push(k);
-            });
-          }
-          if (art.city) {
-            var kCity = addCityKey(art.city);
-            if (kCity && keys.indexOf(kCity) === -1) keys.push(kCity);
-          }
-
-          var blob = [
-            art.city_label && (art.city_label.fr || art.city_label.en || art.city_label.es || art.city_label.ar),
-            art.title && (art.title.fr || art.title.en || art.title.es || art.title.ar),
-            slug
-          ].filter(Boolean).join(" ");
-
-          extractKeys(blob).forEach(function (k2) {
-            addCityKey(k2);
-            if (keys.indexOf(k2) === -1) keys.push(k2);
-          });
-
-          if (slug && keys.length) {
-            articleCities[slug] = keys;
-          }
+          if (Array.isArray(art.cities)) art.cities.forEach(addCityKey);
+          if (art.city) addCityKey(art.city);
+          extractKeys([
+            art.slug || "",
+            pickText(art.city_label, "fr"),
+            pickText(art.title, "fr")
+          ].join(" ")).forEach(addCityKey);
         });
-
         ensureOptions(getCitySelect());
-        applyCitySelection();
+        evaluateCustomFilter();
       })
       .catch(function () {});
   }
 
-  function initCityFilter() {
+  function hookControls() {
     ensureOptions(getCitySelect());
-    getArticleCards();
     var sel = getCitySelect();
-    if (sel && !sel.dataset.mtmCityFilterBound) {
-      sel.dataset.mtmCityFilterBound = "1";
+    var inp = getSearchInput();
+
+    if (sel && !sel.dataset.mtmHooked) {
+      sel.dataset.mtmHooked = "1";
       sel.addEventListener("change", function () {
-        applyCitySelection();
-        setTimeout(applyCitySelection, 60);
-      });
-      sel.addEventListener("input", function () {
-        applyCitySelection();
-        setTimeout(applyCitySelection, 60);
+        setTimeout(evaluateCustomFilter, 40);
       });
     }
-    applyCitySelection();
+    if (inp && !inp.dataset.mtmHooked) {
+      inp.dataset.mtmHooked = "1";
+      inp.addEventListener("input", function () {
+        setTimeout(evaluateCustomFilter, 40);
+      });
+    }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      initCityFilter();
-      loadJsonData();
-    });
+    document.addEventListener("DOMContentLoaded", function () { hookControls(); loadJson(); });
   } else {
-    initCityFilter();
-    loadJsonData();
+    hookControls();
+    loadJson();
   }
 
-  window.addEventListener("load", function () {
-    initCityFilter();
-    loadJsonData();
-  });
+  window.addEventListener("load", function () { hookControls(); loadJson(); });
 
-  var ticks = 0;
-  var guard = setInterval(function () {
-    ticks++;
-    var sel = getCitySelect();
-    ensureOptions(sel);
-    if (sel && sel.value && sel.value !== "all") {
-      applyCitySelection();
-    }
-    if (ticks >= 24) clearInterval(guard);
+  var t = 0;
+  var iv = setInterval(function () {
+    t++;
+    hookControls();
+    evaluateCustomFilter();
+    if (t >= 24) clearInterval(iv);
   }, 250);
 })();
 </script>

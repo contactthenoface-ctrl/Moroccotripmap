@@ -1040,6 +1040,17 @@
     return "fr";
   }
 
+  function syncArrows(container) {
+    if (!container) return;
+    var detailsList = container.querySelectorAll("details");
+    Array.prototype.forEach.call(detailsList, function (det) {
+      var icon = det.querySelector("[data-focus-arrow]");
+      if (!icon) return;
+      icon.style.transition = "transform 200ms ease";
+      icon.style.transform = det.hasAttribute("open") ? "rotate(180deg)" : "rotate(0deg)";
+    });
+  }
+
   function applyFocus() {
     var box = document.getElementById("deployable-3days-container");
     var sel = document.getElementById("trip3-day-filter");
@@ -1063,14 +1074,15 @@
       return activeFilter === "all" || c.id === activeFilter;
     });
 
-    var arrow = '<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
+    var arrowSvg = '<svg data-focus-arrow class="w-5 h-5 text-vert shrink-0" style="color:#1b4332;transition:transform 200ms ease;" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
 
     box.innerHTML = filtered.map(function (c, i) {
+      var shouldOpen = activeFilter !== "all" || i === 0;
       return (
-        '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (i === 0 ? " open" : "") + '>' +
-          '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition">' +
+        '<details data-focus-card class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (shouldOpen ? " open" : "") + '>' +
+          '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + c.title + '</span>' +
-            arrow +
+            arrowSvg +
           '</summary>' +
           '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
             '<p>' + c.body + '</p>' +
@@ -1078,6 +1090,13 @@
         '</details>'
       );
     }).join("");
+
+    Array.prototype.forEach.call(box.querySelectorAll("details"), function (det) {
+      det.addEventListener("toggle", function () {
+        syncArrows(box);
+      });
+    });
+    syncArrows(box);
   }
 
   function start() {
@@ -1086,6 +1105,7 @@
     if (sel && !sel.dataset.focusBound) {
       sel.dataset.focusBound = "1";
       sel.addEventListener("change", applyFocus);
+      sel.addEventListener("input", applyFocus);
     }
     if (window.MutationObserver && !window.__mtmFocusObs) {
       window.__mtmFocusObs = new MutationObserver(function () {
@@ -1094,7 +1114,6 @@
       window.__mtmFocusObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
     }
     window.addEventListener("languageChanged", function () { setTimeout(applyFocus, 50); });
-    document.addEventListener("click", function () { setTimeout(applyFocus, 100); });
     setTimeout(applyFocus, 300);
   }
 

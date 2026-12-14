@@ -338,42 +338,7 @@
       </div>
     </div>
   </section>
-  <section id="marrakech-food-faq" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-5">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="marrakech_food_guide.faq.title">Frequently Asked Questions · Marrakech Food</h2>
-        <p class="text-sm text-sombre/75 mt-1" data-i18n="marrakech_food_guide.faq.subtitle"></p>
-      </div>
-      <div class="space-y-3">
-        <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q1"></summary>
-          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a1"></p>
-        </details>
-        <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q2"></summary>
-          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a2"></p>
-        </details>
-        <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q3"></summary>
-          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a3"></p>
-        </details>
-        <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q4"></summary>
-          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a4"></p>
-        </details>
-        <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q5"></summary>
-          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_food_guide.faq.a5"></p>
-        </details>
-        <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_food_guide.faq.q6"></summary>
-          <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
-            <span data-i18n="marrakech_food_guide.faq.a6_pre"></span><a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_marrakech"></a><span data-i18n="marrakech_food_guide.faq.a6_mid1"></span><a href="../places/marrakech-places/jemaa-el-fnaa.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_jemaa"></a><span data-i18n="marrakech_food_guide.faq.a6_mid2"></span><a href="../riads/" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_riads"></a><span data-i18n="marrakech_food_guide.faq.a6_mid3"></span><a href="../gastronomy/" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_food_guide.faq.a6_gastronomy"></a><span data-i18n="marrakech_food_guide.faq.a6_end"></span>
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
+  
   <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
       <div>
@@ -812,5 +777,47 @@
   }
 })();
 </script>
+
+<script>
+(function(){
+  function fillGardensPlan(){
+    var box=document.getElementById('deployable-gardens-container');
+    if(!box)return;
+    var t=(document.getElementById('gard-time')&&document.getElementById('gard-time').value)||'half';
+    var s=(document.getElementById('gard-stay')&&document.getElementById('gard-stay').value)||'medina';
+    var f=(document.getElementById('gard-focus')&&document.getElementById('gard-focus').value)||'photo';
+    var focusMap={
+      photo:'Early morning light at Jardin Majorelle & Le Jardin Secret; timed tickets recommended.',
+      history:'12th-century Menara & Agdal gardens plus Le Jardin Secret and khettara water channels.',
+      shade:'Shaded walks at Cyber Parc Arsat Moulay Abdeslam & Jnane El Harti.',
+      art:'Pair Jardin Majorelle with ANIMA Garden (~45 min toward the Atlas Mountains).'
+    };
+    var stayMap={
+      medina:'Starting from the Medina: Le Jardin Secret is right in Mouassine.',
+      gueliz:'Starting from Guéliz: close to Jnane El Harti & Cyber Parc with easy access to Majorelle or Menara.',
+      elsewhere:'Starting elsewhere in Marrakech: group stops to beat midday heat.'
+    };
+    var steps=t==='full'
+      ? [
+          ['Day / Stop 1 — Jardin Majorelle & Le Jardin Secret','Morning botanical & medina garden walk (book Majorelle online in advance).'],
+          ['Day / Stop 2 — Menara Gardens, Agdal & Shaded Parks','Historic royal estates & olive groves (Menara grounds free; ~20 MAD for pavilion) or Cyber Parc / Jnane El Harti.'],
+          ['Day / Stop 3 — ANIMA Garden toward the Atlas','Two-hectare botanical and sculpture garden about 45 minutes outside Marrakech.']
+        ]
+      : [
+          ['Stop 1 — Iconic or Medina Garden','Jardin Majorelle (early morning) or Le Jardin Secret in the Mouassine medina.'],
+          ['Stop 2 — Royal Estate or Shaded Park','Menara Gardens, Agdal Gardens, or a relaxed shaded walk at Jnane El Harti / Cyber Parc.']
+        ];
+    box.innerHTML=steps.map(function(st,idx){
+      return '<details class="rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"'+(idx===0?' open':'')+'><summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3"><span>'+st[0]+'</span><span class="text-xs text-sombre/60">Expand / collapse</span></summary><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 space-y-1.5"><p>'+st[1]+'</p><p class="text-xs text-sombre/80"><strong>Focus:</strong> '+(focusMap[f]||focusMap.photo)+'</p><p class="text-xs font-semibold text-vert">'+(stayMap[s]||stayMap.medina)+'</p></div></details>';
+    }).join('');
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fillGardensPlan);}else{fillGardensPlan();}
+  ['gard-time','gard-stay','gard-focus'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener('change',fillGardensPlan);el.addEventListener('input',fillGardensPlan);}
+  });
+})();
+</script>
+
 </body>
 </html>

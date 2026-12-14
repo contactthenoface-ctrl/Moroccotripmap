@@ -1205,14 +1205,20 @@
 (function () {
   var CARD_HREFS = {"p1_title": "../places/marrakech-places/palais-bahia.html", "p2_title": "../places/marrakech-places/palais-el-badi.html", "p3_title": "../places/marrakech-places/el-bacha-museum.html", "m4_title": "../marrakech.html", "m5_title": "../marrakech.html", "m6_title": "../marrakech.html", "m7_title": "../marrakech.html", "o8_title": "../places/marrakech-places/jardin-majorelle.html", "o9_title": "../places/marrakech-places/jardin-majorelle.html", "o10_title": "../marrakech.html"};
 
+  var SKIP_CARD_LEAVES = ["m4_title", "m5_title", "m6_title", "m7_title", "o10_title", "o9_title"];
+
   function wireClickableCards() {
     var articles = document.querySelectorAll("main article > section article, main article article");
     Array.prototype.forEach.call(articles, function (art) {
       if (art.closest("#more-marrakech-articles, [data-city-related]")) return;
-      var titleEl = art.querySelector("h3[data-i18n]");
+      var titleEl = art.querySelector("h3[data-i18n], h3");
       if (!titleEl) return;
-      var i18nKey = titleEl.getAttribute("data-i18n") || "";
+      var i18nKey = titleEl.getAttribute("data-i18n") || (titleEl.querySelector("[data-i18n]") && titleEl.querySelector("[data-i18n]").getAttribute("data-i18n")) || "";
       var leaf = i18nKey.split(".").pop() || "";
+      if (SKIP_CARD_LEAVES.indexOf(leaf) !== -1) {
+        art.style.cursor = "default";
+        return;
+      }
       var targetHref = CARD_HREFS[leaf];
       if (!targetHref) return;
 
@@ -1252,6 +1258,78 @@
     setTimeout(wireClickableCards, 250);
   }
   window.addEventListener("load", function () { setTimeout(wireClickableCards, 300); });
+})();
+</script>
+
+<script>
+(function () {
+  var DESC_LINKS = {
+    en: {
+      m4_desc: "Steps from <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Ben Youssef Madrasa</a>, the Marrakech Museum occupies Dar Menebhi, a late-19th-century aristocratic residence. While its collections highlight Moroccan traditional arts (ceramics, jewelry, weapons, textiles) and contemporary works, the building itself steals the show.",
+      m5_desc: "Tucked inside a restored <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">riad</a>, Maison de la Photographie preserves original photographs spanning 1870 to 1960\u2014an evocative window into everyday life, landscapes, and faces of Morocco in bygone eras.",
+      m6_desc: "Located in the historic <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Kasbah</a> district, MAP focuses on traditional jewelry, adornments, garments, and textiles from Morocco, Africa, and Asia, presenting nearly 3,000 notable pieces in a modern setting.",
+      m7_desc: "For deeper insight into intangible heritage, two intimate spots in the Medina reward a detour: the Music Museum (Mouassine area), showcasing traditional instruments across Moroccan repertoires (Gnawa, Amazigh, Andalusi) in a charming historic house, and the Museum of Moroccan Elegance (near <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Ben Youssef square</a>), tracing traditional attire (caftans, takchitas, bridal pieces) through detailed miniature scenes.",
+      o9_desc: "Located right inside <a href=\"../places/marrakech-places/jardin-majorelle.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Jardin Majorelle</a>, this museum houses over 600 objects illustrating Amazigh heritage and creativity across Morocco\u2014from the Rif to the Sahara\u2014including jewelry, festive attire, weaving, pottery, and everyday objects."
+    },
+    fr: {
+      m4_desc: "Pr\u00e8s de la <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">M\u00e9dersa Ben Youssef</a>, le Mus\u00e9e de Marrakech occupe le palais Dar Menebhi (fin XIXe si\u00e8cle) et met en valeur l'art traditionnel marocain et contemporain dans un cadre architectural remarquable.",
+      m5_desc: "Dans un <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">riad</a> restaur\u00e9, la Maison de la Photographie r\u00e9unit des clich\u00e9s originaux de 1870 \u00e0 1960 offrant un t\u00e9moignage vivant sur le Maroc d'autrefois.",
+      m6_desc: "Dans la <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Kasbah</a>, le MAP rassemble pr\u00e8s de 3 000 pi\u00e8ces de bijoux, parures, costumes et textiles du Maroc, d'Afrique et d'Asie.",
+      m7_desc: "Dans la M\u00e9dina, le Mus\u00e9e de la Musique (Mouassine) pr\u00e9sente les instruments traditionnels (gnawa, amazigh, arabo-andalou) et le Mus\u00e9e de l'\u00c9l\u00e9gance Marocaine (pr\u00e8s de <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Ben Youssef</a>) retrace caftans, takchitas et parures nuptiales en miniatures.",
+      o9_desc: "Au sein du <a href=\"../places/marrakech-places/jardin-majorelle.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Jardin Majorelle</a>, plus de 600 objets retracent la cr\u00e9ativit\u00e9 amazighe du Rif au Sahara : bijoux, tenues, tissages et poteries."
+    },
+    es: {
+      m4_desc: "Cerca de la <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Madraza Ben Youssef</a>, ocupa el palacio Dar Menebhi (finales del XIX) y exhibe artes tradicionales y contempor\u00e1neas en un marco hist\u00f3rico.",
+      m5_desc: "En un <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">riad</a> restaurado, re\u00fane fotograf\u00edas originales de 1870 a 1960 que muestran paisajes y retratos de Marruecos.",
+      m6_desc: "En la <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Kasbah</a>, re\u00fane cerca de 3.000 piezas de joyer\u00eda, adornos, indumentaria y textiles de Marruecos, \u00c1frica y Asia.",
+      m7_desc: "En la Medina, el Museo de la M\u00fasica (Mouassine) muestra instrumentos tradicionales y el Museo de la Elegancia Marroqu\u00ed (cerca de <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Ben Youssef</a>) presenta trajes y adornos en escenas en miniatura.",
+      o9_desc: "Dentro del <a href=\"../places/marrakech-places/jardin-majorelle.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">Jardin Majorelle</a>, re\u00fane m\u00e1s de 600 piezas de arte amazige del Rif al S\u00e1hara: joyas, tejidos, cer\u00e1mica y objetos cotidianos."
+    },
+    ar: {
+      m4_desc: "\u0628\u0627\u0644\u0642\u0631\u0628 \u0645\u0646 <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">\u0645\u062f\u0631\u0633\u0629 \u0627\u0628\u0646 \u064a\u0648\u0633\u0641</a>\u060c \u064a\u0634\u063a\u0644 \u0642\u0635\u0631 \u062f\u0627\u0631 \u0627\u0644\u0645\u0646\u0628\u0647\u064a \u0648\u064a\u0639\u0631\u0636 \u0641\u0646\u0648\u0646\u0627\u064b \u0645\u063a\u0631\u0628\u064a\u0629 \u062a\u0642\u0644\u064a\u062f\u064a\u0629 \u0648\u0645\u0639\u0627\u0635\u0631\u0629 \u062f\u0627\u062e\u0644 \u0641\u0646\u0627\u0621 \u0628\u0627\u0631\u0632.",
+      m5_desc: "\u062f\u0627\u062e\u0644 <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">\u0631\u064a\u0627\u0636</a> \u0645\u0631\u0645\u0645\u060c \u062a\u0636\u0645 \u0635\u0648\u0631\u0627\u064b \u0623\u0635\u0644\u064a\u0629 \u0645\u0646 1870 \u0625\u0644\u0649 1960 \u062a\u0648\u062b\u0642 \u0645\u0634\u0627\u0647\u062f \u0648\u062d\u064a\u0627\u0629 \u0627\u0644\u0645\u063a\u0631\u0628 \u0639\u0628\u0631 \u0639\u0642\u0648\u062f.",
+      m6_desc: "\u0641\u064a \u062d\u064a <a href=\"../marrakech.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">\u0627\u0644\u0642\u0635\u0628\u0629</a>\u060c \u064a\u0636\u0645 \u0646\u062d\u0648 3,000 \u0642\u0637\u0639\u0629 \u0645\u0646 \u0627\u0644\u062d\u0644\u064a \u0648\u0627\u0644\u0623\u0632\u064a\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0633\u0648\u062c\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u063a\u0631\u0628 \u0648\u0625\u0641\u0631\u064a\u0642\u064a\u0627 \u0648\u0622\u0633\u064a\u0627.",
+      m7_desc: "\u0641\u064a \u0627\u0644\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0639\u062a\u064a\u0642\u0629\u060c \u064a\u0639\u0631\u0636 \u0645\u062a\u062d\u0641 \u0627\u0644\u0645\u0648\u0633\u064a\u0642\u0649 (\u0645\u0648\u0627\u0633\u064a\u0646) \u0622\u0644\u0627\u062a \u062a\u0642\u0644\u064a\u062f\u064a\u0629 \u0645\u063a\u0631\u0628\u064a\u0629\u060c \u0628\u064a\u0646\u0645\u0627 \u064a\u0628\u0631\u0632 \u0645\u062a\u062d\u0641 \u0627\u0644\u0623\u0646\u0627\u0642\u0629 \u0627\u0644\u0645\u063a\u0631\u0628\u064a\u0629 (\u0642\u0631\u0628 <a href=\"../places/marrakech-places/medersa-ben-youssef.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">\u0627\u0628\u0646 \u064a\u0648\u0633\u0641</a>) \u0627\u0644\u0642\u0641\u0637\u0627\u0646 \u0648\u0627\u0644\u062a\u0643\u0634\u064a\u0637\u0629 \u0648\u0627\u0644\u062d\u0644\u064a \u0641\u064a \u0645\u0634\u0627\u0647\u062f \u0645\u0635\u063a\u0631\u0629.",
+      o9_desc: "\u062f\u0627\u062e\u0644 <a href=\"../places/marrakech-places/jardin-majorelle.html\" class=\"text-vert font-medium underline decoration-sable/50 hover:text-sable transition\">\u062d\u062f\u064a\u0642\u0629 \u0645\u0627\u062c\u0648\u0631\u064a\u0644</a>\u060c \u064a\u0636\u0645 \u0623\u0643\u062b\u0631 \u0645\u0646 600 \u0642\u0637\u0639\u0629 \u0645\u0646 \u0627\u0644\u062d\u0644\u064a \u0648\u0627\u0644\u0645\u0646\u0633\u0648\u062c\u0627\u062a \u0648\u0627\u0644\u062e\u0632\u0641 \u0648\u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u064a\u0648\u0645\u064a\u0629 \u0645\u0646 \u0627\u0644\u0631\u064a\u0641 \u0625\u0644\u0649 \u0627\u0644\u0635\u062d\u0631\u0627\u0621."
+    }
+  };
+
+  function curLang() {
+    var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var d = (document.documentElement.getAttribute("dir") || "").toLowerCase();
+    if (d === "rtl" || l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("fr") === 0) return "fr";
+    if (l.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function applyDescLinks() {
+    var lc = curLang();
+    var map = DESC_LINKS[lc] || DESC_LINKS.en;
+    Object.keys(map).forEach(function (leaf) {
+      var el = document.querySelector('[data-i18n$=".' + leaf + '"]');
+      if (el && map[leaf]) {
+        el.innerHTML = map[leaf];
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyDescLinks();
+      setTimeout(applyDescLinks, 220);
+      setTimeout(applyDescLinks, 650);
+    });
+  } else {
+    applyDescLinks();
+    setTimeout(applyDescLinks, 220);
+    setTimeout(applyDescLinks, 650);
+  }
+  window.addEventListener("load", function () { setTimeout(applyDescLinks, 300); });
+  if (window.MutationObserver && !window.__mtmDescLinksObs) {
+    window.__mtmDescLinksObs = new MutationObserver(function () { setTimeout(applyDescLinks, 50); });
+    window.__mtmDescLinksObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+  }
 })();
 </script>
 

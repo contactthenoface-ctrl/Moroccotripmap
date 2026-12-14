@@ -89,8 +89,37 @@
     return list;
   }
 
+  
+  function isForbiddenZone(el) {
+    if (!el) return true;
+    if (el.closest("header, nav, footer, #more-marrakech-articles, [data-city-related]")) return true;
+    if (el.closest(".bg-vert, [class*='bg-vert'], [class*='from-vert'], #article-hero-img")) return true;
+    if (el.closest("[data-i18n*='.hero.']")) return true;
+
+    // Exclure le bloc hero en tête d'article (contient l'image hero ou h1)
+    var heroContainer = el.closest("div.relative, section");
+    if (heroContainer && (heroContainer.querySelector("#article-hero-img") || heroContainer.querySelector("h1"))) {
+      return true;
+    }
+
+    // Exclure tout ancêtre dont le fond calculé est vert foncé
+    var cur = el;
+    while (cur && cur !== document.body && window.getComputedStyle) {
+      var bg = window.getComputedStyle(cur).backgroundColor || "";
+      var m = bg.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      if (m) {
+        var r = parseInt(m[1], 10), g = parseInt(m[2], 10), b = parseInt(m[3], 10);
+        if (g > r + 25 && g > b + 15 && r < 90) {
+          return true;
+        }
+      }
+      cur = cur.parentElement;
+    }
+    return false;
+  }
+
   function linkifyBlock(block, entries, currentPage) {
-    if (!block || block.closest(SKIP_PARENTS)) return;
+    if (!block || block.closest(SKIP_PARENTS) || isForbiddenZone(block)) return;
     if (block.closest("#more-marrakech-articles, [data-city-related]")) return;
 
     // Compter les liens déjà présents dans ce bloc

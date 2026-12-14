@@ -364,32 +364,7 @@
         <h2 class="text-2xl sm:text-3xl font-bold text-vert mt-1" data-i18n="marrakech_3_days.related_marrakech.title"></h2>
         <p class="text-sm text-sombre/75 mt-1" data-i18n="marrakech_3_days.related_marrakech.subtitle"></p>
       </div>
-      <div id="marrakech-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="marrakech-food-guide.html" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col">
-          <div class="h-44 overflow-hidden bg-creme">
-            <img src="../images/gastronomy/tanjia-marrakchia-maroc.webp" alt="Marrakech Food Guide" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src='../images/gastronomy/tajine-maroc.webp';" />
-          </div>
-          <div class="p-4 flex-grow">
-            <h3 class="text-base font-bold text-vert group-hover:text-sable transition">Marrakech Food Guide</h3>
-          </div>
-        </a>
-        <a href="marrakech-gardens-guide.html" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col">
-          <div class="h-44 overflow-hidden bg-creme">
-            <img src="../images/marrakech/place-jardin-majorelle.webp" alt="Marrakech Gardens Guide" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src='../images/marrakech/place-menara-gardens.webp';" />
-          </div>
-          <div class="p-4 flex-grow">
-            <h3 class="text-base font-bold text-vert group-hover:text-sable transition">Marrakech Gardens Guide</h3>
-          </div>
-        </a>
-        <a href="../marrakech.html" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col">
-          <div class="h-44 overflow-hidden bg-creme">
-            <img src="../images/home/city-marrakech.webp" alt="Marrakech Destination Guide" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-          </div>
-          <div class="p-4 flex-grow">
-            <h3 class="text-base font-bold text-vert group-hover:text-sable transition">Marrakech Destination Guide</h3>
-          </div>
-        </a>
-      </div>
+      <div id="marrakech-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 </main>
@@ -917,5 +892,114 @@
   }
 })();
 </script>
+<script>
+(function () {
+  var FALLBACK_CARDS = [
+    {
+      href: "marrakech-food-guide.html",
+      img: "../images/gastronomy/tanjia-marrakchia-maroc.webp",
+      fallbackImg: "../images/gastronomy/tajine-maroc.webp",
+      title: {
+        fr: "Guide Gastronomique de Marrakech : Tanjia, Méchoui, Riads & Street Food",
+        en: "Marrakech Food Guide: Tanjia, Mechoui, Riads, Street Food & Dining Tips",
+        es: "Guía Gastronómica de Marrakech: Tanjia, Mechoui, Riads y Callejero",
+        ar: "دليل طعام مراكش: الطنجية، المشوي، الرياض وأكل الشارع"
+      }
+    },
+    {
+      href: "marrakech-gardens-guide.html",
+      img: "../images/marrakech/place-jardin-majorelle.webp",
+      fallbackImg: "../images/marrakech/place-menara-gardens.webp",
+      title: {
+        fr: "Guide des Jardins de Marrakech : Majorelle, Jardin Secret, ANIMA & Parcs",
+        en: "Marrakech Gardens Guide: Jardin Majorelle, Le Jardin Secret, ANIMA & Royal Parks",
+        es: "Guía de Jardines de Marrakech: Majorelle, Jardin Secret, ANIMA y Parques",
+        ar: "دليل حدائق مراكش: ماجوريل، الحديقة السرية، أنيما والمنتزهات"
+      }
+    },
+    {
+      href: "../marrakech.html",
+      img: "../images/home/city-marrakech.webp",
+      fallbackImg: "../images/home/city-marrakech.webp",
+      title: {
+        fr: "Guide de Destination Marrakech",
+        en: "Marrakech Destination Guide",
+        es: "Guía de Destino Marrakech",
+        ar: "دليل وجهة مراكش"
+      }
+    }
+  ];
+
+  function getLang() {
+    var l = (document.documentElement.getAttribute('lang') || 'fr').toLowerCase();
+    if (l.indexOf('ar') === 0) return 'ar';
+    if (l.indexOf('en') === 0) return 'en';
+    if (l.indexOf('es') === 0) return 'es';
+    return 'fr';
+  }
+
+  function renderCards(jsonList) {
+    var grid = document.getElementById('marrakech-related-grid');
+    if (!grid) return;
+    var lang = getLang();
+    var currentFile = (window.location.pathname.split('/').pop() || 'marrakech-in-3-days.html');
+
+    var cards = [];
+    if (Array.isArray(jsonList) && jsonList.length) {
+      jsonList.forEach(function (a) {
+        if (!a || a.city !== 'marrakech') return;
+        var slug = a.slug || a.url || '';
+        if (!slug || slug === currentFile) return;
+        var img = (Array.isArray(a.hero_images) && a.hero_images[0]) || a.topic_hero || a.city_hero || '../images/home/city-marrakech.webp';
+        cards.push({
+          href: a.url || slug,
+          img: img,
+          fallbackImg: '../images/home/city-marrakech.webp',
+          title: a.title || {}
+        });
+      });
+    }
+
+    FALLBACK_CARDS.forEach(function (fc) {
+      var fcName = fc.href.split('/').pop();
+      if (fcName === currentFile) return;
+      var exists = cards.some(function (c) { return (c.href || '').split('/').pop() === fcName; });
+      if (!exists) cards.push(fc);
+    });
+
+    grid.innerHTML = cards.slice(0, 6).map(function (c) {
+      var t = (c.title && (c.title[lang] || c.title.fr || c.title.en)) || c.href;
+      return '<a href="' + c.href + '" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col">' +
+        '<div class="h-44 overflow-hidden bg-creme">' +
+        '<img src="' + c.img + '" alt="' + t.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src='' + c.fallbackImg + '';" />' +
+        '</div><div class="p-4 flex-grow"><h3 class="text-base font-bold text-vert group-hover:text-sable transition">' + t + '</h3></div></a>';
+    }).join('');
+  }
+
+  function refresh() {
+    renderCards(window.__mtmMarrakechArticles || null);
+    if (window.fetch && !window.__mtmMarrakechArticles) {
+      fetch('./articles.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (Array.isArray(d)) {
+            window.__mtmMarrakechArticles = d;
+            renderCards(d);
+          }
+        })
+        .catch(function () {});
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', refresh);
+  } else {
+    refresh();
+  }
+  window.addEventListener('languageChanged', function () { setTimeout(refresh, 60); });
+  document.addEventListener('click', function () { setTimeout(refresh, 120); });
+})();
+</script>
+
 </body>
 </html>

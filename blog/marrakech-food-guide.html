@@ -284,6 +284,18 @@
       </div>
     </div>
   </section>
+  
+<section id="more-marrakech-articles" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-6">
+    <div>
+      <span id="mtm-rel-badge" class="text-xs font-bold text-sable uppercase tracking-wider"></span>
+      <h2 id="mtm-rel-title" class="text-2xl sm:text-3xl font-bold text-vert mt-1"></h2>
+      <p id="mtm-rel-sub" class="text-sm text-sombre/75 mt-1"></p>
+    </div>
+    <div id="marrakech-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
   <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
       <div>
@@ -854,6 +866,96 @@
   } else {
     boot();
   }
+})();
+</script>
+
+<script>
+(function () {
+  var HEADINGS = {
+    fr: { badge: "Autres Guides Marrakech", title: "Autres Articles & Guides sur Marrakech", sub: "Poursuivez votre découverte de Marrakech : itinéraire 3 jours, gastronomie et jardins." },
+    en: { badge: "More Marrakech Guides", title: "Other Marrakech Articles & Guides", sub: "Explore more Marrakech guides across 3-day itineraries, food, and gardens." },
+    es: { badge: "Más Guías de Marrakech", title: "Otros Artículos y Guías sobre Marrakech", sub: "Descubre más guías de Marrakech entre itinerarios de 3 días, comida y jardines." },
+    ar: { badge: "أدلة أخرى عن مراكش", title: "مقالات وأدلة أخرى حول مراكش", sub: "اكتشف المزيد من أدلة مراكش حول البرامج والطعام والحدائق." }
+  };
+
+  var ITEMS = [
+    {
+      file: "marrakech-in-3-days.html",
+      href: "marrakech-in-3-days.html",
+      img: "../images/marrakech/marrakech-3-days-day1.webp",
+      fallback: "../images/home/city-marrakech.webp",
+      title: {
+        fr: "Marrakech en 3 Jours : Médina, Souks, Jardin Majorelle & Budget",
+        en: "Marrakech in 3 Days: Medina, Souks, Jardin Majorelle & Dining Budget",
+        es: "Marrakech en 3 Días: Medina, Zocos, Jardin Majorelle y Presupuesto",
+        ar: "مراكش في 3 أيام: المدينة العتيقة، الأسواق، حديقة ماجوريل والميزانية"
+      }
+    },
+    {
+      file: "marrakech-food-guide.html",
+      href: "marrakech-food-guide.html",
+      img: "../images/gastronomy/tanjia-marrakchia-maroc.webp",
+      fallback: "../images/gastronomy/tajine-maroc.webp",
+      title: {
+        fr: "Guide Gastronomique de Marrakech : Tanjia, Méchoui, Riads & Street Food",
+        en: "Marrakech Food Guide: Tanjia, Mechoui, Riads, Street Food & Dining Tips",
+        es: "Guía Gastronómica de Marrakech: Tanjia, Mechoui, Riads y Callejero",
+        ar: "دليل طعام مراكش: الطنجية، المشوي، الرياض وأكل الشارع"
+      }
+    },
+    {
+      file: "marrakech-gardens-guide.html",
+      href: "marrakech-gardens-guide.html",
+      img: "../images/marrakech/place-jardin-majorelle.webp",
+      fallback: "../images/marrakech/place-menara-gardens.webp",
+      title: {
+        fr: "Guide des Jardins de Marrakech : Majorelle, Jardin Secret, ANIMA & Parcs",
+        en: "Marrakech Gardens Guide: Jardin Majorelle, Le Jardin Secret, ANIMA & Royal Parks",
+        es: "Guía de Jardines de Marrakech: Majorelle, Jardin Secret, ANIMA y Parques",
+        ar: "دليل حدائق مراكش: ماجوريل، الحديقة السرية، أنيما والمنتزهات"
+      }
+    }
+  ];
+
+  function lang() {
+    var l = (document.documentElement.getAttribute('lang') || 'fr').toLowerCase();
+    if (l.indexOf('ar') === 0) return 'ar';
+    if (l.indexOf('en') === 0) return 'en';
+    if (l.indexOf('es') === 0) return 'es';
+    return 'fr';
+  }
+
+  function render() {
+    var grid = document.getElementById('marrakech-related-grid');
+    if (!grid) return;
+    var lc = lang();
+    var h = HEADINGS[lc] || HEADINGS.fr;
+    var bEl = document.getElementById('mtm-rel-badge');
+    var tEl = document.getElementById('mtm-rel-title');
+    var sEl = document.getElementById('mtm-rel-sub');
+    if (bEl) bEl.textContent = h.badge;
+    if (tEl) tEl.textContent = h.title;
+    if (sEl) sEl.textContent = h.sub;
+
+    var cur = window.location.pathname.split('/').pop() || '';
+    var list = ITEMS.filter(function (it) { return it.file !== cur; });
+
+    grid.innerHTML = list.map(function (it) {
+      var title = it.title[lc] || it.title.fr || it.title.en;
+      return '<a href="' + it.href + '" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col">' +
+        '<div class="h-44 overflow-hidden bg-creme">' +
+        '<img src="' + it.img + '" alt="' + title.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src='' + it.fallback + '';" />' +
+        '</div><div class="p-4 flex-grow"><h3 class="text-base font-bold text-vert group-hover:text-sable transition">' + title + '</h3></div></a>';
+    }).join('');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+  window.addEventListener('languageChanged', function () { setTimeout(render, 60); });
+  document.addEventListener('click', function () { setTimeout(render, 120); });
 })();
 </script>
 

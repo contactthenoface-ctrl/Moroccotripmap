@@ -180,6 +180,8 @@
             <option value="all" data-i18n="blog_index.filters.all_cities">All Cities</option>
           </select>
         </div>
+<div id="search-suggestions-bar" class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-sombre/75"></div>
+
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div class="flex flex-wrap gap-2">
@@ -550,6 +552,147 @@
       })
       .catch(function () { updateList(); });
   });
+})();
+</script>
+
+
+<script>
+(function () {
+  function normText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  }
+
+  function getLangCode() {
+    var l = (document.documentElement.getAttribute('lang') || 'fr').toLowerCase();
+    if (l.indexOf('ar') === 0) return 'ar';
+    if (l.indexOf('en') === 0) return 'en';
+    if (l.indexOf('es') === 0) return 'es';
+    return 'fr';
+  }
+
+  function getUiLabels(lang) {
+    return {
+      fr: {
+        hint: 'Suggestions rapides :',
+        matchHint: 'Articles suggérés pour',
+        placeholder: 'Rechercher une ville, un plat, un jardin ou un thème...',
+        clearTitle: 'Effacer la recherche',
+        chips: ['Marrakech', 'Gastronomie', 'Jardins', 'Tanjia', 'Majorelle', 'Jemaa el-Fnaa']
+      },
+      en: {
+        hint: 'Quick suggestions:',
+        matchHint: 'Suggested articles for',
+        placeholder: 'Search a city, dish, garden, or topic...',
+        clearTitle: 'Clear search',
+        chips: ['Marrakech', 'Food', 'Gardens', 'Tanjia', 'Majorelle', 'Jemaa el-Fnaa']
+      },
+      es: {
+        hint: 'Sugerencias rápidas:',
+        matchHint: 'Artículos sugeridos para',
+        placeholder: 'Busca una ciudad, plato, jardín o tema...',
+        clearTitle: 'Borrar búsqueda',
+        chips: ['Marrakech', 'Gastronomía', 'Jardines', 'Tanjia', 'Majorelle', 'Jemaa el-Fnaa']
+      },
+      ar: {
+        hint: 'اقتراحات سريعة:',
+        matchHint: 'مقالات مقترحة لـ',
+        placeholder: 'ابحث عن مدينة، طبق، حديقة أو موضوع...',
+        clearTitle: 'مسح البحث',
+        chips: ['مراكش', 'الطعام', 'الحدائق', 'الطنجية', 'ماجوريل', 'جامع الفنا']
+      }
+    }[lang] || {
+      hint: 'Quick suggestions:',
+      matchHint: 'Suggested articles for',
+      placeholder: 'Search a city, dish, garden, or topic...',
+      clearTitle: 'Clear search',
+      chips: ['Marrakech', 'Food', 'Gardens', 'Tanjia', 'Majorelle', 'Jemaa el-Fnaa']
+    };
+  }
+
+  function renderSuggestions() {
+    var bar = document.getElementById('search-suggestions-bar');
+    var input = document.getElementById('search-input');
+    if (!bar || !input) return;
+
+    var lang = getLangCode();
+    var ui = getUiLabels(lang);
+    input.setAttribute('placeholder', ui.placeholder);
+
+    var qNorm = normText(input.value);
+    var articles = Array.isArray(window.ARTICLES) ? window.ARTICLES : [];
+
+    var matched = [];
+    if (qNorm.length > 0 && articles.length > 0) {
+      matched = articles.filter(function (a) {
+        var title = (a.title && (a.title[lang] || a.title.en || a.title.fr)) || '';
+        var excerpt = (a.excerpt && (a.excerpt[lang] || a.excerpt.en || a.excerpt.fr)) || '';
+        var city = (a.city_label && (a.city_label[lang] || a.city_label.en)) || a.city || '';
+        var cat = (a.category_label && (a.category_label[lang] || a.category_label.en)) || a.category || '';
+        var slug = a.slug || '';
+        var hay = normText([title, excerpt, city, cat, slug].join(' '));
+        return hay.indexOf(qNorm) !== -1;
+      }).slice(0, 4);
+    }
+
+    if (qNorm.length > 0 && matched.length > 0) {
+      var linksHtml = matched.map(function (art) {
+        var t = (art.title && (art.title[lang] || art.title.en || art.title.fr)) || art.slug;
+        var shortT = t.length > 44 ? t.slice(0, 42) + '…' : t;
+        var href = art.url || art.slug || '#';
+        return '<a href="' + href + '" class="inline-flex items-center px-2.5 py-1 rounded-full bg-vert/10 text-vert font-semibold hover:bg-vert hover:text-white transition">' + shortT + '</a>';
+      }).join('');
+
+      bar.innerHTML = '<span class="font-semibold text-vert">' + ui.matchHint + ' "' + input.value.trim() + '":</span>' + linksHtml;
+      return;
+    }
+
+    var chipsHtml = ui.chips.map(function (chip) {
+      return '<button type="button" data-chip="' + chip + '" class="mtm-chip px-2.5 py-1 rounded-full bg-creme border border-sable/30 text-vert font-medium hover:bg-vert hover:text-white transition cursor-pointer">' + chip + '</button>';
+    }).join('');
+
+    bar.innerHTML = '<span class="text-[11px] font-semibold text-sombre/65">' + ui.hint + '</span>' + chipsHtml;
+
+    bar.querySelectorAll('.mtm-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        input.value = btn.getAttribute('data-chip') || '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        renderSuggestions();
+      });
+    });
+  }
+
+  function hookSearch() {
+    var input = document.getElementById('search-input');
+    if (input) {
+      input.addEventListener('input', renderSuggestions);
+      input.addEventListener('keyup', renderSuggestions);
+      input.addEventListener('change', renderSuggestions);
+    }
+    var clearBtn = document.getElementById('clear-search-btn') || document.querySelector('[data-clear-search]');
+    if (clearBtn && input) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        renderSuggestions();
+      });
+    }
+    window.addEventListener('languageChanged', function () {
+      setTimeout(renderSuggestions, 80);
+    });
+    renderSuggestions();
+    setTimeout(renderSuggestions, 350);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hookSearch);
+  } else {
+    hookSearch();
+  }
 })();
 </script>
 

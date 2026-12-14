@@ -314,18 +314,18 @@
       </div>
     </section>
 
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-2xl font-bold text-vert">Interactive Day Focus</h2>
-          <select id="trip3-day-filter" class="rounded-xl border border-sable/30 bg-creme/50 px-3.5 py-2 text-sm text-vert font-semibold">
-            <option value="all" selected>All 3 Days</option>
-            <option value="d1">Day 1 · Southern Medina &amp; Kasbah</option>
-            <option value="d2">Day 2 · Northern Medina &amp; Souks</option>
-            <option value="d3">Day 3 · Jardin Majorelle &amp; Guéliz</option>
+    <section id="marrakech-day-focus-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="w-full mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h2 id="trip3-focus-heading" class="text-2xl font-bold text-vert">Focus Interactif par Jour</h2>
+          <select id="trip3-day-filter" class="w-full sm:w-auto min-w-[240px] rounded-xl border border-sable/30 bg-creme/50 px-4 py-2.5 text-sm text-vert font-semibold focus:outline-none focus:border-vert">
+            <option value="all" selected>Les 3 jours</option>
+            <option value="d1">Jour 1 · Médina Sud &amp; Kasbah</option>
+            <option value="d2">Jour 2 · Médina Nord &amp; Souks</option>
+            <option value="d3">Jour 3 · Jardin Majorelle &amp; Guéliz</option>
           </select>
         </div>
-        <div id="deployable-3days-container" class="space-y-3"></div>
+        <div id="deployable-3days-container" class="w-full space-y-3"></div>
       </div>
     </section>
   </article>
@@ -921,14 +921,16 @@
 <script src="../js/blog-city-related.js" defer></script>
 <script>
 (function () {
-  var I18N_FOCUS = {
+  var FOCUS_DATA = {
     fr: {
       heading: "Focus Interactif par Jour",
-      optAll: "Les 3 jours",
-      optD1: "Jour 1 · Médina Sud & Kasbah",
-      optD2: "Jour 2 · Médina Nord & Souks",
-      optD3: "Jour 3 · Jardin Majorelle & Guéliz",
-      days: [
+      opts: {
+        all: "Les 3 jours",
+        d1: "Jour 1 · Médina Sud & Kasbah",
+        d2: "Jour 2 · Médina Nord & Souks",
+        d3: "Jour 3 · Jardin Majorelle & Guéliz"
+      },
+      cards: [
         {
           id: "d1",
           title: "Jour 1 — Médina Sud, Mellah & Jemaa el-Fnaa",
@@ -948,11 +950,13 @@
     },
     en: {
       heading: "Interactive Day Focus",
-      optAll: "All 3 Days",
-      optD1: "Day 1 · Southern Medina & Kasbah",
-      optD2: "Day 2 · Northern Medina & Souks",
-      optD3: "Day 3 · Jardin Majorelle & Guéliz",
-      days: [
+      opts: {
+        all: "All 3 Days",
+        d1: "Day 1 · Southern Medina & Kasbah",
+        d2: "Day 2 · Northern Medina & Souks",
+        d3: "Day 3 · Jardin Majorelle & Guéliz"
+      },
+      cards: [
         {
           id: "d1",
           title: "Day 1 — Southern Medina, Mellah & Jemaa el-Fnaa",
@@ -972,11 +976,13 @@
     },
     es: {
       heading: "Enfoque Interactivo por Día",
-      optAll: "Los 3 días",
-      optD1: "Día 1 · Medina Sur y Kasbah",
-      optD2: "Día 2 · Medina Norte y Zocos",
-      optD3: "Día 3 · Jardin Majorelle y Guéliz",
-      days: [
+      opts: {
+        all: "Los 3 días",
+        d1: "Día 1 · Medina Sur y Kasbah",
+        d2: "Día 2 · Medina Norte y Zocos",
+        d3: "Día 3 · Jardin Majorelle y Guéliz"
+      },
+      cards: [
         {
           id: "d1",
           title: "Día 1 — Medina Sur, Mellah y Jemaa el-Fnaa",
@@ -996,11 +1002,13 @@
     },
     ar: {
       heading: "تركيز تفاعلي حسب اليوم",
-      optAll: "كل الأيام الـ 3",
-      optD1: "اليوم 1 · المدينة الجنوبية والقصبة",
-      optD2: "اليوم 2 · المدينة الشمالية والأسواق",
-      optD3: "اليوم 3 · حديقة ماجوريل وجليز",
-      days: [
+      opts: {
+        all: "كل الأيام الـ 3",
+        d1: "اليوم 1 · المدينة الجنوبية والقصبة",
+        d2: "اليوم 2 · المدينة الشمالية والأسواق",
+        d3: "اليوم 3 · حديقة ماجوريل وجليز"
+      },
+      cards: [
         {
           id: "d1",
           title: "اليوم 1 — المدينة الجنوبية، الملاح وجامع الفنا",
@@ -1020,74 +1028,81 @@
     }
   };
 
-  function getLang() {
-    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
-    if (l.indexOf("ar") === 0) return "ar";
-    if (l.indexOf("en") === 0) return "en";
-    if (l.indexOf("es") === 0) return "es";
+  function currentLang() {
+    var htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var selLang = "";
+    var langSwitcher = document.querySelector("[data-lang], #language-select, .lang-select");
+    if (langSwitcher && langSwitcher.value) selLang = String(langSwitcher.value).toLowerCase();
+    var candidate = htmlLang || selLang || "fr";
+    if (candidate.indexOf("ar") === 0) return "ar";
+    if (candidate.indexOf("en") === 0) return "en";
+    if (candidate.indexOf("es") === 0) return "es";
     return "fr";
   }
 
-  function syncSelectLabels(sel, pack) {
-    if (!sel || !sel.options || sel.options.length < 4) return;
-    sel.options[0].text = pack.optAll;
-    sel.options[1].text = pack.optD1;
-    sel.options[2].text = pack.optD2;
-    sel.options[3].text = pack.optD3;
-  }
-
-  function renderFocus() {
+  function applyFocus() {
     var box = document.getElementById("deployable-3days-container");
     var sel = document.getElementById("trip3-day-filter");
+    var h2 = document.getElementById("trip3-focus-heading");
     if (!box) return;
 
-    var lc = getLang();
-    var pack = I18N_FOCUS[lc] || I18N_FOCUS.fr;
+    var lc = currentLang();
+    var data = FOCUS_DATA[lc] || FOCUS_DATA.fr;
 
-    var headingEl = box.parentElement && box.parentElement.querySelector("h2");
-    if (headingEl) headingEl.textContent = pack.heading;
-    syncSelectLabels(sel, pack);
+    if (h2) h2.textContent = data.heading;
 
-    var filterVal = (sel && sel.value) || "all";
-    var list = pack.days.filter(function (d) {
-      return filterVal === "all" || d.id === filterVal;
+    if (sel) {
+      sel.setAttribute("dir", lc === "ar" ? "rtl" : "ltr");
+      Array.prototype.forEach.call(sel.options, function (opt) {
+        if (data.opts[opt.value]) opt.text = data.opts[opt.value];
+      });
+    }
+
+    var activeFilter = (sel && sel.value) || "all";
+    var filtered = data.cards.filter(function (c) {
+      return activeFilter === "all" || c.id === activeFilter;
     });
 
-    var arrowSvg = '<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
+    var arrow = '<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
 
-    box.innerHTML = list.map(function (item, idx) {
+    box.innerHTML = filtered.map(function (c, i) {
       return (
-        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? " open" : "") + '>' +
+        '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (i === 0 ? " open" : "") + '>' +
           '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition">' +
-            '<span>' + item.title + '</span>' +
-            arrowSvg +
+            '<span>' + c.title + '</span>' +
+            arrow +
           '</summary>' +
           '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
-            '<p>' + item.body + '</p>' +
+            '<p>' + c.body + '</p>' +
           '</div>' +
         '</details>'
       );
     }).join("");
   }
 
-  function bootFocus() {
-    renderFocus();
+  function start() {
+    applyFocus();
     var sel = document.getElementById("trip3-day-filter");
-    if (sel && !sel.dataset.mtmBound) {
-      sel.dataset.mtmBound = "1";
-      sel.addEventListener("change", renderFocus);
-      sel.addEventListener("input", renderFocus);
+    if (sel && !sel.dataset.focusBound) {
+      sel.dataset.focusBound = "1";
+      sel.addEventListener("change", applyFocus);
     }
-    setTimeout(renderFocus, 250);
+    if (window.MutationObserver && !window.__mtmFocusObs) {
+      window.__mtmFocusObs = new MutationObserver(function () {
+        applyFocus();
+      });
+      window.__mtmFocusObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    }
+    window.addEventListener("languageChanged", function () { setTimeout(applyFocus, 50); });
+    document.addEventListener("click", function () { setTimeout(applyFocus, 100); });
+    setTimeout(applyFocus, 300);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bootFocus);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    bootFocus();
+    start();
   }
-  window.addEventListener("languageChanged", function () { setTimeout(renderFocus, 60); });
-  document.addEventListener("click", function () { setTimeout(renderFocus, 120); });
 })();
 </script>
 

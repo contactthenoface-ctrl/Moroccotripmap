@@ -960,5 +960,77 @@
 </script>
 
 <script src="../js/blog-city-related.js" defer></script>
+<script>
+(function () {
+  function isExcludedMedia(el, src) {
+    if (!el) return true;
+    if (el.id === "article-hero-img") return true;
+    if (el.closest("header, nav, footer, #more-marrakech-articles, [data-city-related]")) return true;
+    if (!el.closest("main, article")) return true;
+
+    var s = String(src || "").toLowerCase();
+    var alt = String(el.getAttribute("alt") || "").toLowerCase();
+    var cls = String(el.className || "").toLowerCase();
+    var id = String(el.id || "").toLowerCase();
+
+    var blocked = ["logo", "brand", "favicon", "icon", "sprite", "avatar", "social", "moroccotripmap"];
+    for (var i = 0; i < blocked.length; i++) {
+      var b = blocked[i];
+      if (s.indexOf(b) !== -1 || alt.indexOf(b) !== -1 || cls.indexOf(b) !== -1 || id.indexOf(b) !== -1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function collectCardImages() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("main img, article img"));
+    var list = [];
+    imgs.forEach(function (el) {
+      var src = (el.getAttribute("src") || "").trim();
+      if (!src || src.indexOf("data:") === 0) return;
+      if (isExcludedMedia(el, src)) return;
+      if (list.indexOf(src) === -1) list.push(src);
+    });
+    if (!list.length) {
+      list.push("../images/gastronomy/tanjia-marrakchia-maroc.webp");
+      list.push("../images/gastronomy/tajine-maroc.webp");
+      list.push("../images/gastronomy/pastilla-maroc.webp");
+    }
+    return list;
+  }
+
+  function rotateFoodHero() {
+    var hero = document.getElementById("article-hero-img");
+    if (!hero) {
+      hero = document.querySelector("main img, article img");
+    }
+    if (!hero) return;
+
+    var pool = collectCardImages();
+    var idx = 0;
+    try {
+      var prev = parseInt(localStorage.getItem("mtm_food_card_hero_idx") || "-1", 10);
+      idx = (isNaN(prev) ? 0 : prev + 1) % pool.length;
+      localStorage.setItem("mtm_food_card_hero_idx", String(idx));
+    } catch (e) {
+      idx = Math.floor(Math.random() * pool.length);
+    }
+
+    hero.onerror = function () {
+      hero.onerror = null;
+      hero.src = "../images/gastronomy/tajine-maroc.webp";
+    };
+    hero.src = pool[idx];
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", rotateFoodHero);
+  } else {
+    rotateFoodHero();
+  }
+})();
+</script>
+
 </body>
 </html>

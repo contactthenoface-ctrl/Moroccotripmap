@@ -1125,5 +1125,51 @@
 })();
 </script>
 
+<script>
+(function () {
+  function getPageImages() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("img"));
+    var pool = [];
+    imgs.forEach(function (el) {
+      if (!el || el.id === "article-hero-img") return;
+      var src = (el.getAttribute("src") || "").trim();
+      if (!src || src.indexOf("data:") === 0) return;
+      if (pool.indexOf(src) === -1) pool.push(src);
+    });
+    if (!pool.length) {
+      pool.push("../images/marrakech/place-jardin-majorelle.webp");
+      pool.push("../images/home/city-marrakech.webp");
+    }
+    return pool;
+  }
+
+  function applyRotatingHero() {
+    var hero = document.getElementById("article-hero-img");
+    if (!hero) return;
+    var pool = getPageImages();
+    var idx = 0;
+    try {
+      var prev = parseInt(localStorage.getItem("mtm_3days_dom_hero_idx") || "-1", 10);
+      idx = (isNaN(prev) ? 0 : prev + 1) % pool.length;
+      localStorage.setItem("mtm_3days_dom_hero_idx", String(idx));
+    } catch (e) {
+      idx = Math.floor(Math.random() * pool.length);
+    }
+    var chosen = pool[idx];
+    hero.onerror = function () {
+      hero.onerror = null;
+      hero.src = "../images/home/city-marrakech.webp";
+    };
+    hero.src = chosen;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyRotatingHero);
+  } else {
+    applyRotatingHero();
+  }
+})();
+</script>
+
 </body>
 </html>

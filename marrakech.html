@@ -931,9 +931,12 @@
               var titleTxt = (item.titles && (item.titles[lc] || item.titles.en)) || "Marrakech";
               var safeTitle = String(titleTxt).replace(/"/g, "&quot;");
               return (
-                '<a href="' + item.href + '" class="group bg-white rounded-xl border border-sable/15 shadow-sm hover:shadow-md hover:border-vert/40 transition flex items-center gap-3.5 p-2.5 h-20 overflow-hidden">' +
-                  '<img src="' + item.img + '" alt="' + safeTitle + '" class="w-20 h-14 rounded-lg object-cover shrink-0 bg-creme group-hover:scale-105 transition duration-300" loading="lazy" />' +
-                  '<span class="text-sm font-bold text-sombre group-hover:text-vert transition leading-snug line-clamp-2">' + titleTxt + '</span>' +
+                '<a href="' + item.href + '" class="group relative block h-24 sm:h-28 rounded-xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition">' +
+                  '<img src="' + item.img + '" alt="' + safeTitle + '" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />' +
+                  '<div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/35 to-transparent"></div>' +
+                  '<div class="relative z-10 h-full w-full p-3 flex items-end">' +
+                    '<span class="text-sm sm:text-base font-bold text-white leading-tight drop-shadow">' + titleTxt + '</span>' +
+                  '</div>' +
                 '</a>'
               );
             }).join("");

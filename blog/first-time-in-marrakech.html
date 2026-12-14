@@ -846,47 +846,213 @@
     "../images/marrakech/hero.webp"
   ];
 
-  var I18N = {
+  var CONTENT = {
+    en: {
+      dir: "ltr",
+      badge: "FIRST-TIMER GUIDE · MARRAKECH ESSENTIALS",
+      title: "First Time in Marrakech: Layout, Pace & Practical Tips",
+      subtitle: "A clear, grounded guide to getting oriented from day one, balancing bustling souks with calm gardens, and enjoying Marrakech at a comfortable pace.",
+      introHtml: 'For a first visit, <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">Marrakech</a> stands out for its vivid contrasts: peaceful morning courtyards and leafy gardens alongside lively squares and souks. Getting clear bearings across <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">the city and its districts</a> makes your stay smooth right away.',
+      essBadge: "CORE BEARINGS",
+      essTitle: "What to Know Before & During Your First Trip",
+      essCards: [
+        { tag: "LAYOUT · MEDINA & GUÉLIZ", h3: "Medina vs. Modern Districts", desc: "The historic Medina holds palaces, Ben Youssef Madrasa, souks, and riads; Guéliz and Hivernage offer wider boulevards, cafes, and easy road access." },
+        { tag: "GARDENS & PAUSES · CALM", h3: "Balance Busy Lanes with Shaded Gardens", desc: "Pair lively medina walks with quiet time at Jardin Majorelle, Menara Gardens, or a calm riad courtyard so your days stay refreshed." },
+        { tag: "STAYS · RIAD OR HOTEL", h3: "Choosing Where to Base Yourself", desc: "A medina riad gives classic courtyard charm and walkability; a hotel near main avenues makes road and taxi arrivals straightforward." },
+        { tag: "MONEY & MOVING · PRACTICAL", h3: "MAD Cash, Small Notes & Clear Rides", desc: "Carry Moroccan dirhams (MAD) in smaller denominations for everyday purchases and tips, and confirm ride pricing before setting off." }
+      ],
+      hlBadge: "LANDMARKS & RHYTHM",
+      hlTitle: "Three Anchors for Your First Days",
+      hlCards: [
+        { h3: "Palaces & Historic Sites", desc: "Visit Bahia Palace, El Badi Palace, or Ben Youssef Madrasa early in the morning for softer light and calmer walkways." },
+        { h3: "Koutoubia & Open Gardens", desc: "Around Koutoubia and Menara Gardens, wider spaces help you reset your bearings between medina walks." },
+        { h3: "Golden Hour & Evenings", desc: "Late afternoon light warms the ochre walls—ideal for a relaxed rooftop view, unhurried dinner, or evening stroll." }
+      ],
+      focusHeading: "Practical Takeaways by Topic",
+      opts: [
+        { value: "all", label: "All Topics" },
+        { value: "districts", label: "Districts & Bearings" },
+        { value: "logistics", label: "Pace, Cash & Stays" }
+      ],
+      rows: [
+        { cat: "districts", title: "Medina, Guéliz & Hivernage — Easy Orientation", body: "The Medina holds historic landmarks, souks, and riads, while Guéliz and Hivernage offer wider streets and easy road access. Always keep a clear gate or landmark near your stay in mind." },
+        { cat: "logistics", title: "Sightseeing Pace & MAD Cash — Smooth First Days", body: "Tour popular sites early in the morning (08:30–10:30), take calm midday breaks, and keep smaller Moroccan dirham (MAD) notes handy for daily expenses." }
+      ],
+      tipsBadge: "ON-THE-GROUND ADVICE",
+      tipsTitle: "Four Habits That Make First Visits Easier",
+      tips: [
+        "Start popular sights early (08:30–10:30) to beat midday heat and peak crowds.",
+        "Keep offline maps and a familiar gate or landmark in mind so finding your riad feels effortless.",
+        "Wear comfortable walking shoes suited to stone lanes and uneven medina paths.",
+        "Leave room in your schedule for slow meals, mint tea, and unplanned discoveries."
+      ],
+      faqTitle: "Frequently Asked Questions · First Time in Marrakech",
+      faqSub: "Direct answers to help plan a smooth first stay.",
+      faqs: [
+        { q: "Should I stay in a riad inside the Medina or outside?", a: "A Medina riad is great for atmosphere and walking to major sights, while Guéliz or Hivernage suits travelers who want straightforward road and taxi access." },
+        { q: "How do I get around Marrakech easily?", a: "Walk inside the Medina and between nearby landmarks, and use taxis or pre-arranged transfers for longer hops, airport runs, or day trips." },
+        { q: "How many days are ideal for a first visit?", a: "Three full days gives a solid first look at Marrakech's palaces, gardens, souks, and food without rushing." },
+        { q: "Do I need cash in dirhams (MAD)?", a: "Yes—having MAD cash in smaller notes is very useful for small shops, cafes, and everyday logistics." }
+      ]
+    },
     fr: {
-      heading: "Repères Pratiques par Thème",
-      opts: { all: "Tous les thèmes", districts: "Quartiers & Repères", logistics: "Budget, Rythme & Séjours" },
+      dir: "ltr",
+      badge: "PREMIÈRE VISITE · GUIDE ESSENTIEL MARRAKECH",
+      title: "Première Fois à Marrakech : Repères, Rythme & Conseils Pratiques",
+      subtitle: "Un guide clair et rassurant pour comprendre la ville rouge dès le premier jour, circuler entre Médina et Guéliz et profiter de chaque instant.",
+      introHtml: 'Pour une première découverte, <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">Marrakech</a> surprend d\'abord par ses contrastes : le calme d\'un patio ou d\'un jardin au lever du jour, puis l\'animation des souks et des places. Prendre quelques repères simples sur <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">la ville et ses quartiers</a> transforme immédiatement l\'expérience.',
+      essBadge: "LES FONDAMENTAUX",
+      essTitle: "Ce Qu'il Faut Savoir Avant et Pendant le Séjour",
+      essCards: [
+        { tag: "REPÈRES · MÉDINA & GUÉLIZ", h3: "Comprendre les Deux Visages de la Ville", desc: "La Médina concentre les palais, la Médersa Ben Youssef, les souks et les riads ; Guéliz et Hivernage offrent des avenues plus larges et des accès directs." },
+        { tag: "JARDINS & PAUSES · CALME", h3: "Alterner Visites Animées et Bulles de Fraîcheur", desc: "Entre deux ruelles animées, soufflez au Jardin Majorelle, aux jardins de la Ménara ou dans un patio ombragé pour garder un rythme fluide." },
+        { tag: "HÉBERGEMENT · RIAD OU HÔTEL", h3: "Bien Choisir Son Point d'Attache", desc: "Un riad au cœur de la Médina offre l'immersion et le calme des cours intérieures, tandis qu'un hôtel près des grands axes facilite l'arrivée en voiture." },
+        { tag: "ARGENT & DÉPLACEMENTS · PRATIQUE", h3: "Dirhams (MAD), Petits Billets & Trajets Clairs", desc: "Gardez des dirhams marocains (MAD) en petites coupures pour les petits achats et convenez des tarifs de trajet avant de partir." }
+      ],
+      hlBadge: "LIEUX & MOMENTS CLÉS",
+      hlTitle: "Trois Repères Structurants pour Débuter",
+      hlCards: [
+        { h3: "Palais & Monuments Historiques", desc: "Commencez tôt le matin par le Palais de la Bahia, le Palais El Badi ou la Médersa Ben Youssef pour profiter d'une lumière douce." },
+        { h3: "Koutoubia & Grands Jardins", desc: "Autour de la Koutoubia et des jardins de la Ménara, les perspectives sont plus aérées pour se repérer facilement." },
+        { h3: "Les Soirées & le Rythme Local", desc: "En fin de journée, la lumière dorée sublime les façades ocres : idéal pour un rooftop, une balade ou un dîner tranquille." }
+      ],
+      focusHeading: "Repères Pratiques par Thème",
+      opts: [
+        { value: "all", label: "Tous les thèmes" },
+        { value: "districts", label: "Quartiers & Repères" },
+        { value: "logistics", label: "Budget, Rythme & Séjours" }
+      ],
       rows: [
         { cat: "districts", title: "Médina, Guéliz & Hivernage — S'Orienter Sans Stress", body: "La Médina concentre l'histoire, les souks et les riads ; Guéliz et l'Hivernage apportent des avenues plus larges et des accès directs." },
         { cat: "logistics", title: "Rythme & Dirhams (MAD) — Garder un Séjour Fluide", body: "Visitez les monuments et jardins tôt le matin, prévoyez des pauses au calme et gardez des dirhams en petites coupures." }
-      ]
-    },
-    en: {
-      heading: "Practical Takeaways by Topic",
-      opts: { all: "All Topics", districts: "Districts & Bearings", logistics: "Pace, Cash & Stays" },
-      rows: [
-        { cat: "districts", title: "Medina, Guéliz & Hivernage — Easy Orientation", body: "The Medina holds historic landmarks, souks, and riads, while Guéliz and Hivernage offer wider streets and easy road access." },
-        { cat: "logistics", title: "Sightseeing Pace & MAD Cash — Smooth First Days", body: "Tour sights early in the morning, take calm midday breaks, and keep smaller Moroccan dirham notes handy." }
+      ],
+      tipsBadge: "CONSEILS DE TERRAIN",
+      tipsTitle: "Quatre Réflexes Qui Simplifient la Première Visite",
+      tips: [
+        "Adoptez l'horaire matinal pour les visites majeures (08h30–10h30).",
+        "Gardez une carte hors ligne et un point de repère clair près de votre riad.",
+        "Prévoyez des chaussures confortables adaptées aux ruelles de la Médina.",
+        "Laissez de la place aux découvertes spontanées et aux pauses thé."
+      ],
+      faqTitle: "Questions Fréquentes · Première Fois à Marrakech",
+      faqSub: "Réponses concrètes pour organiser sereinement un premier séjour.",
+      faqs: [
+        { q: "Mieux vaut dormir en riad dans la Médina ou à l'extérieur ?", a: "Dormir en riad dans la Médina est idéal pour l'ambiance et la proximité à pied ; Guéliz ou Hivernage conviennent bien pour l'accès direct en voiture." },
+        { q: "Comment se déplacer facilement à Marrakech ?", a: "À pied dans la Médina et autour des sites proches, et en taxi ou transfert pour les distances plus longues." },
+        { q: "Combien de jours faut-il pour une première visite ?", a: "Trois jours complets permettent de découvrir les essentiels de la ville sans courir." },
+        { q: "Faut-il prévoir du liquide en dirhams (MAD) ?", a: "Oui, avoir des dirhams marocains (MAD) en petites coupures reste très pratique au quotidien." }
       ]
     },
     es: {
-      heading: "Claves Prácticas por Tema",
-      opts: { all: "Todos los temas", districts: "Zonas y Orientación", logistics: "Ritmo, Efectivo y Estancia" },
+      dir: "ltr",
+      badge: "PRIMERA VEZ · GUÍA ESENCIAL MARRAKECH",
+      title: "Primera Vez en Marrakech: Orientación, Ritmo y Consejos",
+      subtitle: "Una guía clara para ubicarte desde el primer día, combinar zocos y jardines tranquilos y disfrutar de Marrakech a buen ritmo.",
+      introHtml: 'En una primera visita, <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">Marrakech</a> destaca por sus contrastes: patios y jardines apacibles por la mañana junto a plazas y zocos llenos de vida. Conocer <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">la ciudad y sus zonas</a> facilita mucho la llegada.',
+      essBadge: "CLAVES BÁSICAS",
+      essTitle: "Lo Esencial para tu Primer Viaje a Marrakech",
+      essCards: [
+        { tag: "ORIENTACIÓN · MEDINA Y GUÉLIZ", h3: "Medina Histórica y Zonas Modernas", desc: "La Medina reúne palacios, la Madraza Ben Youssef, zocos y riads; Guéliz e Hivernage ofrecen avenidas amplias y acceso cómodo." },
+        { tag: "JARDINES Y PAUSAS · CALMA", h3: "Alternar Zocos y Jardines a la Sombra", desc: "Combina recorridos animados con pausas en Jardin Majorelle, jardines de la Menara o un patio tranquilo." },
+        { tag: "ALOJAMIENTO · RIAD U HOTEL", h3: "Elegir Bien Dónde Alojarse", desc: "Un riad en la Medina ofrece encanto tradicional y cercanía a pie; un hotel cerca de vías principales facilita los traslados." },
+        { tag: "DINERO Y TRASLADOS · PRÁCTICO", h3: "Dírhams (MAD) en Billetes Pequeños", desc: "Lleva dírhams marroquíes (MAD) en denominaciones cómodas y acuerda los trayectos antes de salir." }
+      ],
+      hlBadge: "PUNTOS DE REFERENCIA",
+      hlTitle: "Tres Pilares para Empezar con Buen Pie",
+      hlCards: [
+        { h3: "Palacios y Monumentos", desc: "Visita el Palacio de la Bahía, El Badi o Ben Youssef a primera hora para disfrutar de mejor luz y menos afluencia." },
+        { h3: "Koutoubia y Jardines Abiertos", desc: "Los alrededores de la Koutoubia y la Menara ofrecen espacios abiertos para descansar la vista." },
+        { h3: "Atardecer y Tarde", desc: "La luz de última hora realza los tonos ocres de la ciudad, ideal para una cena tranquila o una azotea." }
+      ],
+      focusHeading: "Claves Prácticas por Tema",
+      opts: [
+        { value: "all", label: "Todos los temas" },
+        { value: "districts", label: "Zonas y Orientación" },
+        { value: "logistics", label: "Ritmo, Efectivo y Estancia" }
+      ],
       rows: [
         { cat: "districts", title: "Medina, Guéliz e Hivernage — Ubicarse con Facilidad", body: "La Medina reúne el casco histórico, zocos y riads; Guéliz e Hivernage cuentan con avenidas amplias y accesos directos." },
         { cat: "logistics", title: "Ritmo y Dírhams (MAD) — Días Cómodos", body: "Visita temprano, descansa en horas centrales y lleva dírhams en billetes pequeños para gastos cotidianos." }
+      ],
+      tipsBadge: "CONSEJOS EN RUTA",
+      tipsTitle: "Cuatro Hábitos Útiles para tu Primera Vez",
+      tips: [
+        "Aprovecha las primeras horas (08:30–10:30) para los lugares más visitados.",
+        "Ten a mano mapas sin conexión y una puerta o referencia clara cerca de tu riad.",
+        "Usa calzado cómodo para caminar por calles empedradas y estrechas.",
+        "Deja margen en tu itinerario para descansar y disfrutar sin prisas."
+      ],
+      faqTitle: "Preguntas Frecuentes · Primera Vez en Marrakech",
+      faqSub: "Respuestas prácticas para organizar una primera escapada.",
+      faqs: [
+        { q: "¿Es mejor alojarse en un riad dentro de la Medina o fuera?", a: "Dentro de la Medina vivirás el ambiente tradicional y podrás ir a pie; Guéliz o Hivernage son cómodos para accesos en vehículo." },
+        { q: "¿Cómo moverse por Marrakech?", a: "A pie en la Medina y alrededores cercanos, y en taxi o traslado para trayectos largos." },
+        { q: "¿Cuántos días recomiendan para una primera visita?", a: "Tres días completos permiten conocer lo esencial de la ciudad con un ritmo equilibrado." },
+        { q: "¿Conviene llevar efectivo en dírhams (MAD)?", a: "Sí, tener dírhams en billetes pequeños resulta muy útil en el día a día." }
       ]
     },
     ar: {
-      heading: "لمسات عملية حسب المحور",
-      opts: { all: "جميع المحاور", districts: "الأحياء والتوجيه", logistics: "الإيقاع، الدرهم والإقامة" },
+      dir: "rtl",
+      badge: "الزيارة الأولى · دليل مراكش الأساسي",
+      title: "أول مرة في مراكش: نصائح أساسية، تقسيم المدينة وتخطيط ذكي",
+      subtitle: "دليل عملي وواضح للتنقل بين المدينة العتيقة وجليز، اختيار الرياض المناسب، تنظيم إيقاع الزيارات وفهم الدرهم المغربي.",
+      introHtml: 'في الزيارة الأولى تتميز <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">مراكش</a> بتنوعها اللافت بين هدوء الرياض والحدائق صباحاً وحيوية الساحات والأسواق مساءً. معرفة <a href="../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition">المدينة وأحيائها</a> تجعل الوصول والتنقل أكثر راحة منذ اليوم الأول.',
+      essBadge: "الأساسيات",
+      essTitle: "ما ينبغي معرفته قبل وأثناء الرحلة الأولى",
+      essCards: [
+        { tag: "التقسيم · المدينة وجليز", h3: "المدينة العتيقة والأحياء الحديثة", desc: "تضم المدينة العتيقة القصور ومدرسة ابن يوسف والأسواق والرياض، بينما توفر جليز وهيفيرناج شوارع أوسع ومقاهي ووصولاً مباشراً بالسيارة." },
+        { tag: "الحدائق والاستراحة · هدوء", h3: "الموازنة بين الحركة والحدائق المظللة", desc: "ادمج جولات الأسواق مع فترات هدوء في حديقة ماجوريل أو المنارة أو داخل رياض هادئ للحفاظ على نشاطك." },
+        { tag: "الإقامة · رياض أم فندق", h3: "اختيار مكان الإقامة المناسب", desc: "يمنحك الرياض داخل المدينة أجواءً تقليدية وقرباً من المعالم مشياً، بينما يسهل الفندق قرب المحاور الكبرى وصول السيارة والأمتعة." },
+        { tag: "النقد والتنقل · عملي", h3: "الدرهم المغربي (MAD) وفئات نقدية مناسبة", desc: "احتفظ بأوراق نقدية صغيرة بالدرهم المغربي للمشتريات اليومية وتأكد من تفاصيل التنقل مسبقاً." }
+      ],
+      hlBadge: "معالم وإيقاع",
+      hlTitle: "ثلاث محطات تساعدك على الانطلاق",
+      hlCards: [
+        { h3: "القصور والمعالم التاريخية", desc: "زر قصر الباهية أو البديع أو مدرسة ابن يوسف باكراً للاستمتاع بإضاءة هادئة وحركة أقل." },
+        { h3: "الكتبية والحدائق المفتوحة", desc: "توفر المساحات حول الكتبية وحدائق المنارة متنفساً واضحاً لإعادة ترتيب الوجهة." },
+        { h3: "الغروب والأمسيات", desc: "تمنح إضاءة أواخر النهار الجدران طابعاً دافئاً مثالياً لجلسة هادئة أو عشاء مريح." }
+      ],
+      focusHeading: "لمسات عملية حسب المحور",
+      opts: [
+        { value: "all", label: "جميع المحاور" },
+        { value: "districts", label: "الأحياء والتوجيه" },
+        { value: "logistics", label: "الإيقاع، الدرهم والإقامة" }
+      ],
       rows: [
-        { cat: "districts", title: "المدينة العتيقة، جليز وهيفيرناج — سهولة التوجّه", body: "تجمع المدينة العتيقة المعالم والأسواق والرياض، بينما توفر جليز وهيفيرناج شوارع أوسع ووصولاً سهلاً." },
+        { cat: "districts", title: "المدينة العتيقة، جليز وهيفيرناج — سهولة التوجّه", body: "تجمع المدينة العتيقة المعالم والأسواق والرياض، بينما توفر جليز وهيفيرناج شوارع أوسع ووصولاً سهلاً؛ احفظ نقطة مرجعية واضحة قرب مكان إقامتك." },
         { cat: "logistics", title: "إيقاع الزيارات والدرهم المغربي — يوم مريح", body: "ابدأ الزيارات باكراً، خذ استراحة في منتصف النهار واحتفظ بفئات نقدية مناسبة بالدرهم المغربي." }
+      ],
+      tipsBadge: "نصائح ميدانية",
+      tipsTitle: "أربع عادات تجعل زيارتك الأولى أسهل",
+      tips: [
+        "ابدأ بالمعالم الرئيسية صباحاً (08:30–10:30) لتفادي ذروة الحرارة والازدحام.",
+        "احتفظ بخرائط دون إنترنت وبنقطة وصول واضحة قريبة من الرياض.",
+        "اختر حذاءً مريحاً مناسباً للمشي في الأزقة المرصوفة.",
+        "اترك مساحة في برنامجك للراحة وشاي النعناع دون استعجال."
+      ],
+      faqTitle: "الأسئلة الشائعة · أول مرة في مراكش",
+      faqSub: "إجابات مباشرة لتنظيم رحلة أولى مريحة.",
+      faqs: [
+        { q: "هل الأفضل الإقامة في رياض داخل المدينة العتيقة أم خارجها؟", a: "الرياض داخل المدينة يمنحك أجواءً محلية وقرباً من المعالم، بينما تناسب جليز أو هيفيرناج من يفضل وصولاً مباشراً بالسيارة." },
+        { q: "كيف أتنقل بسهولة داخل مراكش؟", a: "مشياً داخل المدينة العتيقة وبين المواقع القريبة، وعبر سيارات الأجرة أو النقل المنظم للمسافات الأبعد والمطار." },
+        { q: "كم يوماً يكفي لزيارة أولى؟", a: "ثلاثة أيام كاملة تمنحك نظرة متوازنة على أبرز معالم وحدائق وأسواق مراكش." },
+        { q: "هل أحتاج إلى نقد بالدرهم المغربي (MAD)؟", a: "نعم، توفر فئات نقدية مناسبة بالدرهم المغربي يسهل التعاملات اليومية الصغيرة." }
       ]
     }
   };
 
-  function lang() {
-    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
-    if (l.indexOf("ar") === 0) return "ar";
-    if (l.indexOf("en") === 0) return "en";
-    if (l.indexOf("es") === 0) return "es";
-    return "fr";
+  function currentLang() {
+    var attr = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var dir = (document.documentElement.getAttribute("dir") || "").toLowerCase();
+    if (dir === "rtl" || attr.indexOf("ar") === 0) return "ar";
+    if (attr.indexOf("fr") === 0) return "fr";
+    if (attr.indexOf("es") === 0) return "es";
+    if (attr.indexOf("en") === 0) return "en";
+    var bodyTxt = document.body ? document.body.innerText : "";
+    if (/\bFR\b/.test(bodyTxt) && /Première Fois/.test(bodyTxt)) return "fr";
+    if (/\bES\b/.test(bodyTxt) && /Primera Vez/.test(bodyTxt)) return "es";
+    if (/\bAR\b/.test(bodyTxt) && /أول مرة/.test(bodyTxt)) return "ar";
+    return "en";
   }
 
   function nextRot(key, len) {
@@ -899,14 +1065,14 @@
     } catch (e) { return 0; }
   }
 
-  function rotate() {
+  function rotateImages() {
     var hero = document.getElementById("article-hero-img");
     if (hero) {
-      var hIdx = nextRot("mtm_ft_hero", POOL.length);
+      var hIdx = nextRot("mtm_ft_h", POOL.length);
       hero.onerror = function () { hero.onerror = null; hero.src = "../images/marrakech/hero.webp"; };
       hero.src = POOL[hIdx];
     }
-    var base = nextRot("mtm_ft_cards", POOL.length);
+    var base = nextRot("mtm_ft_c", POOL.length);
     var imgs = document.querySelectorAll("main img");
     var idx = 0;
     Array.prototype.forEach.call(imgs, function (im) {
@@ -928,50 +1094,156 @@
     });
   }
 
-  function render() {
-    var box = document.getElementById("ft-cards-container");
-    var sel = document.getElementById("ft-topic-filter");
-    var h2 = document.getElementById("ft-focus-heading");
-    if (!box) return;
-    var lc = lang();
-    var pack = I18N[lc] || I18N.fr;
-    if (h2) h2.textContent = pack.heading;
-    if (sel) {
-      sel.setAttribute("dir", lc === "ar" ? "rtl" : "ltr");
-      Array.prototype.forEach.call(sel.options, function (opt) {
-        if (pack.opts[opt.value]) opt.text = pack.opts[opt.value];
+  function applyContent() {
+    var lc = currentLang();
+    var pack = CONTENT[lc] || CONTENT.en;
+    document.documentElement.setAttribute("dir", pack.dir);
+
+    var h1 = document.querySelector("h1");
+    if (h1) {
+      h1.textContent = pack.title;
+      var sub = h1.nextElementSibling;
+      if (sub && sub.tagName === "P") sub.textContent = pack.subtitle;
+      var bdg = h1.previousElementSibling;
+      if (bdg && bdg.tagName === "SPAN") bdg.textContent = pack.badge;
+    }
+
+    var introP = document.querySelector("section p.text-base, section p.sm\:text-lg");
+    if (introP) introP.innerHTML = pack.introHtml;
+
+    var secs = document.querySelectorAll("main > article > section");
+    if (secs[1]) {
+      var b1 = secs[1].querySelector("span");
+      var h2_1 = secs[1].querySelector("h2");
+      if (b1) b1.textContent = pack.essBadge;
+      if (h2_1) h2_1.textContent = pack.essTitle;
+      var cards1 = secs[1].querySelectorAll("article");
+      Array.prototype.forEach.call(cards1, function (card, i) {
+        var c = pack.essCards[i];
+        if (!c) return;
+        var sp = card.querySelector("span");
+        var h3 = card.querySelector("h3");
+        var pEl = card.querySelector("p");
+        if (sp) sp.textContent = c.tag;
+        if (h3) h3.textContent = c.h3;
+        if (pEl) pEl.textContent = c.desc;
       });
     }
-    var fVal = (sel && sel.value) || "all";
-    var list = pack.rows.filter(function (r) { return fVal === "all" || r.cat === fVal; });
-    var arrow = '<svg data-ft-arrow class="w-5 h-5 text-vert shrink-0" style="color:#1b4332;transition:transform 200ms ease;" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
-    box.innerHTML = list.map(function (it, i) {
-      var openAttr = (fVal !== "all" || i === 0) ? " open" : "";
-      return '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + openAttr + '><summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span>' + it.title + '</span>' + arrow + '</summary><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed"><p>' + it.body + '</p></div></details>';
-    }).join("");
-    Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) {
-      d.addEventListener("toggle", function () { syncArrows(box); });
-    });
-    syncArrows(box);
+
+    if (secs[2]) {
+      var b2 = secs[2].querySelector("span");
+      var h2_2 = secs[2].querySelector("h2");
+      if (b2) b2.textContent = pack.hlBadge;
+      if (h2_2) h2_2.textContent = pack.hlTitle;
+      var cards2 = secs[2].querySelectorAll("article");
+      Array.prototype.forEach.call(cards2, function (card, i) {
+        var hl = pack.hlCards[i];
+        if (!hl) return;
+        var h3 = card.querySelector("h3");
+        var pEl = card.querySelector("p");
+        if (h3) h3.textContent = hl.h3;
+        if (pEl) pEl.textContent = hl.desc;
+      });
+    }
+
+    var h2Focus = document.getElementById("ft-focus-heading");
+    var sel = document.getElementById("ft-topic-filter");
+    var box = document.getElementById("ft-cards-container");
+    if (h2Focus) h2Focus.textContent = pack.focusHeading;
+
+    if (sel) {
+      var curVal = sel.value || "all";
+      sel.setAttribute("dir", pack.dir);
+      sel.innerHTML = pack.opts.map(function (o) {
+        return '<option value="' + o.value + '">' + o.label + "</option>";
+      }).join("");
+      var validValues = pack.opts.map(function (o) { return o.value; });
+      sel.value = validValues.indexOf(curVal) !== -1 ? curVal : "all";
+    }
+
+    if (box) {
+      var fVal = (sel && sel.value) || "all";
+      var filtered = pack.rows.filter(function (r) { return fVal === "all" || r.cat === fVal; });
+      var arrow = '<svg data-ft-arrow class="w-5 h-5 text-vert shrink-0" style="color:#1b4332;transition:transform 200ms ease;" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
+      box.innerHTML = filtered.map(function (item, idx) {
+        var isOpen = (fVal !== "all" || idx === 0) ? " open" : "";
+        return (
+          '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + isOpen + '>' +
+            '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+              '<span>' + item.title + '</span>' +
+              arrow +
+            '</summary>' +
+            '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
+              '<p>' + item.body + '</p>' +
+            '</div>' +
+          '</details>'
+        );
+      }).join("");
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) {
+        d.addEventListener("toggle", function () { syncArrows(box); });
+      });
+      syncArrows(box);
+    }
+
+    if (secs[4]) {
+      var b4 = secs[4].querySelector("span");
+      var h2_4 = secs[4].querySelector("h2");
+      var lis = secs[4].querySelectorAll("li");
+      if (b4) b4.textContent = pack.tipsBadge;
+      if (h2_4) h2_4.textContent = pack.tipsTitle;
+      Array.prototype.forEach.call(lis, function (li, i) {
+        if (pack.tips[i]) li.textContent = pack.tips[i];
+      });
+    }
+
+    var faqSec = document.getElementById("first-time-marrakech-faq");
+    if (faqSec) {
+      var fh2 = faqSec.querySelector("h2");
+      var fsub = faqSec.querySelector("p");
+      if (fh2) fh2.textContent = pack.faqTitle;
+      if (fsub) fsub.textContent = pack.faqSub;
+      var dets = faqSec.querySelectorAll("details");
+      Array.prototype.forEach.call(dets, function (d, i) {
+        var fq = pack.faqs[i];
+        if (!fq) return;
+        var sum = d.querySelector("summary");
+        var ans = d.querySelector("p");
+        if (sum) sum.textContent = fq.q;
+        if (ans) ans.textContent = fq.a;
+      });
+    }
   }
 
   function boot() {
-    rotate();
-    render();
+    rotateImages();
+    applyContent();
     var sel = document.getElementById("ft-topic-filter");
-    if (sel && !sel.dataset.ftBound) {
-      sel.dataset.ftBound = "1";
-      sel.addEventListener("change", render);
+    if (sel && !sel.dataset.ftCleanBound) {
+      sel.dataset.ftCleanBound = "1";
+      sel.addEventListener("change", applyContent);
     }
-    if (window.MutationObserver && !window.__mtmFtObs) {
-      window.__mtmFtObs = new MutationObserver(render);
-      window.__mtmFtObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    document.addEventListener("click", function (e) {
+      var target = e.target && e.target.closest("button, [role='button'], li, a");
+      if (target && /\b(EN|FR|ES|AR)\b/i.test(target.textContent || "")) {
+        setTimeout(applyContent, 80);
+        setTimeout(applyContent, 260);
+      }
+    });
+    if (window.MutationObserver && !window.__mtmFtCleanObs) {
+      window.__mtmFtCleanObs = new MutationObserver(function () { applyContent(); });
+      window.__mtmFtCleanObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
     }
-    window.addEventListener("languageChanged", function () { setTimeout(render, 60); });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+  window.addEventListener("load", function () {
+    applyContent();
+    setTimeout(applyContent, 300);
+  });
 })();
 </script>
 <script src="../js/blog-city-related.js" defer></script>

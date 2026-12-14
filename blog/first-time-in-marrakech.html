@@ -929,7 +929,7 @@
       rows: [
         {
           cat: "districts",
-          title": "المدينة العتيقة، جليز وهيفيرناج — سهولة التوجّه",
+          title: "المدينة العتيقة، جليز وهيفيرناج — سهولة التوجّه",
           body: "تجمع المدينة العتيقة المعالم والأسواق والرياض، بينما توفر جليز وهيفيرناج شوارع أوسع ووصولاً سهلاً؛ احفظ نقطة مرجعية واضحة قرب مكان إقامتك."
         },
         {
@@ -942,10 +942,18 @@
   };
 
   function getLang() {
-    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
-    if (l.indexOf("ar") === 0) return "ar";
-    if (l.indexOf("en") === 0) return "en";
-    if (l.indexOf("es") === 0) return "es";
+    var htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var htmlDir = (document.documentElement.getAttribute("dir") || "").toLowerCase();
+    if (htmlDir === "rtl" || htmlLang.indexOf("ar") === 0) return "ar";
+    if (htmlLang.indexOf("en") === 0) return "en";
+    if (htmlLang.indexOf("es") === 0) return "es";
+    if (htmlLang.indexOf("fr") === 0) return "fr";
+
+    var textProbe = ((document.getElementById("ft-focus-heading") && document.getElementById("ft-focus-heading").nextElementSibling) ? "" : "");
+    var h1Text = ((document.querySelector("h1") && document.querySelector("h1").textContent) || "");
+    if (/[\u0600-\u06FF]/.test(h1Text)) return "ar";
+    if (/First Time in Marrakech/i.test(h1Text)) return "en";
+    if (/Primera Vez en Marrakech/i.test(h1Text)) return "es";
     return "fr";
   }
 
@@ -1060,11 +1068,15 @@
       sel.addEventListener("input", renderCards);
     }
     if (window.MutationObserver && !window.__mtmFtObs) {
-      window.__mtmFtObs = new MutationObserver(renderCards);
+      window.__mtmFtObs = new MutationObserver(function () { renderCards(); });
       window.__mtmFtObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+      if (document.body) {
+        window.__mtmFtObs.observe(document.body, { childList: true, subtree: true });
+      }
     }
     window.addEventListener("languageChanged", function () { setTimeout(renderCards, 60); });
     setTimeout(renderCards, 250);
+    setTimeout(renderCards, 800);
   }
 
   if (document.readyState === "loading") {

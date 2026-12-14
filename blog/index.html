@@ -907,5 +907,233 @@
 })();
 </script>
 
+<script>
+(function () {
+  var KNOWN_CITIES = [
+    { key: "marrakech", labels: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" }, patterns: [/marrakech/i, /مراكش/] },
+    { key: "fes", labels: { fr: "Fès", en: "Fes", es: "Fez", ar: "فاس" }, patterns: [/f[eè]s/i, /fez/i, /فاس/] },
+    { key: "casablanca", labels: { fr: "Casablanca", en: "Casablanca", es: "Casablanca", ar: "الدار البيضاء" }, patterns: [/casablanca/i, /الدار البيضاء/] },
+    { key: "rabat", labels: { fr: "Rabat", en: "Rabat", es: "Rabat", ar: "الرباط" }, patterns: [/rabat/i, /الرباط/] },
+    { key: "tangier", labels: { fr: "Tanger", en: "Tangier", es: "Tánger", ar: "طنجة" }, patterns: [/tangier/i, /tanger/i, /t[aá]nger/i, /طنجة/] },
+    { key: "chefchaouen", labels: { fr: "Chefchaouen", en: "Chefchaouen", es: "Chefchaouen", ar: "شفشاون" }, patterns: [/chefchaouen/i, /شفشاون/] },
+    { key: "essaouira", labels: { fr: "Essaouira", en: "Essaouira", es: "Esauira", ar: "الصويرة" }, patterns: [/essaouira/i, /الصويرة/] },
+    { key: "agadir", labels: { fr: "Agadir", en: "Agadir", es: "Agadir", ar: "أكادير" }, patterns: [/agadir/i, /أكادير/] },
+    { key: "ouarzazate", labels: { fr: "Ouarzazate", en: "Ouarzazate", es: "Ouarzazate", ar: "ورززات" }, patterns: [/ouarzazate/i, /ورززات/] },
+    { key: "merzouga", labels: { fr: "Merzouga", en: "Merzouga", es: "Merzouga", ar: "مرزوقة" }, patterns: [/merzouga/i, /مرزوقة/] }
+  ];
+
+  var ALL_LABELS = {
+    fr: "Toutes les villes",
+    en: "All Cities",
+    es: "Todas las ciudades",
+    ar: "كل المدن"
+  };
+
+  var discoveredKeys = ["marrakech"];
+  var articleCityMap = {};
+
+  function getLang() {
+    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
+    if (l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("en") === 0) return "en";
+    if (l.indexOf("es") === 0) return "es";
+    return "fr";
+  }
+
+  function fold(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .trim();
+  }
+
+  function detectCityKeysFromText(text) {
+    var raw = String(text || "");
+    var found = [];
+    KNOWN_CITIES.forEach(function (cityObj) {
+      for (var i = 0; i < cityObj.patterns.length; i++) {
+        if (cityObj.patterns[i].test(raw)) {
+          if (found.indexOf(cityObj.key) === -1) found.push(cityObj.key);
+          break;
+        }
+      }
+    });
+    return found;
+  }
+
+  function registerCityKey(key) {
+    if (!key) return;
+    var norm = fold(key);
+    var matched = KNOWN_CITIES.find(function (c) { return c.key === norm; });
+    if (matched) {
+      if (discoveredKeys.indexOf(matched.key) === -1) discoveredKeys.push(matched.key);
+      return matched.key;
+    }
+    var fromText = detectCityKeysFromText(key);
+    if (fromText.length) {
+      fromText.forEach(function (k) {
+        if (discoveredKeys.indexOf(k) === -1) discoveredKeys.push(k);
+      });
+      return fromText[0];
+    }
+    if (norm && discoveredKeys.indexOf(norm) === -1) {
+      discoveredKeys.push(norm);
+    }
+    return norm;
+  }
+
+  function cityLabel(key, lc) {
+    var found = KNOWN_CITIES.find(function (c) { return c.key === key; });
+    if (found) return found.labels[lc] || found.labels.en || found.key;
+    return key.charAt(0).toUpperCase() + key.slice(1);
+  }
+
+  function findCitySelect() {
+    var selects = Array.prototype.slice.call(document.querySelectorAll("select"));
+    for (var i = 0; i < selects.length; i++) {
+      var sel = selects[i];
+      var meta = fold([sel.id, sel.name, sel.getAttribute("aria-label"), sel.className].join(" "));
+      var optsText = Array.prototype.map.call(sel.options || [], function (o) { return fold(o.text + " " + o.value); }).join(" ");
+      if (meta.indexOf("city") !== -1 || meta.indexOf("ville") !== -1 || optsText.indexOf("all cities") !== -1 || optsText.indexOf("marrakech") !== -1) {
+        return sel;
+      }
+    }
+    return null;
+  }
+
+  function syncCitySelect() {
+    var sel = findCitySelect();
+    if (!sel) return;
+    var lc = getLang();
+    var currentVal = sel.value || "all";
+
+    var desired = [{ value: "all", text: ALL_LABELS[lc] || ALL_LABELS.en }];
+    discoveredKeys.forEach(function (k) {
+      desired.push({ value: k, text: cityLabel(k, lc) });
+    });
+
+    sel.innerHTML = desired.map(function (item) {
+      return '<option value="' + item.value + '">' + item.text + '</option>';
+    }).join("");
+
+    var exists = desired.some(function (d) { return d.value === currentVal; });
+    sel.value = exists ? currentVal : "all";
+  }
+
+  function scanDomForCitiesAndCards() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
+    links.forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("http") === 0 || href.indexOf("#") === 0) return;
+      var clean = href.split("?")[0].split("#")[0];
+      var slug = clean.split("/").filter(Boolean).pop() || "";
+      if (!slug.endsWith(".html") || slug === "index.html") return;
+
+      var card = a.closest("article") || a.closest(".group") || a;
+      var txt = (card && card.innerText) || a.innerText || slug;
+      var keys = detectCityKeysFromText(slug + " " + txt);
+      keys.forEach(function (k) { registerCityKey(k); });
+      if (keys.length) {
+        articleCityMap[slug] = keys;
+      }
+    });
+  }
+
+  function applyCityFilter() {
+    var sel = findCitySelect();
+    var selectedCity = (sel && sel.value) || "all";
+    var links = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
+
+    links.forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("http") === 0 || href.indexOf("#") === 0) return;
+      var clean = href.split("?")[0].split("#")[0];
+      var slug = clean.split("/").filter(Boolean).pop() || "";
+      if (!slug.endsWith(".html") || slug === "index.html") return;
+
+      var card = a.closest("article") || a.parentElement;
+      if (!card || card === document.body || card.tagName === "MAIN") return;
+
+      if (selectedCity === "all") {
+        card.style.display = "";
+        return;
+      }
+
+      var keys = articleCityMap[slug] || detectCityKeysFromText(slug + " " + (card.innerText || ""));
+      var match = keys.indexOf(selectedCity) !== -1;
+      card.style.display = match ? "" : "none";
+    });
+  }
+
+  function hydrateFromArticlesJson() {
+    if (!window.fetch) return;
+    fetch("./articles.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        if (!Array.isArray(list)) return;
+        list.forEach(function (art) {
+          if (!art) return;
+          var slug = art.slug || art.url || "";
+          var keys = [];
+          if (art.city) {
+            var k1 = registerCityKey(art.city);
+            if (k1 && keys.indexOf(k1) === -1) keys.push(k1);
+          }
+          var labelsCombined = [
+            art.city_label && (art.city_label.fr || art.city_label.en || art.city_label.es || art.city_label.ar),
+            art.title && (art.title.fr || art.title.en || art.title.es || art.title.ar),
+            slug
+          ].filter(Boolean).join(" ");
+          detectCityKeysFromText(labelsCombined).forEach(function (k2) {
+            registerCityKey(k2);
+            if (keys.indexOf(k2) === -1) keys.push(k2);
+          });
+          if (slug && keys.length) {
+            articleCityMap[slug] = keys;
+          }
+        });
+        syncCitySelect();
+        applyCityFilter();
+      })
+      .catch(function () {});
+  }
+
+  function bootCityFilter() {
+    scanDomForCitiesAndCards();
+    syncCitySelect();
+    applyCityFilter();
+    hydrateFromArticlesJson();
+
+    var sel = findCitySelect();
+    if (sel && !sel.dataset.mtmCityBound) {
+      sel.dataset.mtmCityBound = "1";
+      sel.addEventListener("change", applyCityFilter);
+      sel.addEventListener("input", applyCityFilter);
+    }
+
+    if (window.MutationObserver && !window.__mtmCityLangObs) {
+      window.__mtmCityLangObs = new MutationObserver(function () {
+        syncCitySelect();
+        applyCityFilter();
+      });
+      window.__mtmCityLangObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    }
+    window.addEventListener("languageChanged", function () {
+      setTimeout(function () {
+        syncCitySelect();
+        applyCityFilter();
+      }, 60);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootCityFilter);
+  } else {
+    bootCityFilter();
+  }
+})();
+</script>
+
 </body>
 </html>

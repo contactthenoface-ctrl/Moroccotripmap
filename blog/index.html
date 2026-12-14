@@ -730,5 +730,182 @@
 })();
 </script>
 
+<script>
+(function () {
+  var htmlPoolCache = {};
+  var jsonPoolCache = {};
+
+  function isBlockedCardImg(src, alt, cls) {
+    var s = String(src || "").toLowerCase();
+    var a = String(alt || "").toLowerCase();
+    var c = String(cls || "").toLowerCase();
+    if (!s || s.indexOf("data:") === 0) return true;
+    return /logo|brand|favicon|icon|sprite|avatar|social|moroccotripmap/.test(s + " " + a + " " + c);
+  }
+
+  function normalizeImgPath(rawSrc) {
+    var clean = String(rawSrc || "").trim();
+    if (!clean) return "";
+    if (clean.indexOf("http") === 0 || clean.indexOf("../") === 0 || clean.indexOf("/") === 0) {
+      return clean;
+    }
+    if (clean.indexOf("images/") === 0) {
+      return "../" + clean;
+    }
+    return clean;
+  }
+
+  function extractContentImagesFromHtml(htmlText) {
+    if (!htmlText || typeof DOMParser === "undefined") return [];
+    var doc = new DOMParser().parseFromString(htmlText, "text/html");
+    var imgs = Array.prototype.slice.call(doc.querySelectorAll("main img, article img"));
+    var list = [];
+    imgs.forEach(function (el) {
+      if (el.closest("header, nav, footer, #more-marrakech-articles, [data-city-related]")) return;
+      var src = normalizeImgPath(el.getAttribute("src") || "");
+      var alt = el.getAttribute("alt") || "";
+      var cls = el.className || "";
+      if (isBlockedCardImg(src, alt, cls)) return;
+      if (list.indexOf(src) === -1) list.push(src);
+    });
+    return list;
+  }
+
+  function getArticleSlugFromHref(href) {
+    var clean = String(href || "").split("?")[0].split("#")[0];
+    var parts = clean.split("/").filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "";
+  }
+
+  function nextIndex(key, total) {
+    if (!total || total <= 1) return 0;
+    try {
+      var prev = parseInt(sessionStorage.getItem(key) || "-1", 10);
+      var next = (isNaN(prev) ? 0 : prev + 1) % total;
+      sessionStorage.setItem(key, String(next));
+      return next;
+    } catch (e) {
+      return Math.floor(Math.random() * total);
+    }
+  }
+
+  function applyPoolToCardImg(imgEl, slug, pool) {
+    if (!imgEl || !Array.isArray(pool) || !pool.length) return;
+    if (!imgEl.dataset.mtmRotated) {
+      var idx = nextIndex("mtm_blog_card_rot_" + slug, pool.length);
+      imgEl.dataset.mtmRotated = "1";
+      imgEl.dataset.mtmRotIdx = String(idx);
+    }
+    var chosenIdx = parseInt(imgEl.dataset.mtmRotIdx || "0", 10) % pool.length;
+    var chosenSrc = pool[chosenIdx];
+    if (chosenSrc && imgEl.getAttribute("src") !== chosenSrc) {
+      imgEl.onerror = function () {
+        imgEl.onerror = null;
+        imgEl.src = "../images/home/city-marrakech.webp";
+      };
+      imgEl.setAttribute("src", chosenSrc);
+    }
+  }
+
+  function hydrateArticlesJsonPools(cb) {
+    if (!window.fetch) {
+      if (cb) cb();
+      return;
+    }
+    fetch("./articles.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (arr) {
+        if (Array.isArray(arr)) {
+          arr.forEach(function (art) {
+            if (!art || !art.slug) return;
+            var list = [];
+            if (Array.isArray(art.hero_images)) {
+              art.hero_images.forEach(function (u) {
+                var nu = normalizeImgPath(u);
+                if (nu && !isBlockedCardImg(nu, "", "") && list.indexOf(nu) === -1) list.push(nu);
+              });
+            }
+            [art.topic_hero, art.city_hero].forEach(function (u) {
+              var nu = normalizeImgPath(u);
+              if (nu && !isBlockedCardImg(nu, "", "") && list.indexOf(nu) === -1) list.push(nu);
+            });
+            if (list.length) jsonPoolCache[art.slug] = list;
+          });
+        }
+        if (cb) cb();
+      })
+      .catch(function () {
+        if (cb) cb();
+      });
+  }
+
+  function fetchHtmlPoolForSlug(slug, cb) {
+    if (!slug || !slug.endsWith(".html")) return;
+    if (htmlPoolCache[slug]) {
+      cb(htmlPoolCache[slug]);
+      return;
+    }
+    if (!window.fetch) return;
+    fetch("./" + slug, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (txt) {
+        var extracted = extractContentImagesFromHtml(txt);
+        if (extracted.length) {
+          htmlPoolCache[slug] = extracted;
+          cb(extracted);
+        }
+      })
+      .catch(function () {});
+  }
+
+  function rotateAllArticleCards() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
+    links.forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("http") === 0 || href.indexOf("#") === 0) return;
+      var slug = getArticleSlugFromHref(href);
+      if (!slug || !slug.endsWith(".html") || slug === "index.html") return;
+
+      var img = a.querySelector("img");
+      if (!img) return;
+      var imgSrc = img.getAttribute("src") || "";
+      var imgAlt = img.getAttribute("alt") || "";
+      var imgCls = img.className || "";
+      if (isBlockedCardImg(imgSrc, imgAlt, imgCls) && !htmlPoolCache[slug] && !jsonPoolCache[slug]) {
+        return;
+      }
+
+      if (htmlPoolCache[slug] && htmlPoolCache[slug].length) {
+        applyPoolToCardImg(img, slug, htmlPoolCache[slug]);
+      } else if (jsonPoolCache[slug] && jsonPoolCache[slug].length) {
+        applyPoolToCardImg(img, slug, jsonPoolCache[slug]);
+      }
+
+      fetchHtmlPoolForSlug(slug, function (pool) {
+        applyPoolToCardImg(img, slug, pool);
+      });
+    });
+  }
+
+  function boot() {
+    hydrateArticlesJsonPools(rotateAllArticleCards);
+    rotateAllArticleCards();
+    if (window.MutationObserver && !window.__mtmBlogCardsObs) {
+      window.__mtmBlogCardsObs = new MutationObserver(function () {
+        rotateAllArticleCards();
+      });
+      window.__mtmBlogCardsObs.observe(document.body, { childList: true, subtree: true });
+    }
+    setTimeout(rotateAllArticleCards, 400);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
 </body>
 </html>

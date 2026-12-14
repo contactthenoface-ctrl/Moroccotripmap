@@ -558,13 +558,11 @@
 
 <script>
 (function () {
-  var FALLBACK_ARTICLES = [
+  var CATALOG = [
     {
-      slug: "marrakech-food-guide.html",
       url: "marrakech-food-guide.html",
-      city: "marrakech",
-      city_label: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },
-      category_label: { fr: "GASTRONOMIE", en: "FOOD", es: "GASTRONOMÍA", ar: "الطعام" },
+      city: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },
+      badge: { fr: "GASTRONOMIE", en: "FOOD", es: "GASTRONOMÍA", ar: "الطعام" },
       title: {
         fr: "Guide Gastronomique de Marrakech : Tanjia, Méchoui, Riads & Street Food",
         en: "Marrakech Food Guide: Tanjia, Mechoui, Riads, Street Food & Dining Tips",
@@ -573,11 +571,9 @@
       }
     },
     {
-      slug: "marrakech-gardens-guide.html",
       url: "marrakech-gardens-guide.html",
-      city: "marrakech",
-      city_label: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },
-      category_label: { fr: "JARDINS", en: "GARDENS", es: "JARDINES", ar: "الحدائق" },
+      city: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },
+      badge: { fr: "JARDINS", en: "GARDENS", es: "JARDINES", ar: "الحدائق" },
       title: {
         fr: "Guide des Jardins de Marrakech : Majorelle, Jardin Secret, ANIMA & Parcs",
         en: "Marrakech Gardens Guide: Jardin Majorelle, Le Jardin Secret, ANIMA & Royal Parks",
@@ -586,11 +582,9 @@
       }
     },
     {
-      slug: "marrakech-in-3-days.html",
       url: "marrakech-in-3-days.html",
-      city: "marrakech",
-      city_label: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },
-      category_label: { fr: "ITINÉRAIRE", en: "ITINERARY", es: "ITINERARIO", ar: "برنامج" },
+      city: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },
+      badge: { fr: "ITINÉRAIRE", en: "ITINERARY", es: "ITINERARIO", ar: "برنامج" },
       title: {
         fr: "Marrakech en 3 Jours : Médina, Souks, Jardin Majorelle & Budget",
         en: "Marrakech in 3 Days: Medina, Souks, Jardin Majorelle & Dining Budget",
@@ -600,141 +594,138 @@
     }
   ];
 
-  var cachedArticles = null;
-
-  function norm(s) {
-    return String(s || '')
+  function fold(s) {
+    return String(s || "")
       .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .trim();
   }
 
-  function langCode() {
-    var l = (document.documentElement.getAttribute('lang') || 'fr').toLowerCase();
-    if (l.indexOf('ar') === 0) return 'ar';
-    if (l.indexOf('en') === 0) return 'en';
-    if (l.indexOf('es') === 0) return 'es';
-    return 'fr';
+  function lang() {
+    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
+    if (l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("en") === 0) return "en";
+    if (l.indexOf("es") === 0) return "es";
+    return "fr";
   }
 
-  function labels(lang) {
-    return {
-      fr: { placeholder: "Rechercher un article, une ville ou un thème...", empty: "Aucun article trouvé pour ce terme." },
-      en: { placeholder: "Search an article, city, or topic...", empty: "No matching article found." },
-      es: { placeholder: "Buscar un artículo, ciudad o tema...", empty: "No se encontraron artículos." },
-      ar: { placeholder: "ابحث عن مقال أو مدينة أو موضوع...", empty: "لا توجد مقالات مطابقة." }
-    }[lang] || { placeholder: "Search an article, city, or topic...", empty: "No matching article found." };
+  function mergeJsonArticles(rawList) {
+    if (!Array.isArray(rawList)) return;
+    rawList.forEach(function (a) {
+      if (!a || !(a.url || a.slug)) return;
+      var href = a.url || a.slug;
+      var exists = CATALOG.some(function (c) { return c.url === href; });
+      if (!exists) {
+        CATALOG.push({
+          url: href,
+          city: typeof a.city_label === "object" && a.city_label ? a.city_label : { fr: a.city || "", en: a.city || "", es: a.city || "", ar: a.city || "" },
+          badge: typeof a.category_label === "object" && a.category_label ? a.category_label : { fr: a.category || "ARTICLE", en: a.category || "ARTICLE", es: a.category || "ARTÍCULO", ar: a.category || "مقال" },
+          title: typeof a.title === "object" && a.title ? a.title : { fr: String(a.title || href), en: String(a.title || href), es: String(a.title || href), ar: String(a.title || href) },
+          excerpt: typeof a.excerpt === "object" && a.excerpt ? a.excerpt : {}
+        });
+      }
+    });
   }
 
-  function loadArticles(cb) {
-    if (Array.isArray(cachedArticles) && cachedArticles.length) {
-      cb(cachedArticles);
-      return;
-    }
-    if (Array.isArray(window.ARTICLES) && window.ARTICLES.length) {
-      cachedArticles = window.ARTICLES;
-      cb(cachedArticles);
-      return;
-    }
-    fetch('./articles.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : FALLBACK_ARTICLES; })
-      .then(function (data) {
-        cachedArticles = Array.isArray(data) && data.length ? data : FALLBACK_ARTICLES;
-        cb(cachedArticles);
-      })
-      .catch(function () {
-        cachedArticles = FALLBACK_ARTICLES;
-        cb(cachedArticles);
-      });
-  }
-
-  function ensureBox(input) {
-    var box = document.getElementById('blog-live-dropdown');
+  function getBox(input) {
+    var box = document.getElementById("mtm-instant-results");
     if (box) return box;
-    box = document.createElement('div');
-    box.id = 'blog-live-dropdown';
-    box.className = 'mt-2 rounded-2xl bg-white border border-sable/25 shadow-lg overflow-hidden hidden z-30';
-    var anchor = input.closest('.relative') || input.parentElement;
-    if (anchor && anchor.parentElement) {
-      anchor.parentElement.insertBefore(box, anchor.nextSibling);
+    box = document.createElement("div");
+    box.id = "mtm-instant-results";
+    box.style.marginTop = "8px";
+    box.style.background = "#ffffff";
+    box.style.border = "1px solid rgba(180,150,105,0.35)";
+    box.style.borderRadius = "14px";
+    box.style.boxShadow = "0 10px 25px rgba(0,0,0,0.08)";
+    box.style.overflow = "hidden";
+    box.style.display = "none";
+    var wrap = input.closest(".relative") || input.parentElement;
+    if (wrap && wrap.parentElement) {
+      wrap.parentElement.insertBefore(box, wrap.nextSibling);
     } else {
-      input.insertAdjacentElement('afterend', box);
+      input.insertAdjacentElement("afterend", box);
     }
     return box;
   }
 
-  function renderDropdown() {
-    var input = document.getElementById('search-input');
+  function updateResults() {
+    var input = document.getElementById("search-input");
     if (!input) return;
-    var lang = langCode();
-    var ui = labels(lang);
-    input.setAttribute('placeholder', ui.placeholder);
-
-    var q = norm(input.value);
-    var box = ensureBox(input);
-
+    var box = getBox(input);
+    var q = fold(input.value);
     if (!q) {
-      box.innerHTML = '';
-      box.classList.add('hidden');
+      box.innerHTML = "";
+      box.style.display = "none";
       return;
     }
 
-    loadArticles(function (list) {
-      var matches = list.filter(function (a) {
-        var t = (a.title && (a.title[lang] || a.title.en || a.title.fr)) || '';
-        var ex = (a.excerpt && (a.excerpt[lang] || a.excerpt.en || a.excerpt.fr)) || '';
-        var c = (a.city_label && (a.city_label[lang] || a.city_label.en)) || a.city || '';
-        var cat = (a.category_label && (a.category_label[lang] || a.category_label.en)) || a.category || '';
-        var sl = a.slug || '';
-        return norm([t, ex, c, cat, sl].join(' ')).indexOf(q) !== -1;
-      }).slice(0, 6);
-
-      if (!matches.length) {
-        box.innerHTML = '<div class="px-4 py-3 text-sm text-sombre/70">' + ui.empty + '</div>';
-        box.classList.remove('hidden');
-        return;
-      }
-
-      box.innerHTML = matches.map(function (a) {
-        var title = (a.title && (a.title[lang] || a.title.en || a.title.fr)) || a.slug;
-        var city = (a.city_label && (a.city_label[lang] || a.city_label.en)) || a.city || '';
-        var badge = (a.category_label && (a.category_label[lang] || a.category_label.en)) || a.category || 'ARTICLE';
-        var href = a.url || a.slug || '#';
-        return '<a href="' + href + '" class="flex items-center justify-between gap-3 px-4 py-3 border-b last:border-b-0 border-sable/15 hover:bg-creme/60 transition">' +
-          '<span class="min-w-0 flex-1"><span class="font-bold text-vert text-sm">' + title + '</span>' +
-          (city ? ' <span class="text-xs text-sombre/60 ms-1">' + city + '</span>' : '') + '</span>' +
-          '<span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-sable/20 text-vert shrink-0">' + badge + '</span></a>';
-      }).join('');
-      box.classList.remove('hidden');
+    var lc = lang();
+    var hits = CATALOG.filter(function (item) {
+      var t = (item.title && (item.title[lc] || item.title.fr || item.title.en)) || "";
+      var c = (item.city && (item.city[lc] || item.city.fr || item.city.en)) || "";
+      var b = (item.badge && (item.badge[lc] || item.badge.fr || item.badge.en)) || "";
+      var ex = (item.excerpt && (item.excerpt[lc] || item.excerpt.fr || item.excerpt.en)) || "";
+      return fold([t, c, b, ex, item.url].join(" ")).indexOf(q) !== -1;
     });
+
+    var noText = {
+      fr: "Aucun article correspondant pour « " + input.value + " ».",
+      en: "No matching article for "" + input.value + "".",
+      es: "No hay artículos para "" + input.value + "".",
+      ar: "لا توجد مقالات مطابقة لـ « " + input.value + " »."
+    }[lc] || "No matching article.";
+
+    if (!hits.length) {
+      box.innerHTML = '<div style="padding:10px 14px;font-size:13px;color:#444;">' + noText + '</div>';
+      box.style.display = "block";
+      return;
+    }
+
+    box.innerHTML = hits.map(function (h) {
+      var title = (h.title && (h.title[lc] || h.title.fr || h.title.en)) || h.url;
+      var city = (h.city && (h.city[lc] || h.city.fr || h.city.en)) || "";
+      var badge = (h.badge && (h.badge[lc] || h.badge.fr || h.badge.en)) || "GUIDE";
+      return (
+        '<a href="' + h.url + '" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(180,150,105,0.15);text-decoration:none;color:#1b4332;">' +
+          '<span style="font-size:13px;font-weight:700;line-height:1.35;">' + title +
+            (city ? ' <span style="font-size:11px;font-weight:500;color:#666;margin-inline-start:6px;">(' + city + ')</span>' : '') +
+          '</span>' +
+          '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(180,150,105,0.2);color:#1b4332;white-space:nowrap;">' + badge + '</span>' +
+        '</a>'
+      );
+    }).join("");
+    box.style.display = "block";
   }
 
-  function init() {
-    var input = document.getElementById('search-input');
+  function bind() {
+    var input = document.getElementById("search-input");
     if (!input) return;
-    ['input', 'keyup', 'change', 'focus'].forEach(function (ev) {
-      input.addEventListener(ev, renderDropdown);
+    ["input", "keyup", "keydown", "change", "focus"].forEach(function (ev) {
+      input.addEventListener(ev, function () {
+        setTimeout(updateResults, 0);
+      }, true);
     });
-    document.addEventListener('click', function (e) {
-      var box = document.getElementById('blog-live-dropdown');
-      if (!box || box.classList.contains('hidden')) return;
-      if (!box.contains(e.target) && e.target !== input) {
-        box.classList.add('hidden');
-      }
-    });
-    window.addEventListener('languageChanged', function () {
-      setTimeout(renderDropdown, 80);
-    });
-    if (input.value && input.value.trim().length > 0) {
-      renderDropdown();
+    if (window.fetch) {
+      fetch("./articles.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (Array.isArray(d)) {
+            mergeJsonArticles(d);
+            if (input.value && input.value.trim()) updateResults();
+          }
+        })
+        .catch(function () {});
+    }
+    if (input.value && input.value.trim()) {
+      updateResults();
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bind);
   } else {
-    init();
+    bind();
   }
 })();
 </script>

@@ -930,6 +930,7 @@
   };
 
   var cityKeys = ["marrakech", "fes"];
+  var totalArticlesCount = 6;
   var articleCities = {
     "fes-vs-marrakech.html": ["fes", "marrakech"]
   };
@@ -1042,56 +1043,99 @@
     }
   }
 
-  function scanCards() {
-    var anchors = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
-    anchors.forEach(function (a) {
+  function getArticleCards() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
+    var seen = [];
+    var entries = [];
+
+    links.forEach(function (a) {
       var href = a.getAttribute("href") || "";
       if (href.indexOf("http") === 0 || href.indexOf("#") === 0) return;
       var clean = href.split("?")[0].split("#")[0];
       var slug = clean.split("/").filter(Boolean).pop() || "";
       if (!slug.endsWith(".html") || slug === "index.html") return;
 
-      var card = a.closest("article") || a.closest(".group") || a;
-      var text = slug + " " + ((card && card.innerText) || a.innerText || "");
-      var keys = extractKeys(text);
+      var card = a.closest("article");
+      if (!card) {
+        var parent = a.parentElement;
+        while (parent && parent !== document.body && parent.tagName !== "MAIN") {
+          if (parent.querySelectorAll("a[href]").length === 1 && (parent.innerText || "").trim().length > 25) {
+            card = parent;
+            break;
+          }
+          parent = parent.parentElement;
+        }
+      }
+      if (!card || seen.indexOf(card) !== -1) return;
+      seen.push(card);
+
+      var keys = articleCities[slug] || extractKeys(slug + " " + (card.innerText || ""));
       if (keys.length) {
         keys.forEach(function (k) { addCityKey(k); });
         articleCities[slug] = keys;
       }
+      entries.push({ slug: slug, card: card, keys: keys });
+    });
+
+    return entries;
+  }
+
+  function updateCounterAndEmptyState(visibleCount, chosenCity) {
+    var tot = totalArticlesCount || 6;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("p, span, div"));
+
+    nodes.forEach(function (el) {
+      if (el.children.length > 0) return;
+      var txt = (el.textContent || "").trim();
+      if (/^\d+\s*\/\s*\d+$/.test(txt)) {
+        el.textContent = visibleCount + "/" + tot;
+      }
+      var lower = fold(txt);
+      if (
+        lower.indexOf("aucun article ne correspond") !== -1 ||
+        lower.indexOf("no articles match") !== -1 ||
+        lower.indexOf("ningun articulo coincide") !== -1 ||
+        lower.indexOf("لا توجد مقالات مطابقة") !== -1
+      ) {
+        var box = el.closest("section, div");
+        if (box && box !== document.body && box.tagName !== "MAIN") {
+          box.style.display = (chosenCity !== "all" && visibleCount > 0) ? "none" : "";
+        } else {
+          el.style.display = (chosenCity !== "all" && visibleCount > 0) ? "none" : "";
+        }
+      }
     });
   }
 
-  function filterArticlesByCity() {
+  function applyCitySelection() {
     var sel = getCitySelect();
     var chosen = (sel && sel.value) || "all";
-    var anchors = Array.prototype.slice.call(document.querySelectorAll("a[href]"));
+    var entries = getArticleCards();
+    if (!entries.length) return;
 
-    anchors.forEach(function (a) {
-      var href = a.getAttribute("href") || "";
-      if (href.indexOf("http") === 0 || href.indexOf("#") === 0) return;
-      var clean = href.split("?")[0].split("#")[0];
-      var slug = clean.split("/").filter(Boolean).pop() || "";
-      if (!slug.endsWith(".html") || slug === "index.html") return;
+    if (chosen === "all") {
+      entries.forEach(function (e) { e.card.style.display = ""; });
+      return;
+    }
 
-      var card = a.closest("article") || a.parentElement;
-      if (!card || card === document.body || card.tagName === "MAIN") return;
-
-      if (chosen === "all") {
-        card.style.display = "";
-        return;
-      }
-
-      var keys = articleCities[slug] || extractKeys(slug + " " + (card.innerText || ""));
-      card.style.display = keys.indexOf(chosen) !== -1 ? "" : "none";
+    var matchedCount = 0;
+    entries.forEach(function (e) {
+      var keys = e.keys && e.keys.length ? e.keys : extractKeys(e.slug + " " + (e.card.innerText || ""));
+      var isMatch = keys.indexOf(chosen) !== -1;
+      e.card.style.display = isMatch ? "" : "none";
+      if (isMatch) matchedCount++;
     });
+
+    updateCounterAndEmptyState(matchedCount, chosen);
   }
 
-  function loadJsonCities() {
+  function loadJsonData() {
     if (!window.fetch) return;
     fetch("./articles.json", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (list) {
-        if (!Array.isArray(list)) return;
+        if (!Array.isArray(list) || !list.length) return;
+        totalArticlesCount = list.length;
         list.forEach(function (art) {
           if (!art) return;
           var slug = art.slug || art.url || "";
@@ -1123,58 +1167,56 @@
             articleCities[slug] = keys;
           }
         });
+
         ensureOptions(getCitySelect());
-        filterArticlesByCity();
+        applyCitySelection();
       })
       .catch(function () {});
   }
 
-  function syncAll() {
-    scanCards();
+  function initCityFilter() {
+    ensureOptions(getCitySelect());
+    getArticleCards();
     var sel = getCitySelect();
-    ensureOptions(sel);
-    if (sel && !sel.dataset.mtmStrongBound) {
-      sel.dataset.mtmStrongBound = "1";
-      sel.addEventListener("change", filterArticlesByCity);
-      sel.addEventListener("input", filterArticlesByCity);
+    if (sel && !sel.dataset.mtmCityFilterBound) {
+      sel.dataset.mtmCityFilterBound = "1";
+      sel.addEventListener("change", function () {
+        applyCitySelection();
+        setTimeout(applyCitySelection, 60);
+      });
+      sel.addEventListener("input", function () {
+        applyCitySelection();
+        setTimeout(applyCitySelection, 60);
+      });
     }
-    filterArticlesByCity();
+    applyCitySelection();
   }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
-      syncAll();
-      loadJsonCities();
+      initCityFilter();
+      loadJsonData();
     });
   } else {
-    syncAll();
-    loadJsonCities();
+    initCityFilter();
+    loadJsonData();
   }
 
   window.addEventListener("load", function () {
-    syncAll();
-    loadJsonCities();
+    initCityFilter();
+    loadJsonData();
   });
 
   var ticks = 0;
-  var timer = setInterval(function () {
+  var guard = setInterval(function () {
     ticks++;
-    ensureOptions(getCitySelect());
-    if (ticks >= 20) clearInterval(timer);
+    var sel = getCitySelect();
+    ensureOptions(sel);
+    if (sel && sel.value && sel.value !== "all") {
+      applyCitySelection();
+    }
+    if (ticks >= 24) clearInterval(guard);
   }, 250);
-
-  if (window.MutationObserver && !window.__mtmCityGuardObs) {
-    window.__mtmCityGuardObs = new MutationObserver(function () {
-      var sel = getCitySelect();
-      if (sel) ensureOptions(sel);
-    });
-    window.__mtmCityGuardObs.observe(document.documentElement, {
-      attributes: true,
-      childList: true,
-      subtree: true,
-      attributeFilter: ["lang", "dir"]
-    });
-  }
 })();
 </script>
 

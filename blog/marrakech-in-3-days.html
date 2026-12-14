@@ -811,89 +811,6 @@
 
 <script>
 (function () {
-  var heroPool = [
-    "../images/marrakech/marrakech-3-days-day1.webp",
-    "../images/marrakech/marrakech-3-days-day2.webp",
-    "../images/marrakech/marrakech-3-days-day3.webp",
-    "../images/marrakech/place-jemaa-el-fna.webp"
-  ];
-
-  function rotateHero() {
-    var img = document.getElementById('article-hero-img');
-    if (!img) return;
-    var raw = img.getAttribute('data-3days-heroes');
-    var list = raw ? raw.split(',') : heroPool;
-    var step = 0;
-    try {
-      step = parseInt(localStorage.getItem('mtm_3days_hero_idx') || '0', 10) || 0;
-      localStorage.setItem('mtm_3days_hero_idx', String(step + 1));
-    } catch (e) {
-      step = Math.floor(Math.random() * list.length);
-    }
-    img.setAttribute('src', list[step % list.length]);
-  }
-
-  function renderDayCards() {
-    var box = document.getElementById('deployable-3days-container');
-    if (!box) return;
-    var filterVal = (document.getElementById('trip3-day-filter') && document.getElementById('trip3-day-filter').value) || 'all';
-    var arrow = '<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
-    var rows = [
-      { id: 'd1', title: 'Day 1 — Southern Medina, Mellah & Jemaa el-Fnaa', body: 'Palais de la Bahia (100 MAD international / 30 MAD local; closes 12:00 PM Fridays), Mellah & Ferblantiers, lunch at CHEZ ZAZA or Dar L'hssira, Koutoubia gardens, and sunset/dinner around Jemaa el-Fnaa (~300–650 MAD/person).' },
-      { id: 'd2', title: 'Day 2 — Northern Medina, Museums & Covered Souks', body: 'Medersa Ben Youssef (50 MAD / 20 MAD), Musée Dar El Bacha (60 MAD / 20–25 MAD; optional Bacha Coffee waitlist), lunch at Dar Cherifa or Tanjia secrets, Le Jardin Secret, Souk Semmarine, and dinner at La Cantine des Gazelles or Dar Essalam (~450–750 MAD/person).' },
-      { id: 'd3', title: 'Day 3 — Jardin Majorelle, Guéliz & Farewell Dinner', body: 'Timed online ticket at Jardin Majorelle (170 / 230 MAD international; 75 / 110 MAD local; Villa Oasis & YSL Museum closed Wednesdays), Avenue Mohammed V stroll, lunch at Le Vrai Traditionnel, afternoon hammam, and dinner at Le Jardin Restaurant (~500–850 MAD/person).' }
-    ].filter(function (r) {
-      return filterVal === 'all' || r.id === filterVal;
-    });
-
-    box.innerHTML = rows.map(function (r, idx) {
-      return '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? ' open' : '') + '><summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition"><span>' + r.title + '</span>' + arrow + '</summary><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed"><p>' + r.body + '</p></div></details>';
-    }).join('');
-  }
-
-  function hydrateRelatedMarrakech() {
-    var grid = document.getElementById('marrakech-related-grid');
-    if (!grid || !window.fetch) return;
-    var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2);
-    fetch('./articles.json', { cache: 'no-store' })
-      .then(function (res) { return res.ok ? res.json() : []; })
-      .then(function (list) {
-        if (!Array.isArray(list)) return;
-        var others = list.filter(function (a) {
-          return a && a.city === 'marrakech' && a.slug !== 'marrakech-in-3-days.html';
-        });
-        if (!others.length) return;
-        grid.innerHTML = others.map(function (a) {
-          var t = (a.title && (a.title[lang] || a.title.en || a.title.fr)) || a.slug;
-          var ex = (a.excerpt && (a.excerpt[lang] || a.excerpt.en || a.excerpt.fr)) || '';
-          var img = (Array.isArray(a.hero_images) && a.hero_images[0]) || a.topic_hero || a.city_hero || '../images/home/city-marrakech.webp';
-          var href = a.url || a.slug;
-          return '<a href="' + href + '" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col"><div class="h-44 overflow-hidden bg-creme"><img src="' + img + '" alt="' + t.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src='../images/home/city-marrakech.webp';" /></div><div class="p-4 flex-grow space-y-1.5"><h3 class="text-base font-bold text-vert group-hover:text-sable transition">' + t + '</h3><p class="text-xs text-sombre/75 line-clamp-2">' + ex + '</p></div></a>';
-        }).join('');
-      })
-      .catch(function () {});
-  }
-
-  function boot() {
-    rotateHero();
-    renderDayCards();
-    hydrateRelatedMarrakech();
-    var sel = document.getElementById('trip3-day-filter');
-    if (sel) sel.addEventListener('change', renderDayCards);
-    window.addEventListener('languageChanged', function () {
-      setTimeout(hydrateRelatedMarrakech, 80);
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})();
-</script>
-<script>
-(function () {
   var FALLBACK_CARDS = [
     {
       href: "marrakech-food-guide.html",
@@ -1002,5 +919,177 @@
 </script>
 
 <script src="../js/blog-city-related.js" defer></script>
+<script>
+(function () {
+  var I18N_FOCUS = {
+    fr: {
+      heading: "Focus Interactif par Jour",
+      optAll: "Les 3 jours",
+      optD1: "Jour 1 · Médina Sud & Kasbah",
+      optD2: "Jour 2 · Médina Nord & Souks",
+      optD3: "Jour 3 · Jardin Majorelle & Guéliz",
+      days: [
+        {
+          id: "d1",
+          title: "Jour 1 — Médina Sud, Mellah & Jemaa el-Fnaa",
+          body: "Palais de la Bahia (100 MAD internationaux / 30 MAD locaux ; ferme à 12h00 le vendredi), Mellah & Ferblantiers, déjeuner chez CHEZ ZAZA ou Dar L'hssira, jardins de la Koutoubia et coucher de soleil / dîner autour de Jemaa el-Fnaa (~300–650 MAD/pers.)."
+        },
+        {
+          id: "d2",
+          title: "Jour 2 — Médina Nord, Musées & Souks Couverts",
+          body: "Médersa Ben Youssef (50 MAD / 20 MAD), Musée Dar El Bacha (60 MAD / 20–25 MAD ; liste d'attente Bacha Coffee possible), déjeuner chez Dar Cherifa ou Tanjia secrets, Le Jardin Secret, Souk Semmarine et dîner à La Cantine des Gazelles ou Dar Essalam (~450–750 MAD/pers.)."
+        },
+        {
+          id: "d3",
+          title: "Jour 3 — Jardin Majorelle, Guéliz & Dîner d'Adieu",
+          body: "Billet horodaté en ligne pour Jardin Majorelle (170 / 230 MAD internationaux ; 75 / 110 MAD locaux ; Villa Oasis et Musée YSL fermés le mercredi), balade avenue Mohammed V, déjeuner au Vrai Traditionnel, hammam l'après-midi et dîner au Jardin Restaurant (~500–850 MAD/pers.)."
+        }
+      ]
+    },
+    en: {
+      heading: "Interactive Day Focus",
+      optAll: "All 3 Days",
+      optD1: "Day 1 · Southern Medina & Kasbah",
+      optD2: "Day 2 · Northern Medina & Souks",
+      optD3: "Day 3 · Jardin Majorelle & Guéliz",
+      days: [
+        {
+          id: "d1",
+          title: "Day 1 — Southern Medina, Mellah & Jemaa el-Fnaa",
+          body: "Palais de la Bahia (100 MAD international / 30 MAD local; closes 12:00 PM Fridays), Mellah & Ferblantiers, lunch at CHEZ ZAZA or Dar L'hssira, Koutoubia gardens, and sunset/dinner around Jemaa el-Fnaa (~300–650 MAD/person)."
+        },
+        {
+          id: "d2",
+          title: "Day 2 — Northern Medina, Museums & Covered Souks",
+          body: "Medersa Ben Youssef (50 MAD / 20 MAD), Musée Dar El Bacha (60 MAD / 20–25 MAD; optional Bacha Coffee waitlist), lunch at Dar Cherifa or Tanjia secrets, Le Jardin Secret, Souk Semmarine, and dinner at La Cantine des Gazelles or Dar Essalam (~450–750 MAD/person)."
+        },
+        {
+          id: "d3",
+          title: "Day 3 — Jardin Majorelle, Guéliz & Farewell Dinner",
+          body: "Timed online ticket at Jardin Majorelle (170 / 230 MAD international; 75 / 110 MAD local; Villa Oasis & YSL Museum closed Wednesdays), Avenue Mohammed V stroll, lunch at Le Vrai Traditionnel, afternoon hammam, and dinner at Le Jardin Restaurant (~500–850 MAD/person)."
+        }
+      ]
+    },
+    es: {
+      heading: "Enfoque Interactivo por Día",
+      optAll: "Los 3 días",
+      optD1: "Día 1 · Medina Sur y Kasbah",
+      optD2: "Día 2 · Medina Norte y Zocos",
+      optD3: "Día 3 · Jardin Majorelle y Guéliz",
+      days: [
+        {
+          id: "d1",
+          title: "Día 1 — Medina Sur, Mellah y Jemaa el-Fnaa",
+          body: "Palais de la Bahia (100 MAD internacionales / 30 MAD locales; cierra a las 12:00 los viernes), Mellah y Ferblantiers, comida en CHEZ ZAZA o Dar L'hssira, jardines de la Koutoubia y atardecer/cena en Jemaa el-Fnaa (~300–650 MAD/persona)."
+        },
+        {
+          id: "d2",
+          title: "Día 2 — Medina Norte, Museos y Zocos Cubiertos",
+          body: "Medersa Ben Youssef (50 MAD / 20 MAD), Musée Dar El Bacha (60 MAD / 20–25 MAD; lista de espera opcional en Bacha Coffee), comida en Dar Cherifa o Tanjia secrets, Le Jardin Secret, Zoco Semmarine y cena en La Cantine des Gazelles o Dar Essalam (~450–750 MAD/persona)."
+        },
+        {
+          id: "d3",
+          title: "Día 3 — Jardin Majorelle, Guéliz y Cena de Despedida",
+          body: "Entrada con hora online en Jardin Majorelle (170 / 230 MAD internacionales; 75 / 110 MAD locales; Villa Oasis y Museo YSL cerrados los miércoles), paseo por av. Mohammed V, comida en Le Vrai Traditionnel, hammam por la tarde y cena en Le Jardin Restaurant (~500–850 MAD/persona)."
+        }
+      ]
+    },
+    ar: {
+      heading: "تركيز تفاعلي حسب اليوم",
+      optAll: "كل الأيام الـ 3",
+      optD1: "اليوم 1 · المدينة الجنوبية والقصبة",
+      optD2: "اليوم 2 · المدينة الشمالية والأسواق",
+      optD3: "اليوم 3 · حديقة ماجوريل وجليز",
+      days: [
+        {
+          id: "d1",
+          title: "اليوم 1 — المدينة الجنوبية، الملاح وجامع الفنا",
+          body: "قصر الباهية (100 درهم للأجانب / 30 درهماً للمحليين؛ يغلق 12:00 الجمعة)، الملاح والصفارين، الغداء في شيز زازا أو دار الحصيرة، حدائق الكتبية والغروب/العشاء قرب جامع الفنا (~300–650 درهماً/للشخص)."
+        },
+        {
+          id: "d2",
+          title: "اليوم 2 — المدينة الشمالية، المتاحف والأسواق",
+          body: "مدرسة ابن يوسف (50 / 20 درهماً)، متحف دار الباشا (60 / 20–25 درهماً؛ قائمة انتظار اختيارية في باشا كوفي)، الغداء في دار شريفة أو طنجية سيكريت، الحديقة السرية، سوق السمارين والعشاء في لا كانتين دي غازيل أو دار السلام (~450–750 درهماً/للشخص)."
+        },
+        {
+          id: "d3",
+          title: "اليوم 3 — حديقة ماجوريل، جليز وعشاء الختام",
+          body: "تذكرة محددة الوقت عبر الإنترنت لحديقة ماجوريل (170 / 230 درهماً للأجانب؛ 75 / 110 دراهم للمحليين؛ فيلا الواحة ومتحف إيف سان لوران مغلقان الأربعاء)، نزهة شارع محمد الخامس، الغداء في لو فري تراديسيونيل، حمام بعد الظهر وعشاء في لو جاردان (~500–850 درهماً/للشخص)."
+        }
+      ]
+    }
+  };
+
+  function getLang() {
+    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
+    if (l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("en") === 0) return "en";
+    if (l.indexOf("es") === 0) return "es";
+    return "fr";
+  }
+
+  function syncSelectLabels(sel, pack) {
+    if (!sel || !sel.options || sel.options.length < 4) return;
+    sel.options[0].text = pack.optAll;
+    sel.options[1].text = pack.optD1;
+    sel.options[2].text = pack.optD2;
+    sel.options[3].text = pack.optD3;
+  }
+
+  function renderFocus() {
+    var box = document.getElementById("deployable-3days-container");
+    var sel = document.getElementById("trip3-day-filter");
+    if (!box) return;
+
+    var lc = getLang();
+    var pack = I18N_FOCUS[lc] || I18N_FOCUS.fr;
+
+    var headingEl = box.parentElement && box.parentElement.querySelector("h2");
+    if (headingEl) headingEl.textContent = pack.heading;
+    syncSelectLabels(sel, pack);
+
+    var filterVal = (sel && sel.value) || "all";
+    var list = pack.days.filter(function (d) {
+      return filterVal === "all" || d.id === filterVal;
+    });
+
+    var arrowSvg = '<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
+
+    box.innerHTML = list.map(function (item, idx) {
+      return (
+        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? " open" : "") + '>' +
+          '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition">' +
+            '<span>' + item.title + '</span>' +
+            arrowSvg +
+          '</summary>' +
+          '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
+            '<p>' + item.body + '</p>' +
+          '</div>' +
+        '</details>'
+      );
+    }).join("");
+  }
+
+  function bootFocus() {
+    renderFocus();
+    var sel = document.getElementById("trip3-day-filter");
+    if (sel && !sel.dataset.mtmBound) {
+      sel.dataset.mtmBound = "1";
+      sel.addEventListener("change", renderFocus);
+      sel.addEventListener("input", renderFocus);
+    }
+    setTimeout(renderFocus, 250);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootFocus);
+  } else {
+    bootFocus();
+  }
+  window.addEventListener("languageChanged", function () { setTimeout(renderFocus, 60); });
+  document.addEventListener("click", function () { setTimeout(renderFocus, 120); });
+})();
+</script>
+
 </body>
 </html>

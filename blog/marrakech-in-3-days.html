@@ -1127,16 +1127,43 @@
 
 <script>
 (function () {
+  function isLogoOrChrome(el, src) {
+    if (!el) return true;
+    if (el.id === "article-hero-img") return true;
+    if (el.closest("header, nav, footer, #more-marrakech-articles, [data-city-related]")) return true;
+    if (!el.closest("main, article")) return true;
+
+    var lowerSrc = String(src || "").toLowerCase();
+    var lowerAlt = String(el.getAttribute("alt") || "").toLowerCase();
+    var lowerClass = String(el.className || "").toLowerCase();
+    var lowerId = String(el.id || "").toLowerCase();
+
+    var badTokens = ["logo", "brand", "favicon", "icon", "sprite", "avatar", "moroccotripmap"];
+    for (var i = 0; i < badTokens.length; i++) {
+      var tok = badTokens[i];
+      if (
+        lowerSrc.indexOf(tok) !== -1 ||
+        lowerAlt.indexOf(tok) !== -1 ||
+        lowerClass.indexOf(tok) !== -1 ||
+        lowerId.indexOf(tok) !== -1
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   function getPageImages() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll("img"));
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("main img, article img"));
     var pool = [];
     imgs.forEach(function (el) {
-      if (!el || el.id === "article-hero-img") return;
       var src = (el.getAttribute("src") || "").trim();
       if (!src || src.indexOf("data:") === 0) return;
+      if (isLogoOrChrome(el, src)) return;
       if (pool.indexOf(src) === -1) pool.push(src);
     });
     if (!pool.length) {
+      pool.push("../images/marrakech/marrakech-3-days-day1.webp");
       pool.push("../images/marrakech/place-jardin-majorelle.webp");
       pool.push("../images/home/city-marrakech.webp");
     }

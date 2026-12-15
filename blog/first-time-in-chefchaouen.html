@@ -753,5 +753,41 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  if (window.__mtmRemoveMarrakechSuggested) return;
+  window.__mtmRemoveMarrakechSuggested = true;
+
+  function cleanSuggestions() {
+    var main = document.querySelector("main") || document.body;
+    if (!main) return;
+    main.querySelectorAll('a[href*="marrakech"]').forEach(function (a) {
+      var card = a.closest("article, div.rounded-2xl, div.rounded-3xl, div.group, li");
+      if (card && !card.querySelector("h1") && card.id !== "ft-ch-faq" && card.id !== "ft-ch-green-card") {
+        card.remove();
+      } else {
+        a.remove();
+      }
+    });
+    main.querySelectorAll("section, div").forEach(function (el) {
+      if (el.id === "ft-ch-faq" || el.id === "ft-ch-faq-list" || el.id === "ft-ch-green-card" || el.tagName === "ARTICLE") return;
+      if (el.querySelector("h1") || el.querySelector("#ft-ch-faq")) return;
+      var txt = el.textContent || "";
+      if (/More articles\s*&\s*guides|SAME CITY GUIDES|Marrakech Food Guide|Marrakech Gardens Guide/i.test(txt)) {
+        el.remove();
+      }
+    });
+  }
+
+  cleanSuggestions();
+  document.addEventListener("DOMContentLoaded", function () {
+    cleanSuggestions();
+    setTimeout(cleanSuggestions, 300);
+    setTimeout(cleanSuggestions, 900);
+  });
+})();
+</script>
+
 </body>
 </html>

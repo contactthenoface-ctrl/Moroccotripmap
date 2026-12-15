@@ -178,7 +178,8 @@
           <input id="search-input" type="search" placeholder="Search articles or cities..." data-i18n-placeholder="blog_index.filters.search_placeholder" class="sm:col-span-2 w-full rounded-xl border border-sable/25 bg-creme/40 px-4 py-2.5 text-sm text-sombre focus:border-vert focus:bg-white focus:outline-none" />
           <select id="city-select" class="w-full rounded-xl border border-sable/25 bg-creme/40 px-4 py-2.5 text-sm font-medium text-sombre focus:border-vert focus:bg-white focus:outline-none">
             <option value="all" data-i18n="blog_index.filters.all_cities">All Cities</option>
-          </select>
+            <option value="chefchaouen">Chefchaouen</option>
+</select>
         </div>
 <div id="search-suggestions-bar" class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-sombre/75"></div>
 
@@ -1314,6 +1315,123 @@
     loadArticlesJson();
   }
   window.addEventListener("load", function () { init(); loadArticlesJson(); });
+})();
+</script>
+
+
+<script>
+(function () {
+  var EXTRA_POST = {"slug": "best-time-to-visit-chefchaouen", "href": "best-time-to-visit-chefchaouen.html", "city": "Chefchaouen", "category": "City Guides", "readTime": "5 min read", "image": "../images/chefchaouen/hero.webp", "i18n": {"en": {"city": "Chefchaouen", "category": "City Guides", "title": "Best Time to Visit Chefchaouen: Weather & Seasons", "excerpt": "Discover when to visit Chefchaouen for mild weather, photography, and Rif Mountain hikes.", "readTime": "5 min read", "cta": "Read Article →"}, "fr": {"city": "Chefchaouen", "category": "City Guides", "title": "Quand Visiter Chefchaouen : Météo & Saisons", "excerpt": "Découvrez quand partir à Chefchaouen pour un climat doux, la photo et les randonnées dans le Rif.", "readTime": "5 min de lecture", "cta": "Lire l'article →"}, "es": {"city": "Chefchaouen", "category": "City Guides", "title": "Mejor Época para Viajar a Chefchaouen: Clima", "excerpt": "Descubre cuándo visitar Chefchaouen para buen clima, fotografía y rutas en el Rif.", "readTime": "5 min de lectura", "cta": "Leer artículo →"}, "ar": {"city": "شفشاون", "category": "أدلة المدن", "title": "أفضل وقت لزيارة شفشاون: الطقس والمواسم", "excerpt": "اكتشف أفضل وقت لزيارة شفشاون لاعتدال الطقس والتصوير والمشي في جبال الريف.", "readTime": "5 دقائق قراءة", "cta": "← اقرأ المقال"}}};
+
+  function ensureChefchaouenInSelect() {
+    var selects = document.querySelectorAll("select");
+    selects.forEach(function (sel) {
+      var hasCh = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        var v = (sel.options[i].value || "").toLowerCase();
+        var t = (sel.options[i].textContent || "").toLowerCase();
+        if (v.indexOf("chefchaouen") !== -1 || t.indexOf("chefchaouen") !== -1) {
+          hasCh = true;
+          break;
+        }
+      }
+      if (!hasCh) {
+        var opt = document.createElement("option");
+        opt.value = "Chefchaouen";
+        opt.textContent = "Chefchaouen";
+        sel.appendChild(opt);
+      }
+    });
+  }
+
+  function currentLang() {
+    var lbl = document.getElementById("current-lang-label");
+    var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+    if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+    try {
+      var s = (localStorage.getItem("preferred_lang") || "").toLowerCase();
+      if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+    } catch (e) {}
+    var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("fr") === 0) return "fr";
+    if (l.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function findCardsContainer() {
+    var selectors = ["#blog-grid", "#articles-grid", ".blog-grid", "main .grid", "section .grid"];
+    for (var i = 0; i < selectors.length; i++) {
+      var el = document.querySelector(selectors[i]);
+      if (el && el.querySelector("a")) return el;
+    }
+    return null;
+  }
+
+  function syncChefchaouenCard() {
+    ensureChefchaouenInSelect();
+    var container = findCardsContainer();
+    if (!container) return;
+
+    var existing = container.querySelector('[data-injected-slug="' + EXTRA_POST.slug + '"]');
+    var lc = currentLang();
+    var tr = EXTRA_POST.i18n[lc] || EXTRA_POST.i18n.en;
+
+    var cardHtml =
+      '<a href="' + EXTRA_POST.href + '" data-injected-slug="' + EXTRA_POST.slug + '" data-city="Chefchaouen" data-category="City Guides" ' +
+         'class="group bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">' +
+        '<div class="relative h-48 overflow-hidden bg-creme">' +
+          '<img src="' + EXTRA_POST.image + '" alt="' + tr.title.replace(/"/g, "&quot;") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />' +
+          '<span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">' + tr.category + '</span>' +
+        '</div>' +
+        '<div class="p-5 flex flex-col flex-grow">' +
+          '<div class="flex items-center justify-between text-xs text-sombre/60 mb-1">' +
+            '<span class="font-semibold text-vert">' + tr.city + '</span>' +
+            '<span>' + tr.readTime + '</span>' +
+          '</div>' +
+          '<h2 class="text-lg font-bold text-sombre group-hover:text-vert transition">' + tr.title + '</h2>' +
+          '<p class="text-xs text-sombre/75 mt-2 line-clamp-2">' + tr.excerpt + '</p>' +
+          '<span class="mt-auto pt-4 text-xs font-bold text-sable group-hover:text-vert transition">' + tr.cta + '</span>' +
+        '</div>' +
+      '</a>';
+
+    if (!existing) {
+      container.insertAdjacentHTML("beforeend", cardHtml);
+    } else {
+      existing.outerHTML = cardHtml;
+    }
+
+    // Mettre à jour le compteur X/Y s'il affiche 8/8
+    var bodyTextNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = bodyTextNodes.nextNode())) {
+      if (/^\s*8\s*\/\s*8\s*$/.test(n.nodeValue)) {
+        n.nodeValue = n.nodeValue.replace(/8\s*\/\s*8/, "9/9");
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    syncChefchaouenCard();
+    setTimeout(syncChefchaouenCard, 200);
+    setTimeout(syncChefchaouenCard, 600);
+  });
+  window.addEventListener("load", function () {
+    syncChefchaouenCard();
+    setTimeout(syncChefchaouenCard, 250);
+  });
+  document.addEventListener("change", function () {
+    setTimeout(syncChefchaouenCard, 60);
+  });
+  document.addEventListener("click", function () {
+    setTimeout(syncChefchaouenCard, 80);
+  });
+  if (window.MutationObserver && !window.__mtmBlogIndexChObs) {
+    window.__mtmBlogIndexChObs = new MutationObserver(function () {
+      setTimeout(syncChefchaouenCard, 60);
+    });
+    window.__mtmBlogIndexChObs.observe(document.body, { childList: true, subtree: true });
+  }
 })();
 </script>
 

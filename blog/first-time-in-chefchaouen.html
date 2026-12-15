@@ -515,5 +515,119 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  if (window.__mtmLangAndGreenFix) return;
+  window.__mtmLangAndGreenFix = true;
+
+  var GREEN = {"en": {"badge": "ON-THE-GROUND ADVICE", "title": "Four Habits That Make First Visits Easier", "items": ["Start popular sights early (08:30–10:30) to beat midday heat and peak crowds.", "Keep offline maps and a familiar gate or landmark in mind so finding your riad feels effortless.", "Wear comfortable walking shoes suited to stone lanes and uneven medina paths.", "Leave room in your schedule for slow meals, mint tea, and unplanned discoveries."]}, "fr": {"badge": "CONSEILS SUR LE TERRAIN", "title": "Quatre Réflexes pour Faciliter une Première Visite", "items": ["Commencez les visites tôt (08h30–10h30) pour éviter la chaleur de midi et l'affluence.", "Gardez une carte hors ligne et une porte ou un repère familier pour retrouver votre riad facilement.", "Portez des chaussures de marche confortables adaptées aux ruelles pavées et irrégulières.", "Gardez du temps libre pour des repas tranquilles, un thé à la menthe et des découvertes imprévues."]}, "es": {"badge": "CONSEJOS PRÁCTICOS", "title": "Cuatro Hábitos que Facilitan la Primera Visita", "items": ["Empieza temprano (08:30–10:30) para evitar el calor del mediodía y las horas de mayor afluencia.", "Lleva mapas sin conexión y una puerta o referencia conocida para volver a tu riad sin esfuerzo.", "Usa calzado cómodo para caminar por calles empedradas y senderos irregulares de la medina.", "Deja margen para comidas pausadas, té con menta y paseos sin prisas."]}, "ar": {"badge": "نصائح ميدانية", "title": "أربع عادات تجعل الزيارة الأولى أسهل", "items": ["ابدأ الجولات باكراً (08:30–10:30) لتفادي حرارة الظهيرة وأوقات الذروة.", "احتفظ بخرائط دون اتصال وبباب أو معلم مألوف لتصل إلى رياضك بسهولة.", "ارتدِ حذاءً مريحاً للمشي يناسب الأزقة المرصوفة والمسارات غير المستوية.", "اترك مساحة في يومك لوجبات هادئة وشاي بالنعناع واكتشافات تلقائية."]}};
+
+  function readLang() {
+    var lbl = document.getElementById("current-lang-label");
+    var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+    if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+    try {
+      var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+      if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (hl.indexOf("ar") === 0) return "ar";
+    if (hl.indexOf("fr") === 0) return "fr";
+    if (hl.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function applyGreenTranslation() {
+    var lc = readLang();
+    var d = GREEN[lc] || GREEN.en;
+    var card = document.getElementById("ft-ch-green-card");
+    if (!card) {
+      document.querySelectorAll("section, div").forEach(function (el) {
+        if (!card && el.querySelector("ul")) {
+          var cls = el.className || "";
+          if (cls.indexOf("bg-vert") !== -1 || cls.indexOf("#185336") !== -1) card = el;
+        }
+      });
+    }
+    if (!card) return;
+
+    var badge = card.querySelector("p:first-child, span:first-child");
+    var title = card.querySelector("h2, h3");
+    var lis = card.querySelectorAll("ul li");
+
+    if (badge && d.badge && badge.textContent !== d.badge) badge.textContent = d.badge;
+    if (title && d.title && title.textContent !== d.title) title.textContent = d.title;
+    if (Array.isArray(d.items)) {
+      lis.forEach(function (li, idx) {
+        if (d.items[idx] && li.textContent !== d.items[idx]) {
+          li.textContent = d.items[idx];
+        }
+      });
+    }
+  }
+
+  function detectClickedLang(el) {
+    if (!el) return null;
+    var attr = (el.getAttribute("data-lang") || el.getAttribute("lang") || el.getAttribute("data-value") || "").trim().toLowerCase();
+    if (attr === "en" || attr === "fr" || attr === "es" || attr === "ar") return attr;
+    var txt = (el.textContent || "").trim().toLowerCase();
+    if (txt === "en" || txt.indexOf("english") !== -1) return "en";
+    if (txt === "fr" || txt.indexOf("français") !== -1 || txt.indexOf("francais") !== -1) return "fr";
+    if (txt === "es" || txt.indexOf("español") !== -1 || txt.indexOf("espanol") !== -1) return "es";
+    if (txt === "ar" || txt.indexOf("العربية") !== -1 || txt.indexOf("arabic") !== -1) return "ar";
+    return null;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+
+    if (btn && btn.contains(ev.target)) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      if (dd) dd.classList.toggle("hidden");
+      return;
+    }
+
+    if (dd && dd.contains(ev.target)) {
+      var targetItem = ev.target.closest("button, a, li, [data-lang]") || ev.target;
+      var chosen = detectClickedLang(targetItem);
+      if (chosen) {
+        try {
+          localStorage.setItem("preferred_lang", chosen);
+          localStorage.setItem("lang", chosen);
+        } catch (e) {}
+        document.documentElement.setAttribute("lang", chosen);
+        var lbl = document.getElementById("current-lang-label");
+        if (lbl) lbl.textContent = chosen.toUpperCase();
+        dd.classList.add("hidden");
+        window.dispatchEvent(new CustomEvent("languageChanged", { detail: { lang: chosen } }));
+      }
+      setTimeout(applyGreenTranslation, 40);
+      return;
+    }
+
+    if (dd && !dd.classList.contains("hidden")) {
+      dd.classList.add("hidden");
+    }
+  }, true);
+
+  window.addEventListener("languageChanged", function () {
+    setTimeout(applyGreenTranslation, 20);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyGreenTranslation();
+      setTimeout(applyGreenTranslation, 200);
+    }, { once: true });
+  } else {
+    applyGreenTranslation();
+    setTimeout(applyGreenTranslation, 200);
+  }
+})();
+</script>
+
 </body>
 </html>

@@ -703,102 +703,16 @@
 </script>
 
 
+
 <script>
 (function () {
-  if (window.__mtmStrictNoMarrakechRelated) return;
-  window.__mtmStrictNoMarrakechRelated = true;
+  if (window.__mtmFinalCleanChRelated) return;
+  window.__mtmFinalCleanChRelated = true;
 
-  function removeMarrakechSuggestions() {
+  function removeMarrakechSuggested() {
     var rootEl = document.querySelector("main") || document.body;
     if (!rootEl) return;
-
-    // 1. Supprimer les liens ou cartes pointant vers un article marrakech
-    rootEl.querySelectorAll('a[href*="marrakech"]').forEach(function (a) {
-      var card = a.closest("article, div.rounded-2xl, div.rounded-3xl, div.group, li");
-      if (card && !card.contains(document.querySelector("h1"))) {
-        card.remove();
-      } else {
-        a.remove();
-      }
-    });
-
-    // 2. Supprimer les sections/conteneurs dont le titre mentionne "More articles & guides" ou "SAME CITY GUIDES" ou "Marrakech" hors article principal
     rootEl.querySelectorAll("section, aside, div").forEach(function (el) {
-      if (el.id === "ft-ch-green-card" || el.id === "ft-ch-faq" || el.tagName === "ARTICLE") return;
-      if (el.querySelector("h1")) return;
-      var heading = el.querySelector("h2, h3, p");
-      var hText = heading ? (heading.textContent || "") : "";
-      if (/More articles\s*&\s*guides|SAME CITY GUIDES/i.test(el.textContent || "") && el.querySelectorAll("a").length >= 1 && el.querySelectorAll("a").length <= 8) {
-        if (!el.querySelector("#ft-ch-faq") && !el.querySelector("#ft-ch-green-card")) {
-          el.remove();
-        }
-      }
-    });
-  }
-
-  removeMarrakechSuggestions();
-  document.addEventListener("DOMContentLoaded", function () {
-    removeMarrakechSuggestions();
-    setTimeout(removeMarrakechSuggestions, 300);
-    setTimeout(removeMarrakechSuggestions, 1000);
-  });
-
-  if (typeof MutationObserver !== "undefined") {
-    var obs = new MutationObserver(function () {
-      removeMarrakechSuggestions();
-    });
-    obs.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { obs.disconnect(); }, 4000);
-  }
-})();
-</script>
-
-
-<script>
-(function () {
-  if (window.__mtmRemoveMarrakechSuggested) return;
-  window.__mtmRemoveMarrakechSuggested = true;
-
-  function cleanSuggestions() {
-    var main = document.querySelector("main") || document.body;
-    if (!main) return;
-    main.querySelectorAll('a[href*="marrakech"]').forEach(function (a) {
-      var card = a.closest("article, div.rounded-2xl, div.rounded-3xl, div.group, li");
-      if (card && !card.querySelector("h1") && card.id !== "ft-ch-faq" && card.id !== "ft-ch-green-card") {
-        card.remove();
-      } else {
-        a.remove();
-      }
-    });
-    main.querySelectorAll("section, div").forEach(function (el) {
-      if (el.id === "ft-ch-faq" || el.id === "ft-ch-faq-list" || el.id === "ft-ch-green-card" || el.tagName === "ARTICLE") return;
-      if (el.querySelector("h1") || el.querySelector("#ft-ch-faq")) return;
-      var txt = el.textContent || "";
-      if (/More articles\s*&\s*guides|SAME CITY GUIDES|Marrakech Food Guide|Marrakech Gardens Guide/i.test(txt)) {
-        el.remove();
-      }
-    });
-  }
-
-  cleanSuggestions();
-  document.addEventListener("DOMContentLoaded", function () {
-    cleanSuggestions();
-    setTimeout(cleanSuggestions, 300);
-    setTimeout(cleanSuggestions, 900);
-  });
-})();
-</script>
-
-
-<script>
-(function () {
-  if (window.__mtmKillMarrakechRelatedV2) return;
-  window.__mtmKillMarrakechRelatedV2 = true;
-
-  function killMarrakechBlock() {
-    var scope = document.querySelector("main") || document.body;
-    if (!scope) return;
-    scope.querySelectorAll("section, aside, div").forEach(function (el) {
       if (el.id === "ft-ch-faq" || el.id === "ft-ch-faq-list" || el.id === "ft-ch-green-card" || el.tagName === "ARTICLE") return;
       if (el.querySelector("h1") || el.querySelector("#ft-ch-faq")) return;
       var txt = el.textContent || "";
@@ -808,27 +722,22 @@
         }
       }
     });
-    scope.querySelectorAll('a[href*="marrakech"]').forEach(function (a) {
-      var box = a.closest("section, article, div.rounded-2xl, div.rounded-3xl, div.bg-white, li");
-      if (box && !box.querySelector("h1") && box.id !== "ft-ch-faq" && box.id !== "ft-ch-green-card") {
-        box.remove();
+    rootEl.querySelectorAll('a[href*="marrakech"]').forEach(function (a) {
+      var card = a.closest("section, article, div.rounded-2xl, div.rounded-3xl, div.bg-white, li");
+      if (card && !card.querySelector("h1") && card.id !== "ft-ch-faq" && card.id !== "ft-ch-green-card") {
+        card.remove();
       } else {
         a.remove();
       }
     });
   }
 
-  killMarrakechBlock();
+  removeMarrakechSuggested();
   document.addEventListener("DOMContentLoaded", function () {
-    killMarrakechBlock();
-    setTimeout(killMarrakechBlock, 200);
-    setTimeout(killMarrakechBlock, 600);
+    removeMarrakechSuggested();
+    setTimeout(removeMarrakechSuggested, 250);
+    setTimeout(removeMarrakechSuggested, 800);
   });
-  if (typeof MutationObserver !== "undefined") {
-    var mo = new MutationObserver(killMarrakechBlock);
-    mo.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 5000);
-  }
 })();
 </script>
 

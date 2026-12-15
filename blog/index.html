@@ -1366,5 +1366,76 @@
 })();
 </script>
 
+
+<script>
+(function () {
+  if (window.__mtmChIndexForce) return;
+  window.__mtmChIndexForce = true;
+
+  var D = {"en": {"cat": "City Guides", "city": "Chefchaouen", "title": "First Time in Chefchaouen: Everything You Need to Know", "desc": "A practical first-timer's guide to the Blue Pearl in the Rif Mountains—medina layout, etiquette, getting around, money, and daily pacing.", "cta": "Read Guide →"}, "fr": {"cat": "Guides Villes", "city": "Chefchaouen", "title": "Première Fois à Chefchaouen : Tout ce qu'il Faut Savoir", "desc": "Un guide pratique pour découvrir la Perle bleue dans le Rif : médina, déplacements, usages locaux, argent et rythme sur place.", "cta": "Lire le guide →"}, "es": {"cat": "Guías de Ciudad", "city": "Chefchaouen", "title": "Primera Vez en Chefchaouen: Todo lo que Debes Saber", "desc": "Guía práctica para conocer la Perla Azul en el Rif: distribución de la medina, etiqueta local, desplazamientos, dinero y ritmo de viaje.", "cta": "Leer guía →"}, "ar": {"cat": "أدلة المدن", "city": "شفشاون", "title": "أول زيارة إلى شفشاون: كل ما تحتاج معرفته", "desc": "دليل عملي لاستكشاف الجوهرة الزرقاء في جبال الريف: المدينة العتيقة، التنقل، الآداب المحلية، العملة وتنظيم الأيام.", "cta": "← اقرأ الدليل"}};
+
+  function langNow() {
+    var lbl = document.getElementById("current-lang-label");
+    var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+    if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+    try {
+      var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+      if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (hl.indexOf("ar") === 0) return "ar";
+    if (hl.indexOf("fr") === 0) return "fr";
+    if (hl.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function ensureOptionAndCard() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      var hasM = false, hasC = false;
+      Array.from(sel.options).forEach(function (o) {
+        var v = (o.value + " " + o.text).toLowerCase();
+        if (v.indexOf("marrakech") !== -1) hasM = true;
+        if (v.indexOf("chefchaouen") !== -1 || v.indexOf("شفشاون") !== -1) hasC = true;
+      });
+      if (hasM && !hasC) {
+        var opt = document.createElement("option");
+        opt.value = "Chefchaouen";
+        opt.textContent = langNow() === "ar" ? "شفشاون" : "Chefchaouen";
+        sel.appendChild(opt);
+      }
+    });
+
+    var cards = document.querySelectorAll('a[href*="first-time-in-chefchaouen.html"]');
+    for (var i = 1; i < cards.length; i++) {
+      cards[i].remove();
+    }
+    var card = cards[0];
+    if (card) {
+      card.style.display = "";
+      var info = D[langNow()] || D.en;
+      var cat = card.querySelector(".mtm-ch-cat");
+      var city = card.querySelector(".mtm-ch-city");
+      var title = card.querySelector(".mtm-ch-title, h3, h2");
+      var desc = card.querySelector(".mtm-ch-desc, p");
+      var cta = card.querySelector(".mtm-ch-cta");
+      if (cat) cat.textContent = info.cat;
+      if (city) city.textContent = info.city;
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = info.desc;
+      if (cta) cta.textContent = info.cta;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { ensureOptionAndCard(); setTimeout(ensureOptionAndCard, 300); }, { once: true });
+  } else {
+    ensureOptionAndCard();
+    setTimeout(ensureOptionAndCard, 300);
+  }
+  document.addEventListener("click", function () { setTimeout(ensureOptionAndCard, 100); });
+  document.addEventListener("change", function () { setTimeout(ensureOptionAndCard, 100); });
+})();
+</script>
+
 </body>
 </html>

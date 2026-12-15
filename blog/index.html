@@ -1295,17 +1295,15 @@
 })();
 </script>
 
-
-
-
 <script>
 (function () {
-  if (window.__mtmFinalBlogIndexCh) return;
-  window.__mtmFinalBlogIndexCh = true;
+  if (window.__mtmStableIndexChoices) return;
+  window.__mtmStableIndexChoices = true;
 
-  var DATA = {"en": {"cat": "City Guides", "city": "Chefchaouen", "title": "First Time in Chefchaouen: Everything You Need to Know", "desc": "A practical first-timer's guide to the Blue Pearl in the Rif Mountains—medina layout, etiquette, getting around, money, and daily pacing.", "cta": "Read Guide →", "opt": "Chefchaouen"}, "fr": {"cat": "Guides Villes", "city": "Chefchaouen", "title": "Première Fois à Chefchaouen : Tout ce qu'il Faut Savoir", "desc": "Un guide pratique pour découvrir la Perle bleue dans le Rif : médina, déplacements, usages locaux, argent et rythme sur place.", "cta": "Lire le guide →", "opt": "Chefchaouen"}, "es": {"cat": "Guías de Ciudad", "city": "Chefchaouen", "title": "Primera Vez en Chefchaouen: Todo lo que Debes Saber", "desc": "Guía práctica para conocer la Perla Azul en el Rif: distribución de la medina, etiqueta local, desplazamientos, dinero y ritmo de viaje.", "cta": "Leer guía →", "opt": "Chefchaouen"}, "ar": {"cat": "أدلة المدن", "city": "شفشاون", "title": "أول زيارة إلى شفشاون: كل ما تحتاج معرفته", "desc": "دليل عملي لاستكشاف الجوهرة الزرقاء في جبال الريف: المدينة العتيقة، التنقل، الآداب المحلية، العملة وتنظيم الأيام.", "cta": "← اقرأ الدليل", "opt": "شفشاون"}};
+  var LABELS = {"en": {"all_cities": "All Cities", "chefchaouen": "Chefchaouen", "marrakech": "Marrakech", "all_cats": "All Categories", "guides": "City Guides"}, "fr": {"all_cities": "Toutes les villes", "chefchaouen": "Chefchaouen", "marrakech": "Marrakech", "all_cats": "Toutes les catégories", "guides": "Guides Villes"}, "es": {"all_cities": "Todas las ciudades", "chefchaouen": "Chefchaouen", "marrakech": "Marrakech", "all_cats": "Todas las categorías", "guides": "Guías de Ciudad"}, "ar": {"all_cities": "جميع المدن", "chefchaouen": "شفشاون", "marrakech": "مراكش", "all_cats": "جميع الفئات", "guides": "أدلة المدن"}};
+  var lastAppliedKey = "";
 
-  function curLang() {
+  function getLang() {
     var lbl = document.getElementById("current-lang-label");
     var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
     if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
@@ -1320,75 +1318,70 @@
     return "en";
   }
 
-  function applyChState() {
-    var lc = curLang();
-    var d = DATA[lc] || DATA.en;
-    var sel = document.getElementById("city-select");
-    var grid = document.getElementById("articles-grid");
-    var empty = document.getElementById("empty-state");
-    var counter = document.getElementById("articles-counter");
+  function setIfDifferent(el, val) {
+    if (!el || typeof val !== "string") return;
+    if (el.textContent !== val) el.textContent = val;
+  }
 
+  function syncChoicesOnce() {
+    var lc = getLang();
+    var d = LABELS[lc] || LABELS.en;
+
+    var sel = document.getElementById("city-select");
     if (sel) {
-      var hasOpt = false;
-      Array.from(sel.options).forEach(function (o) {
-        if ((o.value || "").toLowerCase() === "chefchaouen") {
-          hasOpt = true;
-          o.textContent = d.opt;
+      var prevVal = sel.value || "all";
+      var hasChef = false;
+      Array.from(sel.options).forEach(function (opt) {
+        var v = (opt.value || "").toLowerCase();
+        if (v === "all") setIfDifferent(opt, d.all_cities);
+        else if (v === "chefchaouen") {
+          hasChef = true;
+          setIfDifferent(opt, d.chefchaouen);
+        } else if (v === "marrakech") {
+          setIfDifferent(opt, d.marrakech);
         }
       });
-      if (!hasOpt) {
-        var opt = document.createElement("option");
-        opt.value = "chefchaouen";
-        opt.textContent = d.opt;
-        sel.appendChild(opt);
+      if (!hasChef) {
+        var o = document.createElement("option");
+        o.value = "chefchaouen";
+        o.textContent = d.chefchaouen;
+        sel.appendChild(o);
+      }
+      if (prevVal && sel.value !== prevVal) {
+        sel.value = prevVal;
       }
     }
 
-    var cards = Array.from(document.querySelectorAll('a[href="first-time-in-chefchaouen.html"]'));
-    for (var i = 1; i < cards.length; i++) cards[i].remove();
-    var card = cards[0];
-    if (grid && card && card.parentElement !== grid) grid.appendChild(card);
+    document.querySelectorAll(".filter-cat-btn").forEach(function (btn) {
+      var c = (btn.getAttribute("data-filter-cat") || "").toLowerCase();
+      if (c === "all") setIfDifferent(btn, d.all_cats);
+      else if (c === "guides") setIfDifferent(btn, d.guides);
+    });
 
-    if (card) {
-      var cat = card.querySelector(".mtm-ch-cat");
-      var city = card.querySelector(".mtm-ch-city");
-      var title = card.querySelector(".mtm-ch-title, h3");
-      var desc = card.querySelector(".mtm-ch-desc, p");
-      var cta = card.querySelector(".mtm-ch-cta");
-      if (cat) cat.textContent = d.cat;
-      if (city) city.textContent = d.city;
-      if (title) title.textContent = d.title;
-      if (desc) desc.textContent = d.desc;
-      if (cta) cta.textContent = d.cta;
-    }
-
-    var cityVal = sel ? (sel.value || "all").toLowerCase() : "all";
-    var showCh = (cityVal === "all" || cityVal === "chefchaouen");
-    if (card) card.style.display = showCh ? "flex" : "none";
-
-    if (grid && cityVal === "chefchaouen") {
-      Array.from(grid.children).forEach(function (ch) {
-        if (ch !== card) ch.style.display = "none";
-      });
-      if (empty) empty.classList.add("hidden");
-      if (counter) counter.textContent = "1/" + Math.max(1, grid.children.length);
-    } else if (grid && cityVal === "all") {
-      if (empty) empty.classList.add("hidden");
-      if (counter) {
-        var vis = Array.from(grid.children).filter(function (ch) { return ch.style.display !== "none"; }).length;
-        counter.textContent = vis + "/" + grid.children.length;
-      }
-    }
+    lastAppliedKey = lc;
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { applyChState(); setTimeout(applyChState, 200); }, { once: true });
+    document.addEventListener("DOMContentLoaded", function () {
+      syncChoicesOnce();
+      setTimeout(function () {
+        if (lastAppliedKey !== getLang()) syncChoicesOnce();
+      }, 300);
+    }, { once: true });
   } else {
-    applyChState();
-    setTimeout(applyChState, 200);
+    syncChoicesOnce();
   }
-  document.addEventListener("change", function () { setTimeout(applyChState, 60); }, true);
-  document.addEventListener("click", function () { setTimeout(applyChState, 80); }, true);
+
+  window.addEventListener("languageChanged", function () {
+    lastAppliedKey = "";
+    syncChoicesOnce();
+  });
+
+  document.addEventListener("change", function (ev) {
+    if (ev.target && ev.target.id === "city-select") {
+      syncChoicesOnce();
+    }
+  });
 })();
 </script>
 

@@ -1007,5 +1007,75 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmRemoveAdillaSection) return;
+    window.__mtmRemoveAdillaSection = true;
+
+    function pruneAdillaBlock() {
+      var keepSec = document.getElementById("mtm-chef-related-guides");
+      var allEls = document.querySelectorAll("main > div, main > section, main > aside, section, aside, div");
+
+      allEls.forEach(function (el) {
+        if (!el || !el.parentNode) return;
+        if (el.closest("header, nav, footer")) return;
+        if (keepSec && (el === keepSec || keepSec.contains(el) || el.contains(keepSec))) return;
+
+        var directTxt = "";
+        for (var i = 0; i < el.childNodes.length; i++) {
+          var n = el.childNodes[i];
+          if (n.nodeType === 3) directTxt += n.textContent;
+          else if (n.nodeType === 1 && !n.querySelector("a.group, .grid")) {
+            directTxt += " " + (n.textContent || "");
+          }
+        }
+
+        var fullTxt = (el.textContent || "");
+        var hasTargetHeader =
+          fullTxt.indexOf("أدلة المدينة نفسها") !== -1 ||
+          fullTxt.indexOf("المزيد من المقالات والأدلة") !== -1;
+
+        var isSmallOrSectionBox =
+          el.matches("section, aside") ||
+          (el.tagName === "DIV" && (fullTxt.indexOf("أدلة المدينة نفسها") === 0 || directTxt.indexOf("أدلة المدينة نفسها") !== -1 || directTxt.indexOf("المزيد من المقالات والأدلة") !== -1));
+
+        if (hasTargetHeader && isSmallOrSectionBox && fullTxt.indexOf("مقالات المدينة نفسها") === -1) {
+          el.remove();
+        }
+      });
+
+      // إزالة أي بطاقة أو عنصر يتبع مباشرةً عبارة "أدلة المدينة نفسها" إذا كان مفصولاً في حاوية سابقة
+      document.querySelectorAll("*").forEach(function (el) {
+        if (!el || !el.parentNode || el.closest("header, nav, footer")) return;
+        if (keepSec && (el === keepSec || keepSec.contains(el) || el.contains(keepSec))) return;
+        var t = (el.textContent || "").trim();
+        if (t === "أدلة المدينة نفسها" || t === "المزيد من المقالات والأدلة — شفشاون") {
+          var box = el.closest("section, aside") || el.parentElement;
+          if (box && box !== document.body && box !== document.querySelector("main") && (!keepSec || !keepSec.contains(box))) {
+            box.remove();
+          }
+        }
+      });
+    }
+
+    pruneAdillaBlock();
+
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function () {
+        pruneAdillaBlock();
+      });
+      var rootEl = document.querySelector("main") || document.body;
+      if (rootEl) {
+        obs.observe(rootEl, { childList: true, subtree: true });
+      }
+    }
+
+    setTimeout(pruneAdillaBlock, 120);
+    setTimeout(pruneAdillaBlock, 450);
+    setTimeout(pruneAdillaBlock, 1200);
+  })();
+  </script>
+
 </body>
 </html>

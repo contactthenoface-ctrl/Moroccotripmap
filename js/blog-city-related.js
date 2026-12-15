@@ -1,4 +1,50 @@
 (function () {
+  if (window.__mtmBlockDupCityRelated) return;
+  window.__mtmBlockDupCityRelated = true;
+
+  function shouldSkipRelatedInjection() {
+    if (document.getElementById("mtm-chef-related-guides")) return true;
+    var btxt = (document.body && document.body.textContent) || "";
+    if (btxt.indexOf("مقالات المدينة نفسها") !== -1) return true;
+    if (window.location.pathname.indexOf("first-time-in-chefchaouen") !== -1) return true;
+    return false;
+  }
+
+  function purgeDupNodes() {
+    if (!shouldSkipRelatedInjection()) return;
+    var keepSec = document.getElementById("mtm-chef-related-guides");
+    document.querySelectorAll("section, aside, main > div, div").forEach(function (el) {
+      if (!el || !el.parentNode || el.closest("header, nav, footer")) return;
+      if (keepSec && (el === keepSec || keepSec.contains(el) || el.contains(keepSec))) return;
+      var t = el.textContent || "";
+      if ((t.indexOf("أدلة المدينة نفسها") !== -1 || t.indexOf("المزيد من المقالات والأدلة") !== -1) && t.indexOf("مقالات المدينة نفسها") === -1) {
+        if (el.matches("section, aside") || t.indexOf("المزيد من المقالات والأدلة") !== -1 || t.indexOf("أدلة المدينة نفسها") === 0) {
+          el.remove();
+        }
+      }
+    });
+  }
+
+  var _origCreateEl = document.createElement.bind(document);
+  document.createElement = function (tagName) {
+    var node = _origCreateEl(tagName);
+    if (shouldSkipRelatedInjection() && String(tagName).toLowerCase() === "section") {
+      setTimeout(purgeDupNodes, 0);
+    }
+    return node;
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    purgeDupNodes();
+    setTimeout(purgeDupNodes, 100);
+    setTimeout(purgeDupNodes, 400);
+  });
+  window.addEventListener("languageChanged", function () {
+    setTimeout(purgeDupNodes, 30);
+  });
+})();
+
+(function () {
   if (/chefchaouen/i.test(window.location.pathname) || /chefchaouen/i.test(document.title || "")) {
     window.__MTM_SKIP_RELATED_MARRAKECH = true;
   }

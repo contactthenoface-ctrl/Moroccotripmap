@@ -977,5 +977,58 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmFirstStrongPurge) return;
+    window.__mtmFirstStrongPurge = true;
+
+    function purgeFirstDup() {
+      var keepSec = document.getElementById("mtm-chef-related-guides");
+      if (!keepSec) return;
+
+      // Supprimer tout élément (section, div, carte) situé avant keepSec qui contient les titres/liens en doublon
+      var all = Array.prototype.slice.call(document.querySelectorAll("main section, main div, section, div"));
+      all.forEach(function (el) {
+        if (!el || !el.parentNode) return;
+        if (el === keepSec || keepSec.contains(el) || el.contains(keepSec)) return;
+        if (el.closest("header, nav, footer")) return;
+
+        var pos = el.compareDocumentPosition(keepSec);
+        if (!(pos & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+
+        var t = el.textContent || "";
+        var h = el.innerHTML || "";
+
+        var matchesDup =
+          (t.indexOf("أدلة المدينة نفسها") !== -1 ||
+           t.indexOf("المزيد من المقالات والأدلة") !== -1 ||
+           t.indexOf("→ Read Guide") !== -1 ||
+           t.indexOf("Read Guide →") !== -1) &&
+          h.indexOf("<h1") === -1 &&
+          h.indexOf("ft-ch-faq") === -1 &&
+          h.indexOf("ft-ch-green-card") === -1 &&
+          t.indexOf("مقالات المدينة نفسها") === -1;
+
+        if (matchesDup && (el.matches("section, aside") || t.indexOf("المزيد من المقالات والأدلة") !== -1 || t.indexOf("أدلة المدينة نفسها") !== -1 || (el.tagName === "A" && el.classList.contains("group")))) {
+          el.remove();
+        }
+      });
+    }
+
+    purgeFirstDup();
+    if (window.MutationObserver) {
+      var target = document.querySelector("main") || document.body;
+      if (target) {
+        new MutationObserver(purgeFirstDup).observe(target, { childList: true, subtree: true });
+      }
+    }
+    setTimeout(purgeFirstDup, 80);
+    setTimeout(purgeFirstDup, 250);
+    setTimeout(purgeFirstDup, 700);
+    setTimeout(purgeFirstDup, 1500);
+  })();
+  </script>
+
 </body>
 </html>

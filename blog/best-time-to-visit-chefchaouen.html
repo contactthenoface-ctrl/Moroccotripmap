@@ -163,7 +163,7 @@
       <img id="ch-hero-rotator" src="../images/chefchaouen/hero.webp" alt="Chefchaouen Blue Pearl in Morocco's Rif Mountains" class="absolute inset-0 w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-t from-sombre via-sombre/45 to-transparent"></div>
       <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full text-white">
-        <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
+        <div id="ch-breadcrumb" class="flex items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
           <a href="../index.html" class="hover:text-white transition">Home</a>
           <span>/</span>
           <a href="index.html" class="hover:text-white transition">Blog</a>
@@ -541,6 +541,54 @@
       dd.classList.add("hidden");
     }
   }, true);
+})();
+</script>
+
+
+<script>
+(function () {
+  if (window.__mtmChBreadcrumbSync) return;
+  window.__mtmChBreadcrumbSync = true;
+
+  var BC = {"en": ["Home", "Blog", "Chefchaouen"], "fr": ["Accueil", "Blog", "Chefchaouen"], "es": ["Inicio", "Blog", "Chefchaouen"], "ar": ["الرئيسية", "المدونة", "شفشاون"]};
+
+  function currentLang() {
+    var lbl = document.getElementById("current-lang-label");
+    var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+    if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+    try {
+      var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+      if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (hl.indexOf("ar") === 0) return "ar";
+    if (hl.indexOf("fr") === 0) return "fr";
+    if (hl.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function applyBreadcrumb() {
+    var box = document.getElementById("ch-breadcrumb");
+    if (!box) return;
+    var links = box.querySelectorAll("a");
+    var items = BC[currentLang()] || BC.en;
+    links.forEach(function (a, i) {
+      if (items[i]) a.textContent = items[i];
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyBreadcrumb();
+      setTimeout(applyBreadcrumb, 200);
+    }, { once: true });
+  } else {
+    applyBreadcrumb();
+    setTimeout(applyBreadcrumb, 200);
+  }
+  document.addEventListener("click", function () {
+    setTimeout(applyBreadcrumb, 80);
+  });
 })();
 </script>
 

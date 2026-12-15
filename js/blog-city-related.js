@@ -1,3 +1,10 @@
+
+(function () {
+  if (/chefchaouen/i.test(window.location.pathname) || /chefchaouen/i.test(document.title || "")) {
+    window.__MTM_SKIP_RELATED_MARRAKECH = true;
+  }
+})();
+
 (function () {
   var CITY_LABELS = {
     marrakech: { fr: "Marrakech", en: "Marrakech", es: "Marrakech", ar: "مراكش" },

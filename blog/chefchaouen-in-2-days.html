@@ -504,93 +504,134 @@
   })();
   </script>
 
+
   <script>
   (function () {
-    if (window.__mtmChefGuidesRotator) return;
-    window.__mtmChefGuidesRotator = true;
+    if (window.__mtmChefIndependentRotator) {
+      clearInterval(window.__mtmChefIndependentRotator);
+    }
 
     var POOL = ["../images/chefchaouen/akchour-hero.webp", "../images/chefchaouen/akchour.webp", "../images/chefchaouen/bab-el-ain.webp", "../images/chefchaouen/blue-streets.webp", "../images/chefchaouen/daytrip-tangier.webp", "../images/chefchaouen/daytrip-tetouan.webp", "../images/chefchaouen/el-haouta.webp", "../images/chefchaouen/hero.webp", "../images/chefchaouen/hotel-casa-perleta.webp", "../images/chefchaouen/hotel-dar-jasmine.webp", "../images/chefchaouen/kasbah.webp", "../images/chefchaouen/medina-bleue.webp", "../images/chefchaouen/outa-el-hammam.webp", "../images/chefchaouen/place-el-haouta.webp", "../images/chefchaouen/ras-el-maa.webp", "../images/chefchaouen/restau-aladdin.webp", "../images/chefchaouen/restau-bab-ssour.webp", "../images/chefchaouen/spanish-mosque.webp", "../images/chefchaouen/talassemtane.webp"];
-    function initGuidesRotation() {
-      var containers = document.querySelectorAll(
-        "#mtm-all-chefchaouen-guides a.group, #c2d-same-city-guides a.group, #ak-same-city-guides a.group, section[id*='guides'] a.group"
-      );
-      var idxCard = 0;
-      containers.forEach(function (card) {
-        if (card.closest("header, nav")) return;
-        var img = card.querySelector("img");
-        if (!img || img.dataset.mtmGuideRot === "1") return;
-        img.dataset.mtmGuideRot = "1";
 
-        var frame = img.parentElement;
+    function currentVisibleSrc(slot) {
+      return slot.showingTop ? slot.topImg.getAttribute("src") : slot.baseImg.getAttribute("src");
+    }
+
+    function initIndependentCards() {
+      var rawCards = Array.prototype.slice.call(
+        document.querySelectorAll("#mtm-all-chefchaouen-guides a.group, #c2d-same-city-guides a.group, #ak-same-city-guides a.group, section[id*='guides'] a.group")
+      ).filter(function (c) { return !c.closest("header, nav"); });
+
+      if (!rawCards.length) return;
+
+      var slots = [];
+      rawCards.forEach(function (card, idx) {
+        var existingTop = card.querySelector("img[data-mtm-top='1']");
+        if (existingTop) existingTop.remove();
+
+        var baseImg = card.querySelector("img");
+        if (!baseImg) return;
+        var frame = baseImg.parentElement;
         if (!frame) return;
 
-        var baseSrc = img.getAttribute("src") || POOL[0];
-        var list = [baseSrc];
-        POOL.forEach(function (s) {
-          if (s && list.indexOf(s) === -1) list.push(s);
-        });
-        if (list.length < 2) return;
+        // Donner à chaque carte une image initiale différente si possible
+        var initSrc = POOL[idx % POOL.length] || baseImg.getAttribute("src") || POOL[0];
+        baseImg.setAttribute("src", initSrc);
+        baseImg.style.position = "absolute";
+        baseImg.style.inset = "0";
+        baseImg.style.width = "100%";
+        baseImg.style.height = "100%";
+        baseImg.style.objectFit = "cover";
+        baseImg.style.transition = "opacity 650ms ease, transform 300ms ease";
+        baseImg.style.opacity = "1";
+        baseImg.style.zIndex = "1";
 
-        var offset = idxCard % list.length;
-        var ordered = list.slice(offset).concat(list.slice(0, offset));
-        idxCard++;
-
-        img.setAttribute("src", ordered[0]);
-        img.style.position = "absolute";
-        img.style.inset = "0";
-        img.style.width = "100%";
-        img.style.height = "100%";
-        img.style.objectFit = "cover";
-        img.style.transition = "opacity 700ms ease, transform 300ms ease";
-        img.style.opacity = "1";
-        img.style.zIndex = "1";
-
+        var secondSrc = POOL[(idx + 1) % POOL.length];
         var topImg = document.createElement("img");
-        topImg.setAttribute("src", ordered[1]);
-        topImg.setAttribute("alt", img.getAttribute("alt") || "");
+        topImg.setAttribute("data-mtm-top", "1");
+        topImg.setAttribute("src", secondSrc);
+        topImg.setAttribute("alt", baseImg.getAttribute("alt") || "");
         topImg.setAttribute("aria-hidden", "true");
-        topImg.className = img.className;
+        topImg.className = baseImg.className;
         topImg.style.position = "absolute";
         topImg.style.inset = "0";
         topImg.style.width = "100%";
         topImg.style.height = "100%";
         topImg.style.objectFit = "cover";
-        topImg.style.transition = "opacity 700ms ease, transform 300ms ease";
+        topImg.style.transition = "opacity 650ms ease, transform 300ms ease";
         topImg.style.opacity = "0";
         topImg.style.zIndex = "2";
         topImg.style.pointerEvents = "none";
 
-        frame.insertBefore(topImg, img.nextSibling);
+        frame.insertBefore(topImg, baseImg.nextSibling);
 
-        var pos = 0;
-        var showingTop = false;
-        var paused = false;
+        var slot = {
+          card: card,
+          baseImg: baseImg,
+          topImg: topImg,
+          showingTop: false,
+          paused: false,
+          cursor: idx
+        };
 
-        card.addEventListener("mouseenter", function () { paused = true; });
-        card.addEventListener("mouseleave", function () { paused = false; });
+        card.addEventListener("mouseenter", function () { slot.paused = true; });
+        card.addEventListener("mouseleave", function () { slot.paused = false; });
+        card.addEventListener("touchstart", function () { slot.paused = true; }, { passive: true });
+        card.addEventListener("touchend", function () { setTimeout(function () { slot.paused = false; }, 1200); }, { passive: true });
 
-        setInterval(function () {
-          if (paused || document.hidden) return;
-          var nextPos = (pos + 1) % ordered.length;
-          var nextSrc = ordered[nextPos];
-          if (!showingTop) {
-            topImg.setAttribute("src", nextSrc);
-            requestAnimationFrame(function () { topImg.style.opacity = "1"; });
-            showingTop = true;
-          } else {
-            img.setAttribute("src", nextSrc);
-            requestAnimationFrame(function () { topImg.style.opacity = "0"; });
-            showingTop = false;
-          }
-          pos = nextPos;
-        }, 3500 + (idxCard - 1) * 600);
+        slots.push(slot);
       });
+
+      if (!slots.length) return;
+
+      var turn = 0;
+      window.__mtmChefIndependentRotator = setInterval(function () {
+        if (document.hidden) return;
+        var slot = slots[turn % slots.length];
+        turn++;
+
+        if (!slot || slot.paused) return;
+
+        // Éviter les images déjà affichées par les autres cartes
+        var usedByOthers = [];
+        slots.forEach(function (other) {
+          if (other !== slot) {
+            var vis = currentVisibleSrc(other);
+            if (vis) usedByOthers.push(vis);
+          }
+        });
+        var mineNow = currentVisibleSrc(slot);
+
+        var chosen = null;
+        for (var k = 1; k <= POOL.length; k++) {
+          var cand = POOL[(slot.cursor + k) % POOL.length];
+          if (cand !== mineNow && usedByOthers.indexOf(cand) === -1) {
+            chosen = cand;
+            slot.cursor = (slot.cursor + k) % POOL.length;
+            break;
+          }
+        }
+        if (!chosen) {
+          slot.cursor = (slot.cursor + 1) % POOL.length;
+          chosen = POOL[slot.cursor];
+        }
+
+        if (!slot.showingTop) {
+          slot.topImg.setAttribute("src", chosen);
+          requestAnimationFrame(function () { slot.topImg.style.opacity = "1"; });
+          slot.showingTop = true;
+        } else {
+          slot.baseImg.setAttribute("src", chosen);
+          requestAnimationFrame(function () { slot.topImg.style.opacity = "0"; });
+          slot.showingTop = false;
+        }
+      }, 2200);
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initGuidesRotation, { once: true });
+      document.addEventListener("DOMContentLoaded", function () { setTimeout(initIndependentCards, 80); }, { once: true });
     } else {
-      initGuidesRotation();
+      setTimeout(initIndependentCards, 80);
     }
   })();
   </script>

@@ -497,5 +497,97 @@
     }
   })();
   </script>
+
+  <script>
+  (function () {
+    if (window.__mtmChefGuidesRotator) return;
+    window.__mtmChefGuidesRotator = true;
+
+    var POOL = ["../images/chefchaouen/akchour-hero.webp", "../images/chefchaouen/akchour.webp", "../images/chefchaouen/bab-el-ain.webp", "../images/chefchaouen/blue-streets.webp", "../images/chefchaouen/daytrip-tangier.webp", "../images/chefchaouen/daytrip-tetouan.webp", "../images/chefchaouen/el-haouta.webp", "../images/chefchaouen/hero.webp", "../images/chefchaouen/hotel-casa-perleta.webp", "../images/chefchaouen/hotel-dar-jasmine.webp", "../images/chefchaouen/kasbah.webp", "../images/chefchaouen/medina-bleue.webp", "../images/chefchaouen/outa-el-hammam.webp", "../images/chefchaouen/place-el-haouta.webp", "../images/chefchaouen/ras-el-maa.webp", "../images/chefchaouen/restau-aladdin.webp", "../images/chefchaouen/restau-bab-ssour.webp", "../images/chefchaouen/spanish-mosque.webp", "../images/chefchaouen/talassemtane.webp"];
+    function initGuidesRotation() {
+      var containers = document.querySelectorAll(
+        "#mtm-all-chefchaouen-guides a.group, #c2d-same-city-guides a.group, #ak-same-city-guides a.group, section[id*='guides'] a.group"
+      );
+      var idxCard = 0;
+      containers.forEach(function (card) {
+        if (card.closest("header, nav")) return;
+        var img = card.querySelector("img");
+        if (!img || img.dataset.mtmGuideRot === "1") return;
+        img.dataset.mtmGuideRot = "1";
+
+        var frame = img.parentElement;
+        if (!frame) return;
+
+        var baseSrc = img.getAttribute("src") || POOL[0];
+        var list = [baseSrc];
+        POOL.forEach(function (s) {
+          if (s && list.indexOf(s) === -1) list.push(s);
+        });
+        if (list.length < 2) return;
+
+        var offset = idxCard % list.length;
+        var ordered = list.slice(offset).concat(list.slice(0, offset));
+        idxCard++;
+
+        img.setAttribute("src", ordered[0]);
+        img.style.position = "absolute";
+        img.style.inset = "0";
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "cover";
+        img.style.transition = "opacity 700ms ease, transform 300ms ease";
+        img.style.opacity = "1";
+        img.style.zIndex = "1";
+
+        var topImg = document.createElement("img");
+        topImg.setAttribute("src", ordered[1]);
+        topImg.setAttribute("alt", img.getAttribute("alt") || "");
+        topImg.setAttribute("aria-hidden", "true");
+        topImg.className = img.className;
+        topImg.style.position = "absolute";
+        topImg.style.inset = "0";
+        topImg.style.width = "100%";
+        topImg.style.height = "100%";
+        topImg.style.objectFit = "cover";
+        topImg.style.transition = "opacity 700ms ease, transform 300ms ease";
+        topImg.style.opacity = "0";
+        topImg.style.zIndex = "2";
+        topImg.style.pointerEvents = "none";
+
+        frame.insertBefore(topImg, img.nextSibling);
+
+        var pos = 0;
+        var showingTop = false;
+        var paused = false;
+
+        card.addEventListener("mouseenter", function () { paused = true; });
+        card.addEventListener("mouseleave", function () { paused = false; });
+
+        setInterval(function () {
+          if (paused || document.hidden) return;
+          var nextPos = (pos + 1) % ordered.length;
+          var nextSrc = ordered[nextPos];
+          if (!showingTop) {
+            topImg.setAttribute("src", nextSrc);
+            requestAnimationFrame(function () { topImg.style.opacity = "1"; });
+            showingTop = true;
+          } else {
+            img.setAttribute("src", nextSrc);
+            requestAnimationFrame(function () { topImg.style.opacity = "0"; });
+            showingTop = false;
+          }
+          pos = nextPos;
+        }, 3500 + (idxCard - 1) * 600);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initGuidesRotation, { once: true });
+    } else {
+      initGuidesRotation();
+    }
+  })();
+  </script>
+
 </body>
 </html>

@@ -886,5 +886,66 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmFirstPageDedup) return;
+    window.__mtmFirstPageDedup = true;
+
+    function removeFirstDuplicateGuides() {
+      var keepSec = document.getElementById("mtm-chef-related-guides");
+      if (!keepSec) return;
+
+      // Trouver tout conteneur (section / div / aside) hors header/footer qui précède keepSec et contient des liens vers d'autres articles de blog
+      var candidates = document.querySelectorAll("main section, main div, section, div");
+      candidates.forEach(function (el) {
+        if (!el || el === keepSec || keepSec.contains(el) || el.contains(keepSec)) return;
+        if (el.closest("header, nav, footer, article")) return;
+
+        // Vérifier que l'élément est visuellement avant la section à garder
+        var pos = el.compareDocumentPosition(keepSec);
+        var isBefore = Boolean(pos & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (!isBefore) return;
+
+        var links = el.querySelectorAll("a[href*='.html']");
+        var blogLinks = 0;
+        links.forEach(function (a) {
+          var href = (a.getAttribute("href") || "").toLowerCase();
+          if (
+            href.indexOf("chefchaouen-") !== -1 ||
+            href.indexOf("akchour-") !== -1 ||
+            href.indexOf("best-time-to-visit") !== -1
+          ) {
+            blogLinks++;
+          }
+        });
+
+        var txtContent = (el.textContent || "");
+        var hasCta = txtContent.indexOf("اقرأ الدليل") !== -1 || txtContent.indexOf("Read Guide") !== -1 || txtContent.indexOf("Lire le guide") !== -1 || txtContent.indexOf("Leer guía") !== -1;
+
+        // Ne supprimer que des cartes/conteneurs de guides suggérés (jamais le contenu principal de l'article ni le header/footer)
+        if (blogLinks >= 1 && hasCta && el.tagName !== "MAIN" && el.tagName !== "BODY") {
+          // Si c'est une carte ou un conteneur d'articles suggérés, le masquer/retirer
+          if (el.matches("section, aside") || el.classList.contains("grid") || el.classList.contains("space-y-6")) {
+            el.remove();
+          }
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        removeFirstDuplicateGuides();
+        setTimeout(removeFirstDuplicateGuides, 120);
+        setTimeout(removeFirstDuplicateGuides, 400);
+      }, { once: true });
+    } else {
+      removeFirstDuplicateGuides();
+      setTimeout(removeFirstDuplicateGuides, 120);
+      setTimeout(removeFirstDuplicateGuides, 400);
+    }
+  })();
+  </script>
+
 </body>
 </html>

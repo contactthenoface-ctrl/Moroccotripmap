@@ -906,5 +906,76 @@
   }})();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmForceTranslateWhyBlueCard) return;
+    window.__mtmForceTranslateWhyBlueCard = true;
+
+    var WCB = {"badge": {"en": "City Guides", "fr": "Guides Villes", "es": "Guías de Ciudad", "ar": "أدلة المدن"}, "title": {"en": "Why Is Chefchaouen Blue? Origins, Theories & Local Charm", "fr": "Pourquoi Chefchaouen Est-Elle Bleue ? Origines, Hypothèses & Esprit des Lieux", "es": "¿Por Qué Chefchaouen Es Azul? Historias, Teorías y Vida Local", "ar": "لماذا شفشاون زرقاء؟ الروايات والفرضيات وروح المكان"}, "desc": {"en": "Explore the stories, practical traditions, and everyday neighborhood spirit behind the blue walls of Chefchaouen.", "fr": "Découvrez les récits, les usages pratiques et la vie de quartier qui donnent au bleu de Chefchaouen toute sa singularité.", "es": "Conoce las historias, costumbres prácticas y el pulso cotidiano detrás de las paredes azules de Chefchaouen.", "ar": "تعرّف على الروايات والخلفيات العملية والحياة اليومية التي تمنح جدران شفشاون الزرقاء طابعها الخاص."}, "cta": {"en": "Read Guide →", "fr": "Lire le guide →", "es": "Leer guía →", "ar": "اقرأ الدليل ←"}};
+
+    function curLang() {
+      var lbl = document.getElementById("current-lang-label");
+      var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+      if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+      try {
+        var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+        if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+      } catch (e) {}
+      var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+      if (hl.indexOf("ar") === 0) return "ar";
+      if (hl.indexOf("fr") === 0) return "fr";
+      if (hl.indexOf("es") === 0) return "es";
+      return "en";
+    }
+
+    function applyWhyBlueCard() {
+      var lc = curLang();
+      var links = document.querySelectorAll("a[href*='why-is-chefchaouen-blue']");
+      links.forEach(function (a) {
+        var card = a.closest("a.group, article, div.rounded-2xl, div.rounded-3xl") || a;
+        var h3 = card.querySelector("h3, h2");
+        var p = card.querySelector("p");
+        var badge = card.querySelector(".mtm-rel-badge, span.rounded-full, span.absolute");
+        var cta = card.querySelector(".mtm-rel-cta");
+
+        if (h3 && WCB.title[lc]) h3.textContent = WCB.title[lc];
+        if (p && WCB.desc[lc]) p.textContent = WCB.desc[lc];
+        if (badge && WCB.badge[lc]) badge.textContent = WCB.badge[lc];
+        if (cta && WCB.cta[lc]) cta.textContent = WCB.cta[lc];
+
+        // Traduire aussi le bouton "Read Guide" s'il est dans un span sans classe spécifique
+        card.querySelectorAll("span, a").forEach(function (el) {
+          if (el === badge || el === h3) return;
+          var tx = (el.textContent || "").trim();
+          if (tx.indexOf("Read Guide") !== -1 || tx.indexOf("Lire le guide") !== -1 || tx.indexOf("Leer guía") !== -1 || tx.indexOf("اقرأ الدليل") !== -1) {
+            if (WCB.cta[lc]) el.textContent = WCB.cta[lc];
+          }
+        });
+      });
+    }
+
+    document.addEventListener("click", function () { setTimeout(applyWhyBlueCard, 40); }, true);
+    window.addEventListener("languageChanged", function () { setTimeout(applyWhyBlueCard, 20); });
+
+    var obsTarget = document.querySelector("main") || document.body;
+    if (obsTarget && window.MutationObserver) {
+      var busy = false;
+      new MutationObserver(function () {
+        if (busy) return;
+        busy = true;
+        try { applyWhyBlueCard(); } finally { setTimeout(function () { busy = false; }, 40); }
+      }).observe(obsTarget, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { applyWhyBlueCard(); setTimeout(applyWhyBlueCard, 250); }, { once: true });
+    } else {
+      applyWhyBlueCard();
+      setTimeout(applyWhyBlueCard, 250);
+    }
+  })();
+  </script>
+
 </body>
 </html>

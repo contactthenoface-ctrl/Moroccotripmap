@@ -215,7 +215,8 @@
       </div>
 
       <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="first-time-in-chefchaouen.html" data-city="chefchaouen" data-category="guides" class="blog-card group bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
+
+        <a href="first-time-in-chefchaouen.html" data-city="chefchaouen" data-category="guides" class="blog-card mtm-ch-article group bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-48 overflow-hidden relative">
             <img src="../images/chefchaouen/medina-bleue.webp" alt="First Time in Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <span class="mtm-ch-cat absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">City Guides</span>
@@ -1519,6 +1520,109 @@
   }
   document.addEventListener("click", function () { setTimeout(syncGridAndFilter, 100); });
   document.addEventListener("change", function () { setTimeout(syncGridAndFilter, 100); });
+})();
+</script>
+
+
+<script>
+(function () {
+  if (window.__mtmChFilterFixV2) return;
+  window.__mtmChFilterFixV2 = true;
+
+  var INFO = {"en": {"cat": "City Guides", "city": "Chefchaouen", "title": "First Time in Chefchaouen: Everything You Need to Know", "desc": "A practical first-timer's guide to the Blue Pearl in the Rif Mountains—medina layout, etiquette, getting around, money, and daily pacing.", "cta": "Read Guide →", "opt": "Chefchaouen"}, "fr": {"cat": "Guides Villes", "city": "Chefchaouen", "title": "Première Fois à Chefchaouen : Tout ce qu'il Faut Savoir", "desc": "Un guide pratique pour découvrir la Perle bleue dans le Rif : médina, déplacements, usages locaux, argent et rythme sur place.", "cta": "Lire le guide →", "opt": "Chefchaouen"}, "es": {"cat": "Guías de Ciudad", "city": "Chefchaouen", "title": "Primera Vez en Chefchaouen: Todo lo que Debes Saber", "desc": "Guía práctica para conocer la Perla Azul en el Rif: distribución de la medina, etiqueta local, desplazamientos, dinero y ritmo de viaje.", "cta": "Leer guía →", "opt": "Chefchaouen"}, "ar": {"cat": "أدلة المدن", "city": "شفشاون", "title": "أول زيارة إلى شفشاون: كل ما تحتاج معرفته", "desc": "دليل عملي لاستكشاف الجوهرة الزرقاء في جبال الريف: المدينة العتيقة، التنقل، الآداب المحلية، العملة وتنظيم الأيام.", "cta": "← اقرأ الدليل", "opt": "شفشاون"}};
+
+  function curLang() {
+    var lbl = document.getElementById("current-lang-label");
+    var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+    if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+    try {
+      var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+      if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (hl.indexOf("ar") === 0) return "ar";
+    if (hl.indexOf("fr") === 0) return "fr";
+    if (hl.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function applyChefchaouenFilterState() {
+    var lc = curLang();
+    var d = INFO[lc] || INFO.en;
+    var sel = document.getElementById("city-select");
+    var grid = document.getElementById("articles-grid");
+    var empty = document.getElementById("empty-state");
+    var counter = document.getElementById("articles-counter");
+
+    if (sel) {
+      Array.from(sel.options).forEach(function (o) {
+        if ((o.value || "").toLowerCase() === "chefchaouen") {
+          o.textContent = d.opt;
+        }
+      });
+    }
+
+    var cards = Array.from(document.querySelectorAll('a[href="first-time-in-chefchaouen.html"]'));
+    for (var i = 1; i < cards.length; i++) cards[i].remove();
+    var card = cards[0];
+    if (grid && card && card.parentElement !== grid) {
+      grid.appendChild(card);
+    }
+
+    if (card) {
+      var cat = card.querySelector(".mtm-ch-cat");
+      var city = card.querySelector(".mtm-ch-city");
+      var title = card.querySelector(".mtm-ch-title, h3");
+      var desc = card.querySelector(".mtm-ch-desc, p");
+      var cta = card.querySelector(".mtm-ch-cta");
+      if (cat) cat.textContent = d.cat;
+      if (city) city.textContent = d.city;
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+      if (cta) cta.textContent = d.cta;
+    }
+
+    var cityVal = sel ? (sel.value || "all").toLowerCase() : "all";
+    var showCh = (cityVal === "all" || cityVal === "chefchaouen");
+
+    if (card) {
+      card.style.display = showCh ? "flex" : "none";
+    }
+
+    if (grid && cityVal === "chefchaouen") {
+      Array.from(grid.children).forEach(function (ch) {
+        if (ch !== card) ch.style.display = "none";
+      });
+      if (empty) empty.classList.add("hidden");
+      if (counter) {
+        var total = Math.max(1, grid.children.length);
+        counter.textContent = "1/" + total;
+      }
+    } else if (grid && cityVal === "all") {
+      if (empty) empty.classList.add("hidden");
+      if (counter) {
+        var vis = Array.from(grid.children).filter(function (ch) {
+          return ch.style.display !== "none";
+        }).length;
+        var allCnt = grid.children.length;
+        if (allCnt > 0) counter.textContent = vis + "/" + allCnt;
+      }
+    }
+  }
+
+  function scheduleFix() {
+    applyChefchaouenFilterState();
+    setTimeout(applyChefchaouenFilterState, 60);
+    setTimeout(applyChefchaouenFilterState, 250);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scheduleFix, { once: true });
+  } else {
+    scheduleFix();
+  }
+  document.addEventListener("change", scheduleFix, true);
+  document.addEventListener("click", function () { setTimeout(applyChefchaouenFilterState, 80); }, true);
 })();
 </script>
 

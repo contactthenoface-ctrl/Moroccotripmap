@@ -1,3 +1,20 @@
+(function () {
+  if (window.__mtmBlogCityRelatedGuard) return;
+  window.__mtmBlogCityRelatedGuard = true;
+  document.addEventListener("DOMContentLoaded", function () {
+    if (document.getElementById("mtm-chef-related-guides")) {
+      // Si une section déjà présente porte le titre "أدلة المدينة نفسها" / "المزيد من المقالات والأدلة", la retirer
+      document.querySelectorAll("section, aside, main > div").forEach(function (el) {
+        if (el.id === "mtm-chef-related-guides" || el.closest("#mtm-chef-related-guides, header, footer")) return;
+        var t = (el.textContent || "");
+        if ((t.indexOf("أدلة المدينة نفسها") !== -1 || t.indexOf("المزيد من المقالات والأدلة") !== -1) && t.indexOf("مقالات المدينة نفسها") === -1) {
+          el.remove();
+        }
+      });
+    }
+  });
+})();
+
 
 (function () {
   if (/chefchaouen/i.test(window.location.pathname) || /chefchaouen/i.test(document.title || "")) {
@@ -79,7 +96,7 @@
     }
   ];
 
-  function getLang() {
+  function getLang() { if (document.getElementById("mtm-chef-related-guides")) return;
     var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
     if (l.indexOf("ar") === 0) return "ar";
     if (l.indexOf("en") === 0) return "en";

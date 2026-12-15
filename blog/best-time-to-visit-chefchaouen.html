@@ -849,5 +849,82 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmAllChefDedup) return;
+    window.__mtmAllChefDedup = true;
+
+    function pruneDuplicateGuidesOnChefPages() {
+      var keepSec = document.getElementById("mtm-chef-related-guides");
+
+      // 1) Supprimer les blocs en doublon portant "أدلة المدينة نفسها" / "المزيد من المقالات والأدلة" quand "مقالات المدينة نفسها" ou #mtm-chef-related-guides est présent
+      var hasMainSection = Boolean(keepSec) || ((document.body && document.body.textContent || "").indexOf("مقالات المدينة نفسها") !== -1);
+
+      if (hasMainSection) {
+        document.querySelectorAll("section, aside, main > div").forEach(function (el) {
+          if (!el || !el.parentNode || el.closest("header, nav, footer")) return;
+          if (keepSec && (el === keepSec || keepSec.contains(el) || el.contains(keepSec))) return;
+
+          var txt = el.textContent || "";
+          var isDupHeader =
+            txt.indexOf("أدلة المدينة نفسها") !== -1 ||
+            txt.indexOf("المزيد من المقالات والأدلة") !== -1;
+
+          var containsPreferred = txt.indexOf("مقالات المدينة نفسها") !== -1;
+
+          if (isDupHeader && !containsPreferred) {
+            if (el.matches("section, aside") || (el.tagName === "DIV" && (txt.indexOf("أدلة المدينة نفسها") === 0 || txt.indexOf("المزيد من المقالات والأدلة") !== -1 || el.querySelector("a[href*='.html']")))) {
+              el.remove();
+            }
+          }
+        });
+      }
+
+      // 2) Si plusieurs sections d'articles associés existent sur la même page, ne garder que la section principale (#mtm-chef-related-guides ou la dernière)
+      var allSections = Array.prototype.slice.call(document.querySelectorAll("section"));
+      var relatedSections = allSections.filter(function (sec) {
+        if (!sec || sec.closest("header, nav, footer")) return false;
+        if (sec.id === "mtm-chef-related-guides") return false;
+        var t = sec.textContent || "";
+        var h = sec.innerHTML || "";
+        var mentionsOtherGuides =
+          (t.indexOf("أدلة المدينة نفسها") !== -1 ||
+           t.indexOf("مقالات المدينة نفسها") !== -1 ||
+           t.indexOf("More articles & guides") !== -1 ||
+           t.indexOf("SAME CITY GUIDES") !== -1) &&
+          h.indexOf("<h1") === -1 &&
+          !sec.querySelector("#ft-ch-faq, #ft-ch-green-card, article");
+        return mentionsOtherGuides;
+      });
+
+      if (keepSec && relatedSections.length > 0) {
+        relatedSections.forEach(function (sec) {
+          if (sec.parentNode && !keepSec.contains(sec) && !sec.contains(keepSec)) {
+            sec.remove();
+          }
+        });
+      } else if (!keepSec && relatedSections.length > 1) {
+        for (var i = 0; i < relatedSections.length - 1; i++) {
+          if (relatedSections[i].parentNode) relatedSections[i].remove();
+        }
+      }
+    }
+
+    pruneDuplicateGuidesOnChefPages();
+
+    if (window.MutationObserver) {
+      var target = document.querySelector("main") || document.body;
+      if (target) {
+        new MutationObserver(pruneDuplicateGuidesOnChefPages).observe(target, { childList: true, subtree: true });
+      }
+    }
+
+    setTimeout(pruneDuplicateGuidesOnChefPages, 120);
+    setTimeout(pruneDuplicateGuidesOnChefPages, 450);
+    setTimeout(pruneDuplicateGuidesOnChefPages, 1200);
+  })();
+  </script>
+
 </body>
 </html>

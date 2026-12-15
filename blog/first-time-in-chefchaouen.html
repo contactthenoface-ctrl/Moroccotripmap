@@ -266,30 +266,7 @@
 
         </div>
       </section>
-    
-      <section id="ft-ch-related" class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-4">
-        <span id="ft-ch-related-label" class="text-xs font-bold text-sable uppercase tracking-wider">SAME CITY GUIDES</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="best-time-to-visit-chefchaouen.html" class="group rounded-2xl overflow-hidden border border-sable/20 bg-creme/40 hover:shadow-md transition flex flex-col">
-            <div class="h-36 overflow-hidden">
-              <img src="../images/chefchaouen/hero.webp" alt="Best Time to Visit Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-bold text-vert group-hover:text-sombre transition text-base">Best Time to Visit Chefchaouen: Weather &amp; Seasons</h3>
-            </div>
-          </a>
-          <a href="../chefchaouen.html" class="group rounded-2xl overflow-hidden border border-sable/20 bg-creme/40 hover:shadow-md transition flex flex-col">
-            <div class="h-36 overflow-hidden">
-              <img src="../images/chefchaouen/medina-bleue.webp" alt="Chefchaouen Destination Guide" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            </div>
-            <div class="p-4">
-              <h3 class="font-bold text-vert group-hover:text-sombre transition text-base">Chefchaouen City Guide &amp; Blue Medina Highlights</h3>
-            </div>
-          </a>
-        </div>
-      </section>
-
-    </article>
+</article>
   </main>
 
   <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
@@ -585,6 +562,63 @@
     applyChefchaouenFullI18n();
     setTimeout(applyChefchaouenFullI18n, 250);
   }
+})();
+</script>
+
+
+<script>
+(function () {
+  if (window.__mtmChGreenCardSync) return;
+  window.__mtmChGreenCardSync = true;
+
+  var G_DATA = {"en": {"badge": "ON-THE-GROUND ADVICE", "title": "Four Habits That Make First Visits Easier", "items": ["Start popular sights early (08:30–10:30) to beat midday heat, tour groups, and crowded blue lanes.", "Keep offline maps and a familiar gate or landmark in mind so finding your riad feels effortless.", "Wear comfortable walking shoes suited to stone stairs, slopes, and uneven medina paths.", "Leave room in your schedule for slow meals, mint tea overlooking the Rif hills, and unplanned discoveries."]}, "fr": {"badge": "CONSEILS SUR LE TERRAIN", "title": "Quatre Réflexes pour Faciliter une Première Visite", "items": ["Commencez les visites tôt (08h30–10h30) pour éviter la chaleur de midi, les groupes et l'affluence dans les ruelles bleues.", "Gardez une carte hors ligne et un repère clair comme la place Outa el Hammam ou Bab el Ain pour retrouver votre riad facilement.", "Portez des chaussures confortables à semelle adhérente adaptées aux marches en pierre, pentes et passages irréguliers.", "Gardez du temps libre pour manger sans vous presser, savourer un thé à la menthe face au Rif et flâner au fil des ruelles."]}, "es": {"badge": "CONSEJOS PRÁCTICOS", "title": "Cuatro Hábitos que Facilitan la Primera Visita", "items": ["Empieza temprano (08:30–10:30) para evitar el calor del mediodía, los grupos de excursión y las horas de mayor paso por las calles azules.", "Ten a mano mapas sin conexión y una referencia clara como la plaza de Outa el Hammam o Bab el Ain para volver a tu riad sin complicaciones.", "Usa calzado cómodo con buen agarre para escalones de piedra, cuestas y tramos irregulares de la medina.", "Deja margen en tu itinerario para comer con calma, tomar té con menta mirando al Rif y descubrir rincones sin prisas."]}, "ar": {"badge": "نصائح ميدانية", "title": "أربع عادات تجعل الزيارة الأولى أسهل", "items": ["ابدأ الجولات باكراً (08:30–10:30) لتفادي حرارة الظهيرة ورحلات المجموعات وازدحام الأزقة الزرقاء.", "احتفظ بخريطة دون اتصال وبعلامة واضحة مثل ساحة وطاء الحمام أو باب العين لتصل إلى رياضك بسهولة.", "اختر حذاءً مريحاً بقاعدة ثابتة يناسب الدرجات الحجرية والمنحدرات والمسارات غير المستوية.", "اترك مساحة في برنامجك لتناول الطعام بهدوء وشرب الشاي بالنعناع مطلاً على الريف واكتشاف الزوايا دون عجلة."]}};
+
+  function getLang() {
+    var lbl = document.getElementById("current-lang-label");
+    var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+    if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+    try {
+      var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+      if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (hl.indexOf("ar") === 0) return "ar";
+    if (hl.indexOf("fr") === 0) return "fr";
+    if (hl.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function applyGreenCard() {
+    var card = document.getElementById("ft-ch-green-card");
+    if (!card) {
+      document.querySelectorAll("section, div").forEach(function (el) {
+        if (!card && el.querySelector("ul")) {
+          var cls = el.className || "";
+          if (cls.indexOf("bg-vert") !== -1 || cls.indexOf("#185336") !== -1) card = el;
+        }
+      });
+    }
+    if (!card) return;
+    var d = G_DATA[getLang()] || G_DATA.en;
+    var badge = card.querySelector("p:first-child, span:first-child");
+    var title = card.querySelector("h2, h3");
+    var lis = card.querySelectorAll("ul li");
+    if (badge && d.badge) badge.textContent = d.badge;
+    if (title && d.title) title.textContent = d.title;
+    if (Array.isArray(d.items)) {
+      lis.forEach(function (li, idx) {
+        if (d.items[idx]) li.textContent = d.items[idx];
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { applyGreenCard(); setTimeout(applyGreenCard, 200); }, { once: true });
+  } else {
+    applyGreenCard();
+    setTimeout(applyGreenCard, 200);
+  }
+  document.addEventListener("click", function () { setTimeout(applyGreenCard, 80); });
 })();
 </script>
 

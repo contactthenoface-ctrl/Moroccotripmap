@@ -519,5 +519,30 @@
     });
   })();
   </script>
+
+<script>
+(function () {
+  if (window.__mtmForceLangMenuOpen) return;
+  window.__mtmForceLangMenuOpen = true;
+
+  document.addEventListener("click", function (ev) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!btn || !dd) return;
+
+    if (btn.contains(ev.target)) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      dd.classList.toggle("hidden");
+      return;
+    }
+
+    if (!dd.contains(ev.target)) {
+      dd.classList.add("hidden");
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>

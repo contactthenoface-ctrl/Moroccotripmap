@@ -947,5 +947,65 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmFirstPageObserver) return;
+    window.__mtmFirstPageObserver = true;
+
+    function pruneFirstDuplicateBlock() {
+      var targetSec = document.getElementById("mtm-chef-related-guides");
+      if (!targetSec) return;
+
+      // Parcourir les éléments hors header, nav, footer et targetSec
+      var nodes = document.querySelectorAll("main > div, main > section, main > aside, section, aside");
+      nodes.forEach(function (el) {
+        if (!el || el === targetSec || targetSec.contains(el) || el.contains(targetSec)) return;
+        if (el.closest("header, nav, footer")) return;
+
+        // Ne cibler que ce qui précède strictement la deuxième section (#mtm-chef-related-guides)
+        var relPos = el.compareDocumentPosition(targetSec);
+        if (!(relPos & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+
+        var html = el.innerHTML || "";
+        var txt = el.textContent || "";
+
+        var isSuggestedCardOrBox =
+          (html.indexOf("chefchaouen-photography-guide.html") !== -1 ||
+           html.indexOf("chefchaouen-in-2-days.html") !== -1 ||
+           html.indexOf("akchour-waterfalls-hike.html") !== -1 ||
+           html.indexOf("best-time-to-visit-chefchaouen.html") !== -1) &&
+          (txt.indexOf("اقرأ الدليل") !== -1 ||
+           txt.indexOf("Read Guide") !== -1 ||
+           txt.indexOf("Lire le guide") !== -1 ||
+           txt.indexOf("Leer guía") !== -1) &&
+          html.indexOf("<h1") === -1 &&
+          html.indexOf("ft-ch-faq") === -1 &&
+          html.indexOf("ft-ch-green-card") === -1;
+
+        if (isSuggestedCardOrBox) {
+          el.remove();
+        }
+      });
+    }
+
+    pruneFirstDuplicateBlock();
+
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function () {
+        pruneFirstDuplicateBlock();
+      });
+      var rootTarget = document.querySelector("main") || document.body;
+      if (rootTarget) {
+        obs.observe(rootTarget, { childList: true, subtree: true });
+      }
+    }
+
+    setTimeout(pruneFirstDuplicateBlock, 150);
+    setTimeout(pruneFirstDuplicateBlock, 600);
+    setTimeout(pruneFirstDuplicateBlock, 1500);
+  })();
+  </script>
+
 </body>
 </html>

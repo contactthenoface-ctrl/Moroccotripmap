@@ -886,5 +886,44 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmOnlyFirstPageFix) return;
+    window.__mtmOnlyFirstPageFix = true;
+
+    if (window.location.pathname.indexOf("first-time-in-chefchaouen") === -1) return;
+
+    function removeDuplicateOnFirstPage() {
+      var keepSec = document.getElementById("mtm-chef-related-guides");
+      document.querySelectorAll("section, aside, main > div").forEach(function (el) {
+        if (!el || !el.parentNode || el.closest("header, nav, footer")) return;
+        if (keepSec && (el === keepSec || keepSec.contains(el) || el.contains(keepSec))) return;
+
+        var txt = el.textContent || "";
+        var hasDupTitle =
+          txt.indexOf("أدلة المدينة نفسها") !== -1 ||
+          txt.indexOf("المزيد من المقالات والأدلة") !== -1;
+
+        if (hasDupTitle && txt.indexOf("مقالات المدينة نفسها") === -1) {
+          if (el.matches("section, aside") || el.tagName === "DIV") {
+            el.remove();
+          }
+        }
+      });
+    }
+
+    removeDuplicateOnFirstPage();
+    if (window.MutationObserver) {
+      var target = document.querySelector("main") || document.body;
+      if (target) {
+        new MutationObserver(removeDuplicateOnFirstPage).observe(target, { childList: true, subtree: true });
+      }
+    }
+    setTimeout(removeDuplicateOnFirstPage, 150);
+    setTimeout(removeDuplicateOnFirstPage, 500);
+  })();
+  </script>
+
 </body>
 </html>

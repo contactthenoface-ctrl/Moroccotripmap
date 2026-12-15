@@ -198,20 +198,7 @@
             <option value="all" data-i18n="blog_index.filters.all_cities">All Cities</option>
             <option value="chefchaouen">Chefchaouen</option>
 </select>
-        
-        <a href="why-is-chefchaouen-blue.html" data-city="chefchaouen" data-category="guides" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
-          <div class="relative h-48 overflow-hidden bg-creme">
-            <img src="images/chefchaouen/bab-el-ain.webp" alt="Why Is Chefchaouen Blue? Origins, Theories & Local Charm" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <span class="absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">City Guides</span>
-          </div>
-          <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
-              <h3 class="text-lg font-bold text-vert group-hover:text-sombre transition leading-snug">Why Is Chefchaouen Blue? Origins, Theories & Local Charm</h3>
-              <p class="text-sm text-sombre/80 line-clamp-3 leading-relaxed">Explore the stories, practical traditions, and everyday neighborhood spirit behind the blue walls of Chefchaouen.</p>
-            </div>
-            <span class="text-xs font-bold text-vert">Read Guide →</span>
-          </div>
-        </a></div>
+</div>
 <div id="search-suggestions-bar" class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-sombre/75"></div>
 
 
@@ -255,7 +242,23 @@
     </section>
   
         <!-- best-time-to-visit-chefchaouen -->
-</main>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a id="mtm-wcb-index-card" href="why-is-chefchaouen-blue.html" data-city="chefchaouen" data-category="guides" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-creme">
+            <img src="../images/places/chefchaouen-medina-bleue/medina-bleue-04.webp" alt="Why Is Chefchaouen Blue? Origins, Theories & Local Charm" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="mtm-wcb-idx-badge absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">City Guides</span>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <h3 class="mtm-wcb-idx-title text-lg font-bold text-vert group-hover:text-sombre transition leading-snug">Why Is Chefchaouen Blue? Origins, Theories & Local Charm</h3>
+              <p class="mtm-wcb-idx-desc text-sm text-sombre/80 line-clamp-3 leading-relaxed">Explore the stories, practical traditions, and everyday neighborhood spirit behind the blue walls of Chefchaouen.</p>
+            </div>
+            <span class="mtm-wcb-idx-cta text-xs font-bold text-vert">Read Guide →</span>
+          </div>
+        </a>
+    </div></section>
+  </main>
 
   <!-- Footer à 4 colonnes arrondi en haut (identique à azilal.html) -->
   <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
@@ -1397,6 +1400,63 @@
   });
 })();
 </script>
+
+
+  <script>
+  (function () {
+    if (window.__mtmBlogIndexWcbSync) return;
+    window.__mtmBlogIndexWcbSync = true;
+
+    var MAP = {"en": {"badge": "City Guides", "title": "Why Is Chefchaouen Blue? Origins, Theories & Local Charm", "desc": "Explore the stories, practical traditions, and everyday neighborhood spirit behind the blue walls of Chefchaouen.", "cta": "Read Guide →"}, "fr": {"badge": "Guides Villes", "title": "Pourquoi Chefchaouen Est-Elle Bleue ? Origines, Hypothèses & Esprit des Lieux", "desc": "Découvrez les récits, les usages pratiques et la vie de quartier qui donnent au bleu de Chefchaouen toute sa singularité.", "cta": "Lire le guide →"}, "es": {"badge": "Guías de Ciudad", "title": "¿Por Qué Chefchaouen Es Azul? Historias, Teorías y Vida Local", "desc": "Conoce las historias, costumbres prácticas y el pulso cotidiano detrás de las paredes azules de Chefchaouen.", "cta": "Leer guía →"}, "ar": {"badge": "أدلة المدن", "title": "لماذا شفشاون زرقاء؟ الروايات والفرضيات وروح المكان", "desc": "تعرّف على الروايات والخلفيات العملية والحياة اليومية التي تمنح جدران شفشاون الزرقاء طابعها الخاص.", "cta": "اقرأ الدليل ←"}};
+
+    function curLang() {
+      var lbl = document.getElementById("current-lang-label");
+      var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+      if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+      try {
+        var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+        if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+      } catch (e) {}
+      var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+      if (hl.indexOf("ar") === 0) return "ar";
+      if (hl.indexOf("fr") === 0) return "fr";
+      if (hl.indexOf("es") === 0) return "es";
+      return "en";
+    }
+
+    function applyWcbCard() {
+      var card = document.getElementById("mtm-wcb-index-card") || document.querySelector("a[href$='why-is-chefchaouen-blue.html']");
+      if (!card) return;
+
+      // S'assurer que la carte est à la fin de son conteneur parent (et jamais avant les boutons de catégories/tags)
+      var parent = card.parentElement;
+      if (parent && parent.lastElementChild !== card) {
+        parent.appendChild(card);
+      }
+
+      var lc = curLang();
+      var item = MAP[lc] || MAP.en;
+      var b = card.querySelector(".mtm-wcb-idx-badge, span.absolute");
+      var t = card.querySelector(".mtm-wcb-idx-title, h3");
+      var d = card.querySelector(".mtm-wcb-idx-desc, p");
+      var c = card.querySelector(".mtm-wcb-idx-cta, span:last-child");
+
+      if (b && item.badge) b.textContent = item.badge;
+      if (t && item.title) t.textContent = item.title;
+      if (d && item.desc) d.textContent = item.desc;
+      if (c && item.cta && c !== b) c.textContent = item.cta;
+    }
+
+    document.addEventListener("click", function () { setTimeout(applyWcbCard, 40); }, true);
+    window.addEventListener("languageChanged", function () { setTimeout(applyWcbCard, 20); });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { applyWcbCard(); setTimeout(applyWcbCard, 250); }, { once: true });
+    } else {
+      applyWcbCard();
+      setTimeout(applyWcbCard, 250);
+    }
+  })();
+  </script>
 
 </body>
 </html>

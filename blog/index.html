@@ -201,7 +201,70 @@
         <p class="text-sm sm:text-base text-sombre/70 font-medium" data-i18n="blog_index.empty.message">No articles match your current filter.</p>
       </div>
     </section>
-  </main>
+  
+        <!-- best-time-to-visit-chefchaouen -->
+        <a href="best-time-to-visit-chefchaouen.html" data-blog-slug="best-time-to-visit-chefchaouen" class="group bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-creme">
+            <img src="../images/chefchaouen/hero.webp" alt="Best Time to Visit Chefchaouen: Weather & Seasons" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            <span data-post-tag class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Chefchaouen • Seasons</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h2 data-post-title class="text-lg font-bold text-sombre group-hover:text-vert transition">Best Time to Visit Chefchaouen: Weather & Seasons</h2>
+            <p data-post-desc class="text-xs text-sombre/75 mt-2 line-clamp-2">Discover when to visit Chefchaouen for mild weather, photography, and Rif Mountain hikes.</p>
+            <span data-post-cta class="mt-auto pt-4 text-xs font-bold text-sable group-hover:text-vert transition">Read Guide →</span>
+          </div>
+        </a>
+
+
+        <script>
+        (function () {
+          var POST_I18N = {"best-time-to-visit-chefchaouen": {"en": {"title": "Best Time to Visit Chefchaouen: Weather & Seasons", "desc": "Discover when to visit Chefchaouen for mild weather, photography, and Rif Mountain hikes.", "tag": "Chefchaouen • Seasons", "cta": "Read Guide →"}, "fr": {"title": "Quand Visiter Chefchaouen : Météo & Saisons", "desc": "Découvrez quand partir à Chefchaouen pour profiter d'un climat doux, de la photo et des randonnées.", "tag": "Chefchaouen • Saisons", "cta": "Lire le guide →"}, "es": {"title": "Mejor Época para Viajar a Chefchaouen: Clima", "desc": "Descubre cuándo visitar Chefchaouen para disfrutar de buen clima, fotografía y rutas en el Rif.", "tag": "Chefchaouen • Clima", "cta": "Leer guía →"}, "ar": {"title": "أفضل وقت لزيارة شفشاون: الطقس والمواسم", "desc": "اكتشف أفضل مواسم زيارة شفشاون لاعتدال الطقس والتصوير والمشي في جبال الريف.", "tag": "شفشاون • المواسم", "cta": "← اقرأ الدليل"}}};
+          function getLang() {
+            var lbl = document.getElementById("current-lang-label");
+            var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+            if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+            try {
+              var s = (localStorage.getItem("preferred_lang") || "").toLowerCase();
+              if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+            } catch (e) {}
+            var l = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+            if (l.indexOf("ar") === 0) return "ar";
+            if (l.indexOf("fr") === 0) return "fr";
+            if (l.indexOf("es") === 0) return "es";
+            return "en";
+          }
+          function applyPostLang() {
+            var lc = getLang();
+            Object.keys(POST_I18N).forEach(function (k) {
+              var card = document.querySelector('[data-blog-slug="' + k + '"]');
+              if (!card) return;
+              var item = POST_I18N[k][lc] || POST_I18N[k].en;
+              var tEl = card.querySelector("[data-post-title]");
+              var dEl = card.querySelector("[data-post-desc]");
+              var tagEl = card.querySelector("[data-post-tag]");
+              var ctaEl = card.querySelector("[data-post-cta]");
+              if (tEl) tEl.textContent = item.title;
+              if (dEl) dEl.textContent = item.desc;
+              if (tagEl) tagEl.textContent = item.tag;
+              if (ctaEl) ctaEl.textContent = item.cta;
+            });
+          }
+          document.addEventListener("DOMContentLoaded", function () {
+            applyPostLang();
+            setTimeout(applyPostLang, 200);
+          });
+          document.addEventListener("click", function () {
+            setTimeout(applyPostLang, 60);
+            setTimeout(applyPostLang, 250);
+          });
+          if (window.MutationObserver && !window.__mtmBlogIndexObs) {
+            window.__mtmBlogIndexObs = new MutationObserver(function () { setTimeout(applyPostLang, 40); });
+            window.__mtmBlogIndexObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+          }
+        })();
+        </script>
+
+    </main>
 
   <!-- Footer à 4 colonnes arrondi en haut (identique à azilal.html) -->
   <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">

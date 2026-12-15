@@ -132,7 +132,6 @@
             <span>/</span>
             <a href="../chefchaouen.html" class="hover:text-white transition">Chefchaouen</a>
           </div>
-          <div id="hero-slide-dots" class="flex items-center gap-1.5" aria-label="Hero photo selector"></div>
         </div>
 
         <h1 data-ch-i18n="hero_title" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Best Time to Visit Chefchaouen: A Complete Season-by-Season Guide</h1>
@@ -161,48 +160,46 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-vert mt-1">Chefchaouen Weather &amp; Crowds at a Glance</h2>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border border-sable/20">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-vert text-creme">
-                <th class="py-3.5 px-4 font-bold">Season</th>
-                <th class="py-3.5 px-4 font-bold">Months</th>
-                <th class="py-3.5 px-4 font-bold">Avg. Daytime Temp</th>
-                <th class="py-3.5 px-4 font-bold">Crowd Level</th>
-                <th class="py-3.5 px-4 font-bold">Best For</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-sable/15 bg-white">
-              <tr class="hover:bg-creme/50 transition">
-                <td class="py-3.5 px-4 font-bold text-vert">Spring</td>
-                <td class="py-3.5 px-4">April – June</td>
-                <td class="py-3.5 px-4">18°C – 26°C</td>
-                <td class="py-3.5 px-4">Moderate</td>
-                <td class="py-3.5 px-4">Sightseeing, hiking, Akchour waterfalls</td>
-              </tr>
-              <tr class="hover:bg-creme/50 transition">
-                <td class="py-3.5 px-4 font-bold text-vert">Summer</td>
-                <td class="py-3.5 px-4">July – August</td>
-                <td class="py-3.5 px-4">28°C – 33°C+</td>
-                <td class="py-3.5 px-4">High</td>
-                <td class="py-3.5 px-4">Long daylight hours, lively evening atmosphere</td>
-              </tr>
-              <tr class="hover:bg-creme/50 transition">
-                <td class="py-3.5 px-4 font-bold text-vert">Autumn</td>
-                <td class="py-3.5 px-4">September – October</td>
-                <td class="py-3.5 px-4">20°C – 27°C</td>
-                <td class="py-3.5 px-4">Moderate</td>
-                <td class="py-3.5 px-4">Photography, relaxed medina walks, cultural trips</td>
-              </tr>
-              <tr class="hover:bg-creme/50 transition">
-                <td class="py-3.5 px-4 font-bold text-vert">Winter</td>
-                <td class="py-3.5 px-4">November – March</td>
-                <td class="py-3.5 px-4">12°C – 17°C</td>
-                <td class="py-3.5 px-4">Low</td>
-                <td class="py-3.5 px-4">Budget travel, quiet streets, cozy riad stays</td>
-              </tr>
-            </tbody>
-          </table>
+        <div id="ch-weather-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-sable/20 bg-creme/40 p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-vert text-base">Spring</span>
+              <span class="text-xs font-semibold text-sable">April – June</span>
+            </div>
+            <p class="text-xs text-sombre/80"><strong>Avg. Daytime Temp:</strong> 18°C – 26°C</p>
+            <p class="text-xs text-sombre/80"><strong>Crowd Level:</strong> Moderate</p>
+            <p class="text-xs text-sombre/80"><strong>Best For:</strong> Sightseeing, hiking, Akchour waterfalls</p>
+          </div>
+
+          <div class="rounded-2xl border border-sable/20 bg-creme/40 p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-vert text-base">Summer</span>
+              <span class="text-xs font-semibold text-sable">July – August</span>
+            </div>
+            <p class="text-xs text-sombre/80"><strong>Avg. Daytime Temp:</strong> 28°C – 33°C+</p>
+            <p class="text-xs text-sombre/80"><strong>Crowd Level:</strong> High</p>
+            <p class="text-xs text-sombre/80"><strong>Best For:</strong> Long daylight hours, lively evening atmosphere</p>
+          </div>
+
+          <div class="rounded-2xl border border-sable/20 bg-creme/40 p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-vert text-base">Autumn</span>
+              <span class="text-xs font-semibold text-sable">September – October</span>
+            </div>
+            <p class="text-xs text-sombre/80"><strong>Avg. Daytime Temp:</strong> 20°C – 27°C</p>
+            <p class="text-xs text-sombre/80"><strong>Crowd Level:</strong> Moderate</p>
+            <p class="text-xs text-sombre/80"><strong>Best For:</strong> Photography, relaxed medina walks, cultural trips</p>
+          </div>
+
+          <div class="rounded-2xl border border-sable/20 bg-creme/40 p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-vert text-base">Winter</span>
+              <span class="text-xs font-semibold text-sable">November – March</span>
+            </div>
+            <p class="text-xs text-sombre/80"><strong>Avg. Daytime Temp:</strong> 12°C – 17°C</p>
+            <p class="text-xs text-sombre/80"><strong>Crowd Level:</strong> Low</p>
+            <p class="text-xs text-sombre/80"><strong>Best For:</strong> Budget travel, quiet streets, cozy riad stays</p>
+          </div>
         </div>
       </section>
 
@@ -370,28 +367,12 @@
     (function () {
       var HERO_SLIDES = ["../images/chefchaouen/hero.webp", "../images/chefchaouen/medina-bleue.webp", "../images/chefchaouen/blue-streets.webp", "../images/chefchaouen/akchour.webp", "../images/chefchaouen/talassemtane.webp", "../images/chefchaouen/kasbah.webp", "../images/chefchaouen/outa-el-hammam.webp", "../images/chefchaouen/akchour-hero.webp", "../images/chefchaouen/bab-el-ain.webp", "../images/chefchaouen/daytrip-tangier.webp", "../images/chefchaouen/daytrip-tetouan.webp", "../images/chefchaouen/el-haouta.webp", "../images/chefchaouen/hotel-casa-perleta.webp", "../images/chefchaouen/hotel-dar-jasmine.webp", "../images/chefchaouen/place-el-haouta.webp", "../images/chefchaouen/ras-el-maa.webp", "../images/chefchaouen/restau-aladdin.webp", "../images/chefchaouen/restau-bab-ssour.webp", "../images/chefchaouen/spanish-mosque.webp", "../images/places/chefchaouen-akchour/akchour-hero.webp", "../images/places/chefchaouen-bab-el-ain/bab-el-ain-hero.webp", "../images/places/chefchaouen-kasbah-chefchaouen/kasbah-chefchaouen-hero.webp", "../images/places/chefchaouen-medina-bleue/medina-bleue-hero.webp", "../images/places/chefchaouen-mosquee-espagnole/mosquee-espagnole-hero.webp", "../images/places/chefchaouen-outa-el-hammam/outa-el-hammam-hero.webp", "../images/places/chefchaouen-parc-talassemtane/parc-talassemtane-hero.webp", "../images/places/chefchaouen-place-el-haouta/place-el-haouta-hero.webp", "../images/places/chefchaouen-ras-el-maa/ras-el-maa-hero.webp"];
       var imgEl = document.getElementById("chefchaouen-hero-img");
-      var dotsEl = document.getElementById("hero-slide-dots");
-      if (!imgEl || !HERO_SLIDES.length) return;
+            if (!imgEl || !HERO_SLIDES.length) return;
 
       var idx = 0;
       var timer = null;
 
-      function renderDots() {
-        if (!dotsEl) return;
-        dotsEl.innerHTML = "";
-        HERO_SLIDES.forEach(function (_, i) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.setAttribute("aria-label", "Photo " + (i + 1));
-          btn.className = "h-2 rounded-full transition-all " + (i === idx ? "w-6 bg-sable" : "w-2 bg-white/60 hover:bg-white");
-          btn.addEventListener("click", function () {
-            goTo(i);
-            restartTimer();
-          });
-          dotsEl.appendChild(btn);
-        });
-      }
-
+      
       function goTo(nextIdx) {
         idx = ((nextIdx % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length;
         imgEl.style.opacity = "0.55";
@@ -400,11 +381,11 @@
         probe.onload = function () {
           imgEl.src = nextSrc;
           imgEl.style.opacity = "1";
-          renderDots();
+          
         };
         probe.onerror = function () {
           imgEl.style.opacity = "1";
-          renderDots();
+          
         };
         probe.src = nextSrc;
       }
@@ -418,7 +399,7 @@
         }
       }
 
-      renderDots();
+      
       restartTimer();
     })();
 
@@ -454,6 +435,8 @@
       } catch (e) {}
     });
   </script>
+
+
 
 <script>
 (function () {
@@ -604,18 +587,166 @@
     applyChefchaouenLang();
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      applyChefchaouenLang();
-      setTimeout(applyChefchaouenLang, 150);
-    });
-  } else {
-    applyChefchaouenLang();
-    setTimeout(applyChefchaouenLang, 150);
+  function currentLang() {
+    var htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (htmlLang === "ar" || htmlLang === "fr" || htmlLang === "es" || htmlLang === "en") return htmlLang;
+    try {
+      var st = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+      if (st === "ar" || st === "fr" || st === "es" || st === "en") return st;
+    } catch (e) {}
+    return "en";
   }
-  window.addEventListener("load", function () { setTimeout(applyChefchaouenLang, 200); });
+
+  function applyTranslations() {
+    var lc = currentLang();
+    var d = CH_I18N[lc] || CH_I18N.en;
+    if (!d) return;
+
+    document.documentElement.setAttribute("lang", lc);
+    document.documentElement.setAttribute("dir", lc === "ar" ? "rtl" : "ltr");
+    var lbl = document.getElementById("current-lang-label");
+    if (lbl) lbl.textContent = lc.toUpperCase();
+
+    if (d.seo_title) document.title = d.seo_title;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && d.seo_desc) metaDesc.setAttribute("content", d.seo_desc);
+
+    var h1 = document.querySelector("main h1");
+    if (h1 && d.hero_title) h1.textContent = d.hero_title;
+
+    var introBox = document.querySelector("main article > div:first-child");
+    if (introBox && Array.isArray(d.intro)) {
+      introBox.querySelectorAll("p").forEach(function (p, i) {
+        if (d.intro[i]) p.textContent = d.intro[i];
+      });
+    }
+
+    var sections = document.querySelectorAll("main article > section");
+    var overviewSec = sections[0];
+    if (overviewSec) {
+      var sp = overviewSec.querySelector("span");
+      var h2 = overviewSec.querySelector("h2");
+      if (sp && d.table_badge) sp.textContent = d.table_badge;
+      if (h2 && d.table_title) h2.textContent = d.table_title;
+
+      var cards = overviewSec.querySelectorAll("#ch-weather-cards > div");
+      var hdrs = d.table_headers || ["Season", "Months", "Avg. Daytime Temp", "Crowd Level", "Best For"];
+      if (Array.isArray(d.table_rows)) {
+        cards.forEach(function (card, idx) {
+          var row = d.table_rows[idx];
+          if (!row) return;
+          var topSpans = card.querySelectorAll("div:first-child span");
+          if (topSpans[0] && row[0]) topSpans[0].textContent = row[0];
+          if (topSpans[1] && row[1]) topSpans[1].textContent = row[1];
+          var ps = card.querySelectorAll("p");
+          if (ps[0] && row[2]) ps[0].innerHTML = "<strong>" + hdrs[2] + ":</strong> " + row[2];
+          if (ps[1] && row[3]) ps[1].innerHTML = "<strong>" + hdrs[3] + ":</strong> " + row[3];
+          if (ps[2] && row[4]) ps[2].innerHTML = "<strong>" + hdrs[4] + ":</strong> " + row[4];
+        });
+      }
+    }
+
+    var seasonsSec = sections[1];
+    if (seasonsSec && Array.isArray(d.seasons)) {
+      seasonsSec.querySelectorAll(":scope > div").forEach(function (card, sIdx) {
+        var sData = d.seasons[sIdx];
+        if (!sData) return;
+        var sp = card.querySelector("span");
+        var sh2 = card.querySelector("h2");
+        var spDesc = card.querySelector("p");
+        if (sp && sData.badge) sp.textContent = sData.badge;
+        if (sh2 && sData.title) sh2.textContent = sData.title;
+        if (spDesc && sData.desc) spDesc.textContent = sData.desc;
+
+        var lis = card.querySelectorAll("ul li");
+        if (Array.isArray(sData.bullets)) {
+          lis.forEach(function (li, bIdx) {
+            var bItem = sData.bullets[bIdx];
+            if (bItem) li.innerHTML = '<strong class="text-vert">' + bItem[0] + '</strong> ' + bItem[1];
+          });
+        }
+      });
+    }
+
+    var tipsSec = sections[2];
+    if (tipsSec) {
+      var tH2 = tipsSec.querySelector("h2");
+      if (tH2 && d.tips_title) tH2.textContent = d.tips_title;
+      var tLis = tipsSec.querySelectorAll("ul li");
+      if (Array.isArray(d.tips)) {
+        tLis.forEach(function (li, idx) {
+          var item = d.tips[idx];
+          if (item) li.innerHTML = '<strong class="text-vert">' + item[0] + '</strong> ' + item[1];
+        });
+      }
+    }
+
+    var faqSec = sections[3];
+    if (faqSec) {
+      var fH2 = faqSec.querySelector("h2");
+      if (fH2 && d.faq_title) fH2.textContent = d.faq_title;
+      var detailsList = faqSec.querySelectorAll("details");
+      if (Array.isArray(d.faqs)) {
+        detailsList.forEach(function (det, idx) {
+          var fItem = d.faqs[idx];
+          if (!fItem) return;
+          var sum = det.querySelector("summary");
+          var ans = det.querySelector("p");
+          if (sum && fItem.q) sum.textContent = fItem.q;
+          if (ans && fItem.a) ans.textContent = fItem.a;
+        });
+      }
+    }
+  }
+
+  // Permettre au sélecteur de langue de mettre à jour la langue et d'appliquer la traduction sans bloquer le script global
+  var prevSetPageLang = typeof window.setPageLang === "function" ? window.setPageLang : null;
+  window.setPageLang = function (lang) {
+    try {
+      localStorage.setItem("preferred_lang", lang);
+      localStorage.setItem("lang", lang);
+    } catch (e) {}
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    var lbl = document.getElementById("current-lang-label");
+    if (lbl) lbl.textContent = String(lang).toUpperCase();
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (dd) dd.classList.add("hidden");
+    if (prevSetPageLang) {
+      try { prevSetPageLang(lang); } catch (e) {}
+    }
+    applyTranslations();
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (btn && dd && !btn.dataset.boundDropdown) {
+      btn.dataset.boundDropdown = "1";
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dd.classList.toggle("hidden");
+      });
+      document.addEventListener("click", function (e) {
+        if (!btn.contains(e.target) && !dd.contains(e.target)) {
+          dd.classList.add("hidden");
+        }
+      });
+    }
+    applyTranslations();
+    setTimeout(applyTranslations, 250);
+  });
+
+  if (window.MutationObserver && !window.__mtmChLangObs) {
+    window.__mtmChLangObs = new MutationObserver(function () {
+      setTimeout(applyTranslations, 30);
+    });
+    window.__mtmChLangObs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang", "dir"]
+    });
+  }
 })();
 </script>
-
 </body>
 </html>

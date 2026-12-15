@@ -159,7 +159,7 @@
   </header>
 
   <section class="relative w-full min-h-[340px] sm:min-h-[420px] flex items-end overflow-hidden bg-sombre text-white">
-    <img src="../images/chefchaouen/bab-el-ain.webp" alt="Blue walls and streets of Chefchaouen" class="absolute inset-0 w-full h-full object-cover" />
+    <img src="../images/places/chefchaouen-medina-bleue/medina-bleue-04.webp" alt="Blue walls and streets of Chefchaouen" class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/20"></div>
     <div class="relative z-10 max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-3">
       <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-sable">
@@ -190,7 +190,7 @@
           <li>Ongoing Community Upkeep: Neighbors and shopkeepers regularly refresh lower walls, steps, and doorways near Place el Haouta and Bab el Ain, keeping the color alive.</li>
         </ul>
         <figure class="rounded-2xl overflow-hidden border border-sable/20">
-          <img src="../images/chefchaouen/bab-el-ain.webp" alt="Blue-washed walls and steps in Chefchaouen" class="w-full h-56 sm:h-80 object-cover" />
+          <img src="../images/places/chefchaouen-medina-bleue/medina-bleue-01.webp" alt="Blue-washed walls and steps in Chefchaouen" class="w-full h-56 sm:h-80 object-cover" />
           <figcaption id="wcb-cap-1" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Blue-washed walls, steps, and thresholds across Chefchaouen's neighborhoods.</figcaption>
         </figure>
       </section>
@@ -204,7 +204,7 @@
           <li>Move at an unhurried pace: Narrow stairs reward slow wandering over rushing from spot to spot.</li>
         </ul>
         <figure class="rounded-2xl overflow-hidden border border-sable/20">
-          <img src="../images/asilah/medina-01.webp" alt="Neighborhood squares and Rif surroundings near Chefchaouen" class="w-full h-56 sm:h-80 object-cover" />
+          <img src="../images/places/chefchaouen-medina-bleue/medina-bleue-02.webp" alt="Neighborhood squares and Rif surroundings near Chefchaouen" class="w-full h-56 sm:h-80 object-cover" />
           <figcaption id="wcb-cap-2" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Neighborhood squares, water springs, and Rif mountain context around Chefchaouen.</figcaption>
         </figure>
       </section>
@@ -520,5 +520,43 @@
     }
   })();
   </script>
+
+  <script>
+  (function () {
+    if (window.__mtmWhyBlueMedinaRotator) return;
+    window.__mtmWhyBlueMedinaRotator = true;
+
+    var POOL = ["../images/places/chefchaouen-medina-bleue/medina-bleue-04.webp", "../images/places/chefchaouen-medina-bleue/medina-bleue-01.webp", "../images/places/chefchaouen-medina-bleue/medina-bleue-02.webp", "../images/places/chefchaouen-medina-bleue/medina-bleue-03.webp", "../images/places/chefchaouen-medina-bleue/medina-bleue-05.webp", "../images/places/chefchaouen-medina-bleue/medina-bleue-hero.webp"];
+    if (!Array.isArray(POOL) || POOL.length < 2) return;
+
+    function collectArticleImgSlots() {
+      var slots = [];
+      var heroImg = document.querySelector("section.relative img");
+      if (heroImg) slots.push(heroImg);
+
+      document.querySelectorAll("article figure img").forEach(function (im) {
+        if (im && slots.indexOf(im) === -1) slots.push(im);
+      });
+      return slots;
+    }
+
+    var step = 0;
+    function rotateSlots() {
+      var slots = collectArticleImgSlots();
+      if (!slots.length) return;
+      slots.forEach(function (imgEl, idx) {
+        var nextSrc = POOL[(step + idx) % POOL.length];
+        if (imgEl.getAttribute("src") !== nextSrc) {
+          imgEl.setAttribute("src", nextSrc);
+        }
+      });
+      step = (step + 1) % POOL.length;
+    }
+
+    rotateSlots();
+    setInterval(rotateSlots, 4500);
+  })();
+  </script>
+
 </body>
 </html>

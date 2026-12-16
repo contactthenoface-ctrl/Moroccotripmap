@@ -218,7 +218,7 @@
 
         <a href="first-time-in-chefchaouen.html" data-city="chefchaouen" data-category="guides" class="blog-card group bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-48 overflow-hidden relative">
-            <img src="../images/places/marrakech-koutoubia/koutoubia-02.webp" alt="First Time in Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <img src="../images/places/chefchaouen-medina-bleue/medina-bleue-04.webp" alt="First Time in Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <span class="mtm-ch-cat absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">City Guides</span>
           </div>
           <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
@@ -1385,6 +1385,33 @@
       syncChoicesOnce();
     }
   });
+})();
+</script>
+
+
+<script>
+(function() {
+  var LOCK_MAP = {"marrakech-food-guide.html": "../images/agadir/agadir-food-hero.webp", "marrakech-gardens-guide.html": "../images/marrakech/jardin-majorelle.webp", "marrakech-in-3-days.html": "../images/marrakech/jemaa-el-fnaa.webp", "best-time-to-visit-marrakech.html": "../images/marrakech/menara-garden.webp", "fes-vs-marrakech.html": "../images/boujdour/eat-cafes.webp", "haggling-in-marrakech-souks.html": "../images/places/marrakech-jemaa-el-fnaa/jemaa-el-fnaa-01.webp", "first-time-in-marrakech.html": "../images/marrakech/koutoubia.webp", "marrakech-palaces-museums.html": "../images/marrakech/el-badi-palace.webp", "first-time-in-chefchaouen": "../images/chefchaouen/medina-bleue.webp", "best-time-to-visit-chefchaouen": "../images/places/chefchaouen-medina-bleue/medina-bleue-01.webp", "akchour-waterfalls-hike": "../images/chefchaouen/akchour-hero.webp", "chefchaouen-in-2-days": "../images/places/chefchaouen-medina-bleue/medina-bleue-02.webp", "chefchaouen-photography-guide": "../images/chefchaouen/blue-streets.webp", "why-is-chefchaouen-blue": "../images/places/chefchaouen-medina-bleue/medina-bleue-03.webp", "agadir-food-guide": "../images/agadir/fish-saffron-tagine-agadir.webp", "al-hoceima-food-guide": "../images/al-hoceima/grilled-mediterranean-fish-al-hoceima.webp", "asilah-food-guide": "../images/asilah/grilled-atlantic-fish-asilah.webp"};
+  function applyLockedImages() {
+    document.querySelectorAll('a[href$=".html"]').forEach(function(a) {
+      var href = a.getAttribute('href') || '';
+      var m = href.match(/([^/\?#]+)\.html(?:$|[?#])/i);
+      if (!m) return;
+      var slug = m[1];
+      if (!LOCK_MAP[slug]) return;
+      var img = a.querySelector('img');
+      if (img && img.getAttribute('src') !== LOCK_MAP[slug]) {
+        img.setAttribute('src', LOCK_MAP[slug]);
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyLockedImages);
+  } else {
+    applyLockedImages();
+  }
+  setTimeout(applyLockedImages, 150);
+  setTimeout(applyLockedImages, 600);
 })();
 </script>
 

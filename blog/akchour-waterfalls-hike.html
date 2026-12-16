@@ -47,7 +47,7 @@
 <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a class="flex items-center gap-3 group shrink-0" href="../index.html">
-        <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../images/places/chefchaouen-akchour/akchour-hero.webp" />
+        <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../images/logo.webp" /> data-mtm-logo="1"
       </a>
 
       <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
@@ -1025,6 +1025,46 @@
     setInterval(fixAkchourMedia, 1200);
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fixAkchourMedia, { once: true });
+    }
+  })();
+  </script>
+
+
+  <script>
+  (function () {
+    if (window.__mtmProtectLogo) return;
+    window.__mtmProtectLogo = true;
+
+    var LOGO_SRC = "../images/logo.webp";
+
+    function findLogoImg() {
+      var explicit = document.querySelector("img[data-mtm-logo='1']");
+      if (explicit) return explicit;
+      var byAttr = document.querySelector("img[src*='logo'], img[alt*='logo' i], img[alt*='MoroccoTripMap' i]");
+      if (byAttr) return byAttr;
+      var imgs = document.querySelectorAll("img");
+      for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i];
+        if (im.closest("article, figure, #mtm-rel-grid, #mtm-chef-related-guides")) continue;
+        var rect = im.getBoundingClientRect ? im.getBoundingClientRect() : null;
+        if (rect && rect.top < 140 && rect.height > 0 && rect.height <= 90) {
+          return im;
+        }
+      }
+      return null;
+    }
+
+    function restoreLogo() {
+      var im = findLogoImg();
+      if (im && im.getAttribute("src") !== LOGO_SRC) {
+        im.setAttribute("src", LOGO_SRC);
+      }
+    }
+
+    restoreLogo();
+    setInterval(restoreLogo, 600);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { restoreLogo(); setTimeout(restoreLogo, 250); }, { once: true });
     }
   })();
   </script>

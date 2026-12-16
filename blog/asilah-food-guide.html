@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <title data-i18n="marrakech_food_guide.seo.title">Morocco Travel Blog: Guides, Tips &amp; Itineraries | MoroccoTripMap</title>
+  <meta name="description" content="Discover the best food in Asilah with our complete culinary guide. From fresh Atlantic grilled fish at the harbour and seafood tagines to medina eateries, local prices, and dining tips." data-i18n-attr="content:marrakech_food_guide.seo.description" />
+  <meta name="google" content="notranslate" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 1.5C7.44 1.5 3.75 5.19 3.75 9.75c0 6.12 7.13 12.24 7.72 12.73a.85.85 0 0 0 1.06 0c.59-.49 7.72-6.61 7.72-12.73C20.25 5.19 16.56 1.5 12 1.5Zm0 11.63a3.38 3.38 0 1 1 0-6.76 3.38 3.38 0 0 1 0 6.76Z'/></svg>" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: '#F9F6F0',
+            vert: '#185336',
+            sable: '#C29B62',
+            sombre: '#1A1A1A',
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.5rem',
+            '3xl': '2rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+  </style>
+
+
+
+</head>
+<body class="bg-creme text-sombre antialiased">
+<header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+        <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../images/logo.webp" />
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+        <a class="hover:text-vert transition" href="../destinations.html" data-i18n="nav.destinations">Destinations</a>
+        <div class="relative inline-block text-left" id="categories-menu-container">
+          <button onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" class="flex items-center gap-1.5 hover:text-vert transition" type="button">
+            <span data-i18n="nav.categories">Categories</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="categories-menu-dropdown" class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/index.html" data-i18n="nav.cat_stays">Stays &amp; Riads</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../gastronomy/" data-i18n="nav.cat_gastronomy">Gastronomy</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html" data-i18n="nav.cat_experiences">Experiences</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html" data-i18n="nav.cat_museums">Monuments &amp; Museums</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/index.html" data-i18n="nav.cat_transport">Transport &amp; Rental</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../programmes/index.html" data-i18n="nav.cat_itineraries">Itineraries</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/index.html" data-i18n="nav.cat_guides">Travel Guides</a>
+          </div>
+        </div>
+        <a class="hover:text-vert transition" href="../guides/histoire.html" data-i18n="nav.history">Market</a>
+        <a class="text-vert font-bold transition" href="./" data-i18n="nav.blog">Blog</a>
+        <a class="hover:text-vert transition" href="../contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="relative inline-block text-left" id="lang-menu-container">
+          <button id="lang-menu-button" class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+            <span id="current-lang-label">EN</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+
+          <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
+            <button onclick="switchLanguage('en')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+              English
+            </button>
+            <button onclick="switchLanguage('fr')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>
+              Français
+            </button>
+            <button onclick="switchLanguage('es')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
+              Español
+            </button>
+            <button onclick="switchLanguage('ar')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>
+              العربية
+            </button>
+          </div>
+        </div>
+
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" id="mobile-menu-btn" class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" type="button">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+        <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="mobile_menu.language_title">Language / Langue</span>
+        <div class="flex gap-2">
+          <button onclick="switchLanguage('en')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" type="button">EN</button>
+          <button onclick="switchLanguage('fr')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" type="button">FR</button>
+          <button onclick="switchLanguage('es')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" type="button">ES</button>
+          <button onclick="switchLanguage('ar')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" type="button">AR</button>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../index.html">
+          <span data-i18n="nav.home">Home</span>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+          <span data-i18n="nav.cities">Cities &amp; Destinations</span>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <div>
+          <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" type="button">
+            <span data-i18n="nav.categories">Categories</span>
+            <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="mobile-categories-dropdown" class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm">
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/index.html" data-i18n="nav.cat_stays">Stays &amp; Riads</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../gastronomy/" data-i18n="nav.cat_gastronomy">Gastronomy</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html" data-i18n="nav.cat_experiences">Experiences</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html" data-i18n="nav.cat_museums">Monuments &amp; Museums</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/index.html" data-i18n="nav.cat_transport">Transport &amp; Rental</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../programmes/index.html" data-i18n="nav.cat_itineraries">Itineraries</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/index.html" data-i18n="nav.cat_guides">Travel Guides</a>
+          </div>
+        </div>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoire.html">
+          <span data-i18n="nav.history">Market of Morocco</span>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="./">
+          <span data-i18n="nav.blog">Blog</span>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+          <span data-i18n="nav.contact">Contact</span>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="relative w-full min-h-[340px] sm:min-h-[420px] flex items-end overflow-hidden bg-sombre text-white">
+    <img src="../images/asilah/asilah-food-hero.webp" alt="Fresh Atlantic seafood and Moroccan specialties in Asilah" class="absolute inset-0 w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/20"></div>
+    <div class="relative z-10 max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-3">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-sable">
+        <a href="../index.html" id="aslf-bc-home" class="hover:underline">HOME</a>
+        <span>/</span>
+        <a href="index.html" id="aslf-bc-blog" class="hover:underline">BLOG</a>
+        <span>/</span>
+        <a href="../asilah.html" id="aslf-bc-city" class="hover:underline">ASILAH</a>
+      </div>
+      <h1 id="aslf-hero-title" class="text-3xl sm:text-5xl font-extrabold leading-tight">Asilah Food Guide: Where & What to Eat on the Atlantic Coast</h1>
+      <p id="aslf-hero-sub" class="text-sm sm:text-lg text-white/90 max-w-2xl leading-relaxed">Discover the best food in Asilah with our complete culinary guide. From fresh Atlantic grilled fish at the harbour and seafood tagines to medina eateries, local prices, and dining tips.</p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+    <article class="bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm space-y-8">
+      <div class="space-y-4">
+        <p id="aslf-p-intro-1" class="text-base sm:text-lg text-sombre/85 leading-relaxed">Tucked along Morocco’s northern Atlantic coast inside 15th-century ramparts, <a href="../asilah.html" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Asilah</a> brings together fresh coastal catches, relaxed medina cafes, and classic northern flavors within the wider world of <a href="../gastronomy/" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Moroccan gastronomy</a>.</p>
+        <p id="aslf-p-intro-2" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Because <a href="../asilah.html" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Asilah</a> is compact and easy to explore on foot, eating well here naturally pairs with your sightseeing—from harbour lunches by <a href="../asilah.html#place-harbour" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Asilah Fishing Harbour</a> to unhurried strolls through <a href="../asilah.html#place-medina" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">the whitewashed medina</a> and along <a href="../asilah.html#place-town-beach" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Asilah Beach & Corniche</a>.</p>
+        <p id="aslf-p-intro-3" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Whether you are planning a day trip from Tangier, unwinding after a beach afternoon near <a href="../asilah.html#place-paradise-beach" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Paradise Beach (Rmilat)</a>, or staying overnight during the summer arts season, this Asilah food guide covers top dishes, dining areas, budgets, and practical tips.</p>
+      </div>
+
+      <section class="space-y-6">
+        <div class="space-y-2">
+          <h2 id="aslf-h2-dishes" class="text-2xl sm:text-3xl font-bold text-vert">5 Must-Try Local Dishes in Asilah</h2>
+          <p id="aslf-p-dishes-intro" class="text-sm sm:text-base text-sombre/85 leading-relaxed">To experience authentic coastal eating in Asilah, include these five staples of <a href="../gastronomy/" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Moroccan gastronomy</a> on your trip:</p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 id="aslf-dish-0-h3" class="text-xl font-bold text-vert">1. Charcoal-Grilled Atlantic Fish & Harbour Seafood</h3>
+          <p id="aslf-dish-0-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Fresh fish and seafood are a highlight of eating in Asilah, especially near the working port. Look for sea bream, sole, calamari, prawns, and seasonal sardines grilled over charcoal and served with lemon, chermoula, and simple salads.</p>
+          <figure class="rounded-2xl overflow-hidden border border-sable/20">
+            <img src="../images/asilah/grilled-atlantic-fish-asilah.webp" alt="Charcoal-grilled Atlantic fish in Asilah" class="w-full h-56 sm:h-80 object-cover" />
+            <figcaption id="aslf-dish-0-cap" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Charcoal-grilled Atlantic fish and fresh seafood near Asilah’s harbour.</figcaption>
+          </figure>
+        </div>
+
+        <div class="space-y-3">
+          <h3 id="aslf-dish-1-h3" class="text-xl font-bold text-vert">2. Coastal Seafood & Vegetable Tagine</h3>
+          <p id="aslf-dish-1-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Simmered slowly in an earthenware tagine, coastal fish and seafood tagines pair tender fillets with ripe tomatoes, bell peppers, potatoes, olives, preserved lemon, and aromatic spices.</p>
+          <figure class="rounded-2xl overflow-hidden border border-sable/20">
+            <img src="../images/asilah/seafood-tagine-asilah.webp" alt="Coastal seafood tagine in Asilah" class="w-full h-56 sm:h-80 object-cover" />
+            <figcaption id="aslf-dish-1-cap" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Traditional clay-pot seafood tagine cooked with coastal herbs and spices.</figcaption>
+          </figure>
+        </div>
+
+        <div class="space-y-3">
+          <h3 id="aslf-dish-2-h3" class="text-xl font-bold text-vert">3. Warm Moroccan Flatbreads, Olive Oil & Mint Tea</h3>
+          <p id="aslf-dish-2-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Start your morning or take a slow afternoon break with warm msemen, batbout, or harcha served alongside olive oil, olives or cheese, honey, and sweet mint tea.</p>
+          <figure class="rounded-2xl overflow-hidden border border-sable/20">
+            <img src="../images/asilah/moroccan-bread-olive-oil-asilah.webp" alt="Warm Moroccan flatbreads, olive oil, and mint tea in Asilah" class="w-full h-56 sm:h-80 object-cover" />
+            <figcaption id="aslf-dish-2-cap" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Warm Moroccan flatbreads with olive oil, honey, and mint tea.</figcaption>
+          </figure>
+        </div>
+
+        <div class="space-y-3">
+          <h3 id="aslf-dish-3-h3" class="text-xl font-bold text-vert">4. Traditional Friday Couscous</h3>
+          <p id="aslf-dish-3-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Across Asilah and northern Morocco, Friday midday is traditionally marked by generous plates of steamed semolina topped with tender meat, seven seasonal vegetables, chickpeas, and sweet onion garnish.</p>
+          <figure class="rounded-2xl overflow-hidden border border-sable/20">
+            <img src="../images/asilah/friday-couscous-asilah.webp" alt="Traditional Friday couscous in Asilah" class="w-full h-56 sm:h-80 object-cover" />
+            <figcaption id="aslf-dish-3-cap" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Steaming Friday couscous with seven vegetables and tender meat.</figcaption>
+          </figure>
+        </div>
+
+        <div class="space-y-3">
+          <h3 id="aslf-dish-4-h3" class="text-xl font-bold text-vert">5. Harira & Bissara</h3>
+          <p id="aslf-dish-4-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">For a comforting, budget-friendly bowl on breezy Atlantic evenings or cooler days, try savory harira soup or smooth fava bean bissara drizzled with olive oil and cumin.</p>
+          <figure class="rounded-2xl overflow-hidden border border-sable/20">
+            <img src="../images/asilah/harira-bissara-asilah.webp" alt="Harira and bissara in Asilah" class="w-full h-56 sm:h-80 object-cover" />
+            <figcaption id="aslf-dish-4-cap" class="text-xs text-sombre/70 px-4 py-2.5 bg-creme/70">Warming bowls of harira and bissara finished with olive oil and cumin.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="space-y-5 pt-2">
+        <div class="space-y-2">
+          <h2 id="aslf-h2-areas" class="text-2xl sm:text-3xl font-bold text-vert">Best Areas & Spots to Eat in Asilah</h2>
+          <p id="aslf-p-areas-intro" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Because Asilah’s highlights are concentrated around the old town, seafront, and port, most dining spots are within easy walking distance.</p>
+        </div>
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-sable/20 bg-creme/35 p-5 space-y-2">
+            <h3 id="aslf-area-0-h3" class="text-lg font-bold text-vert">The Fishing Harbour & Rampart Edge (For Fresh Grilled Fish)</h3>
+            <p id="aslf-area-0-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Head to <a href="../asilah.html#place-harbour" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Asilah Fishing Harbour</a> at the edge of the medina for casual seafood lunches, grilled fish platters, and harbour views.</p>
+          </div>
+          <div class="rounded-2xl border border-sable/20 bg-creme/35 p-5 space-y-2">
+            <h3 id="aslf-area-1-h3" class="text-lg font-bold text-vert">Inside the Medina & Nearby Streets (For Cafes & Local Tables)</h3>
+            <p id="aslf-area-1-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Wandering <a href="../asilah.html#place-medina" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">the whitewashed medina</a> and adjacent streets reveals small Moroccan eateries, bakeries, and shaded cafes ideal for a relaxed lunch, tea break, or dinner.</p>
+          </div>
+          <div class="rounded-2xl border border-sable/20 bg-creme/35 p-5 space-y-2">
+            <h3 id="aslf-area-2-h3" class="text-lg font-bold text-vert">The Corniche & Seafront Promenade (For Casual Bites & Breezes)</h3>
+            <p id="aslf-area-2-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Walking along <a href="../asilah.html#place-town-beach" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Asilah Beach & Corniche</a> offers easy access to cafes, light snacks, and sea views between sightseeing stops.</p>
+          </div>
+          <div class="rounded-2xl border border-sable/20 bg-creme/35 p-5 space-y-2">
+            <h3 id="aslf-area-3-h3" class="text-lg font-bold text-vert">Coastal Breaks Toward Paradise Beach (For Unhurried Afternoons)</h3>
+            <p id="aslf-area-3-p" class="text-sm sm:text-base text-sombre/85 leading-relaxed">Pairing coastal time near <a href="../asilah.html#place-paradise-beach" class="text-vert font-semibold underline decoration-sable/60 hover:decoration-vert">Paradise Beach (Rmilat)</a> with fresh seafood and cold drinks makes for an easygoing Atlantic day.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ft-ch-green-card" class="bg-vert text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-4">
+        <p id="aslf-tips-badge" class="text-xs font-bold text-sable uppercase tracking-wider">LOCAL DINING ESSENTIALS</p>
+        <h2 id="aslf-tips-title" class="text-2xl sm:text-3xl font-bold leading-snug">Essential Dining Tips for Visiting Asilah</h2>
+        <ul id="aslf-tips-list" class="list-disc pl-5 space-y-2.5 text-sm sm:text-base text-white/95 leading-relaxed">
+          <li>Carry Cash in Dirhams (MAD): Many small cafes, medina eateries, and casual seafood spots prefer or require cash.</li>
+          <li>Confirm Fish Prices Before Ordering: When ordering whole fish or seafood by weight or platter, check the price per plate or kilo in advance.</li>
+          <li>Plan Around Peak Hours: Lunch is typically between 12:30 PM and 3:00 PM, while evenings pick up later—especially in summer and August.</li>
+          <li>Tipping Etiquette: Tipping is not obligatory, but leaving around 10% at sit-down restaurants or rounding up by 5–10 MAD at casual spots is appreciated.</li>
+        </ul>
+      </section>
+
+      <section id="ft-ch-faq" class="space-y-4 pt-2">
+        <h2 id="aslf-faq-h" class="text-2xl sm:text-3xl font-bold text-vert">Frequently Asked Questions About Food in Asilah</h2>
+        <p id="aslf-faq-sub" class="text-sm text-sombre/75">Practical answers on signature dishes, budgets, and eating out in Asilah.</p>
+        <div id="ft-ch-faq-list" class="space-y-3">
+          <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
+            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">What is Asilah best known for eating?</summary>
+            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">Asilah is best known for fresh Atlantic fish and seafood—especially grilled fish around the harbour—alongside Moroccan flatbreads, olive oil, couscous, harira, and bissara.</p>
+          </details>
+          <details class="rounded-2xl border border-sable/20 bg-creme/40">
+            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">How much does a meal cost in Asilah?</summary>
+            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">Casual breakfasts, soups, sandwiches, or simple local meals often cost around 25 to 70 MAD ($3–$7 USD), while fresh fish and sit-down seafood plates generally cost 80 to 180+ MAD ($8–$18+ USD) per person.</p>
+          </details>
+          <details class="rounded-2xl border border-sable/20 bg-creme/40">
+            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">Is Asilah good for a food stop on a day trip?</summary>
+            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">Yes. Because the medina, ramparts, and harbour sit right next to each other, it is easy to combine sightseeing with a fresh seafood lunch in a single day.</p>
+          </details>
+        </div>
+      </section>
+    </article>
+
+    <section id="mtm-asl-related-guides" class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-6">
+      <div class="space-y-1.5">
+        <p id="mtm-rel-kicker" class="text-xs font-bold uppercase tracking-widest text-sable">MORE CULINARY & CITY GUIDES</p>
+        <h2 id="mtm-rel-title" class="text-2xl sm:text-3xl font-extrabold text-vert">Explore more food & travel guides</h2>
+        <p id="mtm-rel-sub" class="text-sm text-sombre/75">Continue planning your Moroccan itinerary and culinary stops across the country.</p>
+      </div>
+      <div id="mtm-rel-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <a href="al-hoceima-food-guide.html" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
+        <div class="relative h-48 overflow-hidden bg-creme">
+          <img src="../images/al-hoceima/al-hoceima-food-hero.webp" alt="Al Hoceima Food Guide: Where & What to Eat on the Rif Coast" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <span class="mtm-rel-badge absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">Food & Gastronomy</span>
+        </div>
+        <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <h3 class="mtm-rel-title text-lg font-bold text-vert group-hover:text-sombre transition leading-snug">Al Hoceima Food Guide: Where & What to Eat on the Rif Coast</h3>
+            <p class="mtm-rel-desc text-sm text-sombre/80 line-clamp-3 leading-relaxed">Discover the best food in Al Hoceima with our complete culinary guide. From fresh Mediterranean grilled fish and Rif mountain specialties to top neighborhoods, local prices, and dining tips.</p>
+          </div>
+          <span class="mtm-rel-cta text-xs font-bold text-vert">Read Guide →</span>
+        </div>
+      </a>
+      <a href="agadir-food-guide.html" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
+        <div class="relative h-48 overflow-hidden bg-creme">
+          <img src="../images/gastronomy/amlou-cornes-de-gazelle-maroc.webp" alt="Agadir Food Guide: Where & What to Eat in Morocco’s Coastal Gem" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <span class="mtm-rel-badge absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">Food & Gastronomy</span>
+        </div>
+        <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <h3 class="mtm-rel-title text-lg font-bold text-vert group-hover:text-sombre transition leading-snug">Agadir Food Guide: Where & What to Eat in Morocco’s Coastal Gem</h3>
+            <p class="mtm-rel-desc text-sm text-sombre/80 line-clamp-3 leading-relaxed">Discover the best food in Agadir with our ultimate local guide. From fresh grilled sardines at the fishing port to authentic Souss Valley amlou and top neighborhoods to eat, plan your culinary adventure here.</p>
+          </div>
+          <span class="mtm-rel-cta text-xs font-bold text-vert">Read Guide →</span>
+        </div>
+      </a>
+      <a href="marrakech-food-guide.html" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
+        <div class="relative h-48 overflow-hidden bg-creme">
+          <img src="../images/gastronomy/tanjia-marrakchia-maroc.webp" alt="Marrakech Food Guide: What & Where to Eat in the Red City" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <span class="mtm-rel-badge absolute top-3 left-3 bg-vert text-white text-xs font-bold px-3 py-1 rounded-full">Food & Gastronomy</span>
+        </div>
+        <div class="p-5 flex-grow flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <h3 class="mtm-rel-title text-lg font-bold text-vert group-hover:text-sombre transition leading-snug">Marrakech Food Guide: What & Where to Eat in the Red City</h3>
+            <p class="mtm-rel-desc text-sm text-sombre/80 line-clamp-3 leading-relaxed">Explore authentic Marrakech street food, traditional tagines, tanjia, and top neighborhoods to eat.</p>
+          </div>
+          <span class="mtm-rel-cta text-xs font-bold text-vert">Read Guide →</span>
+        </div>
+      </a>
+      </div>
+    </section>
+  </main>
+
+<footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div>
+        <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+        <p class="text-xs text-creme/80 leading-relaxed" data-i18n="footer.about_text">
+          Discover. Plan. Experience Morocco.<br/>
+          The premier tourism directory and cultural travel guide for visitors exploring Morocco.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider" data-i18n="footer.recommended_title">Recommended Pages</h4>
+        <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html" data-i18n="footer.link_marrakech">Marrakech Travel Guide</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html" data-i18n="footer.link_fes">Fes Travel Guide</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html" data-i18n="azilal_page.footer_link">Azilal Travel Guide</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html" data-i18n="footer.link_sidi_ifni">Sidi Ifni Wild Coast</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html" data-i18n="footer.link_tiznit">Tiznit Silver City</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html" data-i18n="footer.link_agadir">Agadir Sun & Beach</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html" data-i18n="footer.link_chefchaouen">Chefchaouen Blue Pearl</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html" data-i18n="footer.link_casablanca">Casablanca Guide</a></li>
+          <li><a class="hover:text-white transition" href="./" data-i18n="footer.link_blog">Travel Blog & Tips</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html" data-i18n="footer.link_all_destinations">All Destinations →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider" data-i18n="footer.categories_title">Travel Categories</h4>
+        <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../riads/index.html" data-i18n="footer.link_stays">Authentic Riads &amp; Hotels</a></li>
+          <li><a class="hover:text-white transition" href="../gastronomy/" data-i18n="footer.link_restaurants">Moroccan Gastronomy &amp; Food</a></li>
+          <li><a class="hover:text-white transition" href="../experiences/index.html" data-i18n="footer.link_experiences">Desert Tours &amp; Activities</a></li>
+          <li><a class="hover:text-white transition" href="../transport/index.html" data-i18n="footer.link_transport">Transport &amp; Rental Cars</a></li>
+          <li><a class="hover:text-white transition" href="../programmes/index.html" data-i18n="footer.link_itineraries">Circuits &amp; Itineraries</a></li>
+          <li><a class="hover:text-white transition" href="./" data-i18n="footer.link_blog">Travel Blog &amp; Tips</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider" data-i18n="footer.connect_title">Connect</h4>
+        <p class="text-xs text-creme/80 mb-3" data-i18n="footer.youtube_text">Follow our YouTube channel for video travel guides:</p>
+        <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+          @moroccotripmap
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+      <p data-i18n="footer.copyright">© MoroccoTripMap. All rights reserved.</p>
+      <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/i18n.js"></script>
+  <script>
+  (function () {
+    if (window.__mtmAslFoodSync) return;
+    window.__mtmAslFoodSync = true;
+
+    var D = {"en": {"bc_home": "HOME", "bc_blog": "BLOG", "bc_city": "ASILAH", "hero_title": "Asilah Food Guide: Where & What to Eat on the Atlantic Coast", "hero_sub": "Discover the best food in Asilah with our complete culinary guide. From fresh Atlantic grilled fish at the harbour and seafood tagines to medina eateries, local prices, and dining tips.", "p_intro_1": "Tucked along Morocco’s northern Atlantic coast inside 15th-century ramparts, <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> brings together fresh coastal catches, relaxed medina cafes, and classic northern flavors within the wider world of <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a>.", "p_intro_2": "Because <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> is compact and easy to explore on foot, eating well here naturally pairs with your sightseeing—from harbour lunches by <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> to unhurried strolls through <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> and along <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a>.", "p_intro_3": "Whether you are planning a day trip from Tangier, unwinding after a beach afternoon near <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a>, or staying overnight during the summer arts season, this Asilah food guide covers top dishes, dining areas, budgets, and practical tips.", "h2_dishes": "5 Must-Try Local Dishes in Asilah", "p_dishes_intro": "To experience authentic coastal eating in Asilah, include these five staples of <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a> on your trip:", "dishes": [{"h3": "1. Charcoal-Grilled Atlantic Fish & Harbour Seafood", "p": "Fresh fish and seafood are a highlight of eating in Asilah, especially near the working port. Look for sea bream, sole, calamari, prawns, and seasonal sardines grilled over charcoal and served with lemon, chermoula, and simple salads.", "cap": "Charcoal-grilled Atlantic fish and fresh seafood near Asilah’s harbour."}, {"h3": "2. Coastal Seafood & Vegetable Tagine", "p": "Simmered slowly in an earthenware tagine, coastal fish and seafood tagines pair tender fillets with ripe tomatoes, bell peppers, potatoes, olives, preserved lemon, and aromatic spices.", "cap": "Traditional clay-pot seafood tagine cooked with coastal herbs and spices."}, {"h3": "3. Warm Moroccan Flatbreads, Olive Oil & Mint Tea", "p": "Start your morning or take a slow afternoon break with warm msemen, batbout, or harcha served alongside olive oil, olives or cheese, honey, and sweet mint tea.", "cap": "Warm Moroccan flatbreads with olive oil, honey, and mint tea."}, {"h3": "4. Traditional Friday Couscous", "p": "Across Asilah and northern Morocco, Friday midday is traditionally marked by generous plates of steamed semolina topped with tender meat, seven seasonal vegetables, chickpeas, and sweet onion garnish.", "cap": "Steaming Friday couscous with seven vegetables and tender meat."}, {"h3": "5. Harira & Bissara", "p": "For a comforting, budget-friendly bowl on breezy Atlantic evenings or cooler days, try savory harira soup or smooth fava bean bissara drizzled with olive oil and cumin.", "cap": "Warming bowls of harira and bissara finished with olive oil and cumin."}], "h2_areas": "Best Areas & Spots to Eat in Asilah", "p_areas_intro": "Because Asilah’s highlights are concentrated around the old town, seafront, and port, most dining spots are within easy walking distance.", "areas": [{"h3": "The Fishing Harbour & Rampart Edge (For Fresh Grilled Fish)", "p": "Head to <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> at the edge of the medina for casual seafood lunches, grilled fish platters, and harbour views."}, {"h3": "Inside the Medina & Nearby Streets (For Cafes & Local Tables)", "p": "Wandering <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> and adjacent streets reveals small Moroccan eateries, bakeries, and shaded cafes ideal for a relaxed lunch, tea break, or dinner."}, {"h3": "The Corniche & Seafront Promenade (For Casual Bites & Breezes)", "p": "Walking along <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a> offers easy access to cafes, light snacks, and sea views between sightseeing stops."}, {"h3": "Coastal Breaks Toward Paradise Beach (For Unhurried Afternoons)", "p": "Pairing coastal time near <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> with fresh seafood and cold drinks makes for an easygoing Atlantic day."}], "tips_badge": "LOCAL DINING ESSENTIALS", "tips_title": "Essential Dining Tips for Visiting Asilah", "tips_items": ["Carry Cash in Dirhams (MAD): Many small cafes, medina eateries, and casual seafood spots prefer or require cash.", "Confirm Fish Prices Before Ordering: When ordering whole fish or seafood by weight or platter, check the price per plate or kilo in advance.", "Plan Around Peak Hours: Lunch is typically between 12:30 PM and 3:00 PM, while evenings pick up later—especially in summer and August.", "Tipping Etiquette: Tipping is not obligatory, but leaving around 10% at sit-down restaurants or rounding up by 5–10 MAD at casual spots is appreciated."], "faq_h": "Frequently Asked Questions About Food in Asilah", "faq_sub": "Practical answers on signature dishes, budgets, and eating out in Asilah.", "faq_items": [["What is Asilah best known for eating?", "Asilah is best known for fresh Atlantic fish and seafood—especially grilled fish around the harbour—alongside Moroccan flatbreads, olive oil, couscous, harira, and bissara."], ["How much does a meal cost in Asilah?", "Casual breakfasts, soups, sandwiches, or simple local meals often cost around 25 to 70 MAD ($3–$7 USD), while fresh fish and sit-down seafood plates generally cost 80 to 180+ MAD ($8–$18+ USD) per person."], ["Is Asilah good for a food stop on a day trip?", "Yes. Because the medina, ramparts, and harbour sit right next to each other, it is easy to combine sightseeing with a fresh seafood lunch in a single day."]], "rel_kicker": "MORE CULINARY & CITY GUIDES", "rel_title": "Explore more food & travel guides", "rel_sub": "Continue planning your Moroccan itinerary and culinary stops across the country.", "rel_cta": "Read Guide →"}, "fr": {"bc_home": "ACCUEIL", "bc_blog": "BLOG", "bc_city": "ASILAH", "hero_title": "Guide Gastronomique d’Asilah : Où et Quoi Manger sur la Côte Atlantique", "hero_sub": "Découvrez les meilleures spécialités d’Asilah : poissons grillés de l’Atlantique près du port, tajines de fruits de mer, médina, budgets et conseils pratiques.", "p_intro_1": "Sur la côte atlantique nord, à l’abri de ses remparts du XVe siècle, <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> associe pêche fraîche, cafés de médina et grands classiques de la <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a>.", "p_intro_2": "Comme <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> se découvre facilement à pied, manger sur place s’intègre naturellement à vos visites, du déjeuner près de <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> aux ruelles de <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> et à <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a>.", "p_intro_3": "Que vous veniez en excursion depuis Tanger, après une pause près de <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> ou lors d’un séjour plus long, ce guide réunit plats clés, quartiers, budgets et conseils.", "h2_dishes": "5 Plats Incontournables à Goûter à Asilah", "p_dishes_intro": "Pour profiter de la cuisine locale à Asilah, voici cinq incontournables de la <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a> :", "dishes": [{"h3": "1. Poissons Grillés de l’Atlantique & Fruits de Mer du Port", "p": "Les poissons et fruits de mer sont au cœur de la table à Asilah, notamment près du port : daurade, sole, calamars, crevettes et sardines grillés au charbon de bois avec citron et chermoula.", "cap": "Poissons grillés de l’Atlantique et fruits de mer frais près du port d’Asilah."}, {"h3": "2. Tajine de Fruits de Mer & Légumes", "p": "Mijoté doucement dans un plat en terre cuite, le tajine de poisson et fruits de mer marie chair tendre, tomates, poivrons, pommes de terre, olives, citron confit et épices.", "cap": "Tajine de fruits de mer traditionnel aux herbes et épices."}, {"h3": "3. Galettes Chaudes, Huile d’Olive & Thé à la Menthe", "p": "Au petit-déjeuner ou au goûter, msemen, batbout et harcha chauds s’accompagnent d’huile d’olive, d’olives ou fromage, de miel et d’un thé à la menthe.", "cap": "Galettes marocaines chaudes avec huile d’olive, miel et thé à la menthe."}, {"h3": "4. Couscous Traditionnel du Vendredi", "p": "Le vendredi midi, les tables marocaines proposent une semoule cuite à la vapeur avec viande tendre, sept légumes de saison, pois chiches et oignons fondants.", "cap": "Couscous traditionnel du vendredi aux sept légumes et viande tendre."}, {"h3": "5. Harira & Bissara", "p": "Pour un repas simple et réconfortant lors des soirées fraîches au bord de l’Atlantique, essayez la harira ou le velouté de fèves bissara à l’huile d’olive et au cumin.", "cap": "Bols de harira et de bissara relevés à l’huile d’olive et au cumin."}], "h2_areas": "Les Meilleurs Endroits Où Manger à Asilah", "p_areas_intro": "Les principaux lieux où manger à Asilah se trouvent autour du port, de la médina et du front de mer.", "areas": [{"h3": "Le Port de Pêche & Bord des Remparts (Poissons Grillés)", "p": "Dirigez-vous vers <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> en bordure de médina pour des assiettes de poisson grillé et une ambiance maritime."}, {"h3": "La Médina & Rues Adjacentes (Cafés & Tables Locales)", "p": "En parcourant <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> et ses abords, vous trouverez petites tables marocaines, boulangeries et cafés paisibles."}, {"h3": "La Corniche & Promenade Maritime (Pauses & Brise Marine)", "p": "La balade le long de <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a> permet de combiner vue sur l’océan, cafés et encas simples."}, {"h3": "Escapades Côtîères vers Paradise Beach (Détente)", "p": "Associer une sortie près de <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> à des saveurs marines compose une journée détendue sur la côte."}], "tips_badge": "CONSEILS PRATIQUES SUR PLACE", "tips_title": "Conseils Essentiels pour Bien Manger à Asilah", "tips_items": ["Prévoyez des dirhams en espèces (MAD) : de nombreux cafés et petites adresses fonctionnent surtout en espèces.", "Vérifiez les prix avant commande : pour les poissons ou plateaux de fruits de mer, demandez le tarif au préalable.", "Horaires habituels : le déjeuner se prend souvent entre 12h30 et 15h00, et les soirées s’animent plus tard en été.", "Pourboires : non obligatoires, mais laisser environ 10 % à table ou arrondir de 5 à 10 MAD est apprécié."], "faq_h": "Questions Fréquentes sur la Gastronomie à Asilah", "faq_sub": "Réponses pratiques sur les plats typiques, les budgets et l’organisation.", "faq_items": [["Quelle est la spécialité la plus connue à Asilah ?", "Asilah est surtout connue pour ses poissons et fruits de mer frais de l’Atlantique près du port, ainsi que pour ses galettes, l’huile d’olive, le couscous, la harira et la bissara."], ["Quel budget prévoir pour un repas à Asilah ?", "Comptez environ 25 à 70 MAD pour un petit-déjeuner, une soupe, un sandwich ou un repas simple, et 80 à 180+ MAD par personne pour du poisson frais."], ["Asilah est-elle idéale pour une pause gourmande à la journée ?", "Oui : la proximité immédiate entre la médina, les remparts et le port facilite un déjeuner de poisson frais sur une journée."]], "rel_kicker": "AUTRES GUIDES CULINAIRES & VILLES", "rel_title": "Découvrez d’autres guides gourmands & voyages", "rel_sub": "Poursuivez la découverte des saveurs et destinations du Maroc.", "rel_cta": "Lire le guide →"}, "es": {"bc_home": "INICIO", "bc_blog": "BLOG", "bc_city": "ASILAH", "hero_title": "Guía Gastronómica de Asilah: Qué y Dónde Comer en la Costa Atlántica", "hero_sub": "Descubre la mejor comida de Asilah: pescado fresco del Atlántico junto al puerto, tayines de marisco, medina, precios y consejos útiles.", "p_intro_1": "En la costa atlántica norte, tras murallas del siglo XV, <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> reúne pesca fresca, cafés de medina y clásicos de la <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a>.", "p_intro_2": "Como <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> se recorre cómodamente a pie, comer aquí encaja de maravilla con tus paseos, desde <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> hasta <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> y <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a>.", "p_intro_3": "Tanto si vas de excursión desde Tánger como si pasas por <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> o te quedas a dormir, esta guía cubre platos, zonas, precios y consejos.", "h2_dishes": "5 Platos Locales Imprescindibles en Asilah", "p_dishes_intro": "Para probar la cocina local de Asilah, apunta estos cinco clásicos de la <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a>:", "dishes": [{"h3": "1. Pescado Atlántico a la Brasa y Marisco del Puerto", "p": "El pescado y el marisco destacan en Asilah, sobre todo cerca del puerto: dorada, lenguado, calamares, gambas y sardinas a la brasa con limón y chermoula.", "cap": "Pescado atlántico a la brasa y marisco fresco cerca del puerto de Asilah."}, {"h3": "2. Tayín Costero de Pescado y Verduras", "p": "Cocinado a fuego lento en barro, el tayín de pescado combina lomos tiernos, tomate, pimientos, patatas, aceitunas, limón encurtido y especias.", "cap": "Tayín tradicional de pescado con verduras y especias."}, {"h3": "3. Panes Calientes, Aceite de Oliva y Té a la Menta", "p": "En desayunos o meriendas, msemen, batbout y harcha calientes se sirven con aceite de oliva, aceitunas o queso, miel y té a la menta.", "cap": "Panes marroquíes calientes con aceite de oliva, miel y té a la menta."}, {"h3": "4. Cuscús Tradicional de los Viernes", "p": "Los viernes al mediodía se disfruta sémola al vapor con carne tierna, siete verduras de temporada, garbanzos y cebolla dulce.", "cap": "Cuscús tradicional de los viernes con siete verduras."}, {"h3": "5. Harira y Bissara", "p": "Para una comida reconfortante y económica en tardes frescas junto al mar, prueba la harira o la crema de habas bissara con aceite de oliva y comino.", "cap": "Cuencos calientes de harira y bissara con aceite de oliva y comino."}], "h2_areas": "Mejores Zonas para Comer en Asilah", "p_areas_intro": "Los lugares para comer en Asilah se reparten entre el puerto, la medina y el paseo marítimo.", "areas": [{"h3": "Puerto Pesquero y Murallas (Pescado a la Brasa)", "p": "Acércate a <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> junto a la medina para comer pescado a la brasa y marisco fresco."}, {"h3": "Medina y Calles Cercanas (Cafés y Locales)", "p": "Recorrer <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> y sus alrededores permite encontrar locales marroquíes, panaderías y cafés tranquilos."}, {"h3": "Corniche y Paseo Marítimo (Brisa y Vistas)", "p": "Pasear por <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a> es práctico para tomar algo ligero y disfrutar de la brisa atlántica."}, {"h3": "Pausas Hacia Paradise Beach (Tardes de Playa)", "p": "Combinar una jornada cerca de <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> con comida fresca ofrece un plan relajado junto al mar."}], "tips_badge": "CONSEJOS ESENCIALES", "tips_title": "Consejos Clave para Comer en Asilah", "tips_items": ["Lleva dírhams en efectivo (MAD): muchos cafés y locales sencillos solo aceptan efectivo.", "Consulta los precios antes de pedir: en platos de pescado o marisco, confirma el precio por adelantado.", "Horarios habituales: el almuerzo suele ser entre las 12:30 y las 15:00, y la noche se alarga en verano.", "Propinas: no son obligatorias, pero dejar un 10 % en mesa o redondear con 5–10 MAD se agradece."], "faq_h": "Preguntas Frecuentes sobre la Comida en Asilah", "faq_sub": "Respuestas prácticas sobre platos típicos, presupuestos y visitas.", "faq_items": [["¿Por qué comida es más conocida Asilah?", "Destaca por su pescado y marisco fresco del Atlántico junto al puerto, además de panes calientes, aceite de oliva, cuscús, harira y bissara."], ["¿Cuánto cuesta comer en Asilah?", "Los desayunos, sopas o comidas sencillas rondan los 25–70 MAD, mientras que un plato de pescado fresco suele costar entre 80 y 180+ MAD por persona."], ["¿Conviene hacer una parada gastronómica en una excursión de un día?", "Sí: la cercanía entre la medina, las murallas y el puerto facilita comer pescado fresco en una visita de un día."]], "rel_kicker": "MÁS GUÍAS GASTRONÓMICAS Y DE VIAJE", "rel_title": "Explora más guías culinarias y de destino", "rel_sub": "Sigue planificando tu ruta gastronómica y cultural por Marruecos.", "rel_cta": "Leer guía →"}, "ar": {"bc_home": "الرئيسية", "bc_blog": "المدونة", "bc_city": "أصيلة", "hero_title": "دليل الطعام في أصيلة: أين وماذا تأكل على الساحل الأطلسي", "hero_sub": "اكتشف أفضل المأكولات في أصيلة: الأسماك الأطلسية المشوية قرب الميناء، طواجن البحر، المدينة العتيقة، الأسعار ونصائح عملية.", "p_intro_1": "على الساحل الأطلسي الشمالي خلف الأسوار التاريخية، تجمع <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a> بين الصيد الطازج ومقاهي المدينة وأطباق <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a>.", "p_intro_2": "نظراً لسهولة التنقل مشياً في <a href=\"../asilah.html\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah</a>، يتكامل تناول الطعام مع الجولة من <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> إلى <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> و<a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a>.", "p_intro_3": "سواء كنت في رحلة يوم من طنجة أو بعد قضاء وقت قرب <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> أو في إقامة أطول، يقدّم هذا الدليل أبرز الأطباق والأحياء والنصائح.", "h2_dishes": "5 أطباق محلية لا تفوّت تجربتها في أصيلة", "p_dishes_intro": "لتجربة نكهات ساحلية أصيلة في أصيلة، جرّب هذه الأطباق الخمسة من <a href=\"../gastronomy/\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Moroccan gastronomy</a>:", "dishes": [{"h3": "1. الأسماك الأطلسية المشوية على الفحم ومأكولات الميناء", "p": "تبرز الأسماك الطازجة في أصيلة خاصة قرب الميناء مثل الدوراد، موسى، الكلمار، القمرون والسردين المشوي على الفحم مع الليمون والشرمولة.", "cap": "أسماك أطلسية مشوية على الفحم ومأكولات بحرية طازجة قرب ميناء أصيلة."}, {"h3": "2. طاجين السمك وثمار البحر بالخضار", "p": "يُطهى طاجين السمك ببطء في إناء طيني مع السمك الطري والطماطم والفلفل والبطاطس والزيتون والحامض المصيّر والتوابل.", "cap": "طاجين سمك وثمار بحر تقليدي بالخضار والتوابل."}, {"h3": "3. الخبز الساخن وزيت الزيتون والشاي بالنعناع", "p": "في الفطور أو فترة العصر، يُقدّم المسمن والبطبوط والحرشة الساخنة مع زيت الزيتون والزيتون أو الجبن والعسل والشاي بالنعناع.", "cap": "مخبوزات مغربية ساخنة مع زيت الزيتون والعسل والشاي بالنعناع."}, {"h3": "4. الكسكس التقليدي ليوم الجمعة", "p": "يوم الجمعة ظهراً، تقدّم الموائد سميداً مطهواً بالبخار مع اللحم الطري وسبع خضار موسمية والحمص والبصل المعسّل.", "cap": "كسكس الجمعة التقليدي بالخضار السبع واللحم الطري."}, {"h3": "5. الحريرة والبيصارة", "p": "لوجبة دافئة واقتصادية في الأمسيات البحرية المعتدلة، جرّب حساء الحريرة أو البيصارة بالفول مع زيت الزيتون والكمون.", "cap": "حساء الحريرة والبيصارة الدافئ بزيت الزيتون والكمون."}], "h2_areas": "أفضل الأماكن لتناول الطعام في أصيلة", "p_areas_intro": "تتركز أماكن الأكل في أصيلة حول الميناء والمدينة العتيقة والكورنيش.", "areas": [{"h3": "ميناء الصيد وحافة الأسوار (مشويات بحرية)", "p": "توجّه إلى <a href=\"../asilah.html#place-harbour\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Fishing Harbour</a> قرب المدينة العتيقة لتناول الأسماك المشوية وسط أجواء بحرية."}, {"h3": "المدينة العتيقة والشوارع المجاورة (مقاهي وأطباق محلية)", "p": "في <a href=\"../asilah.html#place-medina\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">the whitewashed medina</a> والأزقة القريبة ستجد مطاعم صغيرة ومخابز ومقاهي هادئة."}, {"h3": "الكورنيش والواجهة البحرية (استراحات ونسيم البحر)", "p": "التنزه على <a href=\"../asilah.html#place-town-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Asilah Beach & Corniche</a> يتيح الاستمتاع بالنسيم البحري والمقاهي والوجبات الخفيفة."}, {"h3": "جولات ساحلية نحو باراديس بيتش (استرخاء)", "p": "الجمع بين زيارة <a href=\"../asilah.html#place-paradise-beach\" class=\"text-vert font-semibold underline decoration-sable/60 hover:decoration-vert\">Paradise Beach (Rmilat)</a> وتناول أطباق بحرية يمنحك يوماً هادئاً قرب الساحل."}], "tips_badge": "نصائح أساسية للزوار", "tips_title": "نصائح مهمة لتناول الطعام في أصيلة", "tips_items": ["احمل الدرهم المغربي نقداً: تعتمد الكثير من المقاهي والمطاعم الصغيرة على الدفع النقدي.", "تحقق من الأسعار قبل الطلب: اسأل عن سعر السمك أو الأطباق البحرية مسبقاً.", "أوقات الوجبات: يمتد الغداء عادة بين 12:30 و15:00، بينما تمتد الحركة المسائية في الصيف.", "الإكرامية: ليست إلزامية، لكن ترك نحو 10% في المطاعم أو تقريب الحساب بـ 5 إلى 10 دراهم محل تقدير."], "faq_h": "الأسئلة الشائعة حول الطعام في أصيلة", "faq_sub": "إجابات عملية حول أشهر الأطباق وتكلفة الوجبات والزيارات.", "faq_items": [["بماذا تشتهر أصيلة في الطعام؟", "تشتهر أصيلة بالأسماك والمأكولات البحرية الأطلسية الطازجة قرب الميناء، إضافة إلى الخبز الساخن وزيت الزيتون والكسكس والحريرة والبيصارة."], ["كم تبلغ تكلفة الوجبة في أصيلة؟", "تتراوح الوجبات البسيطة أو الفطور والحساء بين 25 و70 درهماً، بينما تتراوح أطباق السمك الطازج غالباً بين 80 و180+ درهماً للشخص."], ["هل تناسب أصيلة التوقف لتناول الطعام في رحلة يوم؟", "نعم، فالقرب بين المدينة العتيقة والأسوار والميناء يجعل تناول السمك الطازج خلال زيارة يوم أمراً سهلاً."]], "rel_kicker": "المزيد من أدلة الطعام والمدن", "rel_title": "استكشف المزيد من أدلة الطعام والسفر", "rel_sub": "واصل التخطيط لجولتك الذوقية والسياحية في المغرب.", "rel_cta": "اقرأ الدليل ←"}};
+    var REL = [{"slug": "al-hoceima-food-guide", "href": "al-hoceima-food-guide.html", "img": "../images/al-hoceima/al-hoceima-food-hero.webp", "badge": {"en": "Food & Gastronomy", "fr": "Gastronomie", "es": "Gastronomía", "ar": "المطبخ المغربي"}, "title": {"en": "Al Hoceima Food Guide: Where & What to Eat on the Rif Coast", "fr": "Guide Gastronomique d’Al Hoceïma : Où et Quoi Manger sur la Côte du Rif", "es": "Guía Gastronómica de Alhucemas: Qué y Dónde Comer en la Costa del Rif", "ar": "دليل الطعام في الحسيمة: أين وماذا تأكل على ساحل الريف"}, "desc": {"en": "Discover the best food in Al Hoceima with our complete culinary guide. From fresh Mediterranean grilled fish and Rif mountain specialties to top neighborhoods, local prices, and dining tips.", "fr": "Découvrez les meilleures spécialités d’Al Hoceïma : poissons grillés de Méditerranée, saveurs du Rif, quartiers où manger, budgets et conseils pratiques.", "es": "Descubre la mejor comida de Alhucemas: pescado fresco del Mediterráneo, sabores del Rif, barrios recomendados, precios y consejos útiles.", "ar": "اكتشف أفضل المأكولات في الحسيمة: الأسماك المتوسطية الطازجة، أطباق الريف، أفضل الأحياء لتناول الطعام، الأسعار ونصائح عملية."}}, {"slug": "agadir-food-guide", "href": "agadir-food-guide.html", "img": "../images/gastronomy/amlou-cornes-de-gazelle-maroc.webp", "badge": {"en": "Food & Gastronomy", "fr": "Gastronomie", "es": "Gastronomía", "ar": "المطبخ المغربي"}, "title": {"en": "Agadir Food Guide: Where & What to Eat in Morocco’s Coastal Gem", "fr": "Guide Gastronomique d’Agadir : Où et Quoi Manger sur la Côte Atlantique", "es": "Guía Gastronómica de Agadir: Qué y Dónde Comer en la Joya Costera de Marruecos", "ar": "دليل الطعام في أكادير: أين وماذا تأكل في جوهرة الساحل المغربي"}, "desc": {"en": "Discover the best food in Agadir with our ultimate local guide. From fresh grilled sardines at the fishing port to authentic Souss Valley amlou and top neighborhoods to eat, plan your culinary adventure here.", "fr": "Découvrez les meilleures spécialités d’Agadir : sardines grillées au port de pêche, amlou authentique de la vallée du Souss et meilleurs quartiers où bien manger.", "es": "Descubre la mejor comida de Agadir: sardinas asadas en el puerto pesquero, auténtico amlou del valle del Souss y los mejores barrios para comer.", "ar": "اكتشف أفضل المأكولات في أكادير: السردين المشوي الطازج في ميناء الصيد، الأملو الأصيل من وادي سوس، وأفضل الأحياء لتناول الطعام."}}, {"slug": "marrakech-food-guide", "href": "marrakech-food-guide.html", "img": "../images/gastronomy/tanjia-marrakchia-maroc.webp", "badge": {"en": "Food & Gastronomy", "fr": "Gastronomie", "es": "Gastronomía", "ar": "المطبخ المغربي"}, "title": {"en": "Marrakech Food Guide: What & Where to Eat in the Red City", "fr": "Guide Gastronomique de Marrakech : Quoi et Où Manger", "es": "Guía Gastronómica de Marrakech: Qué y Dónde Comer", "ar": "دليل الطعام في مراكش: ماذا وأين تأكل في المدينة الحمراء"}, "desc": {"en": "Explore authentic Marrakech street food, traditional tagines, tanjia, and top neighborhoods to eat.", "fr": "Découvrez la street food de Marrakech, les tajines traditionnels, la tanjia et les meilleurs quartiers où manger.", "es": "Explora la comida callejera de Marrakech, los tayines tradicionales, la tanjia y los mejores barrios para comer.", "ar": "اكتشف أكل الشارع في مراكش والطواجن التقليدية والطنجية وأفضل الأحياء لتناول الطعام."}}];
+
+    function curLang() {
+      var lbl = document.getElementById("current-lang-label");
+      var t = lbl ? (lbl.textContent || "").trim().toLowerCase() : "";
+      if (t === "ar" || t === "fr" || t === "es" || t === "en") return t;
+      try {
+        var s = (localStorage.getItem("preferred_lang") || localStorage.getItem("lang") || "").toLowerCase();
+        if (s === "ar" || s === "fr" || s === "es" || s === "en") return s;
+      } catch (e) {}
+      var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+      if (hl.indexOf("ar") === 0) return "ar";
+      if (hl.indexOf("fr") === 0) return "fr";
+      if (hl.indexOf("es") === 0) return "es";
+      return "en";
+    }
+
+    function setT(id, v) {
+      var el = document.getElementById(id);
+      if (el && typeof v === "string" && el.textContent !== v) el.textContent = v;
+    }
+
+    function setH(id, v) {
+      var el = document.getElementById(id);
+      if (el && typeof v === "string" && el.innerHTML !== v) el.innerHTML = v;
+    }
+
+    function syncAll() {
+      var lc = curLang();
+      var d = D[lc] || D.en;
+
+      setT("aslf-bc-home", d.bc_home);
+      setT("aslf-bc-blog", d.bc_blog);
+      setT("aslf-bc-city", d.bc_city);
+      setT("aslf-hero-title", d.hero_title);
+      setT("aslf-hero-sub", d.hero_sub);
+      setH("aslf-p-intro-1", d.p_intro_1);
+      setH("aslf-p-intro-2", d.p_intro_2);
+      setH("aslf-p-intro-3", d.p_intro_3);
+      setT("aslf-h2-dishes", d.h2_dishes);
+      setH("aslf-p-dishes-intro", d.p_dishes_intro);
+
+      if (Array.isArray(d.dishes)) {
+        d.dishes.forEach(function (dish, idx) {
+          setT("aslf-dish-" + idx + "-h3", dish.h3);
+          setT("aslf-dish-" + idx + "-p", dish.p);
+          setT("aslf-dish-" + idx + "-cap", dish.cap);
+        });
+      }
+
+      setT("aslf-h2-areas", d.h2_areas);
+      setH("aslf-p-areas-intro", d.p_areas_intro);
+
+      if (Array.isArray(d.areas)) {
+        d.areas.forEach(function (area, idx) {
+          setT("aslf-area-" + idx + "-h3", area.h3);
+          setH("aslf-area-" + idx + "-p", area.p);
+        });
+      }
+
+      setT("aslf-tips-badge", d.tips_badge);
+      setT("aslf-tips-title", d.tips_title);
+      var ulTips = document.getElementById("aslf-tips-list");
+      if (ulTips && Array.isArray(d.tips_items)) {
+        ulTips.querySelectorAll("li").forEach(function (li, idx) {
+          if (d.tips_items[idx]) li.textContent = d.tips_items[idx];
+        });
+      }
+
+      setT("aslf-faq-h", d.faq_h);
+      setT("aslf-faq-sub", d.faq_sub);
+      document.querySelectorAll("#ft-ch-faq-list details").forEach(function (det, idx) {
+        var row = d.faq_items[idx];
+        if (!row) return;
+        var sum = det.querySelector("summary");
+        var p = det.querySelector("p");
+        if (sum) sum.textContent = row[0];
+        if (p) p.innerHTML = row[1];
+      });
+
+      setT("mtm-rel-kicker", d.rel_kicker);
+      setT("mtm-rel-title", d.rel_title);
+      setT("mtm-rel-sub", d.rel_sub);
+
+      document.querySelectorAll("#mtm-rel-grid a.group").forEach(function (card, idx) {
+        var item = REL[idx];
+        if (!item) return;
+        var b = card.querySelector(".mtm-rel-badge");
+        var t = card.querySelector(".mtm-rel-title");
+        var desc = card.querySelector(".mtm-rel-desc");
+        var cta = card.querySelector(".mtm-rel-cta");
+        if (b && item.badge && item.badge[lc]) b.textContent = item.badge[lc];
+        if (t && item.title && item.title[lc]) t.textContent = item.title[lc];
+        if (desc && item.desc && item.desc[lc]) desc.textContent = item.desc[lc];
+        if (cta) cta.textContent = d.rel_cta;
+      });
+    }
+
+    function pickClickedLang(el) {
+      if (!el) return null;
+      var a = (el.getAttribute("data-lang") || el.getAttribute("lang") || el.getAttribute("data-value") || "").trim().toLowerCase();
+      if (a === "en" || a === "fr" || a === "es" || a === "ar") return a;
+      var txt = (el.textContent || "").trim().toLowerCase();
+      if (txt === "en" || txt.indexOf("english") !== -1) return "en";
+      if (txt === "fr" || txt.indexOf("français") !== -1 || txt.indexOf("francais") !== -1) return "fr";
+      if (txt === "es" || txt.indexOf("español") !== -1 || txt.indexOf("espanol") !== -1) return "es";
+      if (txt === "ar" || txt.indexOf("العربية") !== -1 || txt.indexOf("arabic") !== -1) return "ar";
+      return null;
+    }
+
+    document.addEventListener("click", function (ev) {
+      var btn = document.getElementById("lang-menu-button");
+      var dd = document.getElementById("lang-menu-dropdown");
+      if (btn && btn.contains(ev.target)) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if (dd) dd.classList.toggle("hidden");
+        return;
+      }
+      if (dd && dd.contains(ev.target)) {
+        var item = ev.target.closest("button, a, li, [data-lang]") || ev.target;
+        var chosen = pickClickedLang(item);
+        if (chosen) {
+          try {
+            localStorage.setItem("preferred_lang", chosen);
+            localStorage.setItem("lang", chosen);
+          } catch (e) {}
+          document.documentElement.setAttribute("lang", chosen);
+          var lbl = document.getElementById("current-lang-label");
+          if (lbl) lbl.textContent = chosen.toUpperCase();
+          dd.classList.add("hidden");
+          window.dispatchEvent(new CustomEvent("languageChanged", { detail: { lang: chosen } }));
+        }
+        setTimeout(syncAll, 30);
+        return;
+      }
+      if (dd && !dd.classList.contains("hidden")) {
+        dd.classList.add("hidden");
+      }
+      setTimeout(syncAll, 50);
+    }, true);
+
+    window.addEventListener("languageChanged", function () { setTimeout(syncAll, 20); });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { syncAll(); setTimeout(syncAll, 200); }, { once: true });
+    } else {
+      syncAll();
+      setTimeout(syncAll, 200);
+    }
+  })();
+  </script>
+</body>
+</html>

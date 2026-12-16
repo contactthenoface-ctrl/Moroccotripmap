@@ -1078,28 +1078,48 @@
 
   <script>
   (function () {
-    if (window.__mtmChefNoFoodImgs) return;
-    window.__mtmChefNoFoodImgs = true;
+    if (window.__mtmChefScopedImgs) return;
+    window.__mtmChefScopedImgs = true;
 
-    var SAFE_FALLBACK = "../images/chefchaouen/akchour-hero.webp";
+    var CHEF_IMGS = ["../images/chefchaouen/akchour-hero.webp", "../images/chefchaouen/akchour.webp", "../images/chefchaouen/bab-el-ain.webp", "../images/chefchaouen/blue-streets.webp", "../images/chefchaouen/chefchaouen-blue-light.webp", "../images/chefchaouen/chefchaouen-overlooks-nature.webp", "../images/chefchaouen/chefchaouen-photography-hero.webp", "../images/chefchaouen/chefchaouen-street-etiquette.webp", "../images/chefchaouen/daytrip-tangier.webp", "../images/chefchaouen/daytrip-tetouan.webp", "../images/chefchaouen/el-haouta.webp", "../images/chefchaouen/hero.webp", "../images/chefchaouen/hotel-casa-perleta.webp", "../images/chefchaouen/hotel-dar-jasmine.webp", "../images/chefchaouen/kasbah.webp", "../images/chefchaouen/medina-bleue.webp", "../images/chefchaouen/outa-el-hammam.webp", "../images/chefchaouen/place-el-haouta.webp", "../images/chefchaouen/ras-el-maa.webp", "../images/chefchaouen/restau-aladdin.webp", "../images/chefchaouen/restau-bab-ssour.webp", "../images/chefchaouen/spanish-mosque.webp", "../images/chefchaouen/talassemtane.webp"];
     var FORBIDDEN = ["food", "eat", "restau", "gastronomy", "couscous", "tagine", "tajine"];
 
-    function sanitizeImgs() {
-      document.querySelectorAll("img").forEach(function (img) {
-        var s = (img.getAttribute("src") || "").toLowerCase();
-        for (var i = 0; i < FORBIDDEN.length; i++) {
-          if (s.indexOf(FORBIDDEN[i]) !== -1) {
-            img.setAttribute("src", SAFE_FALLBACK);
-            break;
-          }
+    function isFood(src) {
+      var s = (src || "").toLowerCase();
+      for (var i = 0; i < FORBIDDEN.length; i++) {
+        if (s.indexOf(FORBIDDEN[i]) !== -1) return true;
+      }
+      return false;
+    }
+
+    function ensureChefVisuals() {
+      if (!CHEF_IMGS.length) return;
+      var i = 0;
+      // Cartes des articles suggérés : privilégier images/chefchaouen/...webp et éviter toute image food/restau
+      document.querySelectorAll("#mtm-rel-grid img, #mtm-chef-related-guides img").forEach(function (img) {
+        if (img.closest("header, nav, footer")) return;
+        var cur = img.getAttribute("src") || "";
+        if (isFood(cur)) {
+          img.setAttribute("src", CHEF_IMGS[i % CHEF_IMGS.length]);
+          i++;
+        }
+      });
+
+      // Contenu de l'article : bloquer uniquement les images food/eat/restau/gastronomy
+      document.querySelectorAll("section img, article img, figure img").forEach(function (img) {
+        if (img.closest("header, nav, footer, #mtm-rel-grid, #mtm-chef-related-guides")) return;
+        var cur = img.getAttribute("src") || "";
+        if (isFood(cur)) {
+          img.setAttribute("src", CHEF_IMGS[i % CHEF_IMGS.length]);
+          i++;
         }
       });
     }
 
-    sanitizeImgs();
-    setInterval(sanitizeImgs, 900);
+    ensureChefVisuals();
+    setInterval(ensureChefVisuals, 1200);
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", sanitizeImgs, { once: true });
+      document.addEventListener("DOMContentLoaded", ensureChefVisuals, { once: true });
     }
   })();
   </script>

@@ -980,36 +980,51 @@
 
   <script>
   (function () {
-    if (window.__mtmAkchourStrictPool) return;
-    window.__mtmAkchourStrictPool = true;
+    if (window.__mtmAkchourCleanScope) return;
+    window.__mtmAkchourCleanScope = true;
 
-    var POOL = ["../images/places/chefchaouen-akchour/akchour-hero.webp", "../images/places/chefchaouen-akchour/akchour-01.webp", "../images/places/chefchaouen-akchour/akchour-02.webp", "../images/places/chefchaouen-akchour/akchour-03.webp", "../images/places/chefchaouen-akchour/akchour-04.webp", "../images/places/chefchaouen-akchour/akchour-05.webp"];
+    var AK_POOL = ["../images/places/chefchaouen-akchour/akchour-01.webp", "../images/places/chefchaouen-akchour/akchour-02.webp", "../images/places/chefchaouen-akchour/akchour-03.webp", "../images/places/chefchaouen-akchour/akchour-04.webp", "../images/places/chefchaouen-akchour/akchour-05.webp", "../images/places/chefchaouen-akchour/akchour-hero.webp"];
+    var CHEF_POOL = ["../images/chefchaouen/akchour-hero.webp", "../images/chefchaouen/akchour.webp", "../images/chefchaouen/bab-el-ain.webp", "../images/chefchaouen/blue-streets.webp", "../images/chefchaouen/chefchaouen-blue-light.webp", "../images/chefchaouen/chefchaouen-overlooks-nature.webp", "../images/chefchaouen/chefchaouen-photography-hero.webp", "../images/chefchaouen/chefchaouen-street-etiquette.webp", "../images/chefchaouen/daytrip-tangier.webp", "../images/chefchaouen/daytrip-tetouan.webp", "../images/chefchaouen/el-haouta.webp", "../images/chefchaouen/hero.webp", "../images/chefchaouen/hotel-casa-perleta.webp", "../images/chefchaouen/hotel-dar-jasmine.webp", "../images/chefchaouen/kasbah.webp", "../images/chefchaouen/medina-bleue.webp", "../images/chefchaouen/outa-el-hammam.webp", "../images/chefchaouen/place-el-haouta.webp", "../images/chefchaouen/ras-el-maa.webp", "../images/chefchaouen/restau-aladdin.webp", "../images/chefchaouen/restau-bab-ssour.webp", "../images/chefchaouen/spanish-mosque.webp", "../images/chefchaouen/talassemtane.webp"];
     var FORBIDDEN = ["food", "eat", "restau", "gastronomy", "couscous", "tagine", "tajine"];
 
-    function isBad(src) {
+    function hasForbidden(src) {
       var s = (src || "").toLowerCase();
       for (var i = 0; i < FORBIDDEN.length; i++) {
         if (s.indexOf(FORBIDDEN[i]) !== -1) return true;
       }
-      return s.indexOf("chefchaouen-akchour") === -1 && s.indexOf("akchour") === -1;
+      return false;
     }
 
-    function enforcePool() {
-      if (!POOL.length) return;
-      var i = 0;
+    function fixAkchourMedia() {
+      // 1. Ne jamais toucher header, nav, footer ni cartes d'articles suggérés (#mtm-rel-grid)
+      var idx = 0;
       document.querySelectorAll("section img, article img, figure img").forEach(function (img) {
+        if (img.closest("header, nav, footer, #mtm-rel-grid, #mtm-chef-related-guides")) return;
         var cur = img.getAttribute("src") || "";
-        if (isBad(cur)) {
-          img.setAttribute("src", POOL[i % POOL.length]);
-          i++;
+        if (hasForbidden(cur) || (cur.toLowerCase().indexOf("akchour") === -1 && cur.toLowerCase().indexOf("chefchaouen") === -1)) {
+          if (AK_POOL.length) {
+            img.setAttribute("src", AK_POOL[idx % AK_POOL.length]);
+            idx++;
+          }
+        }
+      });
+
+      // 2. Garder les cartes suggérées orientées vers images/chefchaouen/...webp (avec repli auto si image vide/cassée)
+      var cIdx = 0;
+      document.querySelectorAll("#mtm-rel-grid img, #mtm-chef-related-guides img").forEach(function (img) {
+        if (img.closest("header, nav, footer")) return;
+        var cur = img.getAttribute("src") || "";
+        if (hasForbidden(cur) && CHEF_POOL.length) {
+          img.setAttribute("src", CHEF_POOL[cIdx % CHEF_POOL.length]);
+          cIdx++;
         }
       });
     }
 
-    enforcePool();
-    setInterval(enforcePool, 900);
+    fixAkchourMedia();
+    setInterval(fixAkchourMedia, 1200);
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", enforcePool, { once: true });
+      document.addEventListener("DOMContentLoaded", fixAkchourMedia, { once: true });
     }
   })();
   </script>

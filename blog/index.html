@@ -902,7 +902,7 @@
       .catch(function () {});
   }
 
-  function rotateAllArticleCards() { return; return; return; return; return; return; })();
+  function rotateAllArticleCards() { return; return; return; return; return; return; return; })();
 </script>
 
 <script>
@@ -1390,6 +1390,7 @@
 
 
 
+
 <script id="mtm-dec16-hero-lock">
 (function() {
   var SLUG_HERO = {"agadir-food-guide": "../images/agadir/agadir-food-guide-hero.webp", "agadir-food": "../images/agadir/agadir-food-hero.webp", "al-hoceima-food-guide": "../images/al-hoceima/al-hoceima-food-guide-hero.webp", "al-hoceima-food": "../images/al-hoceima/al-hoceima-food-hero.webp", "asilah-food-guide": "../images/asilah/asilah-food-guide-hero.webp", "asilah-food": "../images/asilah/asilah-food-hero.webp", "akchour-waterfalls-hike": "../images/chefchaouen/akchour-waterfalls-hike-hero.webp", "best-time-to-visit-chefchaouen": "../images/chefchaouen/best-time-to-visit-chefchaouen-hero.webp", "chefchaouen-in-2-days": "../images/chefchaouen/chefchaouen-in-2-days-hero.webp", "chefchaouen-photography-guide": "../images/chefchaouen/chefchaouen-photography-guide-hero.webp", "chefchaouen-photography": "../images/chefchaouen/chefchaouen-photography-hero.webp", "first-time-in-chefchaouen": "../images/chefchaouen/first-time-in-chefchaouen-hero.webp", "why-is-chefchaouen-blue": "../images/chefchaouen/why-is-chefchaouen-blue-hero.webp", "best-time-to-visit-marrakech": "../images/marrakech/best-time-to-visit-marrakech-hero.webp", "fes-vs-marrakech": "../images/marrakech/fes-vs-marrakech-hero.webp", "first-time-in-marrakech": "../images/marrakech/first-time-in-marrakech-hero.webp", "haggling-in-marrakech-souks": "../images/marrakech/haggling-in-marrakech-souks-hero.webp", "marrakech-food-guide": "../images/marrakech/marrakech-food-guide-hero.webp", "marrakech-gardens-guide": "../images/marrakech/marrakech-gardens-guide-hero.webp", "marrakech-in-3-days": "../images/marrakech/marrakech-in-3-days-hero.webp", "marrakech-palaces-museums": "../images/marrakech/marrakech-palaces-museums-hero.webp"};
@@ -1406,13 +1407,13 @@
 
   function slugFromHref(href) {
     if (!href) return '';
-    var clean = href.split('#')[0].split('?')[0];
-    var m = clean.match(/([^/\]+)\.html$/i);
+    var clean = href.split('#')[0].split('?')[0].toLowerCase();
+    var m = clean.match(/([^/\]+)\.html$/);
     if (!m) return '';
-    return m[1].replace(/\.html$/i, '').replace(/-hero$/i, '');
+    return m[1].replace(/\.html$/, '').replace(/-hero$/, '');
   }
 
-  function resolveCardImage(a) {
+  function findCardImg(a) {
     var direct = a.querySelector('img');
     if (direct && !isLogo(direct)) return direct;
     var card = a.closest('article') || a.closest('.group') || a.parentElement;
@@ -1424,7 +1425,7 @@
     return null;
   }
 
-  function enforcePerSlug() {
+  function enforceCards() {
     if (busy) return;
     busy = true;
     try {
@@ -1433,7 +1434,7 @@
         if (!slug || !Object.prototype.hasOwnProperty.call(SLUG_HERO, slug)) return;
         var target = SLUG_HERO[slug];
         if (!target) return;
-        var img = resolveCardImage(a);
+        var img = findCardImg(a);
         if (!img) return;
         if (img.getAttribute('src') !== target) {
           img.setAttribute('src', target);
@@ -1451,13 +1452,13 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', enforcePerSlug);
+    document.addEventListener('DOMContentLoaded', enforceCards);
   } else {
-    enforcePerSlug();
+    enforceCards();
   }
   window.addEventListener('load', function() {
-    enforcePerSlug();
-    setTimeout(enforcePerSlug, 800);
+    enforceCards();
+    setTimeout(enforceCards, 600);
   });
 
   var host = document.querySelector('main') || document.body;
@@ -1468,7 +1469,7 @@
         var m = mutations[i];
         if ((m.type === 'childList' && m.addedNodes.length > 0) ||
             (m.type === 'attributes' && m.target && m.target.tagName === 'IMG' && !isLogo(m.target))) {
-          enforcePerSlug();
+          enforceCards();
           break;
         }
       }

@@ -902,7 +902,7 @@
       .catch(function () {});
   }
 
-  function rotateAllArticleCards() { return; return; })();
+  function rotateAllArticleCards() { return; return; return; })();
 </script>
 
 <script>
@@ -1386,6 +1386,7 @@
 
 
 
+
 <script id="mtm-dec16-hero-lock">
 (function() {
   var SLUG_HERO = {"agadir-food-guide": "../images/agadir/agadir-food-guide-hero.webp", "agadir-food": "../images/agadir/agadir-food-hero.webp", "al-hoceima-food-guide": "../images/al-hoceima/al-hoceima-food-guide-hero.webp", "al-hoceima-food": "../images/al-hoceima/al-hoceima-food-hero.webp", "asilah-food-guide": "../images/asilah/asilah-food-guide-hero.webp", "asilah-food": "../images/asilah/asilah-food-hero.webp", "akchour-waterfalls-hike": "../images/chefchaouen/akchour-waterfalls-hike-hero.webp", "best-time-to-visit-chefchaouen": "../images/chefchaouen/best-time-to-visit-chefchaouen-hero.webp", "chefchaouen-in-2-days": "../images/chefchaouen/chefchaouen-in-2-days-hero.webp", "chefchaouen-photography-guide": "../images/chefchaouen/chefchaouen-photography-guide-hero.webp", "chefchaouen-photography": "../images/chefchaouen/chefchaouen-photography-hero.webp", "first-time-in-chefchaouen": "../images/chefchaouen/first-time-in-chefchaouen-hero.webp", "why-is-chefchaouen-blue": "../images/chefchaouen/why-is-chefchaouen-blue-hero.webp", "best-time-to-visit-marrakech": "../images/marrakech/best-time-to-visit-marrakech-hero.webp", "fes-vs-marrakech": "../images/marrakech/fes-vs-marrakech-hero.webp", "first-time-in-marrakech": "../images/marrakech/first-time-in-marrakech-hero.webp", "haggling-in-marrakech-souks": "../images/marrakech/haggling-in-marrakech-souks-hero.webp", "marrakech-food-guide": "../images/marrakech/marrakech-food-guide-hero.webp", "marrakech-gardens-guide": "../images/marrakech/marrakech-gardens-guide-hero.webp", "marrakech-in-3-days": "../images/marrakech/marrakech-in-3-days-hero.webp", "marrakech-palaces-museums": "../images/marrakech/marrakech-palaces-museums-hero.webp"};
@@ -1407,35 +1408,38 @@
     return m ? m[1].replace(/\.html$/i, '') : '';
   }
 
-  function fixImg(img, target) {
-    if (!img || isLogo(img) || !target) return;
-    if (img.getAttribute('src') !== target) {
-      img.setAttribute('src', target);
-    }
-    if (img.hasAttribute('srcset')) {
-      img.removeAttribute('srcset');
-    }
-    if (img.hasAttribute('data-src')) {
-      img.setAttribute('data-src', target);
-    }
-  }
-
-  function applyAll() {
+  function applyCards() {
     if (busy) return;
     busy = true;
     try {
-      document.querySelectorAll('a[href*=".html"]').forEach(function(a) {
+      var anchors = document.querySelectorAll('a[href*=".html"]');
+      anchors.forEach(function(a) {
         var slug = slugFromHref(a.getAttribute('href') || '');
         if (!slug || !Object.prototype.hasOwnProperty.call(SLUG_HERO, slug)) return;
         var target = SLUG_HERO[slug];
-        var card = a.closest('article') || (a.parentElement && a.parentElement.querySelectorAll('a[href*=".html"]').length === 1 ? a.parentElement : a);
-        var imgs = card.querySelectorAll ? card.querySelectorAll('img') : [];
-        if (!imgs.length) {
-          var inner = a.querySelector('img');
-          if (inner) imgs = [inner];
+        if (!target) return;
+
+        // Trouver la carte la plus proche contenant ce lien et une seule image d'article
+        var node = a;
+        var img = null;
+        for (var depth = 0; depth < 6 && node; depth++) {
+          var imgs = node.querySelectorAll ? node.querySelectorAll('img') : [];
+          var nonLogo = [];
+          for (var i = 0; i < imgs.length; i++) {
+            if (!isLogo(imgs[i])) nonLogo.push(imgs[i]);
+          }
+          if (nonLogo.length === 1) {
+            img = nonLogo[0];
+            break;
+          }
+          node = node.parentElement;
         }
-        for (var i = 0; i < imgs.length; i++) {
-          fixImg(imgs[i], target);
+        if (!img) return;
+        if (img.getAttribute('src') !== target) {
+          img.setAttribute('src', target);
+        }
+        if (img.hasAttribute('srcset')) {
+          img.removeAttribute('srcset');
         }
       });
     } finally {
@@ -1444,11 +1448,11 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyAll);
+    document.addEventListener('DOMContentLoaded', applyCards);
   } else {
-    applyAll();
+    applyCards();
   }
-  window.addEventListener('load', applyAll);
+  window.addEventListener('load', applyCards);
 
   var host = document.querySelector('main') || document.body;
   if (host && typeof MutationObserver !== 'undefined') {
@@ -1456,12 +1460,9 @@
       if (busy) return;
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
-        if (m.type === 'childList' && m.addedNodes.length > 0) {
-          applyAll();
-          break;
-        }
-        if (m.type === 'attributes' && m.target && m.target.tagName === 'IMG' && !isLogo(m.target)) {
-          applyAll();
+        if ((m.type === 'childList' && m.addedNodes.length > 0) ||
+            (m.type === 'attributes' && m.target && m.target.tagName === 'IMG' && !isLogo(m.target))) {
+          applyCards();
           break;
         }
       }

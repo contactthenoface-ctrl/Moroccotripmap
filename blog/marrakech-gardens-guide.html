@@ -45,7 +45,7 @@
   <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a class="flex items-center gap-3 group shrink-0" href="../index.html">
-        <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='../images/logo.webp';" src="../images/logo.webp" />
+        <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='../images/logo.webp';" src="../images/home/hero-index.webp" />
       </a>
 
       <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
@@ -199,7 +199,7 @@
 
         <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col">
           <a href="../marrakech.html" class="h-48 overflow-hidden bg-creme block">
-            <img src="../images/marrakech/place-le-jardin-secret.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.secret.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/home/city-marrakech.webp';" />
+            <img src="../images/marrakech/place-le-jardin-secret.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.secret.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/marrakech/dar-el-bacha-museum.webp';" />
           </a>
           <div class="p-5 flex-grow">
             <h3 class="text-lg font-bold mb-2"><a href="../marrakech.html" class="text-vert hover:text-sable transition" data-i18n="marrakech_gardens_guide.places.secret.name"></a></h3>
@@ -209,7 +209,7 @@
 
         <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col">
           <a href="../experiences/index.html" class="h-48 overflow-hidden bg-creme block">
-            <img src="../images/marrakech/place-anima-garden.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.anima.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/home/city-marrakech.webp';" />
+            <img src="../images/marrakech/place-anima-garden.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.anima.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/marrakech/dar-el-bacha.webp';" />
           </a>
           <div class="p-5 flex-grow">
             <h3 class="text-lg font-bold mb-2"><a href="../experiences/index.html" class="text-vert hover:text-sable transition" data-i18n="marrakech_gardens_guide.places.anima.name"></a></h3>
@@ -237,7 +237,7 @@
 
         <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col">
           <a href="../marrakech.html" class="h-48 overflow-hidden bg-creme block">
-            <img src="../images/marrakech/place-agdal-gardens.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.agdal.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/home/city-marrakech.webp';" />
+            <img src="../images/marrakech/place-agdal-gardens.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.agdal.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/marrakech/daytrip-agafay.webp';" />
           </a>
           <div class="p-5 flex-grow">
             <h3 class="text-lg font-bold mb-2"><a href="../marrakech.html" class="text-vert hover:text-sable transition" data-i18n="marrakech_gardens_guide.places.agdal.name"></a></h3>
@@ -247,7 +247,7 @@
 
         <article class="bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm flex flex-col">
           <a href="../destinations.html" class="h-48 overflow-hidden bg-creme block">
-            <img src="../images/marrakech/place-cyber-parc-jnane-el-harti.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.parks.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/home/city-marrakech.webp';" />
+            <img src="../images/marrakech/place-cyber-parc-jnane-el-harti.webp" data-i18n-attr="alt:marrakech_gardens_guide.places.parks.alt" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='../images/marrakech/daytrip-atlas.webp';" />
           </a>
           <div class="p-5 flex-grow">
             <h3 class="text-lg font-bold mb-2"><a href="../destinations.html" class="text-vert hover:text-sable transition" data-i18n="marrakech_gardens_guide.places.parks.name"></a></h3>
@@ -644,7 +644,7 @@
       return (
         '<a href="' + href + '" class="group bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm hover:shadow-md transition flex flex-col">' +
           '<div class="relative h-48 overflow-hidden bg-creme">' +
-            '<img src="' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src=\'' + altImg + '\';" />' +
+            '<img src="../images/destinations/dest-2.webp' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src=\'' + altImg + '\';" />' +
             (catLbl ? '<span class="absolute top-3 left-3 text-xs font-bold bg-vert/95 text-white px-3 py-1 rounded-full">' + catLbl + '</span>' : '') +
           '</div>' +
           '<div class="p-5 flex flex-col flex-grow">' +

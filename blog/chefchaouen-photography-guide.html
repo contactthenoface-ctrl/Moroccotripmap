@@ -824,5 +824,34 @@
   })();
   </script>
 
+
+  <script>
+  (function () {
+    if (window.__mtmChefNoFoodImgs) return;
+    window.__mtmChefNoFoodImgs = true;
+
+    var SAFE_FALLBACK = "../images/chefchaouen/akchour-hero.webp";
+    var FORBIDDEN = ["food", "eat", "restau", "gastronomy", "couscous", "tagine", "tajine"];
+
+    function sanitizeImgs() {
+      document.querySelectorAll("img").forEach(function (img) {
+        var s = (img.getAttribute("src") || "").toLowerCase();
+        for (var i = 0; i < FORBIDDEN.length; i++) {
+          if (s.indexOf(FORBIDDEN[i]) !== -1) {
+            img.setAttribute("src", SAFE_FALLBACK);
+            break;
+          }
+        }
+      });
+    }
+
+    sanitizeImgs();
+    setInterval(sanitizeImgs, 900);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", sanitizeImgs, { once: true });
+    }
+  })();
+  </script>
+
 </body>
 </html>

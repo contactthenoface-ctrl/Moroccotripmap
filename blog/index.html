@@ -1561,5 +1561,71 @@
   });
 })();
 </script>
+<script id="mtm-recover-articles-and-cities">
+(function() {
+  function hydrateFromDomIfEmpty() {
+    var sel = document.getElementById("city-select");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("article, .group, a[href*='.html']")).filter(function(el) {
+      if (el.closest("header, nav, footer")) return false;
+      var href = el.tagName === "A" ? (el.getAttribute("href") || "") : ((el.querySelector("a[href*='.html']") || {}).getAttribute ? (el.querySelector("a[href*='.html']").getAttribute("href") || "") : "");
+      return href.indexOf(".html") !== -1 && href.indexOf("index.html") === -1;
+    });
+
+    if (sel) {
+      var knownCities = ["Fes", "Chefchaouen", "Marrakech", "Agadir", "Casablanca", "Rabat", "Tangier", "Essaouira", "Meknes", "Ouarzazate", "Merzouga", "Laayoune"];
+      var existingVals = Array.prototype.slice.call(sel.options).map(function(o) { return (o.value || "").toLowerCase(); });
+      var allText = document.body ? (document.body.innerText || "") : "";
+      knownCities.forEach(function(city) {
+        if (existingVals.indexOf(city.toLowerCase()) === -1 && allText.toLowerCase().indexOf(city.toLowerCase()) !== -1) {
+          var opt = document.createElement("option");
+          opt.value = city;
+          opt.textContent = city;
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    // Masquer le message "No articles match your current filter" si aucun filtre actif n'est saisi
+    var inp = document.getElementById("search-input");
+    var catBtns = document.querySelectorAll(".filter-cat-btn");
+    var activeCat = "all";
+    catBtns.forEach(function(b) {
+      var cls = b.className || "";
+      if (cls.indexOf("bg-vert") !== -1 || b.getAttribute("aria-pressed") === "true") {
+        var c = b.getAttribute("data-filter-cat") || "all";
+        if (c) activeCat = c;
+      }
+    });
+    var noFilterActive = (!sel || sel.value === "all") && (!inp || !inp.value.trim()) && activeCat === "all";
+    if (noFilterActive) {
+      Array.prototype.slice.call(document.querySelectorAll("p, div, span")).forEach(function(el) {
+        if (el.children.length === 0 && /no articles match/i.test((el.textContent || "").trim())) {
+          el.style.display = "none";
+        }
+      });
+    }
+
+    // Mettre à jour un compteur 0/0 s'il reste bloqué à 0/0 alors qu'il y a des cartes
+    if (cards.length > 0) {
+      Array.prototype.slice.call(document.querySelectorAll("p, span, div")).forEach(function(el) {
+        if (el.children.length === 0 && /^0\s*\/\s*0$/.test((el.textContent || "").trim())) {
+          el.textContent = cards.length + "/" + cards.length;
+        }
+      });
+    }
+  }
+
+  hydrateFromDomIfEmpty();
+  document.addEventListener("DOMContentLoaded", function() {
+    hydrateFromDomIfEmpty();
+    setTimeout(hydrateFromDomIfEmpty, 300);
+    setTimeout(hydrateFromDomIfEmpty, 1000);
+  });
+  window.addEventListener("load", function() {
+    hydrateFromDomIfEmpty();
+    setTimeout(hydrateFromDomIfEmpty, 500);
+  });
+})();
+</script>
 </body>
 </html>

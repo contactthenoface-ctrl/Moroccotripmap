@@ -1577,7 +1577,7 @@ function rotateAllArticleCards() { return; }
     });
 
     if (sel) {
-      var knownCities = ["Fes", "Chefchaouen", "Marrakech", "Agadir", "Casablanca", "Rabat", "Tangier", "Essaouira", "Meknes", "Ouarzazate", "Merzouga", "Laayoune"];
+      var knownCities = [];
       var existingVals = Array.prototype.slice.call(sel.options).map(function(o) { return (o.value || "").toLowerCase(); });
       var allText = document.body ? (document.body.innerText || "") : "";
       knownCities.forEach(function(city) {

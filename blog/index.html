@@ -1652,6 +1652,41 @@ function rotateAllArticleCards() { return; }
     return val[lc] || val.en || val.fr || "";
   }
 
+  function rebuildCitySelect(allList, lc) {
+    var sel = document.getElementById("city-select");
+    if (!sel || !Array.isArray(allList) || !allList.length) return;
+
+    var prevVal = normVal(sel.value || "all");
+    var citiesMap = {};
+
+    allList.forEach(function(art) {
+      var slug = normVal(art.city || "");
+      if (!slug) return;
+      var label = pickLangText(art.city_label, lc) || art.city || slug;
+      if (!citiesMap[slug]) {
+        citiesMap[slug] = label;
+      }
+    });
+
+    var allOpt = sel.querySelector('option[value="all"]');
+    var allLabel = (allOpt && allOpt.textContent && allOpt.textContent.trim()) ||
+      (lc === "fr" ? "Toutes les villes" : (lc === "es" ? "Todas las ciudades" : "All Cities"));
+
+    var html = '<option value="all" data-i18n="blog_index.filters.all_cities">' + allLabel + '</option>';
+    Object.keys(citiesMap).sort().forEach(function(slug) {
+      var lbl = citiesMap[slug];
+      var safeLbl = String(lbl).replace(/"/g, "&quot;");
+      html += '<option value="' + slug + '" data-city="' + safeLbl + '">' + lbl + '</option>';
+    });
+
+    sel.innerHTML = html;
+    if (prevVal && prevVal !== "all" && citiesMap[prevVal]) {
+      sel.value = prevVal;
+    } else {
+      sel.value = "all";
+    }
+  }
+
   function getSelectedCity() {
     var sel = document.getElementById("city-select");
     if (!sel) return "all";
@@ -1743,6 +1778,12 @@ function rotateAllArticleCards() { return; }
     var grid = document.getElementById("articles-grid");
     if (!grid || !Array.isArray(allList) || !allList.length) return;
 
+    var lc = typeof getLang === "function"
+      ? getLang()
+      : ((document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase());
+
+    rebuildCitySelect(allList, lc);
+
     var cityFilter = getSelectedCity();
     var catFilter = getSelectedCategory();
     var q = getSearchQuery();
@@ -1750,10 +1791,6 @@ function rotateAllArticleCards() { return; }
     var filtered = allList.filter(function(art) {
       return articleMatchesFilters(art, cityFilter, catFilter, q);
     });
-
-    var lc = typeof getLang === "function"
-      ? getLang()
-      : ((document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase());
 
     var html = filtered.map(function(art) {
       var title = pickLangText(art.title, lc) || art.slug || "Article";
@@ -1805,6 +1842,15 @@ function rotateAllArticleCards() { return; }
     var counterEl = document.getElementById("articles-counter");
     if (counterEl) {
       counterEl.textContent = filtered.length + "/" + allList.length;
+    }
+  }
+
+  function guardCounterAgainst2of2() {
+    var counterEl = document.getElementById("articles-counter");
+    var total = (Array.isArray(window.__mtmFullArticles) && window.__mtmFullArticles.length) || 18;
+    var hasFilter = getSelectedCity() !== "all" || getSelectedCategory() !== "all" || !!getSearchQuery();
+    if (counterEl && !hasFilter && counterEl.textContent.trim() === "2/2") {
+      counterEl.textContent = total + "/" + total;
     }
   }
 
@@ -1862,14 +1908,12 @@ function rotateAllArticleCards() { return; }
 
     bindFilterEvents();
     renderFilteredGrid(list);
-
-    if (typeof syncCityOptions === "function") {
-      try { syncCityOptions(); } catch (e) {}
-    }
+    guardCounterAgainst2of2();
   }
 
   function loadAndApply() {
     bindFilterEvents();
+    guardCounterAgainst2of2();
     if (Array.isArray(window.__mtmFullArticles) && window.__mtmFullArticles.length >= 18) {
       apply18Articles(window.__mtmFullArticles);
       return;
@@ -1888,17 +1932,19 @@ function rotateAllArticleCards() { return; }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function() {
       bindFilterEvents();
+      setTimeout(loadAndApply, 50);
       setTimeout(loadAndApply, 250);
       setTimeout(loadAndApply, 900);
     });
   } else {
     bindFilterEvents();
+    setTimeout(loadAndApply, 50);
     setTimeout(loadAndApply, 250);
     setTimeout(loadAndApply, 900);
   }
   window.addEventListener("load", function() {
     bindFilterEvents();
-    setTimeout(loadAndApply, 500);
+    setTimeout(loadAndApply, 300);
   });
 })();
 </script>

@@ -1115,9 +1115,13 @@
     var lc = getLang();
 
     if (selectedCity === "all" && !q && activeCategory === "all") {
-      removeResultsBox();
       var eb = findEmptyNotice();
-      if (eb) eb.style.display = "";
+      if (eb) eb.style.display = "none";
+      if (Array.isArray(allArticles) && allArticles.length) {
+        renderResults(allArticles, lc);
+        return;
+      }
+      removeResultsBox();
       return;
     }
 

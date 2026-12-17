@@ -1204,21 +1204,6 @@
     ["tombeaux mérinides", "../places/fes-places/marinid-tombs.html"],
     ["tumbas meriníes", "../places/fes-places/marinid-tombs.html"],
     ["قبور المرينيين", "../places/fes-places/marinid-tombs.html"],
-    ["Fassi gastronomy", "../gastronomy/"],
-    ["Fassi cuisine", "../gastronomy/"],
-    ["pastilla", "../gastronomy/"],
-    ["tagines", "../gastronomy/"],
-    ["mint tea", "../gastronomy/"],
-    ["gastronomie fassie", "../gastronomy/"],
-    ["cuisine fassie", "../gastronomy/"],
-    ["thé à la menthe", "../gastronomy/"],
-    ["gastronomía de Fez", "../gastronomy/"],
-    ["cocina de Fez", "../gastronomy/"],
-    ["pastela", "../gastronomy/"],
-    ["té a la menta", "../gastronomy/"],
-    ["المطبخ الفاسي", "../gastronomy/"],
-    ["البسطيلة", "../gastronomy/"],
-    ["شاي بالنعناع", "../gastronomy/"],
     ["tanneries", "../experiences/"],
     ["souks", "../experiences/"],
     ["souk lanes", "../experiences/"],
@@ -1359,8 +1344,7 @@
     scheduleApply(180);
     setTimeout(applyAll, 500);
   });
-})();
-</script>
+})();</script>
 <script id="mtm-city-select-fix">
 (function() {
   var FES_MAP = {
@@ -1433,6 +1417,72 @@
   window.addEventListener("languageChanged", function() {
     setTimeout(fixCitySelects, 100);
     setTimeout(fixCitySelects, 350);
+  });
+})();
+</script>
+<script id="mtm-season-cards-guard">
+(function() {
+  var SEASON_TITLES = [
+    "Spring:",
+    "Summer:",
+    "Autumn:",
+    "Winter:"
+  ];
+
+  function neutralizeSeasonLinksAndClicks() {
+    // 1. Transformer uniquement les liens <a> vers gastronomy dans les cartes saisonnières en texte brut
+    document.querySelectorAll("a[href*='gastronomy']").forEach(function(a) {
+      var card = a.closest("article, .group, div");
+      var t = card ? (card.textContent || "") : "";
+      for (var i = 0; i < SEASON_TITLES.length; i++) {
+        if (t.indexOf(SEASON_TITLES[i]) !== -1) {
+          a.replaceWith(document.createTextNode(a.textContent));
+          break;
+        }
+      }
+    });
+
+    // 2. Empêcher le clic sur les cartes saisonnières sans toucher au DOM des cartes
+    document.querySelectorAll("article, .group").forEach(function(card) {
+      var t = card.textContent || "";
+      var matched = false;
+      for (var i = 0; i < SEASON_TITLES.length; i++) {
+        if (t.indexOf(SEASON_TITLES[i]) !== -1) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) return;
+
+      card.style.cursor = "default";
+      card.querySelectorAll("a").forEach(function(a) {
+        a.removeAttribute("href");
+        a.style.cursor = "default";
+        a.style.textDecoration = "none";
+      });
+
+      if (!card.dataset.mtmSeasonGuard) {
+        card.dataset.mtmSeasonGuard = "1";
+        card.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+      }
+    });
+  }
+
+  neutralizeSeasonLinksAndClicks();
+  document.addEventListener("DOMContentLoaded", function() {
+    neutralizeSeasonLinksAndClicks();
+    setTimeout(neutralizeSeasonLinksAndClicks, 250);
+  });
+  window.addEventListener("load", function() {
+    neutralizeSeasonLinksAndClicks();
+    setTimeout(neutralizeSeasonLinksAndClicks, 500);
+  });
+  window.addEventListener("languageChanged", function() {
+    setTimeout(neutralizeSeasonLinksAndClicks, 150);
+    setTimeout(neutralizeSeasonLinksAndClicks, 400);
   });
 })();
 </script>

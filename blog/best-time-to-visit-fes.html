@@ -1450,6 +1450,19 @@
   }
 
   function cleanExcludedZones() {
+
+    document.querySelectorAll("main p, main div, main section").forEach(function(el) {
+      var t = el.textContent || "";
+      if (t.indexOf("carmless alleys") !== -1 || t.indexOf("Choosing the best time to visit Fes") !== -1) {
+        if (el.tagName === "P") {
+          el.setAttribute("data-no-autolink", "1");
+          el.querySelectorAll("a").forEach(function(a) {
+            a.replaceWith(document.createTextNode(a.textContent));
+          });
+        }
+      }
+    });
+
     document.querySelectorAll('.hero a, [class*="hero"] a, [data-i18n="best_time_fes.hero.subtitle"] a').forEach(function(a) {
       a.replaceWith(document.createTextNode(a.textContent));
     });
@@ -1498,7 +1511,7 @@
       while ((cur = walker.nextNode())) {
         var p = cur.parentElement;
         if (!p) continue;
-        if (p.closest(EXCLUDED_SELECTOR) || isInIntro(p)) continue;
+        if (p.closest(EXCLUDED_SELECTOR) || p.closest('[data-no-autolink="1"]') || isInIntro(p)) continue;
         list.push(cur);
       }
 
@@ -1519,7 +1532,7 @@
       var els = document.querySelectorAll("main p, main li");
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
-        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR) || isInIntro(el)) continue;
+        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR + ', [data-no-autolink="1"]') || isInIntro(el)) continue;
         processContainer(el);
       }
       cleanExcludedZones();

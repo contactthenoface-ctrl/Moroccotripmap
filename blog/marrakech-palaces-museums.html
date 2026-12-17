@@ -691,7 +691,7 @@
       return (
         '<a href="' + href + '" class="group bg-white rounded-2xl overflow-hidden border border-sable/15 shadow-sm hover:shadow-md transition flex flex-col">' +
           '<div class="relative h-48 overflow-hidden bg-creme">' +
-            '<img src="../images/experiences/fes-medina.webp' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src=\'' + altImg + '\';" />' +
+            '<img src="../images/experiences/fes-medina.webp' + img + '" alt="' + title.replace(/"/g, '&quot;') + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src='../images/marrakech/marrakech-palaces-museums-hero.webp';" />' +
             (catLbl ? '<span class="absolute top-3 left-3 text-xs font-bold bg-vert/95 text-white px-3 py-1 rounded-full">' + catLbl + '</span>' : '') +
           '</div>' +
           '<div class="p-5 flex flex-col flex-grow">' +
@@ -740,7 +740,7 @@
 
 <script>
 (function () {
-  function rotateGardensHero() {
+  function rotateGardensHero() { return;
     var img = document.getElementById('article-hero-img');
     if (!img) return;
     var c = img.getAttribute('data-city-hero') || '../images/home/city-marrakech.webp';
@@ -843,7 +843,7 @@
     "../images/marrakech/place-cyber-parc-jnane-el-harti.webp"
   ];
 
-  function rotateGardensHero(){
+  function rotateGardensHero(){ return;
     var img=document.getElementById('article-hero-img');
     if(!img)return;
     var attr=img.getAttribute('data-gardens-heroes');
@@ -1381,5 +1381,53 @@
 })();
 </script>
 
+<script id="mtm-article-hero-lock">
+(function() {
+  var HERO_SRC = "../images/marrakech/marrakech-palaces-museums-hero.webp";
+  function isLogoOrChrome(img) {
+    if (!img) return true;
+    if (img.closest && img.closest('header, nav, footer')) return true;
+    var alt = (img.getAttribute('alt') || '').toLowerCase();
+    var cls = (img.className || '').toLowerCase();
+    var src = (img.getAttribute('src') || '').toLowerCase();
+    return alt.indexOf('logo') !== -1 || cls.indexOf('logo') !== -1 || src.indexOf('logo') !== -1;
+  }
+  function lockHero() {
+    var candidates = [];
+    document.querySelectorAll('main img, article img, section img, .hero img, [class*="hero"] img').forEach(function(img) {
+      if (!isLogoOrChrome(img) && candidates.indexOf(img) === -1) {
+        candidates.push(img);
+      }
+    });
+    if (!candidates.length) {
+      document.querySelectorAll('img').forEach(function(img) {
+        if (!isLogoOrChrome(img)) candidates.push(img);
+      });
+    }
+    if (candidates.length) {
+      var mainHero = candidates[0];
+      if (mainHero.getAttribute('src') !== HERO_SRC) {
+        mainHero.setAttribute('src', HERO_SRC);
+      }
+      if (mainHero.hasAttribute('srcset')) {
+        mainHero.removeAttribute('srcset');
+      }
+    }
+  }
+  lockHero();
+  document.addEventListener('DOMContentLoaded', function() {
+    lockHero();
+    setTimeout(lockHero, 250);
+  });
+  window.addEventListener('load', function() {
+    lockHero();
+    setTimeout(lockHero, 500);
+  });
+  window.addEventListener('languageChanged', function() {
+    setTimeout(lockHero, 100);
+    setTimeout(lockHero, 400);
+  });
+})();
+</script>
 </body>
 </html>

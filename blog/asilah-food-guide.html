@@ -551,5 +551,53 @@
     }
   })();
   </script>
+<script id="mtm-article-hero-lock">
+(function() {
+  var HERO_SRC = "../images/asilah/asilah-food-guide-hero.webp";
+  function isLogoOrChrome(img) {
+    if (!img) return true;
+    if (img.closest && img.closest('header, nav, footer')) return true;
+    var alt = (img.getAttribute('alt') || '').toLowerCase();
+    var cls = (img.className || '').toLowerCase();
+    var src = (img.getAttribute('src') || '').toLowerCase();
+    return alt.indexOf('logo') !== -1 || cls.indexOf('logo') !== -1 || src.indexOf('logo') !== -1;
+  }
+  function lockHero() {
+    var candidates = [];
+    document.querySelectorAll('main img, article img, section img, .hero img, [class*="hero"] img').forEach(function(img) {
+      if (!isLogoOrChrome(img) && candidates.indexOf(img) === -1) {
+        candidates.push(img);
+      }
+    });
+    if (!candidates.length) {
+      document.querySelectorAll('img').forEach(function(img) {
+        if (!isLogoOrChrome(img)) candidates.push(img);
+      });
+    }
+    if (candidates.length) {
+      var mainHero = candidates[0];
+      if (mainHero.getAttribute('src') !== HERO_SRC) {
+        mainHero.setAttribute('src', HERO_SRC);
+      }
+      if (mainHero.hasAttribute('srcset')) {
+        mainHero.removeAttribute('srcset');
+      }
+    }
+  }
+  lockHero();
+  document.addEventListener('DOMContentLoaded', function() {
+    lockHero();
+    setTimeout(lockHero, 250);
+  });
+  window.addEventListener('load', function() {
+    lockHero();
+    setTimeout(lockHero, 500);
+  });
+  window.addEventListener('languageChanged', function() {
+    setTimeout(lockHero, 100);
+    setTimeout(lockHero, 400);
+  });
+})();
+</script>
 </body>
 </html>

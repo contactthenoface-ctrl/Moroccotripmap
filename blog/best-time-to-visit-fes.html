@@ -1363,22 +1363,22 @@
 <script id="mtm-fes-autolink">
 (function() {
   var PLACE_LINKS = [
-    { re: /(Fes el-Bali|Fès el-Bali|Fez el-Bali|فاس البالي)/g, href: "../places/fes-places/fes-el-bali.html" },
-    { re: /(Bab Bou Jeloud|باب بوجلود)/g, href: "../places/fes-places/bab-bou-jeloud.html" },
-    { re: /(Bou Inania Madrasa|Bou Inania|médersa Bou Inania|madrasa Bou Inania|مدرسة بو عنانية)/g, href: "../places/fes-places/bou-inania-madrasa.html" },
-    { re: /(Al-Quaraouiyine|جامعة القرويين)/g, href: "../places/fes-places/al-quaraouiyine.html" },
-    { re: /(Chouara Tannery|Chaouwara Tannery|tannerie Chouara|curtiduría Chouara|دار الدباغة شوارة)/g, href: "../places/fes-places/chaouwara-tannery.html" },
-    { re: /(Nejjarine|النجارين)/g, href: "../places/fes-places/nejjarine.html" },
-    { re: /(Fes Mellah|Mellah|الملاح)/g, href: "../places/fes-places/mellah.html" },
-    { re: /(Marinid Tombs|tombeaux mérinides|tumbas meriníes|قبور المرينيين)/g, href: "../places/fes-places/marinid-tombs.html" }
+    { re: /(Fes el-Bali|Fès el-Bali|Fez el-Bali|فاس البالي)/gi, href: "../places/fes-places/fes-el-bali.html" },
+    { re: /(Bab Bou Jeloud|Boujloud|باب بوجلود)/gi, href: "../places/fes-places/bab-bou-jeloud.html" },
+    { re: /(Bou Inania Madrasa|Bou Inania|médersa Bou Inania|madrasa Bou Inania|مدرسة بو عنانية)/gi, href: "../places/fes-places/bou-inania-madrasa.html" },
+    { re: /(Al-Quaraouiyine|جامعة القرويين)/gi, href: "../places/fes-places/al-quaraouiyine.html" },
+    { re: /(Chouara Tannery|Chaouwara Tannery|tannerie Chouara|curtiduría Chouara|دار الدباغة شوارة)/gi, href: "../places/fes-places/chaouwara-tannery.html" },
+    { re: /(Nejjarine|النجارين)/gi, href: "../places/fes-places/nejjarine.html" },
+    { re: /(Fes Mellah|Mellah|الملاح)/gi, href: "../places/fes-places/mellah.html" },
+    { re: /(Marinid Tombs|tombeaux mérinides|tumbas meriníes|قبور المرينيين)/gi, href: "../places/fes-places/marinid-tombs.html" }
   ];
 
   var FOOD_LINKS = [
-    { re: /(Fassi gastronomy|Fassi cuisine|pastilla|tagines|mint tea|gastronomie fassie|cuisine fassie|thé à la menthe|gastronomía de Fez|cocina de Fez|pastela|té a la menta|المطبخ الفاسي|البسطيلة|شاي بالنعناع)/g, href: "../gastronomy/" }
+    { re: /(Fassi gastronomy|Fassi cuisine|pastilla|tagines|mint tea|gastronomie fassie|cuisine fassie|thé à la menthe|gastronomía de Fez|cocina de Fez|pastela|té a la menta|المطبخ الفاسي|البسطيلة|شاي بالنعناع)/gi, href: "../gastronomy/" }
   ];
 
   var EXP_LINKS = [
-    { re: /(tanneries|souks|souk lanes|artisan workshops|cultural experiences|ateliers d'artisans|expériences|curtidurías|zocos|talleres artesanos|experiencias|المدابغ|الأسواق|التجارب)/g, href: "../experiences/" }
+    { re: /(tanneries|souks|souk lanes|artisan workshops|cultural experiences|ateliers d'artisans|expériences|curtidurías|zocos|talleres artesanos|experiencias|المدابغ|الأسواق|التجارب)/gi, href: "../experiences/" }
   ];
 
   function linkifyElement(el, rules) {
@@ -1448,16 +1448,22 @@
     });
   }
 
+  var isApplying = false;
   function applyInternalLinks() {
-    var mainEl = document.querySelector('main');
-    if (!mainEl) return;
-
-    mainEl.querySelectorAll('p, li').forEach(function(el) {
-      if (el.closest('#fes-internal-linking, header, nav, footer')) return;
-      linkifyElement(el, PLACE_LINKS);
-      linkifyElement(el, FOOD_LINKS);
-      linkifyElement(el, EXP_LINKS);
-    });
+    if (isApplying) return;
+    isApplying = true;
+    try {
+      var mainEl = document.querySelector('main');
+      if (!mainEl) return;
+      mainEl.querySelectorAll('p, li').forEach(function(el) {
+        if (el.closest('#fes-internal-linking, header, nav, footer')) return;
+        linkifyElement(el, PLACE_LINKS);
+        linkifyElement(el, FOOD_LINKS);
+        linkifyElement(el, EXP_LINKS);
+      });
+    } finally {
+      isApplying = false;
+    }
   }
 
   applyInternalLinks();
@@ -1473,6 +1479,21 @@
     setTimeout(applyInternalLinks, 140);
     setTimeout(applyInternalLinks, 420);
   });
+
+  if (typeof MutationObserver === 'function') {
+    var obs = new MutationObserver(function(muts) {
+      if (isApplying) return;
+      for (var i = 0; i < muts.length; i++) {
+        if (muts[i].type === 'characterData' || (muts[i].addedNodes && muts[i].addedNodes.length)) {
+          setTimeout(applyInternalLinks, 60);
+          break;
+        }
+      }
+    });
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  }
 })();
 </script>
 </body>

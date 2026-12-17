@@ -1422,7 +1422,14 @@
     ["التجارب", "../experiences/"]
   ];
 
+  var EXCLUDED_SELECTOR = 'a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*="hero"], [data-i18n="best_time_fes.hero.subtitle"], [data-no-autolink="1"]';
   var running = false;
+
+  function cleanExcludedZones() {
+    document.querySelectorAll('.hero a, [class*="hero"] a, [data-i18n="best_time_fes.hero.subtitle"] a, [data-no-autolink="1"] a').forEach(function(a) {
+      a.replaceWith(document.createTextNode(a.textContent));
+    });
+  }
 
   function linkTextNode(node, phrase, href) {
     if (!node || node.nodeType !== 3) return false;
@@ -1461,7 +1468,7 @@
       while ((cur = walker.nextNode())) {
         var p = cur.parentElement;
         if (!p) continue;
-        if (p.closest("a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*=\"hero\"]")) continue;
+        if (p.closest(EXCLUDED_SELECTOR)) continue;
         list.push(cur);
       }
 
@@ -1478,11 +1485,14 @@
     if (running) return;
     running = true;
     try {
+      cleanExcludedZones();
       var els = document.querySelectorAll("main p, main li");
       for (var i = 0; i < els.length; i++) {
-        if (els[i].closest("#fes-internal-linking, header, nav, footer, .hero, [class*=\"hero\"]")) continue;
-        processContainer(els[i]);
+        var el = els[i];
+        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR)) continue;
+        processContainer(el);
       }
+      cleanExcludedZones();
     } finally {
       running = false;
     }

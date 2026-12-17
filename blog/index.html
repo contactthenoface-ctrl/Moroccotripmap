@@ -847,56 +847,9 @@
     }
   }
 
-  function applyPoolToCardImg(imgEl, slug, pool) {
-  return;
-    if (!imgEl || !Array.isArray(pool) || !pool.length) return;
-    if (!imgEl.dataset.mtmRotated) {
-      var idx = nextIndex("mtm_blog_card_rot_" + slug, pool.length);
-      imgEl.dataset.mtmRotated = "1";
-      imgEl.dataset.mtmRotIdx = String(idx);
-    }
-    var chosenIdx = parseInt(imgEl.dataset.mtmRotIdx || "0", 10) % pool.length;
-    var chosenSrc = ""; // pool partagé désactivé ;
-    if (chosenSrc && imgEl.getAttribute("src") !== chosenSrc) {
-      imgEl.onerror = function () {
-        imgEl.onerror = null;
-        imgEl.src = "../images/home/city-marrakech.webp";
-      };
-      imgEl.setAttribute("src", chosenSrc);
-    }
-  }
+  function applyPoolToCardImg(imgEl, slug, pool) { return; }
 
-  function hydrateArticlesJsonPools() { return; return;
-    if (!window.fetch) {
-      if (cb) cb();
-      return;
-    }
-    fetch("./articles.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (arr) {
-        if (Array.isArray(arr)) {
-          arr.forEach(function (art) {
-            if (!art || !art.slug) return;
-            var list = [];
-            if (Array.isArray(art.hero_images)) {
-              art.hero_images.forEach(function (u) {
-                var nu = normalizeImgPath(u);
-                if (nu && !isBlockedCardImg(nu, "", "") && list.indexOf(nu) === -1) list.push(nu);
-              });
-            }
-            [art.topic_hero, art.city_hero].forEach(function (u) {
-              var nu = normalizeImgPath(u);
-              if (nu && !isBlockedCardImg(nu, "", "") && list.indexOf(nu) === -1) list.push(nu);
-            });
-            if (list.length) jsonPoolCache[art.slug] = list;
-          });
-        }
-        if (cb) cb();
-      })
-      .catch(function () {
-        if (cb) cb();
-      });
-  }
+  function hydrateArticlesJsonPools() { return; }
 
   function fetchHtmlPoolForSlug(slug, cb) {
     if (!slug || !slug.endsWith(".html")) return;
@@ -1402,8 +1355,8 @@
       var orig = window[fnName];
       window[fnName] = function() {
         var res = orig.apply(this, arguments);
-        setTimeout(applyCardHeroes, 0);
-        setTimeout(applyCardHeroes, 120);
+        
+        
         return res;
       };
     }
@@ -1433,17 +1386,17 @@
 
   document.addEventListener('DOMContentLoaded', function() {
     applyCardHeroes();
-    setTimeout(applyCardHeroes, 250);
-    setTimeout(applyCardHeroes, 900);
+    
+    
   });
   window.addEventListener('load', function() {
     applyCardHeroes();
-    setTimeout(applyCardHeroes, 400);
-    setTimeout(applyCardHeroes, 1400);
+    
+    
   });
   window.addEventListener('languageChanged', function() {
     setTimeout(applyCardHeroes, 50);
-    setTimeout(applyCardHeroes, 250);
+    
     setTimeout(applyCardHeroes, 700);
   });
 })();

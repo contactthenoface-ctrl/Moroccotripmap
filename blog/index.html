@@ -1637,25 +1637,81 @@ function rotateAllArticleCards() { return; }
   if (window.__mtmSyncAll18Articles) return;
   window.__mtmSyncAll18Articles = true;
 
+  function pickLangText(val, lc) {
+    if (!val) return "";
+    if (typeof val === "string") return val;
+    return val[lc] || val.en || val.fr || "";
+  }
+
+  function renderIntoMainGrid(list) {
+    var grid = document.getElementById("articles-grid");
+    if (!grid || !Array.isArray(list) || !list.length) return;
+
+    var lc = typeof getLang === "function"
+      ? getLang()
+      : ((document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase());
+
+    var html = list.map(function(art) {
+      var title = pickLangText(art.title, lc) || art.slug || "Article";
+      var excerpt = pickLangText(art.excerpt, lc) || "";
+      var cityLbl = pickLangText(art.city_label, lc) || art.city || "";
+      var catLbl = pickLangText(art.category_label, lc) || art.category || "";
+      var rawImg = (Array.isArray(art.hero_images) && art.hero_images[0])
+        ? art.hero_images[0]
+        : (art.hero_image || art.topic_hero || art.city_hero || (art.slug ? ("../images/" + art.slug + "-hero.webp") : "../images/logo.webp"));
+      var href = "./" + (art.slug || art.url || "index.html");
+      var safeAlt = String(title).replace(/"/g, "&quot;");
+
+      return (
+        '<a href="' + href + '" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">' +
+          '<div class="relative h-48 overflow-hidden bg-creme">' +
+            '<img src="' + rawImg + '" alt="' + safeAlt + '" loading="eager" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />' +
+          '</div>' +
+          '<div class="p-5 flex-grow flex flex-col justify-between space-y-2">' +
+            '<div class="space-y-2">' +
+              '<div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-sable">' +
+                '<span>' + cityLbl + '</span>' +
+                (catLbl ? '<span>' + catLbl + '</span>' : '') +
+              '</div>' +
+              '<h3 class="text-lg font-bold text-vert group-hover:text-sable transition">' + title + '</h3>' +
+              '<p class="text-sm text-sombre/75 leading-relaxed">' + excerpt + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join("");
+
+    grid.classList.remove("hidden");
+    grid.style.display = "";
+    grid.style.visibility = "visible";
+    grid.style.opacity = "1";
+    grid.innerHTML = html;
+
+    var emptyEl = document.getElementById("empty-state");
+    if (emptyEl) {
+      emptyEl.classList.add("hidden");
+      emptyEl.style.display = "none";
+    }
+
+    var counterEl = document.getElementById("articles-counter");
+    if (counterEl) {
+      counterEl.textContent = list.length + "/" + list.length;
+    }
+  }
+
   function apply18Articles(list) {
     if (!Array.isArray(list) || !list.length) return;
     window.__mtmFullArticles = list;
     try { window.allArticles = list; } catch (e) {}
     try { if (typeof allArticles !== "undefined") allArticles = list; } catch (e) {}
 
-    var lc = typeof getLang === "function" ? getLang() : ((document.documentElement.getAttribute("lang") || "en").slice(0, 2));
-    if (typeof renderResults === "function") {
-      try { renderResults(list, lc); } catch (e) {}
-    }
+    renderIntoMainGrid(list);
+
     if (typeof syncCityOptions === "function") {
       try { syncCityOptions(); } catch (e) {}
     }
     if (typeof setCounter === "function") {
       try { setCounter(list.length); } catch (e) {}
-    }
-    var counterEl = document.getElementById("articles-counter");
-    if (counterEl && (!counterEl.textContent || counterEl.textContent.trim() === "0/0" || counterEl.textContent.trim() === "2/2")) {
-      counterEl.textContent = list.length + "/" + list.length;
     }
   }
 
@@ -1677,15 +1733,15 @@ function rotateAllArticleCards() { return; }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function() {
-      setTimeout(loadAndApply, 200);
-      setTimeout(loadAndApply, 800);
+      setTimeout(loadAndApply, 250);
+      setTimeout(loadAndApply, 900);
     });
   } else {
-    setTimeout(loadAndApply, 200);
-    setTimeout(loadAndApply, 800);
+    setTimeout(loadAndApply, 250);
+    setTimeout(loadAndApply, 900);
   }
   window.addEventListener("load", function() {
-    setTimeout(loadAndApply, 400);
+    setTimeout(loadAndApply, 500);
   });
 })();
 </script>

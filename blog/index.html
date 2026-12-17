@@ -1631,5 +1631,86 @@
   });
 })();
 </script>
+<script id="mtm-sync-all-18-articles">
+(function() {
+  if (window.__mtmSyncAll18Articles) return;
+  window.__mtmSyncAll18Articles = true;
+
+  function applyFullList(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    try { window.allArticles = list; } catch (e) {}
+    try { if (typeof allArticles !== "undefined") allArticles = list; } catch (e) {}
+    try { if (typeof ARTICLES !== "undefined") ARTICLES = list; } catch (e) {}
+    window.__mtmArticlesLoaded = true;
+
+    // Masquer d'éventuelles cartes vides ou encadrés blancs résiduels
+    Array.prototype.slice.call(document.querySelectorAll("a[href], article, .group")).forEach(function(el) {
+      if (el.closest("header, nav, footer")) return;
+      var txtContent = (el.innerText || "").trim();
+      var hasImg = !!el.querySelector("img");
+      if (!txtContent && !hasImg && el.offsetHeight > 40) {
+        el.style.display = "none";
+      }
+    });
+
+    if (typeof syncCityOptions === "function") {
+      try { syncCityOptions(); } catch (e) {}
+    }
+    if (typeof runSearchAndCityFilter === "function") {
+      try { runSearchAndCityFilter(); } catch (e) {}
+    }
+  }
+
+  // Intercepter fetch("./articles.json") ou fetch("articles.json") pour synchroniser la liste complète
+  if (window.fetch && !window.__mtmFetchArticlesHooked) {
+    window.__mtmFetchArticlesHooked = true;
+    var origFetch = window.fetch;
+    window.fetch = function(input, init) {
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      var promise = origFetch.apply(this, arguments);
+      if (url.indexOf("articles.json") !== -1) {
+        promise.then(function(resp) {
+          if (!resp || !resp.ok) return;
+          resp.clone().json().then(function(data) {
+            if (Array.isArray(data) && data.length) {
+              applyFullList(data);
+            }
+          }).catch(function() {});
+        }).catch(function() {});
+      }
+      return promise;
+    };
+  }
+
+  // Repli direct si articles.json n'a pas encore peuplé allArticles après chargement
+  function ensureLoaded() {
+    var current = (typeof allArticles !== "undefined" && Array.isArray(allArticles) && allArticles.length)
+      ? allArticles
+      : ((typeof ARTICLES !== "undefined" && Array.isArray(ARTICLES) && ARTICLES.length) ? ARTICLES : null);
+    if (current && current.length) {
+      applyFullList(current);
+      return;
+    }
+    if (window.fetch) {
+      fetch("./articles.json", { cache: "no-store" })
+        .then(function(r) { return r.ok ? r.json() : []; })
+        .then(function(data) {
+          if (Array.isArray(data) && data.length) {
+            applyFullList(data);
+          }
+        })
+        .catch(function() {});
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(ensureLoaded, 200);
+    setTimeout(ensureLoaded, 800);
+  });
+  window.addEventListener("load", function() {
+    setTimeout(ensureLoaded, 400);
+  });
+})();
+</script>
 </body>
 </html>

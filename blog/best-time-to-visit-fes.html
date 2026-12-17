@@ -1362,118 +1362,149 @@
 </script>
 <script id="mtm-fes-autolink">
 (function() {
-  var RULES = [
-    { re: /(Fes el-Bali|Fès el-Bali|Fez el-Bali|فاس البالي)/gi, href: "../places/fes-places/fes-el-bali.html" },
-    { re: /(Bab Bou Jeloud|Boujloud|باب بوجلود)/gi, href: "../places/fes-places/bab-bou-jeloud.html" },
-    { re: /(Bou Inania Madrasa|Bou Inania|médersa Bou Inania|madrasa Bou Inania|مدرسة بو عنانية)/gi, href: "../places/fes-places/bou-inania-madrasa.html" },
-    { re: /(Al-Quaraouiyine|جامعة القرويين)/gi, href: "../places/fes-places/al-quaraouiyine.html" },
-    { re: /(Chouara Tannery|Chaouwara Tannery|tannerie Chouara|curtiduría Chouara|دار الدباغة شوارة)/gi, href: "../places/fes-places/chaouwara-tannery.html" },
-    { re: /(Nejjarine|النجارين)/gi, href: "../places/fes-places/nejjarine.html" },
-    { re: /(Fes Mellah|Mellah|الملاح)/gi, href: "../places/fes-places/mellah.html" },
-    { re: /(Marinid Tombs|tombeaux mérinides|tumbas meriníes|قبور المرينيين)/gi, href: "../places/fes-places/marinid-tombs.html" },
-    { re: /(Fassi gastronomy|Fassi cuisine|pastilla|tagines|mint tea|gastronomie fassie|cuisine fassie|thé à la menthe|gastronomía de Fez|cocina de Fez|pastela|té a la menta|المطبخ الفاسي|البسطيلة|شاي بالنعناع)/gi, href: "../gastronomy/" },
-    { re: /(tanneries|souks|souk lanes|artisan workshops|cultural experiences|ateliers d'artisans|expériences|curtidurías|zocos|talleres artesanos|experiencias|المدابغ|الأسواق|التجارب)/gi, href: "../experiences/" }
+  var LINKS = [
+    ["Fes el-Bali", "../places/fes-places/fes-el-bali.html"],
+    ["Fès el-Bali", "../places/fes-places/fes-el-bali.html"],
+    ["Fez el-Bali", "../places/fes-places/fes-el-bali.html"],
+    ["فاس البالي", "../places/fes-places/fes-el-bali.html"],
+    ["Bab Bou Jeloud", "../places/fes-places/bab-bou-jeloud.html"],
+    ["Boujloud", "../places/fes-places/bab-bou-jeloud.html"],
+    ["باب بوجلود", "../places/fes-places/bab-bou-jeloud.html"],
+    ["Bou Inania Madrasa", "../places/fes-places/bou-inania-madrasa.html"],
+    ["Bou Inania", "../places/fes-places/bou-inania-madrasa.html"],
+    ["médersa Bou Inania", "../places/fes-places/bou-inania-madrasa.html"],
+    ["madrasa Bou Inania", "../places/fes-places/bou-inania-madrasa.html"],
+    ["مدرسة بو عنانية", "../places/fes-places/bou-inania-madrasa.html"],
+    ["Al-Quaraouiyine", "../places/fes-places/al-quaraouiyine.html"],
+    ["جامعة القرويين", "../places/fes-places/al-quaraouiyine.html"],
+    ["Chouara Tannery", "../places/fes-places/chaouwara-tannery.html"],
+    ["Chaouwara Tannery", "../places/fes-places/chaouwara-tannery.html"],
+    ["tannerie Chouara", "../places/fes-places/chaouwara-tannery.html"],
+    ["curtiduría Chouara", "../places/fes-places/chaouwara-tannery.html"],
+    ["دار الدباغة شوارة", "../places/fes-places/chaouwara-tannery.html"],
+    ["Nejjarine", "../places/fes-places/nejjarine.html"],
+    ["النجارين", "../places/fes-places/nejjarine.html"],
+    ["Fes Mellah", "../places/fes-places/mellah.html"],
+    ["Mellah", "../places/fes-places/mellah.html"],
+    ["الملاح", "../places/fes-places/mellah.html"],
+    ["Marinid Tombs", "../places/fes-places/marinid-tombs.html"],
+    ["tombeaux mérinides", "../places/fes-places/marinid-tombs.html"],
+    ["tumbas meriníes", "../places/fes-places/marinid-tombs.html"],
+    ["قبور المرينيين", "../places/fes-places/marinid-tombs.html"],
+    ["Fassi gastronomy", "../gastronomy/"],
+    ["Fassi cuisine", "../gastronomy/"],
+    ["pastilla", "../gastronomy/"],
+    ["tagines", "../gastronomy/"],
+    ["mint tea", "../gastronomy/"],
+    ["gastronomie fassie", "../gastronomy/"],
+    ["cuisine fassie", "../gastronomy/"],
+    ["thé à la menthe", "../gastronomy/"],
+    ["gastronomía de Fez", "../gastronomy/"],
+    ["cocina de Fez", "../gastronomy/"],
+    ["pastela", "../gastronomy/"],
+    ["té a la menta", "../gastronomy/"],
+    ["المطبخ الفاسي", "../gastronomy/"],
+    ["البسطيلة", "../gastronomy/"],
+    ["شاي بالنعناع", "../gastronomy/"],
+    ["tanneries", "../experiences/"],
+    ["souks", "../experiences/"],
+    ["souk lanes", "../experiences/"],
+    ["artisan workshops", "../experiences/"],
+    ["cultural experiences", "../experiences/"],
+    ["ateliers d'artisans", "../experiences/"],
+    ["expériences", "../experiences/"],
+    ["curtidurías", "../experiences/"],
+    ["zocos", "../experiences/"],
+    ["talleres artesanos", "../experiences/"],
+    ["experiencias", "../experiences/"],
+    ["المدابغ", "../experiences/"],
+    ["الأسواق", "../experiences/"],
+    ["التجارب", "../experiences/"]
   ];
 
-  var busy = false;
+  var running = false;
 
-  function linkifyNode(el) {
-    if (!el || !el.childNodes) return;
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-    var textNodes = [];
-    var cur;
-    while ((cur = walker.nextNode())) {
-      if (!cur.nodeValue || !cur.nodeValue.trim()) continue;
-      var p = cur.parentElement;
-      if (!p) continue;
-      if (p.closest('a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer')) continue;
-      textNodes.push(cur);
-    }
+  function linkTextNode(node, phrase, href) {
+    if (!node || node.nodeType !== 3) return false;
+    var val = node.nodeValue;
+    var idx = val.indexOf(phrase);
+    if (idx === -1) return false;
 
-    textNodes.forEach(function(tn) {
-      var raw = tn.nodeValue;
-      var found = [];
-      var usedHref = {};
+    var before = val.slice(0, idx);
+    var match = val.slice(idx, idx + phrase.length);
+    var after = val.slice(idx + phrase.length);
 
-      RULES.forEach(function(r) {
-        r.re.lastIndex = 0;
-        var m = r.re.exec(raw);
-        if (m && !usedHref[r.href]) {
-          found.push({
-            start: m.index,
-            end: m.index + m[0].length,
-            text: m[0],
-            href: r.href
-          });
-          usedHref[r.href] = true;
-        }
-      });
+    var frag = document.createDocumentFragment();
+    if (before) frag.appendChild(document.createTextNode(before));
 
-      if (!found.length) return;
-      found.sort(function(a, b) { return a.start - b.start; });
+    var a = document.createElement("a");
+    a.href = href;
+    a.className = "text-vert font-semibold underline decoration-sable/60 hover:text-sable transition";
+    a.textContent = match;
+    frag.appendChild(a);
 
-      var safe = [];
-      var pos = 0;
-      found.forEach(function(item) {
-        if (item.start >= pos) {
-          safe.push(item);
-          pos = item.end;
-        }
-      });
-      if (!safe.length) return;
-
-      var frag = document.createDocumentFragment();
-      var idx = 0;
-      safe.forEach(function(it) {
-        if (it.start > idx) {
-          frag.appendChild(document.createTextNode(raw.slice(idx, it.start)));
-        }
-        var link = document.createElement('a');
-        link.href = it.href;
-        link.className = 'text-vert font-semibold underline decoration-sable/60 hover:text-sable transition';
-        link.textContent = it.text;
-        frag.appendChild(link);
-        idx = it.end;
-      });
-      if (idx < raw.length) {
-        frag.appendChild(document.createTextNode(raw.slice(idx)));
-      }
-      tn.parentNode.replaceChild(frag, tn);
-    });
+    if (after) frag.appendChild(document.createTextNode(after));
+    node.parentNode.replaceChild(frag, node);
+    return true;
   }
 
-  function runLinks() {
-    if (busy) return;
-    busy = true;
+  function processContainer(el) {
+    var doneHref = {};
+    for (var i = 0; i < LINKS.length; i++) {
+      var phrase = LINKS[i][0];
+      var href = LINKS[i][1];
+      if (doneHref[href]) continue;
+
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+      var list = [];
+      var cur;
+      while ((cur = walker.nextNode())) {
+        var p = cur.parentElement;
+        if (!p) continue;
+        if (p.closest("a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer")) continue;
+        list.push(cur);
+      }
+
+      for (var j = 0; j < list.length; j++) {
+        if (linkTextNode(list[j], phrase, href)) {
+          doneHref[href] = true;
+          break;
+        }
+      }
+    }
+  }
+
+  function applyAll() {
+    if (running) return;
+    running = true;
     try {
-      var targets = document.querySelectorAll('main p, main li');
-      for (var i = 0; i < targets.length; i++) {
-        var el = targets[i];
-        if (el.closest('#fes-internal-linking, header, nav, footer')) continue;
-        linkifyNode(el);
+      var els = document.querySelectorAll("main p, main li");
+      for (var i = 0; i < els.length; i++) {
+        if (els[i].closest("#fes-internal-linking, header, nav, footer")) continue;
+        processContainer(els[i]);
       }
     } finally {
-      busy = false;
+      running = false;
     }
   }
 
-  runLinks();
-  document.addEventListener('DOMContentLoaded', function() {
-    runLinks();
-    setTimeout(runLinks, 250);
+  applyAll();
+  document.addEventListener("DOMContentLoaded", function() {
+    applyAll();
+    setTimeout(applyAll, 200);
   });
-  window.addEventListener('load', function() {
-    runLinks();
-    setTimeout(runLinks, 600);
+  window.addEventListener("load", function() {
+    applyAll();
+    setTimeout(applyAll, 500);
   });
-  window.addEventListener('languageChanged', function() {
-    setTimeout(runLinks, 150);
-    setTimeout(runLinks, 500);
+  window.addEventListener("languageChanged", function() {
+    setTimeout(applyAll, 150);
+    setTimeout(applyAll, 450);
   });
 
-  if (typeof MutationObserver === 'function') {
+  if (typeof MutationObserver === "function") {
     var mo = new MutationObserver(function() {
-      if (!busy) setTimeout(runLinks, 80);
+      if (!running) setTimeout(applyAll, 70);
     });
     if (document.body) {
       mo.observe(document.body, { childList: true, subtree: true, characterData: true });

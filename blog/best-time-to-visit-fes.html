@@ -1355,5 +1355,121 @@
   });
 })();
 </script>
+<script id="mtm-fes-autolink">
+(function() {
+  var PLACE_LINKS = [
+    { re: /(Fes el-Bali|Fès el-Bali|Fez el-Bali|فاس البالي)/g, href: "../places/fes-places/fes-el-bali.html" },
+    { re: /(Bab Bou Jeloud|باب أبي الجنود)/g, href: "../places/fes-places/bab-bou-jeloud.html" },
+    { re: /(Bou Inania Madrasa|médersa Bou Inania|madrasa Bou Inania|مدرسة بو عنانية)/g, href: "../places/fes-places/bou-inania-madrasa.html" },
+    { re: /(Al-Quaraouiyine|جامعة القرويين)/g, href: "../places/fes-places/al-quaraouiyine.html" },
+    { re: /(Chouara Tannery|Chaouwara Tannery|tannerie Chouara|curtiduría Chouara|دار الدباغة شوارة)/g, href: "../places/fes-places/chaouwara-tannery.html" },
+    { re: /(Nejjarine|النجارين)/g, href: "../places/fes-places/nejjarine.html" },
+    { re: /(Fes Mellah|Mellah|الملاح)/g, href: "../places/fes-places/mellah.html" },
+    { re: /(Marinid Tombs|tombeaux mérinides|tumbas meriníes|قبور المرينيين)/g, href: "../places/fes-places/marinid-tombs.html" }
+  ];
+
+  var FOOD_LINKS = [
+    { re: /(Fassi gastronomy|Fassi cuisine|pastilla|tagines|mint tea|gastronomie fassie|cuisine fassie|thé à la menthe|gastronomía de Fez|cocina de Fez|pastela|té a la menta|المطبخ الفاسي|البسطيلة|شاي بالنعناع)/g, href: "../gastronomy/" }
+  ];
+
+  var EXP_LINKS = [
+    { re: /(tanneries|souks|souk lanes|artisan workshops|cultural experiences|tanneries|souks|ateliers d'artisans|expériences|curtidurías|zocos|talleres artesanos|experiencias|المدابغ|الأسواق|التجارب)/g, href: "../experiences/" }
+  ];
+
+  function linkifyElement(el, rules) {
+    if (!el || !el.childNodes) return;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      var parent = n.parentElement;
+      if (!parent) continue;
+      if (parent.closest('a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer')) continue;
+      nodes.push(n);
+    }
+
+    nodes.forEach(function(textNode) {
+      var text = textNode.nodeValue;
+      var linkedSet = {};
+      var matches = [];
+
+      rules.forEach(function(rule) {
+        rule.re.lastIndex = 0;
+        var m;
+        while ((m = rule.re.exec(text)) !== null) {
+          if (linkedSet[rule.href]) break;
+          matches.push({
+            start: m.index,
+            end: m.index + m[0].length,
+            label: m[0],
+            href: rule.href
+          });
+          linkedSet[rule.href] = true;
+          break;
+        }
+      });
+
+      if (!matches.length) return;
+      matches.sort(function(a, b) { return a.start - b.start; });
+
+      // Éviter tout chevauchement
+      var cleanMatches = [];
+      var cursor = 0;
+      matches.forEach(function(item) {
+        if (item.start >= cursor) {
+          cleanMatches.push(item);
+          cursor = item.end;
+        }
+      });
+      if (!cleanMatches.length) return;
+
+      var frag = document.createDocumentFragment();
+      var pos = 0;
+      cleanMatches.forEach(function(item) {
+        if (item.start > pos) {
+          frag.appendChild(document.createTextNode(text.slice(pos, item.start)));
+        }
+        var a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'text-vert font-semibold underline decoration-sable/60 hover:text-sable transition';
+        a.textContent = item.label;
+        frag.appendChild(a);
+        pos = item.end;
+      });
+      if (pos < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  function applyInternalLinks() {
+    var mainEl = document.querySelector('main');
+    if (!mainEl) return;
+
+    mainEl.querySelectorAll('p, li').forEach(function(el) {
+      if (el.closest('#fes-internal-linking, header, nav, footer')) return;
+      linkifyElement(el, PLACE_LINKS);
+      linkifyElement(el, FOOD_LINKS);
+      linkifyElement(el, EXP_LINKS);
+    });
+  }
+
+  applyInternalLinks();
+  document.addEventListener('DOMContentLoaded', function() {
+    applyInternalLinks();
+    setTimeout(applyInternalLinks, 200);
+  });
+  window.addEventListener('load', function() {
+    applyInternalLinks();
+    setTimeout(applyInternalLinks, 450);
+  });
+  window.addEventListener('languageChanged', function() {
+    setTimeout(applyInternalLinks, 120);
+    setTimeout(applyInternalLinks, 400);
+  });
+})();
+</script>
 </body>
 </html>

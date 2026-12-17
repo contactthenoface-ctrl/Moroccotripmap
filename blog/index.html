@@ -1037,7 +1037,7 @@
   }
 
   function setCounter(count) {
-    var total = allArticles.length || 6;
+    var total = (Array.isArray(allArticles) && allArticles.length) ? allArticles.length : ((typeof ARTICLES !== "undefined" && Array.isArray(ARTICLES) && ARTICLES.length) ? ARTICLES.length : 18);
     var els = Array.prototype.slice.call(document.querySelectorAll("p, span, div"));
     els.forEach(function (el) {
       if (el.children.length > 0) return;
@@ -1658,6 +1658,9 @@
     }
     if (typeof runSearchAndCityFilter === "function") {
       try { runSearchAndCityFilter(); } catch (e) {}
+    }
+    if (typeof setCounter === "function") {
+      try { setCounter(list.length); } catch (e) {}
     }
   }
 

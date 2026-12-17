@@ -1424,54 +1424,30 @@
 
   var EXCLUDED_SELECTOR = 'a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*="hero"], [data-i18n="best_time_fes.hero.subtitle"]';
   var running = false;
+  var debounceTimer = null;
 
-  function getIntroElements() {
-    var excluded = [];
+  function isIntroParagraph(el) {
+    if (!el || el.tagName !== "P") return false;
     var mainEl = document.querySelector("main");
-    if (mainEl) {
-      var firstP = mainEl.querySelector("p");
-      if (firstP) {
-        excluded.push(firstP);
-        var box = firstP.closest("section, article, div");
-        if (box && box !== mainEl) excluded.push(box);
-      }
-    }
-    return excluded;
-  }
-
-  function isInIntro(nodeOrEl) {
-    var el = nodeOrEl && nodeOrEl.nodeType === 3 ? nodeOrEl.parentElement : nodeOrEl;
-    if (!el) return false;
-    var introList = getIntroElements();
-    for (var i = 0; i < introList.length; i++) {
-      if (introList[i].contains(el)) return true;
-    }
-    return false;
+    if (!mainEl) return false;
+    var firstP = mainEl.querySelector("p");
+    if (firstP === el) return true;
+    var txt = el.textContent || "";
+    return txt.indexOf("carmless alleys") !== -1 || txt.indexOf("Choosing the best time to visit Fes") !== -1;
   }
 
   function cleanExcludedZones() {
-
-    document.querySelectorAll("main p, main div, main section").forEach(function(el) {
-      var t = el.textContent || "";
-      if (t.indexOf("carmless alleys") !== -1 || t.indexOf("Choosing the best time to visit Fes") !== -1) {
-        if (el.tagName === "P") {
-          el.setAttribute("data-no-autolink", "1");
-          el.querySelectorAll("a").forEach(function(a) {
-            a.replaceWith(document.createTextNode(a.textContent));
-          });
-        }
-      }
-    });
-
     document.querySelectorAll('.hero a, [class*="hero"] a, [data-i18n="best_time_fes.hero.subtitle"] a').forEach(function(a) {
       a.replaceWith(document.createTextNode(a.textContent));
     });
-    var introList = getIntroElements();
-    for (var i = 0; i < introList.length; i++) {
-      introList[i].querySelectorAll("a").forEach(function(a) {
-        a.replaceWith(document.createTextNode(a.textContent));
-      });
-    }
+    document.querySelectorAll("main p").forEach(function(p) {
+      if (isIntroParagraph(p)) {
+        p.setAttribute("data-no-autolink", "1");
+        p.querySelectorAll("a").forEach(function(a) {
+          a.replaceWith(document.createTextNode(a.textContent));
+        });
+      }
+    });
   }
 
   function linkTextNode(node, phrase, href) {
@@ -1511,7 +1487,7 @@
       while ((cur = walker.nextNode())) {
         var p = cur.parentElement;
         if (!p) continue;
-        if (p.closest(EXCLUDED_SELECTOR) || p.closest('[data-no-autolink="1"]') || isInIntro(p)) continue;
+        if (p.closest(EXCLUDED_SELECTOR) || isIntroParagraph(p.closest("p"))) continue;
         list.push(cur);
       }
 
@@ -1532,7 +1508,7 @@
       var els = document.querySelectorAll("main p, main li");
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
-        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR + ', [data-no-autolink="1"]') || isInIntro(el)) continue;
+        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR) || isIntroParagraph(el)) continue;
         processContainer(el);
       }
       cleanExcludedZones();
@@ -1541,28 +1517,18 @@
     }
   }
 
-  applyAll();
-  document.addEventListener("DOMContentLoaded", function() {
-    applyAll();
-    setTimeout(applyAll, 200);
-  });
-  window.addEventListener("load", function() {
-    applyAll();
-    setTimeout(applyAll, 500);
-  });
-  window.addEventListener("languageChanged", function() {
-    setTimeout(applyAll, 150);
-    setTimeout(applyAll, 450);
-  });
-
-  if (typeof MutationObserver === "function") {
-    var mo = new MutationObserver(function() {
-      if (!running) setTimeout(applyAll, 70);
-    });
-    if (document.body) {
-      mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    }
+  function scheduleApply(delay) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyAll, delay || 150);
   }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() { scheduleApply(120); });
+  } else {
+    scheduleApply(80);
+  }
+  window.addEventListener("load", function() { scheduleApply(250); });
+  window.addEventListener("languageChanged", function() { scheduleApply(200); });
 })();
 </script>
 </body>

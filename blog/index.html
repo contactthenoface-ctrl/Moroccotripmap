@@ -1637,21 +1637,125 @@ function rotateAllArticleCards() { return; }
   if (window.__mtmSyncAll18Articles) return;
   window.__mtmSyncAll18Articles = true;
 
+  function normVal(v) {
+    return String(v || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
   function pickLangText(val, lc) {
     if (!val) return "";
     if (typeof val === "string") return val;
     return val[lc] || val.en || val.fr || "";
   }
 
-  function renderIntoMainGrid(list) {
+  function getSelectedCity() {
+    var sel = document.getElementById("city-select");
+    if (!sel) return "all";
+    var v = (sel.value || "").trim();
+    var opt = sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex] : null;
+    var optTxt = opt ? (opt.textContent || "").trim().toLowerCase() : "";
+    if (!v || v === "all" || v === "__all__" || optTxt === "all cities" || optTxt === "toutes les villes") {
+      return "all";
+    }
+    return normVal(v);
+  }
+
+  function getSelectedCategory() {
+    var activeBtn =
+      document.querySelector('.filter-cat-btn[aria-pressed="true"]') ||
+      document.querySelector('.filter-cat-btn.active') ||
+      document.querySelector('.filter-cat-btn.bg-vert') ||
+      document.querySelector('[data-filter-cat][aria-pressed="true"]') ||
+      document.querySelector('[data-filter-cat].active') ||
+      document.querySelector('[data-filter-cat].bg-vert');
+
+    if (activeBtn) {
+      var raw =
+        activeBtn.getAttribute("data-filter-cat") ||
+        activeBtn.getAttribute("data-category") ||
+        activeBtn.getAttribute("data-cat") ||
+        activeBtn.getAttribute("data-filter") ||
+        activeBtn.textContent ||
+        "all";
+      var n = normVal(raw);
+      if (!n || n === "all" || n === "all-categories" || n === "toutes-les-categories") {
+        return "all";
+      }
+      return n;
+    }
+    return "all";
+  }
+
+  function getSearchQuery() {
+    var inp = document.getElementById("search-input");
+    return inp ? String(inp.value || "").trim().toLowerCase() : "";
+  }
+
+  function articleMatchesFilters(art, cityFilter, catFilter, q) {
+    if (cityFilter !== "all") {
+      var artCitySlug = normVal(art.city || "");
+      var artCityEn = normVal(typeof art.city_label === "object" ? (art.city_label.en || "") : (art.city_label || ""));
+      var artCityFr = normVal(typeof art.city_label === "object" ? (art.city_label.fr || "") : "");
+      if (cityFilter !== artCitySlug && cityFilter !== artCityEn && cityFilter !== artCityFr) {
+        return false;
+      }
+    }
+
+    if (catFilter !== "all") {
+      var artCat = normVal(art.category || "");
+      var artCatEn = normVal(typeof art.category_label === "object" ? (art.category_label.en || "") : (art.category_label || ""));
+      var artCatFr = normVal(typeof art.category_label === "object" ? (art.category_label.fr || "") : "");
+      var tags = Array.isArray(art.tags) ? art.tags.map(normVal) : [];
+      var matchesCat =
+        artCat === catFilter ||
+        artCat.indexOf(catFilter) !== -1 ||
+        catFilter.indexOf(artCat) !== -1 ||
+        artCatEn === catFilter ||
+        artCatEn.indexOf(catFilter) !== -1 ||
+        artCatFr === catFilter ||
+        tags.indexOf(catFilter) !== -1;
+
+      if (!matchesCat) {
+        return false;
+      }
+    }
+
+    if (q) {
+      var titleStr = JSON.stringify(art.title || "").toLowerCase();
+      var excStr = JSON.stringify(art.excerpt || "").toLowerCase();
+      var cityStr = JSON.stringify(art.city_label || art.city || "").toLowerCase();
+      var catStr = JSON.stringify(art.category_label || art.category || "").toLowerCase();
+      var slugStr = String(art.slug || "").toLowerCase();
+      var blob = titleStr + " " + excStr + " " + cityStr + " " + catStr + " " + slugStr;
+      if (blob.indexOf(q) === -1) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  function renderFilteredGrid(allList) {
     var grid = document.getElementById("articles-grid");
-    if (!grid || !Array.isArray(list) || !list.length) return;
+    if (!grid || !Array.isArray(allList) || !allList.length) return;
+
+    var cityFilter = getSelectedCity();
+    var catFilter = getSelectedCategory();
+    var q = getSearchQuery();
+
+    var filtered = allList.filter(function(art) {
+      return articleMatchesFilters(art, cityFilter, catFilter, q);
+    });
 
     var lc = typeof getLang === "function"
       ? getLang()
       : ((document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase());
 
-    var html = list.map(function(art) {
+    var html = filtered.map(function(art) {
       var title = pickLangText(art.title, lc) || art.slug || "Article";
       var excerpt = pickLangText(art.excerpt, lc) || "";
       var cityLbl = pickLangText(art.city_label, lc) || art.city || "";
@@ -1689,14 +1793,65 @@ function rotateAllArticleCards() { return; }
 
     var emptyEl = document.getElementById("empty-state");
     if (emptyEl) {
-      emptyEl.classList.add("hidden");
-      emptyEl.style.display = "none";
+      if (filtered.length === 0) {
+        emptyEl.classList.remove("hidden");
+        emptyEl.style.display = "";
+      } else {
+        emptyEl.classList.add("hidden");
+        emptyEl.style.display = "none";
+      }
     }
 
     var counterEl = document.getElementById("articles-counter");
     if (counterEl) {
-      counterEl.textContent = list.length + "/" + list.length;
+      counterEl.textContent = filtered.length + "/" + allList.length;
     }
+  }
+
+  function refreshFromCache() {
+    if (Array.isArray(window.__mtmFullArticles) && window.__mtmFullArticles.length) {
+      renderFilteredGrid(window.__mtmFullArticles);
+    }
+  }
+
+  function bindFilterEvents() {
+    if (window.__mtmFilterBound) return;
+    window.__mtmFilterBound = true;
+
+    document.addEventListener("change", function(e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === "city-select" || (t.closest && t.closest("#city-select"))) {
+        setTimeout(refreshFromCache, 20);
+      }
+    }, true);
+
+    document.addEventListener("click", function(e) {
+      var t = e.target;
+      if (!t) return;
+      var btn = t.closest ? t.closest(".filter-cat-btn, [data-filter-cat], [data-category], [data-cat]") : null;
+      if (btn) {
+        setTimeout(function() {
+          document.querySelectorAll(".filter-cat-btn, [data-filter-cat], [data-category], [data-cat]").forEach(function(b) {
+            if (b === btn) {
+              b.setAttribute("aria-pressed", "true");
+              b.classList.add("active");
+            } else {
+              b.setAttribute("aria-pressed", "false");
+              b.classList.remove("active");
+            }
+          });
+          refreshFromCache();
+        }, 20);
+      }
+    }, true);
+
+    document.addEventListener("input", function(e) {
+      var t = e.target;
+      if (t && t.id === "search-input") {
+        setTimeout(refreshFromCache, 20);
+      }
+    }, true);
   }
 
   function apply18Articles(list) {
@@ -1705,17 +1860,16 @@ function rotateAllArticleCards() { return; }
     try { window.allArticles = list; } catch (e) {}
     try { if (typeof allArticles !== "undefined") allArticles = list; } catch (e) {}
 
-    renderIntoMainGrid(list);
+    bindFilterEvents();
+    renderFilteredGrid(list);
 
     if (typeof syncCityOptions === "function") {
       try { syncCityOptions(); } catch (e) {}
     }
-    if (typeof setCounter === "function") {
-      try { setCounter(list.length); } catch (e) {}
-    }
   }
 
   function loadAndApply() {
+    bindFilterEvents();
     if (Array.isArray(window.__mtmFullArticles) && window.__mtmFullArticles.length >= 18) {
       apply18Articles(window.__mtmFullArticles);
       return;
@@ -1733,14 +1887,17 @@ function rotateAllArticleCards() { return; }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function() {
+      bindFilterEvents();
       setTimeout(loadAndApply, 250);
       setTimeout(loadAndApply, 900);
     });
   } else {
+    bindFilterEvents();
     setTimeout(loadAndApply, 250);
     setTimeout(loadAndApply, 900);
   }
   window.addEventListener("load", function() {
+    bindFilterEvents();
     setTimeout(loadAndApply, 500);
   });
 })();

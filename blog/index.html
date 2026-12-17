@@ -1514,5 +1514,55 @@
   };
 })();
 </script>
+<script id="mtm-preserve-img-dom">
+(function() {
+  if (window.__mtmPreserveImgDom) return;
+  window.__mtmPreserveImgDom = true;
+
+  var desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if (!desc || !desc.set || !desc.get) return;
+
+  function isCardGrid(el) {
+    if (!el || !el.id) return false;
+    return el.id === "articles-grid" || el.id === "mtm-live-search-results";
+  }
+
+  Object.defineProperty(Element.prototype, "innerHTML", {
+    get: desc.get,
+    set: function(html) {
+      if (!isCardGrid(this) || typeof html !== "string" || !html.trim()) {
+        return desc.set.call(this, html);
+      }
+
+      // Mémoriser les <img> déjà chargées ou connues par href/slug/src avant remplacement
+      var prevImgs = this.querySelectorAll("img");
+      var prevBySrc = {};
+      prevImgs.forEach(function(img) {
+        var s = img.getAttribute("src") || "";
+        if (s && img.complete && img.naturalWidth > 0 && !prevBySrc[s]) {
+          prevBySrc[s] = img;
+        }
+      });
+
+      var res = desc.set.call(this, html);
+
+      // Si une nouvelle <img> a exactement la même src qu'une image déjà chargée,
+      // on réutilise l'ancien nœud <img> déjà décodé pour éviter le flash
+      this.querySelectorAll("img").forEach(function(newImg) {
+        var s = newImg.getAttribute("src") || "";
+        var oldImg = s ? prevBySrc[s] : null;
+        if (oldImg && oldImg !== newImg && oldImg.parentNode !== newImg.parentNode) {
+          oldImg.className = newImg.className;
+          if (newImg.alt) oldImg.alt = newImg.alt;
+          newImg.parentNode.replaceChild(oldImg, newImg);
+        }
+      });
+
+      return res;
+    },
+    configurable: true
+  });
+})();
+</script>
 </body>
 </html>

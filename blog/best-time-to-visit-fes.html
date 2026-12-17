@@ -1513,7 +1513,6 @@
 </script>
 <script id="mtm-green-card-and-tanneries-fix">
 (function() {
-  function fixGreenCardAndTanneries() {
   var markers = [
     "Smart Tips for Timing Your Trip to Fes",
     "Bien organiser son séjour à Fès",
@@ -1521,65 +1520,86 @@
     "خطوات ذكية لتنظيم رحلتك إلى فاس"
   ];
 
-  function cleanUnderscoresInText(str) {
-    if (!str || !/_{3,}/.test(str)) return str;
-    // Cas EN: "cafes, ______, and petit taxis"
-    str = str.replace(/cafes,\s*_{3,}(?:\s*,?\s*_{3,})*,?\s*and/gi, "cafes, local shops, and");
-    // Cas ES: "Visita las __________ y miradores"
-    str = str.replace(/Visita las\s*_{3,}\s*y/gi, "Visita las curtidurías y");
-    // Cas AR: "اجعل زيارة ____ والإطلالات"
-    str = str.replace(/زيارة\s*_{3,}\s*والإطلالات/g, "زيارة المدابغ والإطلالات");
-    // Repli générique propre pour tout reste de ___
-    str = str.replace(/_{3,}/g, "tanneries");
-    return str;
+  function fixGreenCardAndTanneries() {
+    document.querySelectorAll("div, section, article").forEach(function(box) {
+      var h = box.textContent || "";
+      var isGreenCard = markers.some(function(mk) { return h.indexOf(mk) !== -1; });
+      if (!isGreenCard) return;
+
+      var lis = box.querySelectorAll("li");
+      if (lis.length < 3 || lis.length > 10 || h.length > 3500) return;
+
+      // 1. Retirer tout lien <a> dans la carte verte
+      box.querySelectorAll("a").forEach(function(a) {
+        var span = document.createElement("span");
+        span.textContent = a.textContent;
+        a.parentNode.replaceChild(span, a);
+      });
+
+      // 2. Nettoyer les blancs soulignés (___) dans chaque <li>
+      lis.forEach(function(li) {
+        var t = li.textContent || "";
+        if (!/_{2,}/.test(t)) return;
+
+        // EN : "cafes, ______, and petit taxis" -> "cafes, artisan workshops, and petit taxis"
+        if (t.indexOf("dirham notes") !== -1 && t.indexOf("petit taxis") !== -1) {
+          li.textContent = t.replace(/cafes,[\s_,]+and\s+petit\s+taxis/i, "cafes, artisan workshops, and petit taxis");
+        }
+        // ES : "Visita las ______ y miradores" -> "Visita las curtidurías y miradores"
+        else if (t.indexOf("miradores") !== -1) {
+          li.textContent = t.replace(/Visita\s+las\s+[_\s]+y\s+miradores/i, "Visita las curtidurías y miradores");
+        }
+        // AR : "اجعل زيارة ____ والإطلالات" -> "اجعل زيارة المدابغ والإطلالات"
+        else if (t.indexOf("والإطلالات") !== -1) {
+          li.textContent = t.replace(/زيارة\s+[_\s]+والإطلالات/, "زيارة المدابغ والإطلالات");
+        }
+        // Repli générique pour tout autre blanc souligné
+        else {
+          li.textContent = t.replace(/_{2,}/g, "");
+        }
+      });
+    });
+
+    // 3. Empêcher "tanneries" / "tannery" de pointer vers gastronomy/
+    document.querySelectorAll("a[href*='gastronomy']").forEach(function(a) {
+      var label = (a.textContent || "").trim().toLowerCase();
+      if (label === "tanneries" || label === "tannery") {
+        var span = document.createElement("span");
+        span.textContent = a.textContent;
+        a.parentNode.replaceChild(span, a);
+      }
+    });
   }
 
-  document.querySelectorAll("div, section, article").forEach(function(box) {
-    var h = box.textContent || "";
-    var matched = markers.some(function(m) { return h.indexOf(m) !== -1; });
-    if (matched) {
-      var lis = box.querySelectorAll("li");
-      if (lis.length >= 3 && lis.length <= 10 && h.length < 3000) {
-        box.querySelectorAll("a").forEach(function(a) {
-          var span = document.createElement("span");
-          span.textContent = a.textContent;
-          a.parentNode.replaceChild(span, a);
-        });
-
-        var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
-        var node;
-        while ((node = walker.nextNode())) {
-          if (/_{3,}/.test(node.nodeValue || "")) {
-            node.nodeValue = cleanUnderscoresInText(node.nodeValue);
-          }
-        }
-      }
-    }
-  });
-
-  document.querySelectorAll("a[href*='gastronomy']").forEach(function(a) {
-    var label = (a.textContent || "").trim().toLowerCase();
-    if (label === "tanneries" || label === "tannery") {
-      var span = document.createElement("span");
-      span.textContent = a.textContent;
-      a.parentNode.replaceChild(span, a);
-    }
-  });
-}
-
-fixGreenCardAndTanneries();
+  fixGreenCardAndTanneries();
   document.addEventListener("DOMContentLoaded", function() {
     fixGreenCardAndTanneries();
-    setTimeout(fixGreenCardAndTanneries, 250);
-    setTimeout(fixGreenCardAndTanneries, 700);
+    setTimeout(fixGreenCardAndTanneries, 200);
+    setTimeout(fixGreenCardAndTanneries, 600);
+    setTimeout(fixGreenCardAndTanneries, 1200);
   });
   window.addEventListener("load", function() {
     fixGreenCardAndTanneries();
     setTimeout(fixGreenCardAndTanneries, 500);
   });
   window.addEventListener("languageChanged", function() {
-    setTimeout(fixGreenCardAndTanneries, 200);
+    setTimeout(fixGreenCardAndTanneries, 150);
+    setTimeout(fixGreenCardAndTanneries, 500);
   });
+
+  // Surveiller le changement de langue dynamique dans le DOM
+  var obsTimer;
+  var observer = new MutationObserver(function() {
+    clearTimeout(obsTimer);
+    obsTimer = setTimeout(fixGreenCardAndTanneries, 120);
+  });
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } else {
+    document.addEventListener("DOMContentLoaded", function() {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+  }
 })();
 </script>
 </body>

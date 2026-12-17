@@ -834,6 +834,7 @@
   }
 
   function applyPoolToCardImg(imgEl, slug, pool) {
+  return;
     if (!imgEl || !Array.isArray(pool) || !pool.length) return;
     if (!imgEl.dataset.mtmRotated) {
       var idx = nextIndex("mtm_blog_card_rot_" + slug, pool.length);

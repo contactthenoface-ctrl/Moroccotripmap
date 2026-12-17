@@ -1445,5 +1445,72 @@
 })();
 </script>
 
+<script id="mtm-inline-links-only-guard">
+(function() {
+  if (window.__mtmInlineLinksOnlyGuard) return;
+  window.__mtmInlineLinksOnlyGuard = true;
+
+  function isInlineTextLink(link, card) {
+    if (!link) return false;
+    // Un lien considéré comme "mot dans le texte" se trouve dans un paragraphe/liste/texte
+    // et ne contient pas d'image ni de gros bloc de carte (h2/h3/titre + description)
+    if (link.querySelector("img, h1, h2, h3, h4, p")) return false;
+    var inTextBlock = link.closest("p, li, blockquote");
+    if (inTextBlock) return true;
+    // Si le lien est court et n'englobe pas toute la carte
+    var txtLen = (link.textContent || "").trim().length;
+    var cardLen = card ? (card.textContent || "").trim().length : 0;
+    return txtLen > 0 && cardLen > 0 && txtLen < Math.min(60, cardLen * 0.35);
+  }
+
+  document.addEventListener("click", function(e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    // Ignorer le header, la nav, le footer et les menus déroulants
+    if (target.closest("header, nav, footer")) return;
+
+    var card = target.closest("article, .group");
+    if (!card) return;
+
+    var clickedLink = target.closest("a[href]");
+    if (!clickedLink) {
+      // Si la carte elle-même ou un wrapper a un gestionnaire de clic, on bloque
+      return;
+    }
+
+    // Si le clic est sur un lien qui englobe la carte/image/titre plutôt qu'un mot dans le texte
+    if (!isInlineTextLink(clickedLink, card)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  function markNonClickableCards() {
+    document.querySelectorAll("article, .group").forEach(function(card) {
+      if (card.closest("header, nav, footer")) return;
+      // Si la carte est directement une balise <a>
+      if (card.tagName === "A") {
+        card.style.cursor = "default";
+      }
+      card.querySelectorAll("a[href]").forEach(function(a) {
+        if (!isInlineTextLink(a, card)) {
+          a.style.cursor = "default";
+        }
+      });
+    });
+  }
+
+  markNonClickableCards();
+  document.addEventListener("DOMContentLoaded", function() {
+    markNonClickableCards();
+    setTimeout(markNonClickableCards, 300);
+  });
+  window.addEventListener("load", function() {
+    markNonClickableCards();
+    setTimeout(markNonClickableCards, 600);
+  });
+})();
+</script>
 </body>
 </html>

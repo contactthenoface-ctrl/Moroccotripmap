@@ -1362,7 +1362,7 @@
 </script>
 <script id="mtm-fes-autolink">
 (function() {
-  var PLACE_LINKS = [
+  var RULES = [
     { re: /(Fes el-Bali|Fès el-Bali|Fez el-Bali|فاس البالي)/gi, href: "../places/fes-places/fes-el-bali.html" },
     { re: /(Bab Bou Jeloud|Boujloud|باب بوجلود)/gi, href: "../places/fes-places/bab-bou-jeloud.html" },
     { re: /(Bou Inania Madrasa|Bou Inania|médersa Bou Inania|madrasa Bou Inania|مدرسة بو عنانية)/gi, href: "../places/fes-places/bou-inania-madrasa.html" },
@@ -1370,128 +1370,113 @@
     { re: /(Chouara Tannery|Chaouwara Tannery|tannerie Chouara|curtiduría Chouara|دار الدباغة شوارة)/gi, href: "../places/fes-places/chaouwara-tannery.html" },
     { re: /(Nejjarine|النجارين)/gi, href: "../places/fes-places/nejjarine.html" },
     { re: /(Fes Mellah|Mellah|الملاح)/gi, href: "../places/fes-places/mellah.html" },
-    { re: /(Marinid Tombs|tombeaux mérinides|tumbas meriníes|قبور المرينيين)/gi, href: "../places/fes-places/marinid-tombs.html" }
-  ];
-
-  var FOOD_LINKS = [
-    { re: /(Fassi gastronomy|Fassi cuisine|pastilla|tagines|mint tea|gastronomie fassie|cuisine fassie|thé à la menthe|gastronomía de Fez|cocina de Fez|pastela|té a la menta|المطبخ الفاسي|البسطيلة|شاي بالنعناع)/gi, href: "../gastronomy/" }
-  ];
-
-  var EXP_LINKS = [
+    { re: /(Marinid Tombs|tombeaux mérinides|tumbas meriníes|قبور المرينيين)/gi, href: "../places/fes-places/marinid-tombs.html" },
+    { re: /(Fassi gastronomy|Fassi cuisine|pastilla|tagines|mint tea|gastronomie fassie|cuisine fassie|thé à la menthe|gastronomía de Fez|cocina de Fez|pastela|té a la menta|المطبخ الفاسي|البسطيلة|شاي بالنعناع)/gi, href: "../gastronomy/" },
     { re: /(tanneries|souks|souk lanes|artisan workshops|cultural experiences|ateliers d'artisans|expériences|curtidurías|zocos|talleres artesanos|experiencias|المدابغ|الأسواق|التجارب)/gi, href: "../experiences/" }
   ];
 
-  function linkifyElement(el, rules) {
+  var busy = false;
+
+  function linkifyNode(el) {
     if (!el || !el.childNodes) return;
     var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-    var nodes = [];
-    var n;
-    while ((n = walker.nextNode())) {
-      if (!n.nodeValue || !n.nodeValue.trim()) continue;
-      var parent = n.parentElement;
-      if (!parent) continue;
-      if (parent.closest('a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer')) continue;
-      nodes.push(n);
+    var textNodes = [];
+    var cur;
+    while ((cur = walker.nextNode())) {
+      if (!cur.nodeValue || !cur.nodeValue.trim()) continue;
+      var p = cur.parentElement;
+      if (!p) continue;
+      if (p.closest('a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer')) continue;
+      textNodes.push(cur);
     }
 
-    nodes.forEach(function(textNode) {
-      var text = textNode.nodeValue;
-      var linkedSet = {};
-      var matches = [];
+    textNodes.forEach(function(tn) {
+      var raw = tn.nodeValue;
+      var found = [];
+      var usedHref = {};
 
-      rules.forEach(function(rule) {
-        rule.re.lastIndex = 0;
-        var m;
-        while ((m = rule.re.exec(text)) !== null) {
-          if (linkedSet[rule.href]) break;
-          matches.push({
+      RULES.forEach(function(r) {
+        r.re.lastIndex = 0;
+        var m = r.re.exec(raw);
+        if (m && !usedHref[r.href]) {
+          found.push({
             start: m.index,
             end: m.index + m[0].length,
-            label: m[0],
-            href: rule.href
+            text: m[0],
+            href: r.href
           });
-          linkedSet[rule.href] = true;
-          break;
+          usedHref[r.href] = true;
         }
       });
 
-      if (!matches.length) return;
-      matches.sort(function(a, b) { return a.start - b.start; });
+      if (!found.length) return;
+      found.sort(function(a, b) { return a.start - b.start; });
 
-      var cleanMatches = [];
-      var cursor = 0;
-      matches.forEach(function(item) {
-        if (item.start >= cursor) {
-          cleanMatches.push(item);
-          cursor = item.end;
+      var safe = [];
+      var pos = 0;
+      found.forEach(function(item) {
+        if (item.start >= pos) {
+          safe.push(item);
+          pos = item.end;
         }
       });
-      if (!cleanMatches.length) return;
+      if (!safe.length) return;
 
       var frag = document.createDocumentFragment();
-      var pos = 0;
-      cleanMatches.forEach(function(item) {
-        if (item.start > pos) {
-          frag.appendChild(document.createTextNode(text.slice(pos, item.start)));
+      var idx = 0;
+      safe.forEach(function(it) {
+        if (it.start > idx) {
+          frag.appendChild(document.createTextNode(raw.slice(idx, it.start)));
         }
-        var a = document.createElement('a');
-        a.href = item.href;
-        a.className = 'text-vert font-semibold underline decoration-sable/60 hover:text-sable transition';
-        a.textContent = item.label;
-        frag.appendChild(a);
-        pos = item.end;
+        var link = document.createElement('a');
+        link.href = it.href;
+        link.className = 'text-vert font-semibold underline decoration-sable/60 hover:text-sable transition';
+        link.textContent = it.text;
+        frag.appendChild(link);
+        idx = it.end;
       });
-      if (pos < text.length) {
-        frag.appendChild(document.createTextNode(text.slice(pos)));
+      if (idx < raw.length) {
+        frag.appendChild(document.createTextNode(raw.slice(idx)));
       }
-      textNode.parentNode.replaceChild(frag, textNode);
+      tn.parentNode.replaceChild(frag, tn);
     });
   }
 
-  var isApplying = false;
-  function applyInternalLinks() {
-    if (isApplying) return;
-    isApplying = true;
+  function runLinks() {
+    if (busy) return;
+    busy = true;
     try {
-      var mainEl = document.querySelector('main');
-      if (!mainEl) return;
-      mainEl.querySelectorAll('p, li').forEach(function(el) {
-        if (el.closest('#fes-internal-linking, header, nav, footer')) return;
-        linkifyElement(el, PLACE_LINKS);
-        linkifyElement(el, FOOD_LINKS);
-        linkifyElement(el, EXP_LINKS);
-      });
+      var targets = document.querySelectorAll('main p, main li');
+      for (var i = 0; i < targets.length; i++) {
+        var el = targets[i];
+        if (el.closest('#fes-internal-linking, header, nav, footer')) continue;
+        linkifyNode(el);
+      }
     } finally {
-      isApplying = false;
+      busy = false;
     }
   }
 
-  applyInternalLinks();
+  runLinks();
   document.addEventListener('DOMContentLoaded', function() {
-    applyInternalLinks();
-    setTimeout(applyInternalLinks, 220);
+    runLinks();
+    setTimeout(runLinks, 250);
   });
   window.addEventListener('load', function() {
-    applyInternalLinks();
-    setTimeout(applyInternalLinks, 500);
+    runLinks();
+    setTimeout(runLinks, 600);
   });
   window.addEventListener('languageChanged', function() {
-    setTimeout(applyInternalLinks, 140);
-    setTimeout(applyInternalLinks, 420);
+    setTimeout(runLinks, 150);
+    setTimeout(runLinks, 500);
   });
 
   if (typeof MutationObserver === 'function') {
-    var obs = new MutationObserver(function(muts) {
-      if (isApplying) return;
-      for (var i = 0; i < muts.length; i++) {
-        if (muts[i].type === 'characterData' || (muts[i].addedNodes && muts[i].addedNodes.length)) {
-          setTimeout(applyInternalLinks, 60);
-          break;
-        }
-      }
+    var mo = new MutationObserver(function() {
+      if (!busy) setTimeout(runLinks, 80);
     });
     if (document.body) {
-      obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
   }
 })();

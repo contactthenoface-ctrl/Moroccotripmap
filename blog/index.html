@@ -218,7 +218,7 @@
 
         <a href="./best-time-to-visit-fes.html" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">
           <div class="relative h-48 overflow-hidden bg-creme">
-            <img src="../images/fes/fes-el-bali.webp" alt="Fes el-Bali historic medina skyline and traditional architecture in Fes, Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+            <img src="../images/fes/fes-el-bali.webp" alt="Fes el-Bali historic medina skyline and traditional architecture in Fes, Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="eager" />
           </div>
           <div class="p-5 flex-grow flex flex-col justify-between space-y-2">
             <div>
@@ -1534,25 +1534,22 @@
         return desc.set.call(this, html);
       }
 
-      // Mémoriser les <img> déjà chargées ou connues par href/slug/src avant remplacement
-      var prevImgs = this.querySelectorAll("img");
       var prevBySrc = {};
-      prevImgs.forEach(function(img) {
+      this.querySelectorAll("img").forEach(function(img) {
         var s = img.getAttribute("src") || "";
-        if (s && img.complete && img.naturalWidth > 0 && !prevBySrc[s]) {
+        if (s && !prevBySrc[s]) {
           prevBySrc[s] = img;
         }
       });
 
       var res = desc.set.call(this, html);
 
-      // Si une nouvelle <img> a exactement la même src qu'une image déjà chargée,
-      // on réutilise l'ancien nœud <img> déjà décodé pour éviter le flash
       this.querySelectorAll("img").forEach(function(newImg) {
         var s = newImg.getAttribute("src") || "";
         var oldImg = s ? prevBySrc[s] : null;
-        if (oldImg && oldImg !== newImg && oldImg.parentNode !== newImg.parentNode) {
+        if (oldImg && oldImg !== newImg && newImg.parentNode) {
           oldImg.className = newImg.className;
+          oldImg.setAttribute("loading", "eager");
           if (newImg.alt) oldImg.alt = newImg.alt;
           newImg.parentNode.replaceChild(oldImg, newImg);
         }

@@ -1461,7 +1461,7 @@
       while ((cur = walker.nextNode())) {
         var p = cur.parentElement;
         if (!p) continue;
-        if (p.closest("a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer")) continue;
+        if (p.closest("a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*=\"hero\"]")) continue;
         list.push(cur);
       }
 
@@ -1480,7 +1480,7 @@
     try {
       var els = document.querySelectorAll("main p, main li");
       for (var i = 0; i < els.length; i++) {
-        if (els[i].closest("#fes-internal-linking, header, nav, footer")) continue;
+        if (els[i].closest("#fes-internal-linking, header, nav, footer, .hero, [class*=\"hero\"]")) continue;
         processContainer(els[i]);
       }
     } finally {

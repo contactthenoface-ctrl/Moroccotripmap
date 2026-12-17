@@ -1100,5 +1100,80 @@
   });
 })();
 </script>
+<script id="mtm-city-select-fix">
+(function() {
+  var FES_MAP = {
+    ar: "فاس",
+    en: "Fes",
+    fr: "Fès",
+    es: "Fez"
+  };
+
+  function getCurrentLang() {
+    var htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (htmlLang.indexOf("ar") === 0) return "ar";
+    if (htmlLang.indexOf("fr") === 0) return "fr";
+    if (htmlLang.indexOf("es") === 0) return "es";
+    if (htmlLang.indexOf("en") === 0) return "en";
+    try {
+      var saved = (localStorage.getItem("preferred_lang") || localStorage.getItem("mtm_lang") || "en").toLowerCase();
+      if (FES_MAP[saved]) return saved;
+    } catch (e) {}
+    return "en";
+  }
+
+  function capitalizeFirst(str) {
+    if (!str) return str;
+    var trimmed = str.trim();
+    if (!trimmed) return str;
+    if (/^[a-zà-öø-ÿ]/.test(trimmed)) {
+      return str.replace(trimmed, trimmed.charAt(0).toUpperCase() + trimmed.slice(1));
+    }
+    return str;
+  }
+
+  function fixCitySelects() {
+    var lang = getCurrentLang();
+    var selects = document.querySelectorAll("select");
+    selects.forEach(function(sel) {
+      var opts = sel.querySelectorAll("option");
+      var hasCityOpt = false;
+      opts.forEach(function(o) {
+        var v = (o.value || o.textContent || "").trim().toLowerCase();
+        if (v === "fes" || v === "fès" || v === "fez" || v === "مراكش" || v === "شفشاون" || v === "أكادير") {
+          hasCityOpt = true;
+        }
+      });
+      if (!hasCityOpt) return;
+
+      opts.forEach(function(o) {
+        var rawVal = (o.value || "").trim().toLowerCase();
+        var rawTxt = (o.textContent || "").trim().toLowerCase();
+        if (rawVal === "fes" || rawVal === "fès" || rawVal === "fez" || rawTxt === "fes" || rawTxt === "fès" || rawTxt === "fez") {
+          var targetLabel = FES_MAP[lang] || "Fes";
+          o.textContent = targetLabel;
+          if (!o.value) o.value = "fes";
+        } else if (lang !== "ar" && o.textContent) {
+          o.textContent = capitalizeFirst(o.textContent);
+        }
+      });
+    });
+  }
+
+  fixCitySelects();
+  document.addEventListener("DOMContentLoaded", function() {
+    fixCitySelects();
+    setTimeout(fixCitySelects, 200);
+  });
+  window.addEventListener("load", function() {
+    fixCitySelects();
+    setTimeout(fixCitySelects, 500);
+  });
+  window.addEventListener("languageChanged", function() {
+    setTimeout(fixCitySelects, 100);
+    setTimeout(fixCitySelects, 350);
+  });
+})();
+</script>
 </body>
 </html>

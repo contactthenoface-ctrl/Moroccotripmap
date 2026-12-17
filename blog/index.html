@@ -1637,76 +1637,55 @@ function rotateAllArticleCards() { return; }
   if (window.__mtmSyncAll18Articles) return;
   window.__mtmSyncAll18Articles = true;
 
-  function forceFullArticles(list) {
+  function apply18Articles(list) {
     if (!Array.isArray(list) || !list.length) return;
     window.__mtmFullArticles = list;
     try { window.allArticles = list; } catch (e) {}
     try { if (typeof allArticles !== "undefined") allArticles = list; } catch (e) {}
 
-    // Masquer d'éventuelles cartes vides ou encadrés blancs résiduels
-    Array.prototype.slice.call(document.querySelectorAll("a[href], article, .group")).forEach(function(el) {
-      if (el.closest("header, nav, footer")) return;
-      var txtContent = (el.innerText || "").trim();
-      var hasImg = !!el.querySelector("img");
-      if (!txtContent && !hasImg && el.offsetHeight > 40) {
-        el.style.display = "none";
-      }
-    });
-
+    var lc = typeof getLang === "function" ? getLang() : ((document.documentElement.getAttribute("lang") || "en").slice(0, 2));
+    if (typeof renderResults === "function") {
+      try { renderResults(list, lc); } catch (e) {}
+    }
     if (typeof syncCityOptions === "function") {
       try { syncCityOptions(); } catch (e) {}
-    }
-    if (typeof runSearchAndCityFilter === "function") {
-      try { runSearchAndCityFilter(); } catch (e) {}
     }
     if (typeof setCounter === "function") {
       try { setCounter(list.length); } catch (e) {}
     }
+    var counterEl = document.getElementById("articles-counter");
+    if (counterEl && (!counterEl.textContent || counterEl.textContent.trim() === "0/0" || counterEl.textContent.trim() === "2/2")) {
+      counterEl.textContent = list.length + "/" + list.length;
+    }
   }
 
-  if (window.fetch && !window.__mtmFetchArticlesHooked) {
-    window.__mtmFetchArticlesHooked = true;
-    var origFetch = window.fetch;
-    window.fetch = function(input, init) {
-      var url = typeof input === "string" ? input : (input && input.url) || "";
-      var promise = origFetch.apply(this, arguments);
-      if (url.indexOf("articles.json") !== -1) {
-        promise.then(function(resp) {
-          if (!resp || !resp.ok) return;
-          resp.clone().json().then(function(data) {
-            if (Array.isArray(data) && data.length) {
-              forceFullArticles(data);
-            }
-          }).catch(function() {});
-        }).catch(function() {});
-      }
-      return promise;
-    };
-  }
-
-  function ensureArticles() {
-    if (Array.isArray(window.__mtmFullArticles) && window.__mtmFullArticles.length) {
-      forceFullArticles(window.__mtmFullArticles);
+  function loadAndApply() {
+    if (Array.isArray(window.__mtmFullArticles) && window.__mtmFullArticles.length >= 18) {
+      apply18Articles(window.__mtmFullArticles);
       return;
     }
-    if (window.fetch) {
-      fetch("./articles.json", { cache: "no-store" })
-        .then(function(r) { return r.ok ? r.json() : []; })
-        .then(function(data) {
-          if (Array.isArray(data) && data.length) {
-            forceFullArticles(data);
-          }
-        })
-        .catch(function() {});
-    }
+    if (!window.fetch) return;
+    fetch("./articles.json", { cache: "no-store" })
+      .then(function(r) { return r.ok ? r.json() : []; })
+      .then(function(data) {
+        if (Array.isArray(data) && data.length) {
+          apply18Articles(data);
+        }
+      })
+      .catch(function() {});
   }
 
-  document.addEventListener("DOMContentLoaded", function() {
-    setTimeout(ensureArticles, 250);
-    setTimeout(ensureArticles, 900);
-  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() {
+      setTimeout(loadAndApply, 200);
+      setTimeout(loadAndApply, 800);
+    });
+  } else {
+    setTimeout(loadAndApply, 200);
+    setTimeout(loadAndApply, 800);
+  }
   window.addEventListener("load", function() {
-    setTimeout(ensureArticles, 500);
+    setTimeout(loadAndApply, 400);
   });
 })();
 </script>

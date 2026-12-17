@@ -1432,8 +1432,8 @@
     if (!mainEl) return false;
     var firstP = mainEl.querySelector("p");
     if (firstP === el) return true;
-    var txt = el.textContent || "";
-    return txt.indexOf("carmless alleys") !== -1 || txt.indexOf("Choosing the best time to visit Fes") !== -1;
+    var t = el.textContent || "";
+    return t.indexOf("carmless alleys") !== -1 || t.indexOf("Choosing the best time to visit Fes") !== -1;
   }
 
   function cleanExcludedZones() {
@@ -1444,9 +1444,7 @@
       if (isIntroParagraph(p)) {
         p.setAttribute("data-no-autolink", "1");
         p.querySelectorAll("a, span").forEach(function(node) {
-          if (node.textContent && node.textContent.trim() === "Fes") {
-            node.replaceWith(document.createTextNode(node.textContent));
-          } else if (node.tagName === "A") {
+          if (node.tagName === "A" || (node.textContent && node.textContent.trim() === "Fes")) {
             node.replaceWith(document.createTextNode(node.textContent));
           }
         });
@@ -1454,53 +1452,58 @@
     });
   }
 
-  function linkTextNode(node, phrase, href) {
-    if (!node || node.nodeType !== 3) return false;
-    var val = node.nodeValue;
-    var idx = val.indexOf(phrase);
-    if (idx === -1) return false;
-
-    var before = val.slice(0, idx);
-    var match = val.slice(idx, idx + phrase.length);
-    var after = val.slice(idx + phrase.length);
-
-    var frag = document.createDocumentFragment();
-    if (before) frag.appendChild(document.createTextNode(before));
-
-    var a = document.createElement("a");
-    a.href = href;
-    a.className = "text-vert font-semibold underline decoration-sable/60 hover:text-sable transition";
-    a.textContent = match;
-    frag.appendChild(a);
-
-    if (after) frag.appendChild(document.createTextNode(after));
-    node.parentNode.replaceChild(frag, node);
-    return true;
+  function nextTextNode(rootEl) {
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+    var cur;
+    while ((cur = walker.nextNode())) {
+      var p = cur.parentElement;
+      if (!p) continue;
+      if (p.closest(EXCLUDED_SELECTOR) || isIntroParagraph(p.closest("p"))) continue;
+      return cur;
+    }
+    return null;
   }
 
   function processContainer(el) {
     var doneHref = {};
+    var existingLinks = el.querySelectorAll("a");
+    for (var k = 0; k < existingLinks.length; k++) {
+      var h = existingLinks[k].getAttribute("href");
+      if (h) doneHref[h] = true;
+    }
+
     for (var i = 0; i < LINKS.length; i++) {
       var phrase = LINKS[i][0];
       var href = LINKS[i][1];
       if (doneHref[href]) continue;
 
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-      var list = [];
       var cur;
+      var matched = false;
       while ((cur = walker.nextNode())) {
         var p = cur.parentElement;
-        if (!p) continue;
-        if (p.closest(EXCLUDED_SELECTOR) || isIntroParagraph(p.closest("p"))) continue;
-        list.push(cur);
-      }
-
-      for (var j = 0; j < list.length; j++) {
-        if (linkTextNode(list[j], phrase, href)) {
+        if (!p || p.closest(EXCLUDED_SELECTOR) || isIntroParagraph(p.closest("p"))) continue;
+        var val = cur.nodeValue || "";
+        var idx = val.indexOf(phrase);
+        if (idx !== -1) {
+          var before = val.slice(0, idx);
+          var match = val.slice(idx, idx + phrase.length);
+          var after = val.slice(idx + phrase.length);
+          var frag = document.createDocumentFragment();
+          if (before) frag.appendChild(document.createTextNode(before));
+          var a = document.createElement("a");
+          a.href = href;
+          a.className = "text-vert font-semibold underline decoration-sable/60 hover:text-sable transition";
+          a.textContent = match;
+          frag.appendChild(a);
+          if (after) frag.appendChild(document.createTextNode(after));
+          cur.parentNode.replaceChild(frag, cur);
           doneHref[href] = true;
+          matched = true;
           break;
         }
       }
+      if (!matched) continue;
     }
   }
 
@@ -1527,24 +1530,22 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function() { scheduleApply(120); });
+    document.addEventListener("DOMContentLoaded", function() {
+      scheduleApply(120);
+      setTimeout(applyAll, 450);
+    });
   } else {
     scheduleApply(80);
+    setTimeout(applyAll, 400);
   }
-  window.addEventListener("load", function() { scheduleApply(250); });
-  window.addEventListener("languageChanged", function() { scheduleApply(200); });
-
-  function watchIntroImmediate() {
-    cleanExcludedZones();
-    if (typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(cleanExcludedZones);
-    }
-  }
-  watchIntroImmediate();
-  setTimeout(watchIntroImmediate, 50);
-  setTimeout(watchIntroImmediate, 250);
-  setTimeout(watchIntroImmediate, 800);
-
+  window.addEventListener("load", function() {
+    scheduleApply(250);
+    setTimeout(applyAll, 700);
+  });
+  window.addEventListener("languageChanged", function() {
+    scheduleApply(180);
+    setTimeout(applyAll, 500);
+  });
 })();
 </script>
 </body>

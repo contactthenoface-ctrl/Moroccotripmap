@@ -1204,21 +1204,6 @@
     ["tombeaux mérinides", "../places/fes-places/marinid-tombs.html"],
     ["tumbas meriníes", "../places/fes-places/marinid-tombs.html"],
     ["قبور المرينيين", "../places/fes-places/marinid-tombs.html"],
-    ["Fassi gastronomy", "../gastronomy/"],
-    ["Fassi cuisine", "../gastronomy/"],
-    ["pastilla", "../gastronomy/"],
-    ["tagines", "../gastronomy/"],
-    ["mint tea", "../gastronomy/"],
-    ["gastronomie fassie", "../gastronomy/"],
-    ["cuisine fassie", "../gastronomy/"],
-    ["thé à la menthe", "../gastronomy/"],
-    ["gastronomía de Fez", "../gastronomy/"],
-    ["cocina de Fez", "../gastronomy/"],
-    ["pastela", "../gastronomy/"],
-    ["té a la menta", "../gastronomy/"],
-    ["المطبخ الفاسي", "../gastronomy/"],
-    ["البسطيلة", "../gastronomy/"],
-    ["شاي بالنعناع", "../gastronomy/"],
     ["tanneries", "../experiences/"],
     ["souks", "../experiences/"],
     ["souk lanes", "../experiences/"],
@@ -1359,8 +1344,7 @@
     scheduleApply(180);
     setTimeout(applyAll, 500);
   });
-})();
-</script>
+})();</script>
 <script id="mtm-city-select-fix">
 (function() {
   var FES_MAP = {
@@ -1433,6 +1417,80 @@
   window.addEventListener("languageChanged", function() {
     setTimeout(fixCitySelects, 100);
     setTimeout(fixCitySelects, 350);
+  });
+})();
+</script>
+<script id="mtm-season-cards-guard">
+(function() {
+  function lockSeasonCards() {
+    var headings = document.querySelectorAll("h1, h2, h3, h4, p, div, span");
+    var seasonSection = null;
+    for (var i = 0; i < headings.length; i++) {
+      var t = (headings[i].textContent || "").trim();
+      if (t.indexOf("How Weather Shapes Every Season in Fes") !== -1 || t.indexOf("Four Seasons in Fes") !== -1) {
+        seasonSection = headings[i].closest("section, article, div");
+        break;
+      }
+    }
+
+    // Supprimer tout lien pointant vers gastronomy sur les cartes saisonnières
+    var roots = seasonSection ? [seasonSection] : [document.body];
+    roots.forEach(function(root) {
+      if (!root) return;
+      root.querySelectorAll("a[href*='gastronomy']").forEach(function(a) {
+        a.replaceWith(document.createTextNode(a.textContent));
+      });
+    });
+
+    // Rendre les cartes saisonnières (Spring, Summer, Autumn, Winter) non cliquables
+    var seasonKeywords = [
+      "Spring: Mild Days",
+      "Summer: Warm",
+      "Autumn: Warm Afternoons",
+      "Winter: Cool Mornings"
+    ];
+    document.querySelectorAll("article, .group, .bg-white.rounded-3xl, .bg-white.rounded-2xl").forEach(function(card) {
+      var txtCard = card.textContent || "";
+      var isSeasonCard = false;
+      for (var k = 0; k < seasonKeywords.length; k++) {
+        if (txtCard.indexOf(seasonKeywords[k]) !== -1) {
+          isSeasonCard = true;
+          break;
+        }
+      }
+      if (!isSeasonCard) return;
+
+      // Si une balise <a> englobe tout ou partie de la carte, la remplacer par son contenu
+      card.querySelectorAll("a").forEach(function(a) {
+        var span = document.createElement("span");
+        span.innerHTML = a.innerHTML;
+        a.parentNode.replaceChild(span, a);
+      });
+
+      card.style.cursor = "default";
+      if (!card.dataset.mtmClickLocked) {
+        card.dataset.mtmClickLocked = "1";
+        card.addEventListener("click", function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+      }
+    });
+  }
+
+  lockSeasonCards();
+  document.addEventListener("DOMContentLoaded", function() {
+    lockSeasonCards();
+    setTimeout(lockSeasonCards, 200);
+    setTimeout(lockSeasonCards, 600);
+  });
+  window.addEventListener("load", function() {
+    lockSeasonCards();
+    setTimeout(lockSeasonCards, 500);
+  });
+  window.addEventListener("languageChanged", function() {
+    setTimeout(lockSeasonCards, 150);
+    setTimeout(lockSeasonCards, 450);
   });
 })();
 </script>

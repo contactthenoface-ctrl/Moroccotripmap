@@ -1443,8 +1443,12 @@
     document.querySelectorAll("main p").forEach(function(p) {
       if (isIntroParagraph(p)) {
         p.setAttribute("data-no-autolink", "1");
-        p.querySelectorAll("a").forEach(function(a) {
-          a.replaceWith(document.createTextNode(a.textContent));
+        p.querySelectorAll("a, span").forEach(function(node) {
+          if (node.textContent && node.textContent.trim() === "Fes") {
+            node.replaceWith(document.createTextNode(node.textContent));
+          } else if (node.tagName === "A") {
+            node.replaceWith(document.createTextNode(node.textContent));
+          }
         });
       }
     });
@@ -1529,6 +1533,18 @@
   }
   window.addEventListener("load", function() { scheduleApply(250); });
   window.addEventListener("languageChanged", function() { scheduleApply(200); });
+
+  function watchIntroImmediate() {
+    cleanExcludedZones();
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(cleanExcludedZones);
+    }
+  }
+  watchIntroImmediate();
+  setTimeout(watchIntroImmediate, 50);
+  setTimeout(watchIntroImmediate, 250);
+  setTimeout(watchIntroImmediate, 800);
+
 })();
 </script>
 </body>

@@ -1081,7 +1081,7 @@
       return (
         '<a href="' + href + '" class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col">' +
           '<div class="h-48 overflow-hidden bg-creme">' +
-            '<img src="' + img + '" alt="' + title.replace(/"/g, "&quot;") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null;this.src='../images/agadir/amlou-souss-agadir.webp';" />' +
+            '<img src="' + img + '" alt="' + title.replace(/"/g, "&quot;") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.onerror=null;this.style.opacity='1';" />' +
           '</div>' +
           '<div class="p-5 flex-grow flex flex-col justify-between space-y-2">' +
             '<div class="space-y-2">' +
@@ -1493,6 +1493,24 @@
     cand = cand || "../images/logo.webp";
     if (key) LOCKED[key] = cand;
     return cand;
+  };
+})();
+</script>
+<script id="mtm-no-img-reload-guard">
+(function() {
+  if (window.__mtmNoImgReloadGuard) return;
+  window.__mtmNoImgReloadGuard = true;
+
+  var origSetAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(name, value) {
+    if (
+      this.tagName === "IMG" &&
+      String(name).toLowerCase() === "src" &&
+      this.getAttribute("src") === String(value)
+    ) {
+      return;
+    }
+    return origSetAttribute.apply(this, arguments);
   };
 })();
 </script>

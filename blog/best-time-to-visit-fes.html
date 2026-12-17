@@ -1204,7 +1204,6 @@
     ["tombeaux mérinides", "../places/fes-places/marinid-tombs.html"],
     ["tumbas meriníes", "../places/fes-places/marinid-tombs.html"],
     ["قبور المرينيين", "../places/fes-places/marinid-tombs.html"],
-    ["tanneries", "../experiences/"],
     ["souks", "../experiences/"],
     ["souk lanes", "../experiences/"],
     ["artisan workshops", "../experiences/"],
@@ -1509,6 +1508,51 @@
   window.addEventListener("load", function() {
     markNonClickableCards();
     setTimeout(markNonClickableCards, 600);
+  });
+})();
+</script>
+<script id="mtm-green-card-and-tanneries-fix">
+(function() {
+  function fixGreenCardAndTanneries() {
+    // 1. Retirer tout lien <a> dans la carte verte "Smart Tips for Timing Your Trip to Fes"
+    document.querySelectorAll("div, section, article").forEach(function(box) {
+      var h = box.textContent || "";
+      if (h.indexOf("Smart Tips for Timing Your Trip to Fes") !== -1 && h.indexOf("PRACTICAL PLANNING") !== -1) {
+        // Ne cibler que le conteneur de la carte verte (celui qui contient les <li> de conseils)
+        var lis = box.querySelectorAll("li");
+        if (lis.length >= 3 && lis.length <= 10 && h.length < 2500) {
+          box.querySelectorAll("a").forEach(function(a) {
+            var span = document.createElement("span");
+            span.textContent = a.textContent;
+            a.parentNode.replaceChild(span, a);
+          });
+        }
+      }
+    });
+
+    // 2. Empêcher "tanneries" / "tannery" de pointer vers gastronomy/
+    document.querySelectorAll("a[href*='gastronomy']").forEach(function(a) {
+      var label = (a.textContent || "").trim().toLowerCase();
+      if (label === "tanneries" || label === "tannery") {
+        var span = document.createElement("span");
+        span.textContent = a.textContent;
+        a.parentNode.replaceChild(span, a);
+      }
+    });
+  }
+
+  fixGreenCardAndTanneries();
+  document.addEventListener("DOMContentLoaded", function() {
+    fixGreenCardAndTanneries();
+    setTimeout(fixGreenCardAndTanneries, 250);
+    setTimeout(fixGreenCardAndTanneries, 700);
+  });
+  window.addEventListener("load", function() {
+    fixGreenCardAndTanneries();
+    setTimeout(fixGreenCardAndTanneries, 500);
+  });
+  window.addEventListener("languageChanged", function() {
+    setTimeout(fixGreenCardAndTanneries, 200);
   });
 })();
 </script>

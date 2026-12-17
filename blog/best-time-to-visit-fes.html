@@ -1422,13 +1422,43 @@
     ["التجارب", "../experiences/"]
   ];
 
-  var EXCLUDED_SELECTOR = 'a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*="hero"], [data-i18n="best_time_fes.hero.subtitle"], [data-no-autolink="1"]';
+  var EXCLUDED_SELECTOR = 'a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*="hero"], [data-i18n="best_time_fes.hero.subtitle"]';
   var running = false;
 
+  function getIntroElements() {
+    var excluded = [];
+    var mainEl = document.querySelector("main");
+    if (mainEl) {
+      var firstP = mainEl.querySelector("p");
+      if (firstP) {
+        excluded.push(firstP);
+        var box = firstP.closest("section, article, div");
+        if (box && box !== mainEl) excluded.push(box);
+      }
+    }
+    return excluded;
+  }
+
+  function isInIntro(nodeOrEl) {
+    var el = nodeOrEl && nodeOrEl.nodeType === 3 ? nodeOrEl.parentElement : nodeOrEl;
+    if (!el) return false;
+    var introList = getIntroElements();
+    for (var i = 0; i < introList.length; i++) {
+      if (introList[i].contains(el)) return true;
+    }
+    return false;
+  }
+
   function cleanExcludedZones() {
-    document.querySelectorAll('.hero a, [class*="hero"] a, [data-i18n="best_time_fes.hero.subtitle"] a, [data-no-autolink="1"] a').forEach(function(a) {
+    document.querySelectorAll('.hero a, [class*="hero"] a, [data-i18n="best_time_fes.hero.subtitle"] a').forEach(function(a) {
       a.replaceWith(document.createTextNode(a.textContent));
     });
+    var introList = getIntroElements();
+    for (var i = 0; i < introList.length; i++) {
+      introList[i].querySelectorAll("a").forEach(function(a) {
+        a.replaceWith(document.createTextNode(a.textContent));
+      });
+    }
   }
 
   function linkTextNode(node, phrase, href) {
@@ -1468,7 +1498,7 @@
       while ((cur = walker.nextNode())) {
         var p = cur.parentElement;
         if (!p) continue;
-        if (p.closest(EXCLUDED_SELECTOR)) continue;
+        if (p.closest(EXCLUDED_SELECTOR) || isInIntro(p)) continue;
         list.push(cur);
       }
 
@@ -1489,7 +1519,7 @@
       var els = document.querySelectorAll("main p, main li");
       for (var i = 0; i < els.length; i++) {
         var el = els[i];
-        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR)) continue;
+        if (el.closest("#fes-internal-linking, " + EXCLUDED_SELECTOR) || isInIntro(el)) continue;
         processContainer(el);
       }
       cleanExcludedZones();

@@ -1410,6 +1410,27 @@
   });
 
   applyCardHeroes();
+
+  if (typeof MutationObserver === 'function') {
+    var obs = new MutationObserver(function(mutations) {
+      var shouldSync = false;
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].addedNodes && mutations[i].addedNodes.length) {
+          shouldSync = true;
+          break;
+        }
+      }
+      if (shouldSync) applyCardHeroes();
+    });
+    if (document.body) {
+      obs.observe(document.body, { childList: true, subtree: true });
+    } else {
+      document.addEventListener('DOMContentLoaded', function() {
+        if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     applyCardHeroes();
     setTimeout(applyCardHeroes, 250);

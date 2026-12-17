@@ -1514,32 +1514,49 @@
 <script id="mtm-green-card-and-tanneries-fix">
 (function() {
   function fixGreenCardAndTanneries() {
-  // 1. Retirer tout lien <a> et nettoyer les blancs soulignés (___) dans la carte verte
+  var markers = [
+    "Smart Tips for Timing Your Trip to Fes",
+    "Bien organiser son séjour à Fès",
+    "Claves para planificar tu viaje a Fez",
+    "خطوات ذكية لتنظيم رحلتك إلى فاس"
+  ];
+
+  function cleanUnderscoresInText(str) {
+    if (!str || !/_{3,}/.test(str)) return str;
+    // Cas EN: "cafes, ______, and petit taxis"
+    str = str.replace(/cafes,\s*_{3,}(?:\s*,?\s*_{3,})*,?\s*and/gi, "cafes, local shops, and");
+    // Cas ES: "Visita las __________ y miradores"
+    str = str.replace(/Visita las\s*_{3,}\s*y/gi, "Visita las curtidurías y");
+    // Cas AR: "اجعل زيارة ____ والإطلالات"
+    str = str.replace(/زيارة\s*_{3,}\s*والإطلالات/g, "زيارة المدابغ والإطلالات");
+    // Repli générique propre pour tout reste de ___
+    str = str.replace(/_{3,}/g, "tanneries");
+    return str;
+  }
+
   document.querySelectorAll("div, section, article").forEach(function(box) {
     var h = box.textContent || "";
-    if (h.indexOf("Smart Tips for Timing Your Trip to Fes") !== -1 && h.indexOf("PRACTICAL PLANNING") !== -1) {
+    var matched = markers.some(function(m) { return h.indexOf(m) !== -1; });
+    if (matched) {
       var lis = box.querySelectorAll("li");
-      if (lis.length >= 3 && lis.length <= 10 && h.length < 2500) {
+      if (lis.length >= 3 && lis.length <= 10 && h.length < 3000) {
         box.querySelectorAll("a").forEach(function(a) {
           var span = document.createElement("span");
           span.textContent = a.textContent;
           a.parentNode.replaceChild(span, a);
         });
-        lis.forEach(function(li) {
-          li.querySelectorAll("*").forEach(function(el) {
-            if (el.children.length === 0 && /_{3,}/.test(el.textContent || "")) {
-              el.textContent = (el.textContent || "").replace(/,?\s*_{3,}(?:\s*,?\s*_{3,})*,?/g, ", local shops,");
-            }
-          });
-          if (li.children.length === 0 && /_{3,}/.test(li.textContent || "")) {
-            li.textContent = (li.textContent || "").replace(/,?\s*_{3,}(?:\s*,?\s*_{3,})*,?/g, ", local shops,");
+
+        var walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null, false);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (/_{3,}/.test(node.nodeValue || "")) {
+            node.nodeValue = cleanUnderscoresInText(node.nodeValue);
           }
-        });
+        }
       }
     }
   });
 
-  // 2. Empêcher "tanneries" / "tannery" de pointer vers gastronomy/
   document.querySelectorAll("a[href*='gastronomy']").forEach(function(a) {
     var label = (a.textContent || "").trim().toLowerCase();
     if (label === "tanneries" || label === "tannery") {

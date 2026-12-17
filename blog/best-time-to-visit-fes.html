@@ -1219,6 +1219,29 @@
     ["الأسواق", "../experiences/"],
     ["التجارب", "../experiences/"]
   ];
+  var FOOD_LINKS = [
+    ["Fassi gastronomy", "../gastronomy/"],
+    ["Fassi cuisine", "../gastronomy/"],
+    ["gastronomy guide", "../gastronomy/"],
+    ["pastilla", "../gastronomy/"],
+    ["tagines", "../gastronomy/"],
+    ["flatbreads", "../gastronomy/"],
+    ["grilled skewers", "../gastronomy/"],
+    ["spiced chickpeas", "../gastronomy/"],
+    ["seasonal pastries", "../gastronomy/"],
+    ["almond pastries", "../gastronomy/"],
+    ["mint tea", "../gastronomy/"],
+    ["gastronomie fassie", "../gastronomy/"],
+    ["cuisine fassie", "../gastronomy/"],
+    ["thé à la menthe", "../gastronomy/"],
+    ["gastronomía de Fez", "../gastronomy/"],
+    ["cocina de Fez", "../gastronomy/"],
+    ["pastela", "../gastronomy/"],
+    ["té a la menta", "../gastronomy/"],
+    ["المطبخ الفاسي", "../gastronomy/"],
+    ["البسطيلة", "../gastronomy/"],
+    ["شاي بالنعناع", "../gastronomy/"]
+  ];
 
   var EXCLUDED_SELECTOR = 'a, button, script, style, summary, h1, h2, h3, h4, header, nav, footer, .hero, [class*="hero"], [data-i18n="best_time_fes.hero.subtitle"]';
   var running = false;
@@ -1264,15 +1287,16 @@
 
   function processContainer(el) {
     var doneHref = {};
+    var ALL_LINKS = FOOD_LINKS.concat(LINKS);
     var existingLinks = el.querySelectorAll("a");
     for (var k = 0; k < existingLinks.length; k++) {
       var h = existingLinks[k].getAttribute("href");
       if (h) doneHref[h] = true;
     }
 
-    for (var i = 0; i < LINKS.length; i++) {
-      var phrase = LINKS[i][0];
-      var href = LINKS[i][1];
+    for (var i = 0; i < ALL_LINKS.length; i++) {
+      var phrase = ALL_LINKS[i][0];
+      var href = ALL_LINKS[i][1];
       if (doneHref[href]) continue;
 
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
@@ -1420,23 +1444,6 @@
   });
 })();
 </script>
-<script id="mtm-gastronomy-block">
-(function() {
-  if (window.__mtmGastronomyBlockInstalled) return;
-  window.__mtmGastronomyBlockInstalled = true;
 
-  document.addEventListener("click", function(e) {
-    var target = e.target;
-    if (!target || !target.closest) return;
-    var link = target.closest("a[href]");
-    if (!link) return;
-    var href = (link.getAttribute("href") || "").toLowerCase();
-    if (href.indexOf("gastronomy") !== -1 || href.indexOf("gastronomie") !== -1) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-})();
-</script>
 </body>
 </html>

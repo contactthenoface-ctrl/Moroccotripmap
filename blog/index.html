@@ -1067,7 +1067,15 @@
       var excerpt = pick(art.excerpt, lc);
       var catLbl = pick(art.category_label, lc);
       var cityLbl = pick(art.city_label, lc);
-      var img = (Array.isArray(art.hero_images) && art.hero_images[0]) || art.topic_hero || art.city_hero || (art.slug ? ("../images/" + art.slug + "-hero.webp") : (art.hero_images && art.hero_images[0]) || "");
+      window.__mtmCardImgCache = window.__mtmCardImgCache || {};
+      var __cardKey = String(art.slug || art.url || "");
+      var __rawImg = (Array.isArray(art.hero_images) ? art.hero_images[0] : art.hero_images) || art.topic_hero || art.city_hero || (art.slug ? ("../images/" + art.slug + "-hero.webp") : "");
+      if (__cardKey && window.__mtmCardImgCache[__cardKey]) {
+        __rawImg = window.__mtmCardImgCache[__cardKey];
+      } else if (__cardKey && __rawImg) {
+        window.__mtmCardImgCache[__cardKey] = __rawImg;
+      }
+      var img = __rawImg;
       var href = "./" + (art.slug || art.url || "index.html");
 
       return (
@@ -1185,7 +1193,7 @@
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (list) {
         if (!Array.isArray(list)) return;
-        allArticles = list;
+        allArticles = list; window.__mtmArticlesLoaded = true;
         list.forEach(getArticleCityList);
         syncCityOptions();
         runSearchAndCityFilter();

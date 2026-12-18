@@ -225,10 +225,7 @@ def build_one(src_html: Path, lang: str):
             tag = re.sub(r'\bdir=["\'][^"\']*["\']', f'dir="{dir_val}"', tag, flags=re.I)
         else:
             tag = tag[:-1] + f' dir="{dir_val}">'
-        return tag
-    html = re.sub(r'<html\b[^>]*>', repl_html, html, count=1, flags=re.I)
-
-    seo_key = f"{page_stem}.seo.title" if page_stem.endswith("_page") else f"{page_stem}_page.seo.title"
+        seo_key = f"{page_stem}.seo.title" if page_stem.endswith("_page") else f"{page_stem}_page.seo.title"
         title_val = (
             get_val(data, seo_key, page_stem, lang)
             or get_val(data, f"{page_stem}_page.seo.title", page_stem, lang)

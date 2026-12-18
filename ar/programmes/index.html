@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="google" content="notranslate"/>
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>"/>
+
+    <!-- SEO & Metadata -->
+    <title data-i18n="itineraries_page.seo.title">Morocco Travel Itineraries by Region &amp; Duration | MoroccoTripMap</title>
+    <meta content="استكشف المغرب ببرامج كاملة لـ5 و7 و10 أيام عبر 6 مناطق: المدن الإمبراطورية، الريف الشمالي، الصحراء، الساحل الأطلسي، الأطلس، وواحات الشرق." name="description"/>
+    <meta content="morocco itineraries by region, casablanca rabat marrakech tour, north morocco 5 days, imperial cities 7 days road trip, morocco 10 days itinerary" name="keywords"/>
+    <link href="https://moroccotripmap.com/ar/programmes/index.html" rel="canonical"/>
+
+    <!-- Open Graph / Social Media -->
+    <meta content="website" property="og:type"/>
+    <meta content="مسارات سفر كاملة في المغرب حسب المنطقة | MoroccoTripMap" property="og:title"/>
+    <meta content="اختر منطقتك ومدة الرحلة لاكتشاف مسارات متعددة المدن صمّمها خبراء." property="og:description"/>
+    <meta content="https://moroccotripmap.com/programmes/index.html" property="og:url"/>
+    <meta content="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+    <!-- Hreflang Tags -->
+    <link href="https://moroccotripmap.com/en/programmes/index.html" hreflang="en" rel="alternate"/>
+    <link href="https://moroccotripmap.com/fr/programmes/index.html" hreflang="fr" rel="alternate"/>
+    <link href="https://moroccotripmap.com/es/programmes/index.html" hreflang="es" rel="alternate"/>
+    <link href="https://moroccotripmap.com/ar/programmes/index.html" hreflang="ar" rel="alternate"/>
+    <link href="https://moroccotripmap.com/en/programmes/index.html" hreflang="x-default" rel="alternate"/>
+
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+                <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../../images/logo.webp"/>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+                <a class="hover:text-vert transition" href="../destinations.html">الوجهات</a>
+                <div class="relative inline-block text-left" id="categories-menu-container">
+                    <button class="flex items-center gap-1.5 hover:text-vert transition" onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" type="button">
+                        <span>الفئات</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1" id="categories-menu-dropdown">
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/index.html">الإقامات والرياضات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">المأكولات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html">التجارب</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/index.html">النقل والتأجير</a>
+                        <a class="block px-4 py-2.5 text-sm font-bold text-vert bg-creme transition" href="index.html">البرامج</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="hover:text-vert transition" href="../guides/histoire.html">التاريخ</a>
+                <a class="hover:text-vert transition" href="../../blog/index.html">المدونة</a>
+                <a class="hover:text-vert transition" href="../contact.html">اتصل بنا</a>
+            </nav>
+            
+            <!-- Lang Switcher & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="relative inline-block text-left" id="lang-menu-container">
+                    <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button" type="button">
+                        <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                        <span id="current-lang-label">EN</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    
+                    <div class="hidden absolute right-0 mt-3 w-40 bg-white border border-sable/20 rounded-xl shadow-xl z-50 overflow-hidden py-1" id="lang-menu-dropdown">
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('en')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                            English
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('fr')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>
+                            Français
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('es')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>
+                            Español
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('ar')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>
+                            العربية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" type="button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">اللغة / Language</span>
+                <div class="flex gap-2">
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('en')" type="button">EN</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('fr')" type="button">FR</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('es')" type="button">ES</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('ar')" type="button">AR</button>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>الرئيسية</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>الوجهات</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <div>
+                    <button class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" onclick="toggleMobileCategories()" type="button">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            <span>الفئات</span>
+                        </div>
+                        <svg class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" id="categories-arrow" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm" id="mobile-categories-dropdown">
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/index.html">الإقامات والرياضات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">المأكولات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html">التجارب</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/index.html">النقل والتأجير</a>
+                        <a class="py-1.5 hover:text-vert transition text-vert font-bold" href="index.html">البرامج</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoire.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>التاريخ</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>المدونة</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>اتصل بنا</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <div class="bg-vert text-creme py-14 px-4 sm:px-6 lg:px-8 relative">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none"><div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sable/10 rounded-full blur-3xl"></div></div>
+            <div class="max-w-7xl mx-auto relative">
+                <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+                    <a class="hover:text-white transition" href="../index.html">الرئيسية</a>
+                    <span>/</span>
+                    <span class="text-white">مسارات المغرب</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">مسارات سفر المغرب عبر 6 مناطق جغرافية</h1>
+                <p class="text-creme/90 max-w-3xl text-sm sm:text-lg leading-relaxed"><span>اختر منطقة أدناه وحدد مسارات لـ5 أو 7 أو 10 أيام مصممة بأوقات قيادة واقعية، وربط سلس بين المدن، ونصائح خبراء مجرّبة ميدانياً.</span></p>
+                <div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">6</strong> <span>مناطق جغرافية</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">18</strong> <span>مسارات مخصصة</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">100%</strong> <span>مُختبرة ميدانياً</span></span>
+                </div>
+
+                <!-- Instant Search Bar -->
+                <div class="mt-8 max-w-lg relative z-40">
+                    <div class="relative">
+                        <input autocomplete="off" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-sombre placeholder-gray-400 outline-none shadow-md text-sm border border-sable/20 focus:border-sable transition" id="pageSearchInput" data-i18n-placeholder="itineraries_page.search_placeholder" placeholder="Search route (e.g. Casablanca, Fes, Chefchaouen, Desert, 7 days)..." type="text"/>
+                        <svg class="w-5 h-5 text-sable absolute left-3.5 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <div class="absolute top-full left-0 w-full mt-2 bg-white rounded-2xl shadow-2xl overflow-hidden hidden z-50 text-sombre text-sm border border-sable/20 max-h-64 overflow-y-auto divide-y divide-gray-100" id="pageSearchResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 REGIONS CARDS SELECTOR (100% SVG - NO EMOJIS) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                
+                <!-- Region 1: Villes Impériales & Centre -->
+                <button class="region-tab-btn active bg-white border-2 border-vert rounded-2xl p-3.5 text-left shadow-md hover:shadow-lg transition flex flex-col justify-between" onclick="switchRegion('imperial', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">إمبراطوري</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-vert text-xs sm:text-sm leading-tight">المدن الإمبراطورية</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">الدار البيضاء، الرباط، فاس</p>
+                    </div>
+                </button>
+
+                <!-- Region 2: Nord & Méditerranée -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('north', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">الشمال</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">الشمال والريف</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">طنجة، شفشاون</p>
+                    </div>
+                </button>
+
+                <!-- Region 3: Sud & Désert du Sahara -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('south', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">الصحراء</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">الجنوب والصحراء</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">مراكش، مرزوكة</p>
+                    </div>
+                </button>
+
+                <!-- Region 4: Côte Atlantique & Souss -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('atlantic', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M2 12c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0M2 16c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0M2 8c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">الساحل</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">الساحل الأطلسي</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">الصويرة، أكادير</p>
+                    </div>
+                </button>
+
+                <!-- Region 5: Moyen & Haut Atlas -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('atlas', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 20L9 8l3 6 2-4 6 10H4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">الأطلس</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">جبال الأطلس</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">إمليل، توبقال، أزرو</p>
+                    </div>
+                </button>
+
+                <!-- Region 6: Oriental & Oasis du Sud -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('oriental', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">واحات</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">الشرق والواحات</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">وجدة، فجيج</p>
+                    </div>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- DURATION FILTER BAR -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+            <div class="bg-white rounded-2xl p-3 border border-sable/20 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider pl-2 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    <span>تصفية حسب المدة:</span>
+                </span>
+                <div class="flex gap-2">
+                    <button class="duration-btn bg-vert text-white hover:bg-vert text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('all', this)" data-days="all" type="button">كل المدد</button>
+                    <button class="duration-btn bg-creme text-sombre hover:bg-sable/20 text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('5', this)" data-days="5" type="button">5 أيام</button>
+                    <button class="duration-btn bg-creme text-sombre hover:bg-sable/20 text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('7', this)" data-days="7" type="button">7 أيام</button>
+                    <button class="duration-btn bg-creme text-sombre hover:bg-sable/20 text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('10', this)" data-days="10" type="button">10 أيام</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ITINERARIES CONTAINER (ORGANIZED BY REGION) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16" id="itineraries-container">
+
+            <!-- ==================== REGION 1: VILLES IMPÉRIALES & CENTRE ==================== -->
+            <div class="region-block space-y-12" id="region-imperial">
+                
+                <!-- Circuit 1: 5 Days Imperial Express -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 أيام / 4 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">المثلث السريع 5 أيام: الدار البيضاء، الرباط، ومراكش</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">مخصص للإقامات القصيرة وعشاق الثقافة. اربط العاصمة الاقتصادية، العاصمة الإدارية، والمدينة الحمراء عبر القطار فائق السرعة والطرق السريعة.</p>
+                    </div>
+
+                    <!-- Identity Card Table -->
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">5 أيام / 4 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">الدار البيضاء + الرباط + مراكش</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">قطار البراق + سائق خاص داخل المدينة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">إقامات قصيرة، رحلات أعمال، أزواج</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط إلى راقٍ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 1</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">حداثة الدار البيضاء ومسجد الحسن الثاني</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الوصول إلى مطار محمد الخامس. جولة مرشدة في مسجد الحسن الثاني على منحدر فوق الأطلسي، ثم نزهة في حي الحبوس ذي الطراز المعماري المميز، وعشاء مأكولات بحرية على الكورنيش.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../destinations.html">
+                                    <span>اكتشف أدلة ومعالم الدار البيضاء</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الرباط العاصمة الإمبراطورية وقصبة الأوداية</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استقلال قطار البراق (45 دقيقة) إلى الرباط. زيارة برج حسان وضريح محمد الخامس، والتجول في قصبة الأوداية الزرقاء والبيضاء المطلة على نهر أبي رقراق.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../transport/index.html">
+                                    <span>احجز رحلتك على قطار البراق السريع</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 3 إلى 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">انغماس في مدينة مراكش العتيقة والمغادرة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الانتقال إلى مراكش. الإقامة في رياض تقليدي أصيل، زيارة قصر الباهية، قبور السعديين، حديقة ماجوريل، والاستمتاع بأجواء ساحة جامع الفنا عند الغروب.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../marrakech.html">
+                                    <span>استكشف خيارات الرياضات وأنشطة مراكش الكاملة</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>استقل قطار البراق صباحاً باكراً بين الدار البيضاء والرباط لتجنب الازدحام وتحقيق أقصى استفادة من فترة بعد الظهر في قصبة الرباط الساحلية.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days Imperial Loop -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 أيام / 6 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">مسار العواصم الإمبراطورية 7 أيام: الدار البيضاء، الرباط، فاس، ومراكش</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">جولة كلاسيكية عبر المدن الإمبراطورية في أسبوع مع وقت كافٍ لاستكشاف المدن العتيقة، المعالم الأثرية، والمطبخ المغربي.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">7 أيام / 6 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">الدار البيضاء ➔ الرباط ➔ مكناس وفولوبوليس ➔ فاس ➔ مراكش</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار أو سائق خاص</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">عشاق الثقافة، التاريخ، والعائلات</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط إلى فاخر</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">حداثة الدار البيضاء وتراث الرباط الملكي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">زيارة مسجد الحسن الثاني في الدار البيضاء، ثم الانتقال للرباط لاستكشاف شالة، برج حسان، وقصبة الأوداية، مع تناول العشاء قرب المرسى.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 3 و 4</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">فولوبوليس الرومانية، مكناس، ومدينة فاس</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">مشاهدة الفسيفساء الرومانية المدرجة في اليونسكو في فولوبوليس وباب المنصور في مكناس. تخصيص يومين لاستكشاف مدابغ الشوارة وجامعة القرويين في فاس العتيقة.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../destinations.html">
+                                    <span>اكتشف دليل فاس ومكناس التاريخي</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 5 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">طريق الأطلس الكبير إلى مراكش</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التوجه جنوباً نحو مراكش لقضاء يومين في الأسواق التقليدية، القصور التاريخية، وتناول العشاء على الأسطح المطلة على ساحة جامع الفنا.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>استعن بمرشد سياحي معتمد في فاس لصباحك الأول. التنقل في أزقة فاس البالي الضيقة (أكثر من 9000 زقاق خالٍ من السيارات) يصبح أسهل وأكثر إمتاعاً مع راوٍ محلي.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 3: 10 Days Grand Imperial & Sahara -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 أيام / 9 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">الجولة الكبرى 10 أيام: المدن الإمبراطورية وصحراء مرزوكة</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">استكشاف شامل لجميع المدن الإمبراطورية وكثبان مرزوكة بركب مريح ومحطات صحراوية مميزة.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">10 أيام / 9 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">الدار البيضاء ➔ الرباط ➔ فاس ➔ مرزوكة ➔ مراكش</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">مزيج بين القطار، سيارة دفع رباعي للصحراء، وسائق خاص</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">المسافرون الشاملون، المصورون، والأزواج</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط إلى فاخر</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">المدن الإمبراطورية: الدار البيضاء، الرباط، وفاس</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">اكتشاف معمق لمعالم الدار البيضاء، الرباط، وفاس مع وقت حر كافٍ للتجول في المدن العتيقة.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">طريق القصبات وكثبان مرزوكة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">العبور عبر جبال الأطلس المتوسط ووادي زيز وصولاً إلى كثبان عرق الشبي: مبيت في مخيم صحراوي، ركوب الجمال، ومتابعة شروق الشمس على الكثبان.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../experiences/index.html">
+                                    <span>قارن أفضل مخيمات مرزوكة الفاخرة</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 8 إلى 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">العودة ومراكش</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الصعود نحو مراكش لاستكشاف الأسواق والحدائق قبل موعد المغادرة.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>احجز مخيمك الصحراوي مسبقاً في موسم الذروة (الربيع والخريف)، حيث تمتلئ المخيمات الفاخرة في عرق الشبي بسرعة كبيرة.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 2: NORD & MÉDITERRANÉE ==================== -->
+            <div class="region-block hidden space-y-12" id="region-north">
+                
+                <!-- Circuit 1: 5 Days North Coastal -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 أيام / 4 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">لؤلؤة الشمال 5 أيام: طنجة، أصيلة، وشفشاون</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">اكتشاف الساحل الأطلسي الشمالي، مدينة أصيلة الفنية، وأزقة شفشاون الزرقاء الساحرة.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">5 أيام / 4 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">طنجة ➔ أصيلة ➔ شفشاون</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار أو سيارة أجرة كبيرة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">المصورون، الأزواج، والمسافرون المنفردون</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">اقتصادي إلى متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">طنجة وأصيلة على الأطلسي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">زيارة رأس سبارطيل، كهوف هرقل، ومعالم مدينة طنجة؛ يليه يوم كامل في مدينة أصيلة البيضاء والفنية.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../destinations.html">
+                                    <span>اقرأ أدلة طنجة وأصيلة الساحلية</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 3 إلى 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">شفشاون المدينة الزرقاء</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التجول في الأزقة النيليّة، الاستمتاع بإطلالة رأس الماء، ومعايشة أجواء جبال الريف الهادئة.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>احرص على ارتداد أحذية مشي مريحة في شفشاون، فالأزقة شديدة الانحدار ونقاط المشاهدة تتطلب الكثير من الصعود والنزول.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days North & Fes Combo -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 أيام / 6 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">الشمال الكامل 7 أيام: شلالات أقشور ومدينة فاس</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">جولة تجمع بين طنجة، شفشاون، شلالات أقشور، والغوص في عمق مدينة فاس العتيقة.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">7 أيام / 6 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">طنجة ➔ شفشاون ➔ أقشور ➔ فاس</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">محبو المشي الطبيعي، الثقافة، والعائلات</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">طنجة والساحل الأطلسي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استكشاف طنجة، رأس سبارطيل، والانطلاق نحو أصيلة أو أطراف الريف.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 3 و 4</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">شفشاون وشلالات أقشور</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استكشاف المدينة الزرقاء والقيام برحلة مشي ممتعة نحو شلالات أقشور في متنزه تلاسمتان الوطني.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 5 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">مدينة فاس العتيقة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">النزول جنوباً نحو فاس لاستكشاف أكبر مدينة عتيقة للمشاة في العالم.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>يُفضل زيارة شلالات أقشور في الصباح الباكر لتجنب الازدحام والاستمتاع بجمال الإضاءة الطبيعية داخل المضايق.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 3: 10 Days Grand Northern Circuit -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 أيام / 9 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">حلقة الشمال والمتوسط 10 أيام</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">جولة كاملة ومتكاملة عبر الشمال والساحل المتوسطي تشمل طنجة، جبال الريف، شفشاون، وفاس.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">10 أيام / 9 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">طنجة ➔ أصيلة ➔ تطوان ➔ شفشاون ➔ فاس</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">مستكشفو الشمال والمصورون المحترفون</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">طنجة، أصيلة، وتطوان</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">جولة في مدن الساحل الأطلسي والمتوسطي، الموانئ التاريخية، والإرث الأندلسي الأصيل.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 6</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">شفشاون وجبال الريف</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الاستمتاع بجمال المدينة الزرقاء، مسارات المشي الجبلي، وقرى الريف.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 7 إلى 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">فاس والمنطقة المجاورة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">انغماس تام في مدينة فاس وأحيائها التاريخية قبل الاستعداد للمغادرة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 3: SUD & DÉSERT DU SAHARA ==================== -->
+            <div class="region-block hidden space-y-12" id="region-south">
+                
+                <!-- Circuit 1: 5 Days Sahara Express -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 أيام / 4 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">صحراء سريعة 5 أيام: مراكش، ورزازات، وكثبان مرزوكة</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">الانطلاق من مراكش نحو كثبان عرق الشبي عبر مدينة ورزازات في رحلة صحراوية مكثفة.</p>
+                    </div>
+
+                    <!-- Identity Card Table -->
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">5 أيام / 4 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">مراكش ➔ ورزازات ➔ مرزوكة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة دفع رباعي 4x4 أو حافلة صغيرة مع سائق</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">عشاق الصحراء، الأزواج، والعائلات</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 1</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">من مراكش إلى ورزازات عبر تيزي نتيشكا</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">عبور جبال الأطلس الكبير عبر ممر تيزي نتيشكا الوعر مع توقف للزيارة في قصبة آيت بن حدو، والوصول مساءً إلى ورزازات.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../marrakech.html">
+                                    <span>استكشف رياضات وأدلة مراكش العتيقة</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">وديان دادس أو الطريق إلى مرزوكة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استكشاف مضايق الجنوب وقصباته التاريخية والتقدم تدريجياً نحو بوابات الصحراء.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">كثبان عرق الشبي وليلة في المخيم</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">ركوب الجمال لمتابعة غروب الشمس الساحر على الكثبان الذهبية، وقضاء ليلة لا تُنسى في مخيم صحراوي مجهز.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../experiences/index.html">
+                                    <span>اكتشف مخيمات صحراوية موثّقة في مرزوكة</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">شروق الصحراء والعودة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الاستمتاع بمنظر الشروق على الكثبان وبدء رحلة العودة التدريجية نحو ورزازات أو مراكش.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>احرص على اصطحاب وشاح تقليدي (شاش) وسترة خفيفة، فليالي الكثبان تكون باردة للغاية حتى بعد أيام صيفية حارة.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days Grand South Classic -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300" id="grand-classique">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 أيام / 6 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">الجنوب الكبير 7 أيام: من مراكش إلى مرزوكة وفاس</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">استكشاف الصحراء ووديان الجنوب والربط نحو فاس في خط سير مراكش – الصحراء – فاس الكلاسيكي.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">7 أيام / 6 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">مراكش ➔ مرزوكة ➔ فاس</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة دفع رباعي 4x4 أو برنامج رحلة منظمة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">المغامرون والمصورون</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط إلى فاخر</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">مراكش – الأطلس – ورزازات</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">اجتياز ممر تيشكا، زيارة آيت بن حدو، ومتابعة الطريق نحو ورزازات.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 3 إلى 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">مرزوكة وعرق الشبي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الاستمتاع بالكثبان الرملية العالية، الإقامة في المخيمات البدوية، وركوب الجمال.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 6 و 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الصعود نحو فاس عبر الأطلس المتوسط</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">مغادرة الصحراء والصعود شمالاً عبر مدن ميدلت أو الرشيدية وصولاً إلى فاس.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>استخدام سيارة دفع رباعي 4x4 ليس إلزامياً بالكامل للوصول إلى مرزوكة (فالطرق معبدة)، ولكنه مفيد جداً إذا أردت استكشاف المسارات غير المعبدة حول الكثبان.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 3: 10 Days Wild Draâ & Erg Chigaga -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300" id="aventure-authentique">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 أيام / 9 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">بعثة الصحراء العميقة ووادي درعة: مسار 4x4 عرق شيغاغا</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">صحراء عرق شيغاغا البرية، واحات وادي درعة، ومسارات الدفع الرباعي المخصصة للمغامرين الحقيقيين.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">10 أيام / 9 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">مراكش ➔ درعة ➔ عرق شيغاغا</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة دفع رباعي 4x4 مع مرشد محلي خبير</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">محبو المغامرات خارج المسارات السياحية المعتادة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">اقتصادي إلى متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">مراكش وطريق القصبات التاريخية</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">عبور الأطلس، زيارة آيت بن حدو، ورزازات، والدخول نحو واحات وادي درعة الخضراء.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">عرق شيغاغا عبر مسارات 4x4</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التوغل في الكثبان البرية والواسعة بعيداً عن التجمعات، والمبيت في مخيمات صحراوية معزولة.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 8 إلى 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">العودة عبر الواحات والقرى</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الصعود التدريجي عبر الواحات الجنوبية والعودة باتجاه مراكش أو فاس.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>منطقة عرق شيغاغا تتطلب سيارة دفع رباعي مجهزة ومرشداً محلياً ملماً بالمسارات الرملية: لا تقم أبداً بمحاولة عبور الصحراء وحدك.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 4: CÔTE ATLANTIQUE & SOUSS ==================== -->
+            <div class="region-block hidden space-y-12" id="region-atlantic">
+                
+                <!-- Circuit 1: 5 Days Slow Travel Atlantic -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300" id="slow-travel-atlantique">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 أيام / 4 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">نسيم الأطلسي 5 أيام: الصويرة، إمسوان، وتغازوت</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">استكشاف الساحل الأطلسي، وجهات ركوب الأمواج العالمية، ومدينة الصويرة التاريخية.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">5 أيام / 4 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">الصويرة ➔ إمسوان ➔ تغازوت</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة صغيرة أو ترتيب تحويلات خاصة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">عشاق ركوب الأمواج، المسافرون المنفردون، والأزواج الراغبون في الاسترخاء</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">مرن (من بيوت الضيافة البسيطة إلى المنتجعات الفاخرة)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الصويرة: المدينة العتيقة والميناء التاريخي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استكشاف أسوار المدينة المدرجة في اليونسكو، ميناء الصيد النشط، أسواق الحرف التقليدية، وتناول وجبات المأكولات البحرية.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../../gastronomy/">
+                                    <span>اكتشف أفضل مطاعم المأكولات البحرية في الصويرة</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">إمسوان ونقاط ركوب الأمواج الساحرة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التوجه جنوباً عبر الساحل الأطلسي الصخري لاكتشاف الخلجان الهادئة وأجواء السيرف الفريدة في إمسوان.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 4 و 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">تغازوت والختام</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">قضاء الوقت في قرى الصيادين وعاصمة السيرف تغازوت، ثم مواصلة الطريق نحو أكادير أو مراكش.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>نصيحة خبير محلي:</span></strong> <span>الصويرة مدينة عاصفة بطبيعتها طوال العام: احرص دائماً على اصطحاب سترة واقية من الرياح حتى في فصل الصيف.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days Marrakech + Coastal Loop -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 أيام / 6 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">مزيج مراكش والساحل الأطلسي 7 أيام: من الأسواق الصاخبة إلى الأمواج</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">الجمع بين صخب مدينة مراكش وسحر الساحل الأطلسي في الصويرة وتغازوت.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">7 أيام / 6 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">مراكش ➔ الصويرة ➔ تغازوت</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار أو حافلات Supratours + سائق محلي</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">الأزواج، الأصدقاء، والباحثون عن التنوع السياحي</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">مراكش: الأسواق، القصور، والحدائق</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">زيارة معالم المدينة العتيقة، الحدائق التاريخية، والاستعداد للتوجه نحو الساحل الأطلسي.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 3 إلى 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الصويرة والساحل الجنوبي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الاستمتاع بأجواء الصويرة الفنية والتوجه جنوباً نحو القرى الساحلية.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 6 و 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">تغازوت ووادي الجنة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">ممارسة الأنشطة البحرية في تغازوت والقيام بنزهة قصيرة نحو الأحواض المائية في وادي الجنة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 3: 10 Days Deep South Atlantic & Legzira Arches -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 أيام / 9 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">بعثة الأطلسي والأطلس الصغير: من ميرلفت إلى قوس لكزيرة</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">رحلة استكشافية على طول الساحل الجنوبي، جبال الأطلس الصغير، والأقواس الصخرية الشهيرة في لكزيرة.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">10 أيام / 9 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">الصويرة ➔ تغازوت ➔ تيزنيت ➔ ميرلفت ➔ لكزيرة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">محبو رحلات الطريق البديلة والمصورون</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">اقتصادي إلى متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الصويرة وتغازوت</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استكشاف أجزاء الساحل الأطلسي الأوسط.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">تيزنيت، ميرلفت، ولكزيرة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">النزول نحو الجنوب الأطلسي، مشاهدة المنحدرات الصخرية الضخمة، والوقوف عند قوس لكزيرة الطبيعي.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 8 إلى 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الأطلس الصغير والعودة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التعمق نحو الداخل الجبلي والعودة التدريجية نحو أكادير أو مراكش.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            <!-- ==================== REGION 5: MOYEN & HAUT ATLAS ==================== -->
+            <div class="region-block hidden space-y-12" id="region-atlas">
+                
+                <!-- Circuit 1: 5 Days Atlas Excursions -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 أيام / 4 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">بوابة الأطلس 5 أيام: إمليل، أوريكا، وأوزود</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">اكتشاف الوديان الأمازيغية العميقة، شلالات أوزود المذهلة، وقرى إمليل الجبلية انطلاقاً من مراكش.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">5 أيام / 4 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">مراكش ➔ أوريكا ➔ إمليل ➔ أوزود</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار أو حجز رحلات يومية منظمة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">محبو المشي في الطبيعة والعائلات</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">اقتصادي إلى متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليوم 1</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">وادي أوريكا</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">زيارة الشلالات الجبلية، القرى الأمازيغية التقليدية، وتناول الغداء بجانب النهر.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 2 و 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">إمليل وقاعدة جبل توبقال</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">المكوث في قرية إمليل الجبلية والقيام بجولات مشي خفيفة نحو مسارات الملاجئ المرتفعة.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../experiences/index.html">
+                                    <span>احجز مرشداً محلياً معتمداً في الأطلس الكبير</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 4 و 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">شلالات أوزود والعودة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">زيارة أعلى شلالات في شمال إفريقيا ومتابعة الطريق للعودة إلى مراكش.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 2: 7 Days Complete Atlas Traverse -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 أيام / 6 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">عبور الأطلس المتوسط والكبير 7 أيام: أزرو، بن الويدان، وتوبقال</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">استكشاف غابات أرز أزرو، بحيرات السدود الكبرى، ومقاربات قمة توبقال الجبلية.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">7 أيام / 6 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">فاس ➔ إفران ➔ أزرو ➔ بحيرات الأطلس ➔ توبقال</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة دفع رباعي SUV أو سائق محلي خبير بالمسارات الجبلية</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">متسلقو الجبال، المصورون، ومحبو السياحة البيئية</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">فاس – إفران – أزرو</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">عبور الأطلس المتوسط، غابات الأرز الضخمة، ومشاهدة قرود المكاك البربرية.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 3 إلى 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">البحيرات وبحيرة بين الويدان</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">استكشاف السدود المائية، البحيرات الجبلية، والطرق الوعرة الساحرة بين المرتفعات.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 6 و 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">مقاربات جبل توبقال</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التوجه نحو إمليل للقيام بجولات مشي جبلية قصيرة قبل اختتام الرحلة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 3: 10 Days High Atlas & Sahro Summit Trail -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 أيام / 9 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">بعثة الجبل الكبرى: صعود قمة توبقال وأخاديد جبل صغرو</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">برنامج مخصص للمتزلجين والمتسقين والمغامرين المتمكنين لتسلق قمة توبقال واكتشاف أخاديد صغرو.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">10 أيام / 9 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">مراكش ➔ إمليل ➔ ملجأ توبقال ➔ جبل صغرو</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">مرشد جبلي معتمد + فريق بغال + سيارة دفع رباعي</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">المشّاؤون المتمرسون ومتسلقو الجبال المحترفون</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">التحضير والانطلاق من إمليل</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التأقلم مع الارتفاعات العالية وبدء الصعود التدريجي نحو ملاجئ القاعدة.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">صعود قمة توبقال</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">تسلق أعلى قمة في شمال إفريقيا (4167 متراً) بصحبة مرشد جبلي معتمد.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 8 إلى 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">استكشاف جبل صغرو أو العودة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">النزول التدريجي والتوجه نحو التكوينات البركانية وأخاديد جبل صغرو أو العودة لمراكش.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 6: ORIENTAL & OASIS DU SUD ==================== -->
+            <div class="region-block hidden space-y-12" id="region-oriental">
+                
+                <!-- Circuit 1: 5 Days Ziz Valley & Oasis -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 أيام / 4 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">بوابة الواحات 5 أيام: الرشيدية، مضايق زيز، ومرزوكة</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">اكتشاف واحات ما قبل الصحراء، مضايق نهر زيز العميقة، وكثبان مرزوكة قادمين من الجهة الشرقية.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">5 أيام / 4 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">الرشيدية ➔ مضايق زيز ➔ أرفود ➔ مرزوكة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">رحلة طيران داخلي + سيارة دفع رباعي محلية</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">الرحلات السريعة، العائلات، ومحبو التوثيق والتصوير</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط إلى فاخر</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">اليومان 1 و 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">الرشيدية ومضايق زيز</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الوصول، استكشاف الواحات الخضراء الهائلة، والمسير عبر المضايق الصخرية المذهلة.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 3 إلى 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">أرفود ومرزوكة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">زيارة مدينة الحفريات أرفود، ثم التوجه لبحر الكثبان الرملية والمبيت في المخيمات الصحراوية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 2: 7 Days Mediterranean Oriental & Oujda -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 أيام / 6 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">المتوسط الشرقي والتراث 7 أيام: وجدة، بركان، والسعيدية</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">استكشاف ساحل السعيدية، مدينة وجدة التاريخية، وجبال بركان — اكتشاف الوجه الشرقي الأقل صخباً.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">7 أيام / 6 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">وجدة ➔ بركان ➔ زكزل ➔ السعيدية</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة استئجار (الانطلاق من مطار وجدة أنجاد)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">محبو الشواطئ، الثقافة، والوجهات غير التقليدية</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">وجدة وبركان</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">اكتشاف التراث العريق لمدينة وجدة، الأسواق القديمة، ومضايق ومغارات زكزل القريبة.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">السعيدية والساحل المتوسطي</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التوجه نحو السعيدية للاسترخاء على الشواطئ الممتدة والاستمتاع بأجواء البحر الأبيض المتوسط.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 3: 10 Days Deep Eastern Oasis & Figuig -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 أيام / 9 ليالٍ</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">الحدود الشرقية وواحة فجيج الألفية 10 أيام</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">بعثة استكشافية متعمقة نحو فجيج، أطراف الحدود الشرقية، والواحات التاريخية المعزولة.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>بطاقة هوية المسار</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">المعيار</th>
+                                    <th class="p-3.5 border-b border-sable/20">التفصيل والتوصية</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المدة</td>
+                                    <td class="p-3.5">10 أيام / 9 ليالٍ</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">المحطات الرئيسية</td>
+                                    <td class="p-3.5 font-medium">وجدة ➔ بوعرفة ➔ فجيج</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">وسيلة النقل المثالية</td>
+                                    <td class="p-3.5">سيارة دفع رباعي SUV أو استئجار طويل الأمد</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">ملف المسافر المناسب</td>
+                                    <td class="p-3.5">الباحثون عن الأصالة، الأنثروبولوجيا، والتاريخ العميق</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">الميزانية التقديرية</td>
+                                    <td class="p-3.5">اقتصادي إلى متوسط</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>جدول المراحل والتفاصيل اليومية</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 1 إلى 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">وجدة ومنطقة الشرق</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">التعرف على وجدة ثم بدء الرحلة الطويلة باتجاه الجنوب الشرقي.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 4 إلى 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">واحة فجيج الألفية</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">الوصول إلى الواحة الحدودية التاريخية، استكشاف قصورها القديمة، وتقاليدها المعمارية الفريدة.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">الأيام 8 إلى 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">العودة عبر بوعرفة</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">اجتياز السهوب الصحراوية الشرقية والعودة تدريجياً باتجاه وجدة أو الرشيدية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+        <!-- AFFILIATION BANNER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="max-w-xl text-left z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">احجز بثقة تامة</span>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight">سائقون محترفون، تأجير 4x4، وجولات مرشدة</h3>
+                    <p class="text-creme/80 mt-2 text-sm leading-relaxed">احجز سائقين مرشدين موثّقين، سيارات دفع رباعي صحراوية، ورحلات استكشافية في مختلف المناطق المغربية عبر شركائنا الموثوقين GetYourGuide و Rentalcars.</p>
+                </div>
+
+                <div class="w-full md:w-auto shrink-0 z-10 text-center">
+                    <a class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-8 py-4 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5" href="https://www.getyourguide.com/s/?q=Morocco+tours" rel="noopener sponsored" target="_blank">
+                       <span>استكشف الرحلات القابلة للحجز</span>
+                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </a>
+                    <p class="text-[11px] text-creme/60 mt-2"><span>✓ إلغاء مجاني ودعم فني على مدار الساعة</span></p>
+                </div>
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDED BLOG ARTICLES (SEO Interlinking) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/20">
+            <div class="mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">تحضير أساسي</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">أدلة عملية للقيادة في المغرب</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Article 1 -->
+                <a class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col" href="../../blog/driving-in-morocco.html">
+                    <div class="h-44 overflow-hidden relative">
+                        <img alt="Driving in Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/programmes/driving-morocco.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">دليل القيادة</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sombre group-hover:text-vert transition text-base line-clamp-2"><span>تأجير وقيادة سيارة في المغرب: نصائح خبراء</span></h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-3"><span>التعامل مع الممرات الجبلية، نقاط التفتيش، الطرق السريعة ذات الرسوم، والاختيار الصحيح بين سيارة دفع رباعي أو سيارة صغيرة.</span></p>
+                        <span class="mt-auto pt-4 text-xs font-bold text-sable flex items-center gap-1 group-hover:translate-x-1 transition duration-200"><span>اقرأ المقال ←</span></span>
+                    </div>
+                </a>
+
+                <!-- Article 2 -->
+                <a class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col" href="../../blog/desert-packing-list.html">
+                    <div class="h-44 overflow-hidden relative">
+                        <img alt="Packing List" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/programmes/packing-list.webp"/>
+                        <span class="absolute top-3 left-3 bg-sable text-sombre text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">قائمة الأمتعة</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sombre group-hover:text-vert transition text-base line-clamp-2"><span>أساسيات الحقيبة: من المدن العتيقة إلى الصحراء</span></h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-3"><span>كيفية اختيار الملابس المحترمة، التعامل مع برودة ليالي الصحراء، ومعدات المشي في جبال الأطلس الكبير.</span></p>
+                        <span class="mt-auto pt-4 text-xs font-bold text-sable flex items-center gap-1 group-hover:translate-x-1 transition duration-200"><span>اقرأ المقال ←</span></span>
+                    </div>
+                </a>
+
+                <!-- Article 3 -->
+                <a class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col" href="../../blog/morocco-travel-budget.html">
+                    <div class="h-44 overflow-hidden relative">
+                        <img alt="Budget Planning" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/programmes/budget-planning.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">الميزانية</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sombre group-hover:text-vert transition text-base line-clamp-2"><span>ميزانية السفر في المغرب: التكاليف اليومية الواقعية</span></h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-3"><span>دليل مفصل لتكاليف الوجبات، الرياضات، السائقين، الوقود، الإكراميات، وأهمية النقد في الواحات النائية.</span></p>
+                        <span class="mt-auto pt-4 text-xs font-bold text-sable flex items-center gap-1 group-hover:translate-x-1 transition duration-200"><span>اقرأ المقال ←</span></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION SECTION -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/20" id="faq">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">أسئلة شائعة</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">أسئلة شائعة حول رحلات الطريق في المغرب</h2>
+                <p class="text-xs sm:text-sm text-sombre/70 mt-2 max-w-xl mx-auto"><span>كل ما تحتاج معرفته قبل اختيار مسارك السياحي عبر المناطق الست.</span></p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')" type="button">
+                        <span>كم يوماً يعتبر مثالياً لزيارة المدن الإمبراطورية والصحراء معاً؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>7 إلى 10 أيام تعتبر مدة مثالية. مسار 7 أيام يتيح لك جمع الدار البيضاء، الرباط، فاس، ومراكش، أو التركيز على مراكش وصحراء مرزوكة. أما مسار 10 أيام فيمنحك مرونة مريحة لرؤية جميع المعالم دون تسرع.</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')" type="button">
+                        <span>هل التنقل بالقطار بين المناطق الكبرى سهل ومريح في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>نعم تماماً! تشغّل السكك الحديدية (ONCF) قطار البراق فائق السرعة بين طنجة، القنيطرة، الرباط، والدار البيضاء في أقل من ساعتين. كما تربط القطارات العادية بانتظام بين الدار البيضاء، مراكش، مكناس، وفاس. أما للتوجه نحو الصحراء أو الجبال العميقة، فيُفضّل الاستعانة بسيارة دفع رباعي أو سائق خاص.</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')" type="button">
+                        <span>أي الصحاري أفضل للزيارة: عرق الشبي (مرزوكة) أم عرق شيغاغا؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>عرق الشبي (مرزوكة) يضم كثباناً ذهبية عالية ويسهل الوصول إليه عبر طرق معبدة مع توفر مخيمات فاخرة جداً. أما عرق شيغاغا فهو أكثر وحشية وعزلة، ويتطلب 3 ساعات إضافية على مسارات صحراوية غير معبدة بـ 4x4 — وهو الخيار المثالي لعشاق المغامرة والعزلة المطلقة.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCHEMA.ORG FAQ STRUCTURAL DATA (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many days are ideal to visit both Imperial Cities and the Desert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7 to 10 days is ideal to combine imperial capitals like Casablanca, Rabat, and Fes with the Sahara desert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it easy to travel between major regions by train in Morocco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, ONCF high-speed Al Boraq trains connect Tangier, Rabat, and Casablanca smoothly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which desert region is better: Erg Chebbi (Merzouga) or Erg Chigaga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Erg Chebbi is accessible with paved roads and glamping, while Erg Chigaga offers wild, off-road remote dunes."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+            <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+            <p class="text-xs text-creme/80 leading-relaxed">اكتشف. خطط. عش المغرب.
+دليل السياحة والثقافة المرجعي لاستكشاف المغرب.</p>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">صفحات موصى بها</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html">دليل مراكش</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html">دليل فاس</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html">دليل السفر إلى أزيلال</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html">دليل سفر سيدي إفني</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html">دليل سفر تزنيت</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html">أكادير والشواطئ</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html">شفشاون الجوهرة الزرقاء</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html">دليل الدار البيضاء</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">المدونة ونصائح السفر</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html">جميع الوجهات ←</a></li>
+        </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">فئات السفر</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+                <li><a class="hover:text-white transition" href="../riads/index.html">رياضات وفنادق أصيلة</a></li>
+                <li><a class="hover:text-white transition" href="../../gastronomy/">المأكولات المغربية</a></li>
+                <li><a class="hover:text-white transition" href="../experiences/index.html">جولات الصحراء والأنشطة</a></li>
+                <li><a class="hover:text-white transition" href="../transport/index.html">النقل وتأجير السيارات</a></li>
+                <li><a class="hover:text-white transition" href="index.html">الدوائر والبرامج</a></li>
+                <li><a class="hover:text-white transition" href="../../blog/index.html">المدونة ونصائح السفر</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">تواصل</h4>
+            <p class="text-xs text-creme/80 mb-3">تابع قناتنا على يوتيوب لأدلة فيديو:</p>
+            <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                @moroccotripmap
+            </a>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+        <p>© MoroccoTripMap. جميع الحقوق محفوظة.</p>
+        <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+</footer>
+
+    <!-- INTERACTIVE TAB & DURATION FILTERING SCRIPT -->
+    <script>
+        function switchRegion(regionId, btnEl) {
+            document.querySelectorAll('.region-block').forEach(function(block) {
+                block.classList.add('hidden');
+            });
+            var selected = document.getElementById('region-' + regionId);
+            if (selected) selected.classList.remove('hidden');
+
+            document.querySelectorAll('.region-tab-btn').forEach(function(btn) {
+                btn.classList.remove('border-2', 'border-vert', 'shadow-md');
+                btn.classList.add('border-sable/20', 'shadow-sm');
+                var title = btn.querySelector('h3');
+                if (title) { title.classList.remove('text-vert'); title.classList.add('text-sombre'); }
+                var svg = btn.querySelector('svg');
+                if (svg) { svg.classList.remove('text-vert'); svg.classList.add('text-sable'); }
+            });
+
+            var activeBtn = btnEl || null;
+            if (activeBtn) {
+                activeBtn.classList.remove('border-sable/20', 'shadow-sm');
+                activeBtn.classList.add('border-2', 'border-vert', 'shadow-md');
+                var activeTitle = activeBtn.querySelector('h3');
+                if (activeTitle) { activeTitle.classList.remove('text-sombre'); activeTitle.classList.add('text-vert'); }
+                var activeSvg = activeBtn.querySelector('svg');
+                if (activeSvg) { activeSvg.classList.remove('text-sable'); activeSvg.classList.add('text-vert'); }
+            }
+
+            // Reset duration filter when changing region
+            if (selected) {
+                selected.querySelectorAll('.itinerary-card').forEach(function(card) { card.style.display = ''; });
+            }
+            document.querySelectorAll('.duration-btn').forEach(function(btn) {
+                btn.classList.remove('bg-vert', 'text-white');
+                btn.classList.add('bg-creme', 'text-sombre');
+            });
+            var allBtn = document.querySelector('.duration-btn[data-days="all"]');
+            if (allBtn) {
+                allBtn.classList.remove('bg-creme', 'text-sombre');
+                allBtn.classList.add('bg-vert', 'text-white');
+            }
+        }
+
+        function filterDuration(days, btnEl) {
+            var activeRegion = document.querySelector('.region-block:not(.hidden)');
+            if (!activeRegion) return;
+            var cards = activeRegion.querySelectorAll('.itinerary-card');
+            document.querySelectorAll('.duration-btn').forEach(function(btn) {
+                btn.classList.remove('bg-vert', 'text-white', 'hover:bg-vert');
+                btn.classList.add('bg-creme', 'text-sombre', 'hover:bg-sable/20');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-creme', 'text-sombre', 'hover:bg-sable/20');
+                btnEl.classList.add('bg-vert', 'text-white', 'hover:bg-vert');
+            }
+            cards.forEach(function(card) {
+                card.style.display = (days === 'all' || card.classList.contains('duration-' + days)) ? '' : 'none';
+            });
+        }
+
+        function toggleMobileCategories() {
+            const dropdown = document.getElementById('mobile-categories-dropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        }
+
+        // Fonction de normalisation pour supporter l'arabe (harakats, alifs, ta marbuta) et les accents latins
+        function normalizeText(text) {
+            if (!text) return '';
+            return text
+                .toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[\u064b-\u065f]/g, '')
+                .replace(/[أإآا]/g, 'ا')
+                .replace(/ة/g, 'ه');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Language Menu Toggle
+            const langButton = document.getElementById('lang-menu-button');
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+            if (langButton && langDropdown) {
+                langButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', function(e) {
+                    if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Instant Search Input Logic (Correction dynamique multi-langue et arabe)
+            const searchInput = document.getElementById('pageSearchInput');
+            const searchResults = document.getElementById('pageSearchResults');
+            const itineraryCards = document.querySelectorAll('.itinerary-card');
+
+            if (searchInput && searchResults) {
+                searchInput.addEventListener('input', function() {
+                    const query = normalizeText(this.value.trim());
+                    searchResults.innerHTML = '';
+
+                    if (query.length === 0) {
+                        searchResults.classList.add('hidden');
+                        return;
+                    }
+
+                    // Récupération dynamique du texte traduit actuellement affiché dans le DOM
+                    const searchItems = Array.from(itineraryCards).map(card => ({
+                        title: card.querySelector('h2')?.textContent || '',
+                        description: card.querySelector('p')?.textContent || '',
+                        element: card,
+                        regionId: card.closest('.region-block')?.id || ''
+                    }));
+
+                    const matches = searchItems.filter(item => {
+                        const normTitle = normalizeText(item.title);
+                        const normDesc = normalizeText(item.description);
+                        return normTitle.includes(query) || normDesc.includes(query);
+                    });
+
+                    if (matches.length > 0) {
+                        searchResults.classList.remove('hidden');
+                        matches.forEach(match => {
+                            const div = document.createElement('div');
+                            div.className = 'px-4 py-3 hover:bg-creme cursor-pointer text-sm font-medium text-sombre flex items-center justify-between';
+                            
+                            const isArabic = document.documentElement.lang === 'ar';
+                            if (isArabic) {
+                                div.setAttribute('dir', 'rtl');
+                            }
+
+                            const viewText = isArabic ? '← عرض' : 'View →';
+                            div.innerHTML = `<div><span class="font-bold text-vert">${match.title}</span></div> <span class="text-xs text-sable font-bold">${viewText}</span>`;
+                            
+                            div.addEventListener('click', function() {
+                                searchInput.value = match.title;
+                                searchResults.classList.add('hidden');
+                                
+                                if (match.regionId) {
+                                    const regionName = match.regionId.replace('region-', '');
+                                    const regionTab = document.querySelector(`button[onclick*="switchRegion('${regionName}')"]`);
+                                    if (regionTab) regionTab.click();
+                                }
+
+                                match.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            });
+                            searchResults.appendChild(div);
+                        });
+                    } else {
+                        searchResults.classList.remove('hidden');
+                        const noResultText = document.documentElement.lang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching itineraries found';
+                        searchResults.innerHTML = `<div class="px-4 py-3 text-sm text-gray-500">${noResultText}</div>`;
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                        searchResults.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

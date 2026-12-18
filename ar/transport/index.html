@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+    <meta name="google" content="notranslate"/>
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.04 3H5.81l1.04-3zM19 17H5v-4h14v4z'/><circle cx='7.5' cy='14.5' r='1.5' fill='%23185336'/><circle cx='16.5' cy='14.5' r='1.5' fill='%23185336'/></svg>"/>
+
+    <!-- SEO & Metadata -->
+    <title data-i18n="transport_page.seo.title">Morocco Transport & Car Rental | High-Speed Trains, Transfers & Taxis</title>
+    <meta content="اعثر على أفضل وسائل التنقل في المغرب: قطار البراق، تحويلات مطار خاصة، تأجير 4x4 وسيارات، حافلات CTM وتاكسي في أكثر من 40 مدينة." name="description"/>
+    <meta content="Morocco transport, rent car Morocco, Al Boraq train tickets, airport transfer Marrakech, Casablanca taxi, CTM bus Morocco, 4x4 rental desert" name="keywords"/>
+    <link href="https://moroccotripmap.com/ar/transport/index.html" rel="canonical"/>
+
+    <!-- Open Graph / Social Media -->
+    <meta content="website" property="og:type"/>
+    <meta content="النقل وتأجير السيارات في المغرب | MoroccoTripMap" property="og:title"/>
+    <meta content="دليل شامل للتنقل في المغرب: قطارات فائقة السرعة وتأجير سيارات وحافلات المطار والحافلات بين المدن." property="og:description"/>
+    <meta content="https://moroccotripmap.com/transport/index.html" property="og:url"/>
+    <meta content="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+    <!-- Hreflang Tags -->
+    <link href="https://moroccotripmap.com/en/transport/index.html" hreflang="en" rel="alternate"/>
+    <link href="https://moroccotripmap.com/fr/transport/index.html" hreflang="fr" rel="alternate"/>
+    <link href="https://moroccotripmap.com/es/transport/index.html" hreflang="es" rel="alternate"/>
+    <link href="https://moroccotripmap.com/ar/transport/index.html" hreflang="ar" rel="alternate"/>
+    <link href="https://moroccotripmap.com/en/transport/index.html" hreflang="x-default" rel="alternate"/>
+
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+            width: 100%;
+        }
+        body { font-family: 'Outfit', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Empêche tout élément absolu (blur décoratif) d'élargir la page */
+        .hero-clip { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative overflow-x-hidden">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+                <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain"  src="../../images/logo.webp"/>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+                <a class="hover:text-vert transition" href="../destinations.html">الوجهات</a>
+                <div class="relative inline-block text-left" id="categories-menu-container">
+                    <button class="flex items-center gap-1.5 hover:text-vert transition" onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" type="button">
+                        <span>الفئات</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1" id="categories-menu-dropdown">
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/index.html">الإقامات والرياضات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">المأكولات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html">التجارب</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="block px-4 py-2.5 text-sm font-bold text-vert bg-creme transition" href="index.html">النقل والتأجير</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../programmes/index.html">البرامج</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="hover:text-vert transition" href="../guides/histoire.html">التاريخ</a>
+                <a class="hover:text-vert transition" href="../../blog/index.html">المدونة</a>
+                <a class="hover:text-vert transition" href="../contact.html">اتصل بنا</a>
+            </nav>
+            
+            <!-- Lang Switcher & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- SÉLECTEUR DE LANGUE -->
+                <div class="relative inline-block text-left" id="lang-menu-container">
+                    <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button" type="button">
+                        <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                        <span id="current-lang-label">EN</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    
+                    <div class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden" id="lang-menu-dropdown">
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('en')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                            English
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('fr')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>
+                            Français
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('es')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>
+                            Español
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('ar')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>
+                            العربية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" type="button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">اللغة / Language</span>
+                <div class="flex gap-2">
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('en')" type="button">EN</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('fr')" type="button">FR</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('es')" type="button">ES</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('ar')" type="button">AR</button>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>الرئيسية</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>الوجهات</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <div>
+                    <button class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" onclick="toggleMobileCategories()" type="button">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            <span>الفئات</span>
+                        </div>
+                        <svg class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" id="categories-arrow" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm" id="mobile-categories-dropdown">
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/index.html">الإقامات والرياضات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">المأكولات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html">التجارب</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="py-1.5 hover:text-vert transition text-vert font-bold" href="index.html">النقل والتأجير</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../programmes/index.html">البرامج</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoire.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>التاريخ</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>المدونة</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>اتصل بنا</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+<div class="bg-vert text-creme py-14 px-4 sm:px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+            <a class="hover:text-white transition" href="../index.html">الرئيسية</a>
+            <span>/</span>
+            <span class="text-white">النقل والتأجير في المغرب</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">التنقل في المغرب: قطارات وتأجير سيارات وتحويلات</h1>
+        <p class="text-creme/90 max-w-3xl text-sm sm:text-lg leading-relaxed">البراق فائق السرعة، تأجير سيارات و4x4، تحويلات مطار من الباب إلى الباب، حافلات CTM وتاكسي محلي. قارن الخيارات واحجز بسهولة في أكثر من 40 مدينة مغربية.</p>
+        <div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+            <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">12+</strong> <span>وسائل النقل</span></span>
+            <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">40+</strong> <span>مدن مغطاة</span></span>
+            <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">ONCF, Rentalcars &amp; GYG</strong> <span>شركاء موثوقون</span></span>
+        </div>
+
+        <!-- Instant Search Bar -->
+        <div class="mt-8 max-w-lg relative w-full z-40">
+            <div class="relative">
+                <input autocomplete="off" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-sombre placeholder-gray-400 outline-none shadow-md text-sm border border-sable/20 focus:border-sable transition" id="pageSearchInput" placeholder="Search transport type (e.g. Train, Car Rental, Airport Transfer)..." data-i18n-placeholder="transport_page.search_placeholder" type="text"/>
+                <svg class="w-5 h-5 text-sable absolute left-3.5 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            </div>
+            <!-- Boîte de résultats -->
+            <div id="pageSearchResults" class="absolute top-full left-0 right-0 w-full mt-2 bg-white rounded-2xl shadow-2xl overflow-hidden hidden z-50 text-sombre text-sm border border-sable/20 max-h-64 overflow-y-auto divide-y divide-gray-100"></div>
+        </div>
+    </div>
+    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sable/10 rounded-full blur-3xl pointer-events-none"></div>
+</div>
+
+        <!-- SECTION 1: DETAILED INTRO & ICONIC TRANSPORT MODES -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="max-w-4xl mb-12">
+                <span class="text-xs font-bold text-sable uppercase tracking-widest">كيف تتنقل</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-vert mt-1">جميع وسائل النقل في المغرب</h2>
+                <div class="mt-4 space-y-4 text-sombre/80 text-sm sm:text-base leading-relaxed">
+                    <p>يجمع شبكة النقل المغربية بين الحداثة والتقاليد: يربط قطار البراق طنجة بالدار البيضاء في أقل من ساعتين ونصف، وتغطي حافلات CTM البلاد، ويفتح تأجير السيارات أو الـ4x4 الأطلس والصحراء. التحويلات الخاصة تسهّل الوصول من المطار.</p>
+                    <p>احجز تذاكر القطار والتحويلات والتأجير عبر منصات موثوقة. التزم بقواعد المرور، واطلب العداد في التاكسي الصغير، وخطّط لـ4x4 لمسارات الصحراء أو ممرات الأطلس.</p>
+                </div>
+            </div>
+
+            <!-- TRANSPORT MODES GRID SHOWCASE -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="dishes-grid">
+
+                <!-- 1. Al Boraq High-Speed Train -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Al Boraq High Speed Train Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/train-alboraq.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">الأسرع</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">قطار البراق فائق السرعة (ONCF)</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">طنجة - القنيطرة - الرباط - الدار البيضاء</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">سافر بسرعة تصل إلى 320 كم/س على أسرع قطار في أفريقيا. اربط طنجة بالدار البيضاء في نحو ساعتين و10 دقائق براحة حديثة وتكييف وواي فاي.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">احجز عبر موقع أو تطبيق ONCF</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Car Rental & Self Drive -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Car Rental Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/car-rental.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">حرية القيادة</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">تأجير سيارات والقيادة الذاتية</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">وكالات دولية ومحلية</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">أجر سيارة صغيرة أو SUV من وكالات معروفة. مثالي لاستكشاف الساحل والمدن الإمبراطورية والطرق الجبلية بوتيرتك.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">رخصة + بطاقة ائتمان مطلوبان</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. 4x4 Desert Off-Roading -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="4x4 Desert Vehicle Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/desert-4x4.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">جاهز للطرق الوعرة</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">تأجير 4x4 وSUV للصحراء</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">تويوتا لاند كروزر وSUV للطرق الوعرة</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">أساسي لمسارات الصحراء وممرات الأطلس والواحات. متاح مع سائق أو دونه لمرزوكة وزاكورة والمضايق.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">مع سائق أو دونه</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Airport Private Transfers -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Airport Private Transfer Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/airport-transfer.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">من الباب إلى الباب</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">تحويلات مطار خاصة</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">خدمة سائق استقبال</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">تجنّب طوابير التاكسي: سائق ينتظرك بلافتة ويتابع رحلتك ويوصلك إلى إقامتك حتى داخل المدن العتيقة.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">سعر ثابت ومساعدة أمتعة</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. Intercity Luxury Buses (CTM & Supratours) -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="CTM Coach Bus Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/intercity-bus.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">مريح وبأسعار معقولة</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">حافلات بين المدن فاخرة (CTM وSupratours)</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">شبكة حافلات وطنية مميزة</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">حافلات حديثة مكيّفة بمقاعد مرقمة ومائلة وربط لمعظم المدن والصحراء (Supratours نحو مرزوكة).</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">يُنصح بالحجز عبر الإنترنت</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. Petit Taxis & Grands Taxis -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Morocco Red Petit Taxi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/taxis-morocco.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">يومي محلي</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">تاكسي صغير وكبير</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">تاكسي المدن بالألوان وتاكسي إقليمي</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">لكل مدينة تاكسي صغير (عداد، 3 مقاعد). التاكسي الكبير يغطي الطرق الإقليمية والمطارات بالمقعد أو بالرحلة الكاملة.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">اطلب العداد دائماً</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. Domestic Flights (Royal Air Maroc) -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Domestic Airplane Flight Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/domestic-flight.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">توفير الوقت</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">رحلات داخلية (الخطوط الملكية وعربية للطيران)</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">مركز الدار البيضاء وخطوط الصحراء</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">الرحلات الداخلية تربط بسرعة الدار البيضاء ومراكش وأكادير والداخلة والعيون — مثالية للجنوب دون طرق طويلة.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">مثالي للداخلة والجنوب</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 8. Private Minivan Chauffeurs -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Private Chauffeur Minivan Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/private-minivan.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">سفر جماعي</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">ميني فان خاص وسائق</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">مرسيدس V-Class وفانات فاخرة</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">مثالي للعائلات والمجموعات: سائق مرخّص، مسار مرن وراحة لجولات متعددة المدن.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">مسار حسب الطلب</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9. Modern City Trams (Casablanca & Rabat) -->
+                <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 w-full overflow-hidden">
+                            <img alt="Casablanca Tramway" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/transport/tramway-urban.webp"/>
+                            <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">نقل حضري</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">شبكات الترام الحديثة</h3>
+                            <p class="text-xs font-semibold text-sable mt-1">ترام الدار البيضاء والرباط-سلا</p>
+                            <p class="text-xs text-sombre/70 mt-3 leading-relaxed">ترام مكيّف للتنقل بسهولة بين الأحياء والمحطات ومراكز الأعمال مع تذاكر عند الآلات.</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+                        <span class="text-[11px] text-gray-500 font-medium">آلات تذاكر في كل المحطات</span>
+                        <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+                            <span>ابحث عن خيارات</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: CITIES & TRANSPORT HUB OPTIONS -->
+        <section class="bg-white py-16 border-t border-sable/15" id="cities-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-widest">استكشف أكثر من 40 وجهة</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-vert mt-1">النقل والتحويلات حسب المدينة</h2>
+                    <p class="text-sombre/70 text-sm sm:text-base mt-2">اختر مدينة لعرض المحطات والمطارات والتأجير والتحويلات المتاحة مع شركاء موثوقين.</p>
+                </div>
+
+                <!-- SELECTOR DROPDOWN & REGION TABS CONTROL -->
+                <div class="bg-creme rounded-3xl p-6 sm:p-8 border border-sable/20 mb-10 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        
+                        <!-- 40+ City Dropdown Picker -->
+                        <div class="w-full md:w-1/2">
+                            <label class="block text-xs font-bold text-sable uppercase tracking-wider mb-2" for="cityPickerSelect">اختر وجهة (أكثر من 40 مدينة):</label>
+                            <div class="relative">
+                                <select class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-sable/30 text-sombre font-semibold text-sm outline-none shadow-sm focus:border-vert cursor-pointer appearance-none" id="cityPickerSelect">
+                                    <option value="all">جميع المدن (عرض كل الوجهات)</option>
+                                    <option value="casablanca">Casablanca (CMN Airport, Al Boraq &amp; Tramway)</option>
+                                    <option value="marrakech">Marrakech (RAK Airport, Train &amp; Car Rental)</option>
+                                    <option value="tangier">Tangier (TNG Airport, Port &amp; Al Boraq)</option>
+                                    <option value="rabat">Rabat (RBA Airport, High-Speed Train &amp; Tram)</option>
+                                    <option value="fes">Fes (FEZ Airport, Train &amp; CTM Station)</option>
+                                    <option value="agadir">Agadir (AGA Airport &amp; Coastal Car Rental)</option>
+                                    <option value="merzouga">Merzouga (4x4 Desert Pickups &amp; Supratours)</option>
+                                    <option value="essaouira">Essaouira (Airport Transfers &amp; CTM Bus)</option>
+                                    <option value="chefchaouen">Chefchaouen (Mountain Bus &amp; Taxi Hubs)</option>
+                                    <option value="ouarzazate">Ouarzazate (OZZ Airport &amp; 4x4 Rental)</option>
+                                    <option value="zagora">Zagora (Desert Transfers &amp; 4x4)</option>
+                                    <option value="dakhla">Dakhla (VIL Airport &amp; Lagoon Transport)</option>
+                                    <option value="tetouan">Tetouan (TTU Airport &amp; Regional Taxis)</option>
+                                    <option value="meknes">Meknes (Train Station &amp; Car Hire)</option>
+                                    <option value="ifrane">Ifrane (Mountain Roads &amp; Bus Services)</option>
+                                    <option value="tinghir">Tinghir (Todra Gorge Transports)</option>
+                                    <option value="azilal">Azilal &amp; Ouzoud (Grand Taxis &amp; Minivans)</option>
+                                    <option value="taroudant">Taroudant (Souss Valley Transfers)</option>
+                                    <option value="safi">Safi (Coastal Trains &amp; Buses)</option>
+                                    <option value="eljadida">El Jadida (Railway &amp; Highway Connections)</option>
+                                    <option value="asilah">Asilah (Train Stop &amp; Atlantic Taxis)</option>
+                                    <option value="alhoceima">Al Hoceima (AHU Airport &amp; Coastal Roads)</option>
+                                    <option value="nador">Nador (NDR Airport &amp; Ferries)</option>
+                                    <option value="laayoune">Laayoune (EUN Airport &amp; Sahara Transport)</option>
+                                    <option value="benimellal">Beni Mellal (BWM Airport &amp; Regional Buses)</option>
+                                    <option value="kenitra">Kenitra (Al Boraq Stop &amp; Car Rental)</option>
+                                    <option value="mohammedia">Mohammedia (Commuter Train &amp; Taxis)</option>
+                                    <option value="guelmim">Guelmim (GLN Airport &amp; Gateway Roads)</option>
+                                    <option value="errachidia">Errachidia (ERH Airport &amp; Desert Buses)</option>
+                                    <option value="midelt">Midelt (Atlas Mountain Bus Stop)</option>
+                                    <option value="tiznit">Tiznit (Southern Grand Taxi Depot)</option>
+                                    <option value="tantan">Tan-Tan (TTA Airport &amp; Coastal Highway)</option>
+                                    <option value="berkane">Berkane (Eastern Bus &amp; Taxi Hub)</option>
+                                    <option value="khemisset">Khemisset (Highway Stop)</option>
+                                    <option value="settat">Settat (Train Station)</option>
+                                    <option value="berrechid">Berrechid (Railway Junction)</option>
+                                    <option value="larache">Larache (Atlantic Highway Bus Hub)</option>
+                                    <option value="ksarelkebir">Ksar El Kebir (Train Station)</option>
+                                    <option value="skoura">Skoura (Palmery 4x4 &amp; Taxi Stops)</option>
+                                </select>
+                                <svg class="w-5 h-5 text-vert absolute left-3.5 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Quick Region Quick Filters -->
+                        <div class="w-full md:w-1/2">
+                            <span class="block text-xs font-bold text-sable uppercase tracking-wider mb-2">تصفية حسب نوع النقل:</span>
+                            <div class="flex flex-wrap gap-2" id="region-filters">
+                                <button class="region-tab active px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-vert text-white transition cursor-pointer" data-region="all" type="button">الكل</button>
+                                <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="airports" type="button">مطارات وتحويلات</button>
+                                <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="trains" type="button">قطارات فائقة السرعة</button>
+                                <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="carhire" type="button">تأجير و4x4</button>
+                                <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="buses" type="button">حافلات وتاكسي</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CITIES CARDS GRID -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+
+                    <a href="https://www.getyourguide.com/s/?q=Casablanca+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="casablanca" data-region="airports trains carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الدار البيضاء</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">البراق ومطار محمد الخامس والترام</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">محطات وتحويلات في الدار البيضاء</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">قطار البراق ومطار محمد الخامس والترام وتأجير في العاصمة الاقتصادية.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Marrakech+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="marrakech" data-region="airports carhire buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل مراكش</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مطار المنارة وتحويلات وتأجير</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات وتأجير في مراكش</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">تحويلات خاصة من مطار المنارة وتأجير سيارات وتاكسي نحو المدينة والواحة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Tangier+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tangier" data-region="airports trains buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل طنجة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">البراق والميناء والمطار</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">قطارات وتحويلات في طنجة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة البراق والعبارات ومطار ابن بطوطة وتحويلات نحو المدينة ورأس سبارطيل.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Rabat+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="rabat" data-region="airports trains">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الرباط</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">البراق والترام ومطار الرباط</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">قطارات وتحويلات في الرباط</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة الرباط أكدال على البراق وترام الرباط-سلا وتحويلات المطار.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Fes+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="fes" data-region="airports trains buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل فاس</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">المحطة ومطار فاس وحافلات CTM</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات وتأجير في فاس</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">تحويلات مطار فاس سايس ومحطة ONCF وانطلاق الحافلات/الصحراء نحو مرزوكة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Agadir+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="agadir" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل أكادير</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مطار أكادير وتأجير ساحلي</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات وتأجير في أكادير</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">تحويلات مطار المسيرة وتأجير سيارات/4x4 وربط نحو تغازوت وتيزنيت.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Merzouga+4x4+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="merzouga" data-region="carhire buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل مرزوكة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">4x4 صحراء وحافلات Supratours</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">4x4 وتحويلات صحراء في مرزوكة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">وصول بالحافلة أو 4x4 وتحويلات للمخيمات على الكثبان وتأجير للطرق الوعرة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Essaouira+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="essaouira" data-region="airports buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الصويرة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">حافلات Supratours وتحويلات</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">حافلات وتحويلات في الصويرة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">ربط Supratours من مراكش وتحويلات خاصة نحو المدينة والشاطئ.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Chefchaouen+bus+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="chefchaouen" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل شفشاون</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">حافلات CTM وتاكسي كبير</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">حافلات وتحويلات في شفشاون</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">حافلات من طنجة/فاس وتاكسي كبير؛ مركز للمشاة ومواقف في الأطراف.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Ouarzazate+4x4+rental" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ouarzazate" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل ورزازات</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مطار ورزازات وطريق القصبات</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات وتأجير في ورزازات</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">مطار وتأجير 4x4 وتحويلات نحو آيت بن حدو ودادس والصحراء.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Zagora+desert+4x4" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="zagora" data-region="carhire buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل زاكورة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مسارات صحراء و4x4</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">4x4 وتحويلات في زاكورة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">تحويلات 4x4 نحو عرق شيغاغا وربط وادي درعة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Dakhla+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="dakhla" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الداخلة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">رحلات داخلية وتأجير</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">رحلات وتأجير في الداخلة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">رحلات من الدار البيضاء/أكادير وتأجير للبحيرة ونقاط الكايت سورف.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Tetouan+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tetouan" data-region="airports buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل تطوان</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مطار تطوان والساحل المتوسطي</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في تطوان</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">مطار وربط نحو المضيق وفنيدق وشفشاون.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Meknes+train+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="meknes" data-region="trains carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل مكناس</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">محطة ONCF وقرب فولوبوليس</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">قطارات وتحويلات في مكناس</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة على خط فاس–الرباط وتأجير لفولوبوليس ومولاي إدريس.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Ifrane+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ifrane" data-region="carhire buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل إفران</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق الأطلس وتأجير</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير وتحويلات في إفران</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">وصول بري من فاس/مكناس مثالي بالسيارة للبحيرات والأرز.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Tinghir+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tinghir" data-region="carhire buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل تنغير</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مضايق تودغا و4x4</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">4x4 وتحويلات في تنغير</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة جولات الصحراء و4x4 وتحويلات مضايق تودغا.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Ouzoud+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="azilal" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل أزيلال</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق شلالات أوزود</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير وتحويلات في أزيلال</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">وصول بالسيارة أو تحويل من مراكش نحو أوزود.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Taroudant+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="taroudant" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل تارودانت</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق سوس وتاكسي كبير</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في تارودانت</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">تاكسي كبير وتأجير من أكادير نحو الأسوار والأطلس الصغير.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Safi+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="safi" data-region="trains buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل آسفي</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">الساحل الأطلسي والحافلات</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">حافلات وتحويلات في آسفي</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">حافلات CTM وتأجير للميناء وتلال الفخار.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=El+Jadida+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="eljadida" data-region="trains carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الجديدة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">الطريق الأطلسي والحافلات</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">حافلات وتحويلات في الجديدة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">ربط من الدار البيضاء وتأجير للساحل والقلعة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Asilah+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="asilah" data-region="trains buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل أصيلة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">قطار والساحل الأطلسي الشمالي</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">قطارات وتحويلات في أصيلة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة ONCF بين طنجة والرباط والمدينة العتيقة مشياً.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Al+Hoceima+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="alhoceima" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الحسيمة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مطار الحسيمة وساحل الريف</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في الحسيمة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">مطار وتأجير لاستكشاف الريف المتوسطي.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Nador+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="nador" data-region="airports trains">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الناظور</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">مطار الناظور والبحيرة</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في الناظور</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">مطار دولي وربط نحو السعيدية والبحيرة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Laayoune+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="laayoune" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل العيون</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">رحلات وصحراء أطلسية</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">رحلات وتأجير في العيون</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">رحلات داخلية وتأجير لاستكشاف الصحراء الأطلسية.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Beni+Mellal+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="benimellal" data-region="airports buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل بني ملال</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق الأطلس المتوسط</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير وتحويلات في بني ملال</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة على طريق الدار البيضاء–فاس ووصول للأطلس.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Kenitra+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="kenitra" data-region="trains carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل القنيطرة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">البراق والأطلسي</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">قطارات وتحويلات في القنيطرة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة البراق ووصول لمهدية وغابة المعمورة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Mohammedia+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="mohammedia" data-region="trains">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل المحمدية</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">قطار وساحل قرب الدار البيضاء</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">قطارات وتحويلات في المحمدية</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة متكررة وقرب الدار البيضاء/المطار.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Guelmim+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="guelmim" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل كلميم</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">بوابة الصحراء والحافلات</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">حافلات وتحويلات في كلميم</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">ربط نحو أكادير والجنوب وتأجير للصحراء.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Errachidia+airport+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="errachidia" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الرشيدية</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">بوابة مرزوكة و4x4</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">4x4 وتحويلات في الرشيدية</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">مركز نحو مرزوكة ومضايق زيز وتأجير 4x4.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Midelt+bus" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="midelt" data-region="buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل ميدلت</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">ممر الأطلس والطريق</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير في ميدلت</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة جبلية بين فاس والرشيدية مثالية بالسيارة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Tiznit+taxi" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tiznit" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل تيزنيت</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق الجنوب والأطلس الصغير</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير وتحويلات في تيزنيت</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">على طريق أكادير–كلميم وتأجير للساحل والجبل.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Tan-Tan+transfer" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tantan" data-region="airports carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل طانطان</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">صحراء أطلسية والطريق</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في طانطان</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">ربط الجنوب وتأجير للساحل الصحراوي.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Berkane+bus" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="berkane" data-region="buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل بركان</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">الشرق والطريق المتوسطي</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير في بركان</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">وصول للسعيدية وجبال بني يزناسن بالسيارة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Khemisset+bus" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="khemisset" data-region="buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل الخميسات</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق الرباط–الأطلس</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في الخميسات</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">محطة بين الرباط ومكناس / الأطلس المتوسط.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Settat+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="settat" data-region="trains">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل سطات</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">طريق الدار البيضاء–مراكش</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في سطات</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">على A7 ووصول سهل بالسيارة أو الحافلة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Berrechid+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="berrechid" data-region="trains">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل برشيد</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">ضواحي الدار البيضاء</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تأجير في برشيد</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">قرب مطار محمد الخامس والطرق السريعة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Larache+bus" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="larache" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل العرائش</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">الأطلسي الشمالي والطريق</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في العرائش</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">بين طنجة والرباط ووصول ليكسوس والساحل.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Ksar+El+Kebir+train" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ksarelkebir" data-region="trains">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل القصر الكبير</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">سهل اللوكوس</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">تحويلات في القصر الكبير</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">ربط الشمال ووصول ريف اللوكوس.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.getyourguide.com/s/?q=Skoura+4x4" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="skoura" data-region="carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">نقل واحة سكورة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">حافلات 4x4 للواحة والقصبات</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">4x4 وتحويلات في سكورة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">تحويلات 4x4 على مسارات النخيل واستلام من القصبات.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                    <a href="https://www.getyourguide.com/s/?q=Sale+transport" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sale" data-region="trains buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">سلا</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">ساحل أبي رقراق</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">النقل في سلا</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">الترامواي وسيارات الأجرة والربط بين سلا والرباط والساحل.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                    <a href="https://www.getyourguide.com/s/?q=Boujdour+transport" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="boujdour" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">بوجدور</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">الصحراء الأطلسية</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">النقل في بوجدور</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">حافلات بين المدن وسيارات الأجرة والطرق الساحلية جنوب الأطلسي.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                    <a href="https://www.getyourguide.com/s/?q=Smara+transport" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="smara" data-region="buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">السمارة</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">الجنوب المغربي</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">النقل في السمارة</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">خطوط الحافلات الجهوية والروابط الطرقية نحو مدينة السمارة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                    <a href="https://www.getyourguide.com/s/?q=Foum+El+Oued+transport" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="foum-el-oued" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">فم الواد</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">ساحل العيون</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">النقل في فم الواد</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">سيارات الأجرة المحلية والربط الطرقي السريع بين فم الواد والعيون.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                    <a href="https://www.getyourguide.com/s/?q=Moulay+Bousselham+transport" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="moulay-bousselham" data-region="buses carhire">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">مولاي بوسلهام</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">بحيرة مرجة الزرقاء</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">النقل في مولاي بوسلهام</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">سيارات الأجرة الكبيرة والطرق المؤدية إلى مولاي بوسلهام ومرجة الزرقاء.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                    <a href="https://www.getyourguide.com/s/?q=Sidi+Bouzid+El+Jadida+transport" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sidi-bouzid" data-region="buses">
+                        <div>
+                            <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+                                <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                    <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                                    <span class="font-bold text-sombre text-lg tracking-tight">سيدي بوزيد</span>
+                                </div>
+                            </div>
+                            <span class="text-xs text-sable font-bold uppercase tracking-wider">ساحل الجديدة</span>
+                            <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">النقل في سيدي بوزيد</h3>
+                            <p class="text-xs text-sombre/70 mt-2 leading-relaxed">سيارات الأجرة الصغيرة والتنقل الساحلي بين سيدي بوزيد والجديدة.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                            <span>احجز تحويلاً / تأجيراً</span>
+                            <span class="group-hover:translate-x-1 transition">→</span>
+                        </div>
+                    </a>
+                
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: FAQ SEO -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-sable uppercase tracking-widest">نصائح سفر عملية</span>
+                <h2 class="text-3xl font-bold text-vert mt-1">أسئلة شائعة حول النقل في المغرب</h2>
+                <p class="text-sombre/70 text-sm mt-2">رخصة القيادة وتذاكر البراق والتاكسي وتحويلات المطار: الأساسيات.</p>
+            </div>
+            <div class="space-y-4">
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+                        <span>هل أحتاج رخصة قيادة دولية لتأجير سيارة في المغرب؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">في معظم الحالات تُقبل رخصة سارية من بلدك (بحروف لاتينية: الاتحاد الأوروبي، أمريكا، بريطانيا، كندا) للتأجير السياحي حتى 90 يوماً. يُنصح بالرخصة الدولية لمزيد من الوضوح عند نقاط التفتيش.</p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+                        <span>متى أحجز تذاكر قطار البراق مسبقاً؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">نوصي بالحجز على موقع ONCF قبل 3 إلى 7 أيام للحصول على أسعار ترويجية ومقاعد الدرجة الأولى، خاصة في عطلات نهاية الأسبوع بين طنجة والرباط والدار البيضاء.</p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+                        <span>ما الفرق بين التاكسي الصغير والكبير؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">التاكسي الصغير يعمل داخل المدينة حتى 3 ركاب بعداد. التاكسي الكبير يربط بين المدن أو المطارات حتى 6 ركاب بسعر ثابت للمقعد.</p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+                        <span>لماذا أحجز تحويلاً خاصاً من المطار بدل تاكسي عند الوصول؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">التحويل المحجوز مسبقاً يضمن سعراً ثابتاً ومتابعة الرحلات عند التأخير والمساعدة في الأمتعة وتوصيلاً من الباب إلى الباب إلى رياضك دون مفاصلة بعد رحلة طويلة.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- BANNIÈRE TRANSPORT AFFILIATION -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div id="transport-booking-banner" class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="max-w-xl text-left z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">تحويلات مطار وتأجير بلا متاعب</span>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight">احجز تحويلات خاصة وسيارات للإيجار</h3>
+                    <p class="text-creme/80 mt-2 text-sm leading-relaxed">صل بهدوء إلى مراكش والدار البيضاء وطنجة وأكادير مع سائقين موثّقين ومركبات مميزة.</p>
+                </div>
+
+                <div class="w-full md:w-auto shrink-0 z-10 text-center">
+                    <a href="https://www.getyourguide.com/s/?q=Morocco+airport+transfer" target="_blank" rel="noopener sponsored" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-8 py-4 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+                       <span>احجز تحويلاً من المطار الآن</span>
+                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </a>
+                    <p class="text-[11px] text-creme/60 mt-2">✓ إلغاء مجاني ومتابعة تأخير الرحلات</p>
+                </div>
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+                <p class="text-xs text-creme/80 leading-relaxed">اكتشف. خطط. عش المغرب.
+دليل السياحة والثقافة المرجعي لاستكشاف المغرب.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">صفحات موصى بها</h4>
+                <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html">دليل مراكش</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html">دليل فاس</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html">دليل السفر إلى أزيلال</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html">دليل سفر سيدي إفني</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html">دليل سفر تزنيت</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html">أكادير والشواطئ</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html">شفشاون الجوهرة الزرقاء</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html">دليل الدار البيضاء</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">المدونة ونصائح السفر</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html">جميع الوجهات ←</a></li>
+        </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">فئات السفر</h4>
+                <ul class="text-xs space-y-2 text-creme/80">
+                    <li><a class="hover:text-white transition" href="../riads/index.html">رياضات وفنادق أصيلة</a></li>
+                    <li><a class="hover:text-white transition" href="../../gastronomy/">المأكولات المغربية</a></li>
+                    <li><a class="hover:text-white transition" href="../experiences/index.html">جولات الصحراء والأنشطة</a></li>
+                    <li><a class="hover:text-white transition" href="index.html">النقل وتأجير السيارات</a></li>
+                    <li><a class="hover:text-white transition" href="../programmes/index.html">الدوائر والبرامج</a></li>
+                    <li><a class="hover:text-white transition" href="../../blog/index.html">المدونة ونصائح السفر</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">تواصل</h4>
+                <p class="text-xs text-creme/80 mb-3">تابع قناتنا على يوتيوب لأدلة فيديو:</p>
+                <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    @moroccotripmap
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+            <p>© MoroccoTripMap. جميع الحقوق محفوظة.</p>
+            <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic & Filtering JS -->
+    <script>
+        function toggleMobileCategories() {
+            const dropdown = document.getElementById('mobile-categories-dropdown');
+            const arrow = document.getElementById('categories-arrow');
+            if (dropdown) {
+                dropdown.classList.toggle('hidden');
+                if (arrow) arrow.classList.toggle('rotate-180');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Language Menu Toggle (Sécurisé contre les conflits de propagation)
+            const langButton = document.getElementById('lang-menu-button');
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+            if (langButton && langDropdown) {
+                langButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', function(e) {
+                    if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            // 40+ City Picker Select Logic & Filtering
+            const cityPickerSelect = document.getElementById('cityPickerSelect');
+            const regionTabs = document.querySelectorAll('.region-tab');
+            const cityCards = document.querySelectorAll('#destinations-grid .city-card');
+            const modeCards = document.querySelectorAll('#dishes-grid .dish-card');
+
+            if (cityPickerSelect) {
+                cityPickerSelect.addEventListener('change', function() {
+                    const selectedCity = this.value;
+                    
+                    regionTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-vert', 'text-white');
+                        t.classList.add('bg-white', 'text-sombre');
+                    });
+
+                    cityCards.forEach(card => {
+                        const cardCity = card.getAttribute('data-city');
+                        if (selectedCity === 'all' || cardCity === selectedCity) {
+                            card.style.display = '';
+                            if (selectedCity !== 'all') {
+                                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            // Region Tabs Handler
+            regionTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    const region = this.getAttribute('data-region');
+                    
+                    regionTabs.forEach(t => {
+                        t.classList.remove('active', 'bg-vert', 'text-white');
+                        t.classList.add('bg-white', 'text-sombre');
+                    });
+                    this.classList.add('active', 'bg-vert', 'text-white');
+                    this.classList.remove('bg-white', 'text-sombre');
+
+                    if (cityPickerSelect) cityPickerSelect.value = 'all';
+
+                    cityCards.forEach(card => {
+                        const cardRegions = (card.getAttribute('data-region') || '').trim().split(/\s+/);
+                        card.style.display = (region === 'all' || cardRegions.includes(region)) ? '' : 'none';
+                    });
+                });
+            });
+
+            // Instant Search Input Logic (Correction complète multilingue & arabe)
+            const searchInput = document.getElementById('pageSearchInput');
+            const searchResults = document.getElementById('pageSearchResults');
+
+            if (searchInput && searchResults) {
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase().trim();
+                    searchResults.innerHTML = '';
+
+                    if (query.length === 0) {
+                        searchResults.classList.add('hidden');
+                        modeCards.forEach(c => c.style.display = '');
+                        cityCards.forEach(c => c.style.display = '');
+                        return;
+                    }
+
+                    // Génération dynamique à chaque frappe pour capturer l'arabe et les traductions instantanées
+                    const searchItems = [
+                        ...Array.from(modeCards).map(c => ({
+                            type: document.documentElement.getAttribute('dir') === 'rtl' ? 'وسيلة نقل' : 'Transport Mode',
+                            title: c.querySelector('h3')?.textContent || '',
+                            element: c
+                        })),
+                        ...Array.from(cityCards).map(c => ({
+                            type: document.documentElement.getAttribute('dir') === 'rtl' ? 'محطة مدينة' : 'City Transport Hub',
+                            title: c.querySelector('h3')?.textContent || '',
+                            element: c
+                        }))
+                    ];
+
+                    const matches = searchItems.filter(item => item.title.toLowerCase().includes(query));
+                    const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+
+                    if (matches.length > 0) {
+                        searchResults.classList.remove('hidden');
+                        matches.forEach(match => {
+                            const div = document.createElement('div');
+                            div.className = `px-4 py-3 hover:bg-creme cursor-pointer text-sm font-medium text-sombre flex items-center justify-between ${isRTL ? 'text-right flex-row-reverse' : 'text-left'}`;
+                            div.innerHTML = `<div><span class="font-bold text-vert">${match.title}</span> <span class="text-xs text-gray-400">(${match.type})</span></div> <span class="text-xs text-sable font-bold">${isRTL ? '←' : '→'}</span>`;
+                            
+                            div.addEventListener('click', function() {
+                                searchInput.value = match.title;
+                                searchResults.classList.add('hidden');
+                                match.element.style.display = '';
+                                match.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            });
+                            searchResults.appendChild(div);
+                        });
+                    } else {
+                        searchResults.classList.remove('hidden');
+                        const noResultText = isRTL ? 'لم يتم العثور على نتائج مطابقة' : 'No transport mode or city hub found';
+                        searchResults.innerHTML = `<div class="px-4 py-3 text-sm text-gray-500 ${isRTL ? 'text-right' : 'text-left'}">${noResultText}</div>`;
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                        searchResults.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- Transport RTL Sync -->
+    <script>
+        (function () {
+            function isArabicActive() {
+                var label = document.getElementById('current-lang-label');
+                var lbl = label ? label.textContent.trim().toLowerCase() : '';
+                var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+                var htmlDir = (document.documentElement.getAttribute('dir') || '').toLowerCase();
+                if (lbl === 'ar' || htmlLang === 'ar' || htmlDir === 'rtl') return true;
+                var bannerTitle = document.querySelector('#transport-booking-banner [data-i18n="transport_page.banner.title"]');
+                if (bannerTitle && /[\u0600-\u06FF]/.test(bannerTitle.textContent || '')) return true;
+                return false;
+            }
+
+            function applyTransportRTL() {
+                var rtl = isArabicActive();
+                document.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                if (rtl) {
+                    document.documentElement.setAttribute('lang', 'ar');
+                }
+
+                var banner = document.getElementById('transport-booking-banner');
+                if (banner) {
+                    banner.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                    var textCol = banner.querySelector('.max-w-xl');
+                    if (textCol) {
+                        textCol.classList.toggle('text-right', rtl);
+                        textCol.classList.toggle('text-left', !rtl);
+                    }
+                }
+
+                var mainEl = document.querySelector('main');
+                if (mainEl) {
+                    mainEl.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                applyTransportRTL();
+                setTimeout(applyTransportRTL, 120);
+                setTimeout(applyTransportRTL, 400);
+                setTimeout(applyTransportRTL, 900);
+            });
+
+            window.addEventListener('load', applyTransportRTL);
+
+            var origSwitch = window.switchLanguage;
+            if (typeof origSwitch === 'function') {
+                window.switchLanguage = function (lang) {
+                    var res = origSwitch.apply(this, arguments);
+                    setTimeout(applyTransportRTL, 60);
+                    setTimeout(applyTransportRTL, 250);
+                    return res;
+                };
+            }
+
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('[onclick*="switchLanguage"]')) {
+                    setTimeout(applyTransportRTL, 60);
+                    setTimeout(applyTransportRTL, 250);
+                }
+            });
+        })();
+    </script>
+    <!-- /Transport RTL Sync -->
+
+    <!-- i18n & Global Search Scripts -->
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

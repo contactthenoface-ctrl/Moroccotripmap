@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -7,14 +8,17 @@ BASE_URL = "https://moroccotripmap.com"
 SRC_ROOT = Path(".")
 OUT_ROOT = Path(".")
 SHARED_JSONS = ("core.json", "common.json", "footer.json")
-SKIP_FILES = {"index.html", "404.html", "google_verification.html"}
+SKIP_FILES = {"404.html", "google_verification.html"}
+
+EXCLUDED_DIRS = {"en", "fr", "es", "ar", "blog", ".git", "__pycache__"}
 
 def discover_pages() -> list[Path]:
     pages = []
-    for p in sorted(SRC_ROOT.glob("*.html")):
+    for p in sorted(SRC_ROOT.rglob("*.html")):
         if p.name in SKIP_FILES:
             continue
-        if any(part.lower() == "blog" for part in p.parts):
+        rel = p.relative_to(SRC_ROOT)
+        if any(part in EXCLUDED_DIRS or part.startswith(".") for part in rel.parts[:-1]):
             continue
         pages.append(p)
     return pages
@@ -94,16 +98,32 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
 def strip_attr(tag: str, attr_name: str) -> str:
     return re.sub(rf'\s+\b{re.escape(attr_name)}=(["\'])[^"\']*\1', "", tag, flags=re.I)
 
-def fix_paths(html: str, prefix: str = "../") -> str:
+def fix_paths(html: str, prefix: str = "../", src_html: Path | None = None, lang: str = "en") -> str:
     def repl(m):
         attr, quote, val = m.group(1), m.group(2), m.group(3)
-        if val.startswith(("http://", "https://", "/", "#", "data:", "mailto:", "tel:")):
+        if not val or val.startswith(("http://", "https://", "/", "#", "data:", "mailto:", "tel:", "javascript:", "blob:")):
             return m.group(0)
-        clean_val = val.lstrip("./")
-        return f"{attr}={quote}{prefix}{clean_val}{quote}"
-    return re.sub(r'\b(href|src)=(["\'])([^"\']+)\2', repl, html, flags=re.I)
-
-
+        if any(tok in val for tok in ("item.", "${", "{{", "+")):
+            return m.group(0)
+        raw_path, sep, suffix = val.partition("#")
+        raw_path, qsep, qsuffix = raw_path.partition("?")
+        tail = (qsep + qsuffix) + (sep + suffix)
+        clean_val = raw_path.lstrip("./")
+        if src_html is not None and clean_val:
+            cand_src = (src_html.parent / raw_path).resolve()
+            if cand_src.exists() and cand_src.is_file():
+                try:
+                    target_rel = cand_src.relative_to(SRC_ROOT.resolve())
+                    out_page_dir = (OUT_ROOT / lang / src_html.relative_to(SRC_ROOT)).parent.resolve()
+                    gen_target = (OUT_ROOT / lang / target_rel).resolve()
+                    dest = gen_target if gen_target.exists() else cand_src
+                    rel_link = os.path.relpath(dest, start=out_page_dir).replace("\\", "/")
+                    return attr + "=" + quote + rel_link + tail + quote
+                except ValueError:
+                    pass
+        return attr + "=" + quote + prefix + clean_val + tail + quote
+    pat = r'\b(href|src)=([\"\'])([^\"\']+)\2'
+    return re.sub(pat, repl, html, flags=re.I)
 def set_meta_desc(html: str, desc: str) -> str:
     safe_desc = desc.replace('"', "&quot;")
     def repl_meta(m):
@@ -247,12 +267,15 @@ def build_one(src_html: Path, lang: str):
     if isinstance(desc_val, str):
         html = set_meta_desc(html, desc_val)
 
-    html = update_links_seo(html, lang, page_name)
-    html = fix_paths(html, "../")
+    rel_path = src_html.relative_to(SRC_ROOT)
+    depth = len(rel_path.parts)
+    prefix = "../" * depth
 
-    out_dir = OUT_ROOT / lang
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / page_name
+    html = update_links_seo(html, lang, str(rel_path))
+    html = fix_paths(html, prefix, src_html=src_html, lang=lang)
+
+    out_file = OUT_ROOT / lang / rel_path
+    out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(html, encoding="utf-8")
     return sorted(missing)
 

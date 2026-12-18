@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="ltr" lang="fr">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="google" content="notranslate"/>
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>"/>
+
+    <!-- SEO & Metadata -->
+    <title data-i18n="itineraries_page.seo.title">Morocco Travel Itineraries by Region &amp; Duration | MoroccoTripMap</title>
+    <meta content="Explorez le Maroc avec des circuits complets de 5, 7 et 10 jours dans 6 régions : Villes Impériales, Rif du Nord, Sahara, Côte Atlantique, Atlas et Oasis de l'Est." name="description"/>
+    <meta content="morocco itineraries by region, casablanca rabat marrakech tour, north morocco 5 days, imperial cities 7 days road trip, morocco 10 days itinerary" name="keywords"/>
+    <link href="https://moroccotripmap.com/fr/programmes/index.html" rel="canonical"/>
+
+    <!-- Open Graph / Social Media -->
+    <meta content="website" property="og:type"/>
+    <meta content="Circuits Complets au Maroc par Région | MoroccoTripMap" property="og:title"/>
+    <meta content="Choisissez votre région et la durée du séjour pour découvrir des itinéraires multi-villes conçus par des experts." property="og:description"/>
+    <meta content="https://moroccotripmap.com/programmes/index.html" property="og:url"/>
+    <meta content="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+    <!-- Hreflang Tags -->
+    <link href="https://moroccotripmap.com/en/programmes/index.html" hreflang="en" rel="alternate"/>
+    <link href="https://moroccotripmap.com/fr/programmes/index.html" hreflang="fr" rel="alternate"/>
+    <link href="https://moroccotripmap.com/es/programmes/index.html" hreflang="es" rel="alternate"/>
+    <link href="https://moroccotripmap.com/ar/programmes/index.html" hreflang="ar" rel="alternate"/>
+    <link href="https://moroccotripmap.com/en/programmes/index.html" hreflang="x-default" rel="alternate"/>
+
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+                <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../../images/logo.webp"/>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+                <a class="hover:text-vert transition" href="../destinations.html">Destinations</a>
+                <div class="relative inline-block text-left" id="categories-menu-container">
+                    <button class="flex items-center gap-1.5 hover:text-vert transition" onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" type="button">
+                        <span>Catégories</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1" id="categories-menu-dropdown">
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/index.html">Séjours & Riads</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">Gastronomie</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html">Expériences</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html">Monuments & Musées</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/index.html">Transport & Location</a>
+                        <a class="block px-4 py-2.5 text-sm font-bold text-vert bg-creme transition" href="index.html">Itinéraires</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/index.html">Guides de voyage</a>
+                    </div>
+                </div>
+                <a class="hover:text-vert transition" href="../guides/histoire.html">Histoire</a>
+                <a class="hover:text-vert transition" href="../../blog/index.html">Blog</a>
+                <a class="hover:text-vert transition" href="../contact.html">Contact</a>
+            </nav>
+            
+            <!-- Lang Switcher & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="relative inline-block text-left" id="lang-menu-container">
+                    <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button" type="button">
+                        <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                        <span id="current-lang-label">EN</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    
+                    <div class="hidden absolute right-0 mt-3 w-40 bg-white border border-sable/20 rounded-xl shadow-xl z-50 overflow-hidden py-1" id="lang-menu-dropdown">
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('en')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                            English
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('fr')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>
+                            Français
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('es')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>
+                            Español
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('ar')" type="button">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>
+                            العربية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" type="button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">Langue / Language</span>
+                <div class="flex gap-2">
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('en')" type="button">EN</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('fr')" type="button">FR</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('es')" type="button">ES</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('ar')" type="button">AR</button>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>Accueil</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>Destinations</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <div>
+                    <button class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" onclick="toggleMobileCategories()" type="button">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            <span>Catégories</span>
+                        </div>
+                        <svg class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" id="categories-arrow" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm" id="mobile-categories-dropdown">
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/index.html">Séjours & Riads</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">Gastronomie</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html">Expériences</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html">Monuments & Musées</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/index.html">Transport & Location</a>
+                        <a class="py-1.5 hover:text-vert transition text-vert font-bold" href="index.html">Itinéraires</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/index.html">Guides de voyage</a>
+                    </div>
+                </div>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoire.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>Histoire</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>Blog</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>Contact</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <div class="bg-vert text-creme py-14 px-4 sm:px-6 lg:px-8 relative">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none"><div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sable/10 rounded-full blur-3xl"></div></div>
+            <div class="max-w-7xl mx-auto relative">
+                <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+                    <a class="hover:text-white transition" href="../index.html">Accueil</a>
+                    <span>/</span>
+                    <span class="text-white">Itinéraires Maroc</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">Circuits de Voyage au Maroc à Travers 6 Régions Géographiques</h1>
+                <p class="text-creme/90 max-w-3xl text-sm sm:text-lg leading-relaxed"><span>Sélectionnez une région ci-dessous et choisissez des parcours de 5, 7 ou 10 jours conçus avec des temps de route réalistes, des liaisons multi-villes et des conseils d'experts testés sur le terrain.</span></p>
+                <div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">6</strong> <span>Régions Géographiques</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">18</strong> <span>Circuits Sur Mesure</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">100%</strong> <span>Testés sur le Terrain</span></span>
+                </div>
+
+                <!-- Instant Search Bar -->
+                <div class="mt-8 max-w-lg relative z-40">
+                    <div class="relative">
+                        <input autocomplete="off" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-sombre placeholder-gray-400 outline-none shadow-md text-sm border border-sable/20 focus:border-sable transition" id="pageSearchInput" data-i18n-placeholder="itineraries_page.search_placeholder" placeholder="Search route (e.g. Casablanca, Fes, Chefchaouen, Desert, 7 days)..." type="text"/>
+                        <svg class="w-5 h-5 text-sable absolute left-3.5 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <div class="absolute top-full left-0 w-full mt-2 bg-white rounded-2xl shadow-2xl overflow-hidden hidden z-50 text-sombre text-sm border border-sable/20 max-h-64 overflow-y-auto divide-y divide-gray-100" id="pageSearchResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 REGIONS CARDS SELECTOR (100% SVG - NO EMOJIS) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                
+                <!-- Region 1: Villes Impériales & Centre -->
+                <button class="region-tab-btn active bg-white border-2 border-vert rounded-2xl p-3.5 text-left shadow-md hover:shadow-lg transition flex flex-col justify-between" onclick="switchRegion('imperial', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">Impérial</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-vert text-xs sm:text-sm leading-tight">Villes Impériales</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">Casa, Rabat, Fès</p>
+                    </div>
+                </button>
+
+                <!-- Region 2: Nord & Méditerranée -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('north', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">Nord</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">Nord & Rif</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">Tanger, Chefchaouen</p>
+                    </div>
+                </button>
+
+                <!-- Region 3: Sud & Désert du Sahara -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('south', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">Sahara</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">Sud & Désert</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">Marrakech, Merzouga</p>
+                    </div>
+                </button>
+
+                <!-- Region 4: Côte Atlantique & Souss -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('atlantic', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M2 12c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0M2 16c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0M2 8c1.5-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3.5 1.5 5 0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">Côte</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">Côte Atlantique</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">Essaouira, Agadir</p>
+                    </div>
+                </button>
+
+                <!-- Region 5: Moyen & Haut Atlas -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('atlas', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 20L9 8l3 6 2-4 6 10H4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">Atlas</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">Montagnes de l'Atlas</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">Imlil, Toubkal, Aroumd</p>
+                    </div>
+                </button>
+
+                <!-- Region 6: Oriental & Oasis du Sud -->
+                <button class="region-tab-btn bg-white border border-sable/20 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" onclick="switchRegion('oriental', this)" type="button">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <svg class="w-6 h-6 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                        <span class="text-[9px] font-extrabold bg-sable/20 text-sable px-2 py-0.5 rounded-full uppercase">Oasis</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sombre text-xs sm:text-sm leading-tight">Est & Oasis</h3>
+                        <p class="text-[10px] text-sombre/70 mt-0.5">Oujda, Figuig</p>
+                    </div>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- DURATION FILTER BAR -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+            <div class="bg-white rounded-2xl p-3 border border-sable/20 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider pl-2 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    <span>Filtrer par durée :</span>
+                </span>
+                <div class="flex gap-2">
+                    <button class="duration-btn bg-vert text-white hover:bg-vert text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('all', this)" data-days="all" type="button">Toutes Durées</button>
+                    <button class="duration-btn bg-creme text-sombre hover:bg-sable/20 text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('5', this)" data-days="5" type="button">5 Jours</button>
+                    <button class="duration-btn bg-creme text-sombre hover:bg-sable/20 text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('7', this)" data-days="7" type="button">7 Jours</button>
+                    <button class="duration-btn bg-creme text-sombre hover:bg-sable/20 text-xs font-bold px-4 py-2 rounded-xl transition" onclick="filterDuration('10', this)" data-days="10" type="button">10 Jours</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ITINERARIES CONTAINER (ORGANIZED BY REGION) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16" id="itineraries-container">
+
+            <!-- ==================== REGION 1: VILLES IMPÉRIALES & CENTRE ==================== -->
+            <div class="region-block space-y-12" id="region-imperial">
+                
+                <!-- Circuit 1: 5 Days Imperial Express -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 Jours / 4 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Triangle Express 5 Jours : Casablanca, Rabat & Marrakech</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Conçu pour les séjours courts, les amateurs de culture et les professionnels. Reliez la capitale économique, la capitale administrative et la Ville Rouge via le train à grande vitesse et les autoroutes modernes.</p>
+                    </div>
+
+                    <!-- Identity Card Table -->
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">5 Jours / 4 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Casablanca + Rabat + Marrakech</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Train Al Boraq + chauffeur privé en ville</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Séjours courts, voyageurs d'affaires, couples</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen à haut de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 1</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Modernité de Casablanca & Mosquée Hassan II</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Arrivée à l'aéroport Mohammed V. Visite guidée de la mosquée Hassan II, construite sur une falaise face à l'Atlantique, puis balade dans le quartier Habous Art déco et dîner de fruits de mer sur la Corniche.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../destinations.html">
+                                    <span>Découvrir les guides et monuments de Casablanca</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Rabat Capitale Impériale & Kasbah des Oudayas</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Prenez le train Al Boraq (45 min) vers Rabat. Visitez la Tour Hassan, le Mausolée Mohammed V et flânez dans la kasbah bleue et blanche des Oudayas face au Bouregreg.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../transport/index.html">
+                                    <span>Réserver le train à grande vitesse Al Boraq</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 à 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Immersion Médina de Marrakech & Départ</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Route vers Marrakech. Installation en riad traditionnel, Bahia, Tombeaux saadiens, Jardin Majorelle et ambiance de Jemaa el-Fna au coucher du soleil.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../marrakech.html">
+                                    <span>Explorer les riads et activités à Marrakech</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Prenez le train Al Boraq tôt le matin entre Casablanca et Rabat pour éviter les embouteillages et maximiser l'après-midi dans la kasbah côtière de Rabat.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days Imperial Loop -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 Jours / 6 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Circuit des Capitales Impériales 7 Jours : Casablanca, Rabat, Fès & Marrakech</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Le grand classique des villes impériales : Casablanca, Rabat, Fès et Marrakech en une semaine, avec temps pour médinas, monuments et gastronomie.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">7 Jours / 6 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Casablanca ➔ Rabat ➔ Meknès & Volubilis ➔ Fès ➔ Marrakech</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Voiture de location ou chauffeur privé</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Amoureux de culture, passionnés d'histoire, familles</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen à luxe</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Modernité de Casablanca & Patrimoine Royal de Rabat</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Admirez la mosquée Hassan II à Casablanca, puis route vers Rabat : nécropole de Chellah, Tour Hassan et kasbah des Oudayas, dîner au bord de la marina.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 & 4</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Volubilis Romain, Meknès & Médina de Fès</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Mosaiques romaines UNESCO de Volubilis et porte Bab Mansour à Meknès. Deux journées dans les tanneries Chouara et l'université Al Quaraouiyine à Fès.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../destinations.html">
+                                    <span>Découvrir notre guide Fès et Meknès</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 5 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Route Scénique du Haut Atlas vers Marrakech</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Descente vers Marrakech pour deux jours de souks, palais et dîners en rooftop face à Jemaa el-Fna.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Engagez un guide officiel à Fès pour votre première matinée. Naviguer dans les 9 000 ruelles sans voitures de Fès el-Bali est bien plus agréable avec un conteur local certifié.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 3: 10 Days Grand Imperial & Sahara -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 Jours / 9 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Grand Tour Complet 10 Jours : Villes Impériales & Sahara de Merzouga</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">L'itinéraire complet : toutes les villes impériales plus les dunes de Merzouga, sans précipitation, avec étapes désert et retours confortables.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">10 Jours / 9 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Casablanca ➔ Rabat ➔ Fès ➔ Merzouga ➔ Marrakech</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Mix train, 4x4 désert et chauffeur</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Voyageurs complets, photographes, couples</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen à luxe</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Villes Impériales : Casa, Rabat & Fès</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Découverte approfondie de Casablanca, Rabat et Fès avec temps libre dans les médinas et monuments majeurs.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Route des Kasbahs & Dunes de Merzouga</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Via le Moyen Atlas et la vallée du Ziz jusqu'aux dunes d'Erg Chebbi : nuit en bivouac, chameaux et lever de soleil sur le Sahara.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../experiences/index.html">
+                                    <span>Comparer les bivouacs de luxe à Merzouga</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 8 à 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Retour & Marrakech</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Remontée vers Marrakech pour souks, jardins et départ.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Réservez le camp de désert à l'avance en haute saison (printemps et automne). Les camps de luxe à Erg Chebbi se remplissent rapidement.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 2: NORD & MÉDITERRANÉE ==================== -->
+            <div class="region-block hidden space-y-12" id="region-north">
+                
+                <!-- Circuit 1: 5 Days North Coastal -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 Jours / 4 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Perle du Nord 5 Jours : Tanger, Asilah & Chefchaouen</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Côte atlantique nord, médina artistique d'Asilah et rues bleues de Chefchaouen — l'essentiel du nord en cinq jours.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">5 Jours / 4 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Tanger ➔ Asilah ➔ Chefchaouen</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Voiture de location ou grands taxis</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Photographes, couples, voyageurs solo</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Économique à moyen</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Tanger & Asilah sur l'Atlantique</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Cap Spartel, Grottes d'Hercule et médina de Tanger ; journée à Asilah, cité artistique blanche face à l'océan.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../destinations.html">
+                                    <span>Lire les guides Tanger et Asilah</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 à 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Chefchaouen Ville Bleue</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Immersion dans les ruelles indigo de Chefchaouen, point de vue Ras El Maa et ambiance du Rif.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Portez des chaussures confortables à Chefchaouen : les ruelles sont escarpées et les points de vue demandent un peu de marche.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days North & Fes Combo -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 Jours / 6 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Nord Complet 7 Jours : Cascades d'Akchour & Médina de Fès</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Tanger, Chefchaouen, cascades d'Akchour et immersion dans la médina de Fès pour une semaine nordique riche.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">7 Jours / 6 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Tanger ➔ Chefchaouen ➔ Akchour ➔ Fès</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Voiture de location</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Randonneurs, culture, familles</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Tanger & Côte Atlantique</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Tanger, Cap Spartel et route vers Asilah ou directement vers le Rif.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 & 4</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Chefchaouen & Cascades d'Akchour</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Ville bleue et randonnée vers les cascades d'Akchour dans le parc Talassemtane.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 5 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Médina de Fès</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Descente vers Fès pour explorer la plus vaste médina piétonne du monde.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Les cascades d'Akchour se visitent mieux en matinée pour éviter la foule et profiter de la lumière dans les gorges.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 3: 10 Days Grand Northern Circuit -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 Jours / 9 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Boucle Nord & Méditerranée 10 Jours</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Tour complet du nord et de la côte méditerranéenne : Tanger, Rif, Chefchaouen et prolongements vers l'est côtier.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">10 Jours / 9 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Tanger ➔ Asilah ➔ Tétouan ➔ Chefchaouen ➔ Fès</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Voiture de location</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Explorateurs du nord, photographes</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Tanger, Asilah & Tétouan</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Nord atlantique et méditerranéen : ports, médinas et héritage andalou.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 6</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Chefchaouen & Rif</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Ville bleue, randonnées et villages du Rif.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 7 à 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Fès & Région</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Immersion Fès et environs avant départ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 3: SUD & DÉSERT DU SAHARA ==================== -->
+            <div class="region-block hidden space-y-12" id="region-south">
+                
+                <!-- Circuit 1: 5 Days Sahara Express -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 Jours / 4 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Express Sahara 5 Jours : Marrakech, Ouarzazate & Dunes de Merzouga</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">De Marrakech aux dunes d'Erg Chebbi via Ouarzazate — le désert en format condensé mais mémorable.</p>
+                    </div>
+
+                    <!-- Identity Card Table -->
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">5 Jours / 4 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Marrakech ➔ Ouarzazate ➔ Merzouga</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">4x4 ou minibus avec chauffeur</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Amoureux du désert, couples, familles</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 1</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Marrakech à Ouarzazate via Tizi n'Tichka</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Traversée du Haut Atlas par le col Tizi n'Tichka, arrêt éventuel à Aït Benhaddou, arrivée à Ouarzazate.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../marrakech.html">
+                                    <span>Explorer nos riads et guides Marrakech</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Vallées du Dadès ou Route vers Merzouga</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Gorges et kasbahs du sud, progression vers les portes du désert.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Dunes d'Erg Chebbi & Nuit en Camp</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Balade à chameau, coucher de soleil sur les dunes et nuit en bivouac.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../experiences/index.html">
+                                    <span>Découvrir les camps désert vérifiés à Merzouga</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 4</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Lever de Soleil Sahara & Retour</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Aube sur les dunes et retour vers Ouarzazate ou Marrakech.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Emportez un foulard (chèche) et une veste légère : les nuits dans les dunes sont fraîches même après des journées chaudes.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days Grand South Classic -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300" id="grand-classique">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 Jours / 6 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Grand Sud 7 Jours : Marrakech à Merzouga & Médina de Fès</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Sahara, vallées du sud et retour vers Fès : le grand classique Marrakech–désert–Fès en une semaine.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">7 Jours / 6 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Marrakech ➔ Merzouga ➔ Fès</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">4x4 ou circuit organisé</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Aventuriers, photographes</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen à luxe</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Marrakech – Atlas – Ouarzazate</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Col de Tichka, Aït Benhaddou et Ouarzazate, porte du désert.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 à 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Merzouga & Erg Chebbi</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Dunes, campements, chameaux et vie saharienne.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 6 & 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Vers Fès via le Moyen Atlas</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Remontée par Midelt ou Errachidia vers Fès.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Un 4x4 n'est pas obligatoire jusqu'à Merzouga (route bitumée), mais utile pour les pistes autour des dunes.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 3: 10 Days Wild Draâ & Erg Chigaga -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300" id="aventure-authentique">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 Jours / 9 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Expédition Sahara Profond & Vallée du Drâa : Piste 4x4 Erg Chigaga</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Désert sauvage d'Erg Chigaga, vallée du Drâa et pistes 4x4 pour voyageurs en quête d'immersion profonde.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">10 Jours / 9 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Marrakech ➔ Drâa ➔ Erg Chigaga</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">4x4 avec guide</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Aventuriers, hors des sentiers battus</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Économique à moyen</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Marrakech & Route des Kasbahs</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Atlas, Aït Benhaddou, Ouarzazate et vallée du Drâa.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Erg Chigaga en 4x4</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Piste vers les dunes sauvages d'Erg Chigaga, bivouacs isolés.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 8 à 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Retour & Oasis</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Remontée par les oasis et retour Marrakech ou Fès.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Erg Chigaga exige un 4x4 expérimenté et un guide local : ne partez pas seul sur la piste.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 4: CÔTE ATLANTIQUE & SOUSS ==================== -->
+            <div class="region-block hidden space-y-12" id="region-atlantic">
+                
+                <!-- Circuit 1: 5 Days Slow Travel Atlantic -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300" id="slow-travel-atlantique">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 Jours / 4 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Brise Atlantique 5 Jours : Essaouira, Imsouane & Taghazout</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Côte atlantique, spots de surf et médina d'Essaouira — détente et vagues en cinq jours.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">5 Jours / 4 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Essaouira ➔ Imsouane ➔ Taghazout</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Voiture compacte ou transferts</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Surfeurs, solo, couples, bien-être</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Flexible (auberges aux resorts de luxe)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Essaouira Médina & Port</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Remparts UNESCO, port de pêche, ateliers d'artisans et fruits de mer.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../../gastronomy/">
+                                    <span>Découvrir les meilleurs restaurants de fruits de mer à Essaouira</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Imsouane & Spots de Surf</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Côte atlantique, baies et ambiance surf.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 & 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Taghazout & Retour</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Villages de surf et route vers Agadir ou Marrakech.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="mt-8 bg-creme border-l-4 border-sable rounded-r-2xl p-5 shadow-sm">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-sable shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <p class="text-xs sm:text-sm text-sombre/90 leading-relaxed">
+                                <strong class="text-vert font-bold"><span>Conseil d'Expert Local :</span></strong> <span>Essaouira est venteuse toute l'année : prévoyez un coupe-vent même en été.</span>
+                            </p>
+                        </div>
+                    </blockquote>
+                </article>
+
+                <!-- Circuit 2: 7 Days Marrakech + Coastal Loop -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 Jours / 6 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Combo Marrakech & Côte Atlantique 7 Jours : Souks aux Vagues</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Médina de Marrakech puis route vers Essaouira et la côte pour allier culture et océan.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">7 Jours / 6 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Marrakech ➔ Essaouira ➔ Taghazout</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Location ou Supratours + chauffeur</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Couples, amis, variété</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Marrakech Souks & Palais</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Médina, jardins et départ vers la côte.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 à 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Essaouira & Côte</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Essaouira et villages côtiers vers le sud.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 6 & 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Taghazout / Paradise Valley</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Surf, plages et éventuelle escapade vallée.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 3: 10 Days Deep South Atlantic & Legzira Arches -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 Jours / 9 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Expédition Atlantique & Anti-Atlas : Mirleft à l'Arche de Legzira</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Côte sud atlantique, Anti-Atlas et arche de Legzira pour une exploration maritime et montagneuse.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">10 Jours / 9 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Essaouira ➔ Taghazout ➔ Tiznit ➔ Mirleft ➔ Legzira</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Voiture de location</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Road trips hors des sentiers, photographes</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Économique à moyen</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Essaouira & Taghazout</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Côte centrale atlantique.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Tiznit, Mirleft & Legzira</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Sud atlantique, falaises et arche de Legzira.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 8 à 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Anti-Atlas & Retour</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Intérieur et retour vers Agadir ou Marrakech.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            <!-- ==================== REGION 5: MOYEN & HAUT ATLAS ==================== -->
+            <div class="region-block hidden space-y-12" id="region-atlas">
+                
+                <!-- Circuit 1: 5 Days Atlas Excursions -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 Jours / 4 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Porte de l'Atlas 5 Jours : Imlil, Ourika & Ouzoud</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Vallées berbères, cascades d'Ouzoud et villages d'Imlil — l'Atlas accessible depuis Marrakech.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">5 Jours / 4 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Marrakech ➔ Ourika ➔ Imlil ➔ Ouzoud</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Location ou transferts jour</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Randonneurs, nature, familles</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Économique à moyen</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jour 1</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Vallée de l'Ourika</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Cascades, villages berbères et déjeuner chez l'habitant.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 2 & 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Imlil & Toubkal Base</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Village de montagne, randonnées faciles vers les refuges.</p>
+                                <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition mt-2" href="../experiences/index.html">
+                                    <span>Réserver un guide certifié du Haut Atlas</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 & 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Cascades d'Ouzoud & Retour</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Plus hautes cascades d'Afrique du Nord et retour Marrakech.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 2: 7 Days Complete Atlas Traverse -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 Jours / 6 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Traversée Moyen & Haut Atlas 7 Jours : Azrou, Bin El Ouidane & Toubkal</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Cèdres d'Azrou, lacs de barrage et approches du Toubkal pour une semaine de montagne.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">7 Jours / 6 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Fès ➔ Ifrane ➔ Azrou ➔ Lacs ➔ Toubkal</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">SUV 4x4 ou chauffeur montagne</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Trekkers, photographes, écotourisme</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Fès – Ifrane – Azrou</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Moyen Atlas, cèdres et singes magots.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 à 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Lacs & Bin El Ouidane</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Barrages, lacs et routes de montagne.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 6 & 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Approches du Toubkal</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Imlil et randonnées avant retour.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 3: 10 Days High Atlas & Sahro Summit Trail -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 Jours / 9 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Grande Expédition Montagne : Sommet du Toubkal & Canyons du Jbel Saghro</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Trek vers le Toubkal et canyons du Saghro pour alpinistes et randonneurs expérimentés.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">10 Jours / 9 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Marrakech ➔ Imlil ➔ Refuge Toubkal ➔ Saghro</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Guide de montagne certifié + mulets + 4x4</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Randonneurs expérimentés, alpinistes</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Préparation & Imlil</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Acclimatation et montée vers les refuges.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Ascension du Toubkal</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Trek vers le sommet (4 167 m) avec guide certifié.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 8 à 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Jbel Saghro ou Descente</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Canyons du Saghro ou retour progressif vers Marrakech.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- ==================== REGION 6: ORIENTAL & OASIS DU SUD ==================== -->
+            <div class="region-block hidden space-y-12" id="region-oriental">
+                
+                <!-- Circuit 1: 5 Days Ziz Valley & Oasis -->
+                <article class="itinerary-card duration-5 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">5 Jours / 4 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Porte des Oasis 5 Jours : Errachidia, Gorges du Ziz & Merzouga</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Oasis pré-sahariennes, gorges du Ziz et dunes de Merzouga depuis l'est.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">5 Jours / 4 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Errachidia ➔ Gorges du Ziz ➔ Erfoud ➔ Merzouga</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Vol intérieur + 4x4 local</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Séjours express, familles, photo</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen à luxe</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 & 2</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Errachidia & Gorges du Ziz</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Arrivée, oasis et gorges spectaculaires.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 3 à 5</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Erfoud & Merzouga</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Mer d'ergs, dunes et campements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 2: 7 Days Mediterranean Oriental & Oujda -->
+                <article class="itinerary-card duration-7 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">7 Jours / 6 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Méditerranée Orientale & Patrimoine 7 Jours : Oujda, Saïdia & Berkane</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Côte de Saïdia, Oujda et montagnes de Berkane — l'Oriental méconnu.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">7 Jours / 6 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Oujda ➔ Berkane ➔ Zegzel ➔ Saïdia</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">Location (aéroport Angad)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Plage, culture, hors des sentiers</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Moyen de gamme</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Oujda & Berkane</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Patrimoine de l'Oriental et gorges de Zegzel.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Saïdia & Côte Méditerranéenne</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Plages de Saïdia et détente en bord de mer.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Circuit 3: 10 Days Deep Eastern Oasis & Figuig -->
+                <article class="itinerary-card duration-10 bg-white rounded-3xl p-6 sm:p-10 border border-sable/20 shadow-sm hover:shadow-md transition duration-300">
+                    <div class="max-w-4xl">
+                        <span class="inline-block bg-sable/15 text-sable font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-3">10 Jours / 9 Nuits</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-vert tracking-tight leading-tight mb-4">Frontière Est & Oasis Millénaire de Figuig 10 Jours</h2>
+                        <p class="text-sombre/80 text-sm sm:text-base leading-relaxed mb-6">Expédition vers Figuig et les confins orientaux, oasis historiques et paysages uniques.</p>
+                    </div>
+
+                    <div class="my-6 overflow-x-auto">
+                        <h3 class="text-xs font-bold text-sable uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Fiche d'Identité du Circuit</span>
+                        </h3>
+                        <table class="w-full text-left border-collapse bg-creme rounded-2xl overflow-hidden border border-sable/15 text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-vert text-white font-semibold">
+                                    <th class="p-3.5 w-1/3 sm:w-1/4 border-b border-sable/20">Critère</th>
+                                    <th class="p-3.5 border-b border-sable/20">Détail & Recommandation</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sable/10 text-sombre/90">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Durée</td>
+                                    <td class="p-3.5">10 Jours / 9 Nuits</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Étapes Clés</td>
+                                    <td class="p-3.5 font-medium">Oujda ➔ Bouarfa ➔ Figuig</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Transport Idéal</td>
+                                    <td class="p-3.5">SUV 4x4 ou longue location</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Profil Voyageur</td>
+                                    <td class="p-3.5">Authenticité, anthropologie, histoire</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-vert bg-sable/5">Budget Estimé</td>
+                                    <td class="p-3.5">Économique à moyen</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-bold text-vert mb-6 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-sable" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                            <span>Calendrier des Étapes & Détails</span>
+                        </h3>
+                        <div class="relative border-l-2 border-sable/30 ml-3 pl-6 sm:pl-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 1 à 3</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Oujda & Est</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Découverte d'Oujda et départ vers le sud-est.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 4 à 7</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Figuig Oasis Millénaire</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Oasis frontalière, ksours et patrimoine unique.</p>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold text-sable uppercase tracking-wider">Jours 8 à 10</span>
+                                <h4 class="font-bold text-sombre text-sm sm:text-base mt-0.5">Retour via Bouarfa</h4>
+                                <p class="text-xs sm:text-sm text-sombre/70 mt-1 leading-relaxed">Steppe et retour vers Oujda ou Errachidia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+        <!-- AFFILIATION BANNER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="max-w-xl text-left z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">Réservez en Toute Confiance</span>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight">Chauffeurs, Locations 4x4 & Tours Guidés</h3>
+                    <p class="text-creme/80 mt-2 text-sm leading-relaxed">Réservez des chauffeurs-guides vérifiés, des 4x4 désert et des excursions dans les 6 régions du Maroc via nos partenaires GetYourGuide et Rentalcars.</p>
+                </div>
+
+                <div class="w-full md:w-auto shrink-0 z-10 text-center">
+                    <a class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-8 py-4 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5" href="https://www.getyourguide.com/s/?q=Morocco+tours" rel="noopener sponsored" target="_blank">
+                       <span>Explorer les Excursions</span>
+                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+                    </a>
+                    <p class="text-[11px] text-creme/60 mt-2"><span>✓ Annulation gratuite & support client 24/7</span></p>
+                </div>
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDED BLOG ARTICLES (SEO Interlinking) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/20">
+            <div class="mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">Préparation Essentielle</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">Guides Pratiques pour Conduire au Maroc</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Article 1 -->
+                <a class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col" href="../../blog/driving-in-morocco.html">
+                    <div class="h-44 overflow-hidden relative">
+                        <img alt="Driving in Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/programmes/driving-morocco.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Guide de Conduite</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sombre group-hover:text-vert transition text-base line-clamp-2"><span>Louer & Conduire une Voiture au Maroc : Conseils d'Experts</span></h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-3"><span>Cols de montagne, contrôles de police, autoroutes à péage, et choix entre 4x4 ou citadine.</span></p>
+                        <span class="mt-auto pt-4 text-xs font-bold text-sable flex items-center gap-1 group-hover:translate-x-1 transition duration-200"><span>Lire l'Article →</span></span>
+                    </div>
+                </a>
+
+                <!-- Article 2 -->
+                <a class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col" href="../../blog/desert-packing-list.html">
+                    <div class="h-44 overflow-hidden relative">
+                        <img alt="Packing List" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/programmes/packing-list.webp"/>
+                        <span class="absolute top-3 left-3 bg-sable text-sombre text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Liste de Bagages</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sombre group-hover:text-vert transition text-base line-clamp-2"><span>Essentiels à Emporter : Médinas au Sahara</span></h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-3"><span>Tenue respectueuse, nuits froides du désert et équipement pour le trekking dans le Haut Atlas.</span></p>
+                        <span class="mt-auto pt-4 text-xs font-bold text-sable flex items-center gap-1 group-hover:translate-x-1 transition duration-200"><span>Lire l'Article →</span></span>
+                    </div>
+                </a>
+
+                <!-- Article 3 -->
+                <a class="group bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col" href="../../blog/morocco-travel-budget.html">
+                    <div class="h-44 overflow-hidden relative">
+                        <img alt="Budget Planning" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/programmes/budget-planning.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Budget</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-bold text-sombre group-hover:text-vert transition text-base line-clamp-2"><span>Budget Voyage Maroc : Coûts Quotidiens Détaillés</span></h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-3"><span>Repas, riads, chauffeurs, carburant, pourboires et gestion du cash dans les oasis isolées.</span></p>
+                        <span class="mt-auto pt-4 text-xs font-bold text-sable flex items-center gap-1 group-hover:translate-x-1 transition duration-200"><span>Lire l'Article →</span></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION SECTION -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/20" id="faq">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">Des Questions ?</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">Questions Fréquentes sur les Road Trips au Maroc</h2>
+                <p class="text-xs sm:text-sm text-sombre/70 mt-2 max-w-xl mx-auto"><span>Tout ce qu'il faut savoir avant de choisir votre circuit dans les 6 régions.</span></p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')" type="button">
+                        <span>Combien de jours pour visiter les Villes Impériales et le Désert ?</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>7 à 10 jours sont idéaux. Un circuit de 7 jours permet de combiner Casablanca, Rabat, Fès et Marrakech, ou de se concentrer sur Marrakech et le désert de Merzouga. Un parcours de 10 jours offre la flexibilité pour tout voir sans précipitation.</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')" type="button">
+                        <span>Est-il facile de voyager en train entre les grandes régions du Maroc ?</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>Oui ! L'ONCF exploite le TGV Al Boraq entre Tanger, Kénitra, Rabat et Casablanca en moins de 2 heures. Des trains classiques relient aussi Casablanca, Marrakech, Meknès et Fès. Pour le désert ou la montagne, un 4x4 ou un chauffeur privé est recommandé.</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')" type="button">
+                        <span>Quel désert choisir : Erg Chebbi (Merzouga) ou Erg Chigaga ?</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>Erg Chebbi (Merzouga) offre de hautes dunes dorées accessibles par route bitumée et des camps de glamping. Erg Chigaga est plus sauvage et isolé, accessible après 3 heures de piste 4x4 — idéal pour les voyageurs en quête de solitude.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCHEMA.ORG FAQ STRUCTURAL DATA (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many days are ideal to visit both Imperial Cities and the Desert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7 to 10 days is ideal to combine imperial capitals like Casablanca, Rabat, and Fes with the Sahara desert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it easy to travel between major regions by train in Morocco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, ONCF high-speed Al Boraq trains connect Tangier, Rabat, and Casablanca smoothly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which desert region is better: Erg Chebbi (Merzouga) or Erg Chigaga?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Erg Chebbi is accessible with paved roads and glamping, while Erg Chigaga offers wild, off-road remote dunes."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+            <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+            <p class="text-xs text-creme/80 leading-relaxed">Découvrir. Planifier. Vivre le Maroc.
+Le guide touristique et culturel de référence pour explorer le Maroc.</p>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Pages recommandées</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html">Guide de Marrakech</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html">Guide de Fès</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html">Guide de voyage Azilal</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html">Guide de voyage Sidi Ifni</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html">Guide de voyage Tiznit</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html">Agadir Soleil & Plage</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html">Chefchaouen la Perle Bleue</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html">Guide de Casablanca</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">Blog & Conseils voyage</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html">Toutes les destinations →</a></li>
+        </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Catégories de voyage</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+                <li><a class="hover:text-white transition" href="../riads/index.html">Riads & Hôtels authentiques</a></li>
+                <li><a class="hover:text-white transition" href="../../gastronomy/">Gastronomie marocaine</a></li>
+                <li><a class="hover:text-white transition" href="../experiences/index.html">Tours désert & Activités</a></li>
+                <li><a class="hover:text-white transition" href="../transport/index.html">Transport & Location de voitures</a></li>
+                <li><a class="hover:text-white transition" href="index.html">Circuits & Itinéraires</a></li>
+                <li><a class="hover:text-white transition" href="../../blog/index.html">Blog & Conseils voyage</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Nous suivre</h4>
+            <p class="text-xs text-creme/80 mb-3">Suivez notre chaîne YouTube pour des guides vidéo :</p>
+            <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                @moroccotripmap
+            </a>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+        <p>© MoroccoTripMap. Tous droits réservés.</p>
+        <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+</footer>
+
+    <!-- INTERACTIVE TAB & DURATION FILTERING SCRIPT -->
+    <script>
+        function switchRegion(regionId, btnEl) {
+            document.querySelectorAll('.region-block').forEach(function(block) {
+                block.classList.add('hidden');
+            });
+            var selected = document.getElementById('region-' + regionId);
+            if (selected) selected.classList.remove('hidden');
+
+            document.querySelectorAll('.region-tab-btn').forEach(function(btn) {
+                btn.classList.remove('border-2', 'border-vert', 'shadow-md');
+                btn.classList.add('border-sable/20', 'shadow-sm');
+                var title = btn.querySelector('h3');
+                if (title) { title.classList.remove('text-vert'); title.classList.add('text-sombre'); }
+                var svg = btn.querySelector('svg');
+                if (svg) { svg.classList.remove('text-vert'); svg.classList.add('text-sable'); }
+            });
+
+            var activeBtn = btnEl || null;
+            if (activeBtn) {
+                activeBtn.classList.remove('border-sable/20', 'shadow-sm');
+                activeBtn.classList.add('border-2', 'border-vert', 'shadow-md');
+                var activeTitle = activeBtn.querySelector('h3');
+                if (activeTitle) { activeTitle.classList.remove('text-sombre'); activeTitle.classList.add('text-vert'); }
+                var activeSvg = activeBtn.querySelector('svg');
+                if (activeSvg) { activeSvg.classList.remove('text-sable'); activeSvg.classList.add('text-vert'); }
+            }
+
+            // Reset duration filter when changing region
+            if (selected) {
+                selected.querySelectorAll('.itinerary-card').forEach(function(card) { card.style.display = ''; });
+            }
+            document.querySelectorAll('.duration-btn').forEach(function(btn) {
+                btn.classList.remove('bg-vert', 'text-white');
+                btn.classList.add('bg-creme', 'text-sombre');
+            });
+            var allBtn = document.querySelector('.duration-btn[data-days="all"]');
+            if (allBtn) {
+                allBtn.classList.remove('bg-creme', 'text-sombre');
+                allBtn.classList.add('bg-vert', 'text-white');
+            }
+        }
+
+        function filterDuration(days, btnEl) {
+            var activeRegion = document.querySelector('.region-block:not(.hidden)');
+            if (!activeRegion) return;
+            var cards = activeRegion.querySelectorAll('.itinerary-card');
+            document.querySelectorAll('.duration-btn').forEach(function(btn) {
+                btn.classList.remove('bg-vert', 'text-white', 'hover:bg-vert');
+                btn.classList.add('bg-creme', 'text-sombre', 'hover:bg-sable/20');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-creme', 'text-sombre', 'hover:bg-sable/20');
+                btnEl.classList.add('bg-vert', 'text-white', 'hover:bg-vert');
+            }
+            cards.forEach(function(card) {
+                card.style.display = (days === 'all' || card.classList.contains('duration-' + days)) ? '' : 'none';
+            });
+        }
+
+        function toggleMobileCategories() {
+            const dropdown = document.getElementById('mobile-categories-dropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        }
+
+        // Fonction de normalisation pour supporter l'arabe (harakats, alifs, ta marbuta) et les accents latins
+        function normalizeText(text) {
+            if (!text) return '';
+            return text
+                .toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[\u064b-\u065f]/g, '')
+                .replace(/[أإآا]/g, 'ا')
+                .replace(/ة/g, 'ه');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Language Menu Toggle
+            const langButton = document.getElementById('lang-menu-button');
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+            if (langButton && langDropdown) {
+                langButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', function(e) {
+                    if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Instant Search Input Logic (Correction dynamique multi-langue et arabe)
+            const searchInput = document.getElementById('pageSearchInput');
+            const searchResults = document.getElementById('pageSearchResults');
+            const itineraryCards = document.querySelectorAll('.itinerary-card');
+
+            if (searchInput && searchResults) {
+                searchInput.addEventListener('input', function() {
+                    const query = normalizeText(this.value.trim());
+                    searchResults.innerHTML = '';
+
+                    if (query.length === 0) {
+                        searchResults.classList.add('hidden');
+                        return;
+                    }
+
+                    // Récupération dynamique du texte traduit actuellement affiché dans le DOM
+                    const searchItems = Array.from(itineraryCards).map(card => ({
+                        title: card.querySelector('h2')?.textContent || '',
+                        description: card.querySelector('p')?.textContent || '',
+                        element: card,
+                        regionId: card.closest('.region-block')?.id || ''
+                    }));
+
+                    const matches = searchItems.filter(item => {
+                        const normTitle = normalizeText(item.title);
+                        const normDesc = normalizeText(item.description);
+                        return normTitle.includes(query) || normDesc.includes(query);
+                    });
+
+                    if (matches.length > 0) {
+                        searchResults.classList.remove('hidden');
+                        matches.forEach(match => {
+                            const div = document.createElement('div');
+                            div.className = 'px-4 py-3 hover:bg-creme cursor-pointer text-sm font-medium text-sombre flex items-center justify-between';
+                            
+                            const isArabic = document.documentElement.lang === 'ar';
+                            if (isArabic) {
+                                div.setAttribute('dir', 'rtl');
+                            }
+
+                            const viewText = isArabic ? '← عرض' : 'View →';
+                            div.innerHTML = `<div><span class="font-bold text-vert">${match.title}</span></div> <span class="text-xs text-sable font-bold">${viewText}</span>`;
+                            
+                            div.addEventListener('click', function() {
+                                searchInput.value = match.title;
+                                searchResults.classList.add('hidden');
+                                
+                                if (match.regionId) {
+                                    const regionName = match.regionId.replace('region-', '');
+                                    const regionTab = document.querySelector(`button[onclick*="switchRegion('${regionName}')"]`);
+                                    if (regionTab) regionTab.click();
+                                }
+
+                                match.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            });
+                            searchResults.appendChild(div);
+                        });
+                    } else {
+                        searchResults.classList.remove('hidden');
+                        const noResultText = document.documentElement.lang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching itineraries found';
+                        searchResults.innerHTML = `<div class="px-4 py-3 text-sm text-gray-500">${noResultText}</div>`;
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                        searchResults.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

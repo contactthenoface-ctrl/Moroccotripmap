@@ -1126,11 +1126,46 @@ Search
 
     // Fonction globale déclenchée au clic sur une langue
     function switchLanguage(lang) {
-        const flagContainer = document.getElementById('current-flag');
-        const labelContainer = document.getElementById('current-lang-label');
-        
-        if (flagContainer && FLAG_SVGS[lang]) {
-            flagContainer.innerHTML = FLAG_SVGS[lang];
+            const cleanLang = (lang || 'en').toLowerCase();
+            try {
+                localStorage.setItem('preferred_lang', cleanLang);
+            } catch (e) {}
+
+            const flagContainer = document.getElementById('current-flag');
+            const labelContainer = document.getElementById('current-lang-label');
+
+            if (flagContainer && typeof FLAG_SVGS !== 'undefined' && FLAG_SVGS[cleanLang]) {
+                flagContainer.innerHTML = FLAG_SVGS[cleanLang];
+            }
+            if (labelContainer) {
+                labelContainer.textContent = cleanLang.toUpperCase();
+            }
+
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+            const langButton = document.getElementById('lang-menu-button');
+            if (langDropdown) langDropdown.classList.add('hidden');
+            if (langButton) langButton.setAttribute('aria-expanded', 'false');
+
+            const path = window.location.pathname || '/';
+            const repoPrefix = path.startsWith('/Moroccotripmap/') ? '/Moroccotripmap' : '';
+            let rest = repoPrefix ? path.slice(repoPrefix.length) : path;
+            if (!rest.startsWith('/')) rest = '/' + rest;
+
+            rest = rest.replace(/^\/(en|fr|es|ar)(?=\/|$)/i, '');
+            if (!rest || rest === '/') {
+                rest = '/';
+            }
+
+            const targetUrl = repoPrefix + '/' + cleanLang + (rest === '/' ? '/' : rest) + window.location.search + window.location.hash;
+            const currentCanonical = repoPrefix + '/' + cleanLang + (rest === '/' ? '/index.html' : rest);
+            if (path !== targetUrl && path !== currentCanonical) {
+                window.location.href = targetUrl;
+                return;
+            }
+
+            if (typeof changeLanguage === 'function') {
+                changeLanguage(cleanLang);
+            }
         }
         if (labelContainer) {
             labelContainer.textContent = lang.toUpperCase();

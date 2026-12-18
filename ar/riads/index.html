@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="google" content="notranslate"/>
+
+<!-- Favicon SVG -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 1.5C7.44 1.5 3.75 5.19 3.75 9.75c0 6.12 7.13 12.24 7.72 12.73a.85.85 0 0 0 1.06 0c.59-.49 7.72-6.61 7.72-12.73C20.25 5.19 16.56 1.5 12 1.5Zm0 11.63a3.38 3.38 0 1 1 0-6.76 3.38 3.38 0 0 1 0 6.76Z'/></svg>"/>
+
+<!-- SEO & Metadata -->
+<title data-i18n="stays_page.seo.title">All Stays & Riads in Morocco | MoroccoTripMap</title>
+<meta content="استكشف الرياضات التقليدية، الفنادق الفاخرة، القصبات، ومخيمات الصحراء في جميع مدن ومناطق المغرب." name="description"/>
+<meta content="Morocco riads, stays in Morocco, Marrakech riads, Fes authentic stays, luxury hotels Morocco, booking riad" name="keywords"/>
+<link href="https://moroccotripmap.com/ar/riads/index.html" rel="canonical"/>
+
+<!-- Open Graph / Social Media -->
+<meta content="website" property="og:type"/>
+<meta content="جميع أماكن الإقامة والرياضات في المغرب | MoroccoTripMap" property="og:title"/>
+<meta content="تصفح الرياضات التقليدية والإقامات الأصيلة ومخيمات الصحراء في كل وجهة بالمغرب." property="og:description"/>
+<meta content="https://moroccotripmap.com/riads/index.html" property="og:url"/>
+<meta content="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+<!-- Hreflang Tags -->
+<link href="https://moroccotripmap.com/en/riads/index.html" hreflang="en" rel="alternate"/>
+<link href="https://moroccotripmap.com/fr/riads/index.html" hreflang="fr" rel="alternate"/>
+<link href="https://moroccotripmap.com/es/riads/index.html" hreflang="es" rel="alternate"/>
+<link href="https://moroccotripmap.com/ar/riads/index.html" hreflang="ar" rel="alternate"/>
+<link href="https://moroccotripmap.com/en/riads/index.html" hreflang="x-default" rel="alternate"/>
+
+<!-- Tailwind CSS CDN -->
+<link rel="stylesheet" href="../../css/style.css">
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        html, body { overflow-x: clip; }
+        body { font-family: 'Outfit', sans-serif; }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .carousel-dot { width: 10px; height: 10px; border-radius: 9999px; background: rgba(194, 155, 98, 0.35); transition: 0.2s; border: 0; padding: 0; cursor: pointer; }
+        .carousel-dot.active { background: #185336; width: 26px; }
+        .carousel-btn:focus-visible, .carousel-dot:focus-visible, .carousel-track:focus-visible { outline: 2px solid #185336; outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto !important; } }
+    </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+                <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../../images/logo.webp"/>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+                <a class="hover:text-vert transition" href="../destinations.html">الوجهات</a>
+                <div class="relative inline-block text-left" id="categories-menu-container">
+                    <button class="flex items-center gap-1.5 hover:text-vert transition" onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" type="button">
+                        <span>الفئات</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1" id="categories-menu-dropdown">
+                        <a class="block px-4 py-2.5 text-sm font-bold text-vert bg-creme transition" href="index.html">الإقامات والرياضات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">المأكولات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html">التجارب</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/index.html">النقل والتأجير</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../programmes/index.html">البرامج</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="hover:text-vert transition" href="../guides/histoire.html">التاريخ</a>
+                <a class="hover:text-vert transition" href="../../blog/index.html">المدونة</a>
+                <a class="hover:text-vert transition" href="../contact.html">اتصل بنا</a>
+            </nav>
+            
+            <!-- Lang Switcher & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- SÉLECTEUR DE LANGUE -->
+                <div class="relative inline-block text-left" id="lang-menu-container">
+                    <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button">
+                        <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                        <span id="current-lang-label">EN</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    
+                    <div class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden" id="lang-menu-dropdown">
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('en')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                            English
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('fr')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>
+                            Français
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('es')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>
+                            Español
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('ar')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>
+                            العربية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" type="button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">اللغة / Language</span>
+                <div class="flex gap-2">
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('en')">EN</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('fr')">FR</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('es')">ES</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('ar')">AR</button>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>الرئيسية</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>الوجهات</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <div>
+                    <button class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" onclick="toggleMobileCategories()">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            <span>الفئات</span>
+                        </div>
+                        <svg class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" id="categories-arrow" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm" id="mobile-categories-dropdown">
+                        <a class="py-1.5 hover:text-vert transition text-vert font-bold" href="index.html">الإقامات والرياضات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">المأكولات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html">التجارب</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/index.html">النقل والتأجير</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../programmes/index.html">البرامج</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoire.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>التاريخ</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>المدونة</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>اتصل بنا</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Page Header -->
+        <div class="bg-vert text-creme py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+                    <a class="hover:text-white transition" href="../index.html">الرئيسية</a>
+                    <span>/</span>
+                    <span class="text-white">رياضات وإقامات أصيلة</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">أين تقيم في المغرب: رياضات، دور تقليدية ومخيمات صحراوية</h1>
+                <p class="text-creme/80 max-w-3xl text-sm sm:text-base leading-relaxed">.استكشف الرياضات التقليدية الموثوقة، الدور الفاخرة، والفنادق والمخيمات الصحراوية عبر مختلف مدن ومناطق المغرب. قارن الأسعار والتوافر فورياً واحجز إقامتك</p>
+                <div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5"><strong class="text-sable">45+</strong> <span>منطقة ومدينة مغطاة</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5"><strong class="text-sable">مجاني</strong> <span>خيارات إلغاء مجانية</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5"><strong class="text-sable">Booking.com</strong> <span>شريك حجز آمن</span></span>
+                </div>
+
+                <!-- Search Bar Intuitif sur la Page -->
+                <div class="mt-8 max-w-md relative">
+                    <div class="relative">
+                        <input autocomplete="off" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-sombre placeholder-gray-400 outline-none shadow-sm text-sm border border-sable/20 focus:border-sable transition" id="pageSearchInput" placeholder="Search stays by city (e.g. Marrakech, Fes)..." data-i18n-placeholder="stays_page.search_placeholder" type="text"/>
+                        <svg class="w-5 h-5 text-sable absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <!-- Liste déroulante des résultats -->
+                    <div id="pageSearchResults" class="absolute top-full left-0 w-full mt-2 bg-white rounded-xl shadow-xl overflow-hidden hidden z-50 text-sombre text-sm border border-sable/20 max-h-60 overflow-y-auto divide-y divide-gray-100"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: ENRICHED OVERVIEW – The Art of Moroccan Stays -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="max-w-4xl mb-12">
+                <span class="text-xs font-bold text-sable uppercase tracking-widest">التراث خلف الأبواب المغلقة</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-vert mt-1">رياضات وقصبات ومخيمات صحراوية: إقامات المغرب المميزة</h2>
+                <div class="mt-4 space-y-4 text-sombre/80 text-sm sm:text-base leading-relaxed">
+                    <p>الإقامة في المغرب تتجاوز مجرد حجز غرفة — إنها انغماس في قرون من الضيافة الراقية. تشكل الرياضات التقليدية، والدور الأنيقة، والقصبات المرممة، ومخيمات الصحراء الفاخرة عماد أماكن الإقامة الأصيلة في جميع أنحاء البلاد. خلف أبواب المدن العتيقة البسيطة، تنفتح هذه المنازل على أفنية سرية مليئة بأشجار الحمضيات، ونوافير الفسيفساء، ولعب الضوء الناعم على بلاط الزليج اليدوي.</p>
+                    <p>الرياض الكلاسيكي مبني حول حديقة مركزية (كلمة «رياض» تعني حديقة)، وغالباً ما يحتوي على مسبح صغير، وجدران الطادلاكت، وأسقف من خشب الأرز، وتراسات على السطح تطل على متاهة المدينة العتيقة. أما الدار فتكون عادة أصغر وأكثر حميمية، منظمة حول فناء مضاء. خارج المدن الإمبراطورية، يمكن للمسافرين النوم في قصبات طينية قديمة على طول طريق الألف قصبة، أو عيش صمت الصحراء في مخيمات فاخرة تحت نجوم عرق الشبي وعرق شقاقة. سواء كنت تبحث عن قصر بوتيك في مراكش، أو بيت ضيافة أزرق في شفشاون، أو ملاذ في بستان نخيل بسكورة، يقدم المغرب طيفاً لا مثيل له من الإقامات التي تمزج التراث والراحة والترحيب المحلي الأصيل.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Carousel – Signature Moroccan Stays -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-sable/10">
+            <div class="mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">رحلة بصرية</span>
+                <h2 class="text-3xl font-bold text-vert">لمحة داخل أجمل أماكن الإقامة في المغرب</h2>
+                <p class="text-sm text-sombre/70 mt-1 max-w-xl">تصفح الأفنية والتراسات والقصبات ومخيمات الصحراء.</p>
+            </div>
+            <div id="stays-carousel" class="relative max-w-5xl mx-auto" role="region" aria-roledescription="carousel" aria-label="Moroccan stays photo gallery">
+                <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-2xl shadow-sm border border-sable/10" tabindex="0">
+                    <figure class="carousel-slide relative shrink-0 w-full snap-center m-0" role="group" aria-roledescription="slide" aria-label="1 / 6">
+                        <img alt="Traditional Moroccan riad courtyard with plunge pool" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover" loading="eager" decoding="async" src="../../images/riads/riad-courtyard.webp"/>
+                        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sombre/80 to-transparent text-white text-xs sm:text-sm px-4 pt-10 pb-4">حدائق سرية ومسابح خاصة مخبأة خلف أبواب المدينة العتيقة</figcaption>
+                    </figure>
+                    <figure class="carousel-slide relative shrink-0 w-full snap-center m-0" role="group" aria-roledescription="slide" aria-label="2 / 6">
+                        <img alt="Rooftop terrace overlooking a Moroccan medina at sunset" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover" loading="lazy" decoding="async" src="../../images/riads/rooftop-sunset.webp"/>
+                        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sombre/80 to-transparent text-white text-xs sm:text-sm px-4 pt-10 pb-4">تراسات على السطح للإفطار والشاي بالنعناع والإطلالات البانورامية</figcaption>
+                    </figure>
+                    <figure class="carousel-slide relative shrink-0 w-full snap-center m-0" role="group" aria-roledescription="slide" aria-label="3 / 6">
+                        <img alt="Restored earthen kasbah in southern Morocco" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover" loading="lazy" decoding="async" src="../../images/riads/kasbah.webp"/>
+                        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sombre/80 to-transparent text-white text-xs sm:text-sm px-4 pt-10 pb-4">قصبات طينية مرممة على طول طريق الألف قصبة</figcaption>
+                    </figure>
+                    <figure class="carousel-slide relative shrink-0 w-full snap-center m-0" role="group" aria-roledescription="slide" aria-label="4 / 6">
+                        <img alt="Luxury desert camp tents in the Sahara dunes" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover" loading="lazy" decoding="async" src="../../images/riads/desert-camp.webp"/>
+                        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sombre/80 to-transparent text-white text-xs sm:text-sm px-4 pt-10 pb-4">مخيمات خيام فاخرة تحت النجوم في كثبان عرق الشبي الذهبية</figcaption>
+                    </figure>
+                    <figure class="carousel-slide relative shrink-0 w-full snap-center m-0" role="group" aria-roledescription="slide" aria-label="5 / 6">
+                        <img alt="Zellige tiles and tadelakt walls inside a Moroccan riad" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover" loading="lazy" decoding="async" src="../../images/riads/zellige-tadelakt.webp"/>
+                        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sombre/80 to-transparent text-white text-xs sm:text-sm px-4 pt-10 pb-4">زليج مقطوع يدوياً وطادلاكت مصقول وأرز منحوت يحدد الديكور المغربي</figcaption>
+                    </figure>
+                    <figure class="carousel-slide relative shrink-0 w-full snap-center m-0" role="group" aria-roledescription="slide" aria-label="6 / 6">
+                        <img alt="Blue-washed traditional house in the Rif mountains" class="w-full aspect-[4/3] sm:aspect-[16/9] object-cover" loading="lazy" decoding="async" src="../../images/riads/rif-house.webp"/>
+                        <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-sombre/80 to-transparent text-white text-xs sm:text-sm px-4 pt-10 pb-4">بيوت ضيافة حميمة مطلية بالأزرق في جبال الريف</figcaption>
+                    </figure>
+                </div>
+                <button type="button" class="carousel-btn carousel-prev absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-vert rounded-full p-2 shadow-md transition" aria-label="Previous photo"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+                <button type="button" class="carousel-btn carousel-next absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-vert rounded-full p-2 shadow-md transition" aria-label="Next photo"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+                <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist" aria-label="Choose a photo"></div>
+            </div>
+        </section>
+
+        <!-- Stays Grid Section with Filters -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Region Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8" id="region-filters">
+                <button class="region-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-vert text-white transition" data-region="all">جميع المناطق</button>
+                <button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="imperial">المدن العتيقة</button>
+                <button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="north">الشمال والريف</button>
+                <button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="atlantic">الساحل الأطلسي</button>
+                <button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="desert">الصحراء والجنوب</button>
+                <button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="mountains">جبال الأطلس</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+
+                <!-- 1. Marrakech -->
+                <a href="https://www.booking.com/city/ma/marrakech.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="marrakech" data-region="imperial">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">مراكش</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مدينة إمبراطورية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات مراكش</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">رياضات فخمة بمسابح في الفناء وتراسات على السطح قرب ساحة جامع الفنا.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 2. Chefchaouen -->
+                <a href="https://www.booking.com/city/ma/chefchaouene.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="chefchaouen" data-region="north mountains">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">شفشاون</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">جبال الريف</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات شفشاون</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة زرقاء دافئة وفنادق بوتيك جبلية تطل على قمم الريف.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 3. Fes -->
+                <a href="https://www.booking.com/city/ma/fes.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="fes" data-region="imperial">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">فاس</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">العاصمة الثقافية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات فاس</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">قصور تاريخية في المدينة العتيقة بجص منحوت وزليج وحدائق هادئة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 4. Casablanca -->
+                <a href="https://www.booking.com/city/ma/casablanca.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="casablanca" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الدار البيضاء</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">القلب الاقتصادي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الدار البيضاء</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق فاخرة حديثة وشقق أنيقة على الواجهة البحرية قرب مسجد الحسن الثاني.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 5. Essaouira -->
+                <a href="https://www.booking.com/city/ma/essaouira.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="essaouira" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الصويرة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الساحل الأطلسي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الصويرة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة بوهيمية مطلية بالجير داخل الأسوار القديمة مع إطلالة على المحيط.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 6. Agadir -->
+                <a href="https://www.booking.com/city/ma/agadir.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="agadir" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">أكادير</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">شمس وشاطئ</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات أكادير</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">منتجعات شاطئية وفيلات عائلية وفنادق حديثة على الرمال الذهبية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 7. Tangier -->
+                <a href="https://www.booking.com/city/ma/tangier.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tangier" data-region="north atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">طنجة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مضيق جبل طارق</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات طنجة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق تاريخية على المنحدرات ورياضات أنيقة تطل على المتوسط والأطلسي.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 8. Ouarzazate -->
+                <a href="https://www.booking.com/city/ma/ouarzazate.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ouarzazate" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">ورزازات</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">بوابة الصحراء</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات ورزازات</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">قصبات طينية أصيلة وفنادق واحة سينمائية قرب آيت بن حدو.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 9. Rabat -->
+                <a href="https://www.booking.com/city/ma/rabat.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="rabat" data-region="imperial atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الرباط</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مدينة إمبراطورية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الرباط</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق بوتيك أنيقة وإقامات هادئة بإطلالة على النهر في العاصمة الإدارية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 10. Meknes -->
+                <a href="https://www.booking.com/city/ma/meknes.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="meknes" data-region="imperial">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">مكناس</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مدينة إمبراطورية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات مكناس</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">رياضات تقليدية قرب البوابات الإسماعلية الضخمة والآثار الرومانية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 11. Tetouan -->
+                <a href="https://www.booking.com/city/ma/tetouan.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tetouan" data-region="north">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">تطوان</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الساحل المتوسطي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات تطوان</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة على الطراز الأندلسي تعكس عمارة إسبانية-مغربية فريدة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 12. Ifrane -->
+                <a href="https://www.booking.com/city/ma/ifrane.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ifrane" data-region="mountains">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">إفران</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الأطلس المتوسط</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات إفران</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">شاليهات جبلية ونزل غابات محاطة بأشجار الأرز والقمم الثلجية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 13. El Jadida -->
+                <a href="https://www.booking.com/city/ma/el-jadida.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="el-jadida" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الجديدة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الساحل الأطلسي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الجديدة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق تاريخية على البحر قرب التحصينات البرتغالية والصهريج تحت الأرض.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 14. Taroudant -->
+                <a href="https://www.booking.com/city/ma/taroudant.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="taroudant" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">تارودانت</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">وادي سوس</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات تارودانت</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">رياضات هادئة داخل أسوار طينية حمراء ضخمة وبساتين خصبة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 15. Dakhla -->
+                <a href="https://www.booking.com/city/ma/dakhla.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="dakhla" data-region="desert atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الداخلة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الجنوب العميق</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الداخلة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">نزل بيئية وأكواخ فاخرة على البحيرة لعشاق الكايت سورف والطبيعة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 16. Al Hoceima -->
+                <a href="https://www.booking.com/city/ma/al-hoceima.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="al-hoceima" data-region="north">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الحسيمة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الساحل المتوسطي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الحسيمة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق على المنحدرات ومنتجعات شاطئية تطل على خلجان المتوسط التركوازية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 17. Nador -->
+                <a href="https://www.booking.com/city/ma/nador.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="nador" data-region="north">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الناظور</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">البحيرة المتوسطية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الناظور</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق عصرية بإطلالة على البحيرة وشقق حديثة في الميناء الترفيهي.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 18. Zagora -->
+                <a href="https://www.booking.com/city/ma/zagora.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="zagora" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">زاكورة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">وادي درعة</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات زاكورة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">قصبات تقليدية في واحات النخيل ومخيمات صحراوية على ضفاف وادي درعة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 19. Safi -->
+                <a href="https://www.booking.com/city/ma/safi.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="safi" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">آسفي</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الساحل الأطلسي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات آسفي</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة أصيلة على المحيط قرب تلال الفخار والقلعة البحرية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 20. Laayoune -->
+                <a href="https://www.booking.com/city/ma/laayoune.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="laayoune" data-region="desert atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">العيون</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">بوابة الصحراء</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات العيون</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق مريحة على بوابة الصحراء تمزج الثقافة الصحراوية بآفاق الأطلسي.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 21. Merzouga -->
+                <a href="https://www.booking.com/city/ma/merzouga.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="merzouga" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">مرزوكة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الصحراء الكبرى</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات مرزوكة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">مخيمات صحراوية فاخرة وقصبات تطل على الكثبان على حافة عرق الشبي.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 22. Azilal -->
+                <a href="https://www.booking.com/city/ma/azilal.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="azilal" data-region="mountains">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">أزيلال</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">قلب الأطلس</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات أزيلال</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">نزل بيئية وبيوت ضيافة جبلية قرب شلالات أوزود والوديان الخضراء.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 23. Tinghir -->
+                <a href="https://www.booking.com/city/ma/tinghir.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tinghir" data-region="desert mountains">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/25 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">تنغير</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مضيق تودغا</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات تنغير</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">نزل تقليدية على حافة المضيق وواحات الوادي قرب مضيق تودغا المذهل.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 24. Oujda -->
+                <a href="https://www.booking.com/city/ma/oujda.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="oujda" data-region="north">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">وجدة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">البوابة الشرقية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات وجدة والسعيدية</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">منتجعات شاطئية شاملة وفنادق الميناء على الساحل المتوسطي.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 25. Asilah -->
+                <a href="https://www.booking.com/city/ma/asilah.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="asilah" data-region="north atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">أصيلة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الأطلسي الشمالي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات أصيلة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة فنية بجدران بيضاء داخل أسوار المحيط الهادئة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 26. Beni Mellal -->
+                <a href="https://www.booking.com/city/ma/beni-mellal.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="beni-mellal" data-region="mountains">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">بني ملال</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">سهول تادلة</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات بني ملال</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق مريحة قرب القصبات التاريخية ونبع عين أسردون الشهير.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 27. Kenitra -->
+                <a href="https://www.booking.com/city/ma/kenitra.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="kenitra" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">القنيطرة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الغرب الأطلسي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات القنيطرة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">إقامات حديثة مريحة قرب نهر سبو وشواطئ مهدية لممارسة ركوب الأمواج.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 28. Mohammedia -->
+                <a href="https://www.booking.com/city/ma/mohammedia.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="mohammedia" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/25 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">المحمدية</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مدينة الزهور</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات المحمدية</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق شاطئية هادئة وشقق الميناء قرب الدار البيضاء.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 29. Guelmim -->
+                <a href="https://www.booking.com/city/ma/guelmim.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="guelmim" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">كلميم</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">بوابة الصحراء</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات كلميم</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة محلية أصيلة تُعرف ببوابة الصحراء وأسواق الجمال.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 30. Errachidia -->
+                <a href="https://www.booking.com/city/ma/errachidia.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="errachidia" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الرشيدية</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">وادي زيز</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الرشيدية</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق واحة ونزل تقليدية تطل على مضايق وادي زيز المهيبة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 31. Midelt -->
+                <a href="https://www.booking.com/city/ma/midelt.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="midelt" data-region="mountains">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">ميدلت</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الأطلس الكبير</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات ميدلت</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">نزل جبلية بين الأطلس الكبير والمتوسط، مشهورة بالتفاح.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 32. Tiznit -->
+                <a href="https://www.booking.com/city/ma/tiznit.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tiznit" data-region="desert atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">تيزنيت</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مدينة الفضة</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات تيزنيت</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة تقليدية داخل الأسوار مشهورة بمجوهرات الفضة والحرف الأمازيغية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 33. Tan-Tan -->
+                <a href="https://www.booking.com/city/ma/tan-tan.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tan-tan" data-region="desert atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">طانطان</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">صحراء الأطلسي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات طانطان</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">نزل صحراوية ساحلية وإقامات هادئة قرب شاطئ طانطان.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 34. Berkane -->
+                <a href="https://www.booking.com/city/ma/berkane.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="berkane" data-region="north">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">بركان</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">وادي الحمضيات الشرقي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات بركان</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق إقليمية ساحرة محاطة ببساتين الحمضيات ومسارات جبلية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 35. Khemisset -->
+                <a href="https://www.booking.com/city/ma/khemisset.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="khemisset" data-region="imperial">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">الخميسات</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">هضبة زمور</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات الخميسات</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">نزل محلية أصيلة ومحطات عبور مريحة في قلب منطقة زمور.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 36. Settat -->
+                <a href="https://www.booking.com/city/ma/settat.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="settat" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/25 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">سطات</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">سهول الشاوية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات سطات</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق مريحة على الطريق وبيوت ضيافة في الهضبة الزراعية جنوب الدار البيضاء.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 37. Berrechid -->
+                <a href="https://www.booking.com/city/ma/berrechid.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="berrechid" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">برشيد</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مركز الشاوية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات برشيد</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق أعمال حديثة وإقامة مريحة قرب ممرات مطار الدار البيضاء.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 38. Larache -->
+                <a href="https://www.booking.com/city/ma/larache.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="larache" data-region="north atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/15 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">العرائش</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">مصب اللوكوس</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات العرائش</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">فنادق ميناء تاريخية بتأثير إسباني تطل على الأطلسي وآثار ليكسوس.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 39. Ksar El Kebir -->
+                <a href="https://www.booking.com/city/ma/ksar-el-kebir.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ksar-el-kebir" data-region="north">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/25 to-vert/5">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">القصر الكبير</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">سهل اللوكوس</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات القصر الكبير</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">بيوت ضيافة إقليمية تقليدية غارقة في التراث التاريخي الشمالي.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- 40. Skoura -->
+                <a href="https://www.booking.com/city/ma/skoura.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="skoura" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/25 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">سكورة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">واحة النخيل</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات سكورة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">قصبات مرممة ساحرة مخبأة داخل بساتين النخيل الخصبة في سكورة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+
+                <!-- Salé -->
+                <a href="https://www.booking.com/city/ma/sale.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sale" data-region="imperial atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">سلا</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">ساحل أبي رقراق</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات سلا</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">دور تقليدية في المدينة العتيقة وفنادق ساحلية مقابل الرباط.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- Boujdour -->
+                <a href="https://www.booking.com/city/ma/boujdour.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="boujdour" data-region="desert atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">بوجدور</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الصحراء الأطلسية</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات بوجدور</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">إقامات هادئة على الساحل الأطلسي ودور ضيافة جنوبية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- Smara -->
+                <a href="https://www.booking.com/city/ma/smara.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="smara" data-region="desert">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">السمارة</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">الجنوب المغربي</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات السمارة</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">إقامات محلية مرحبة في مدينة السمارة التاريخية.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- Foum El Oued -->
+                <a href="https://www.booking.com/city/ma/foum-el-oued.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="foum-el-oued" data-region="desert atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">فم الواد</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">ساحل العيون</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات فم الواد</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">إقامات مطلة على المحيط واستراحات شاطئية قرب العيون.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- Moulay Bousselham -->
+                <a href="https://www.booking.com/city/ma/moulay-bousselham.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="moulay-bousselham" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">مولاي بوسلهام</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">بحيرة مرجة الزرقاء</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات مولاي بوسلهام</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">دور ضيافة قرب البحيرة وإقامات طبيعية بمرجة الزرقاء.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+                <!-- Sidi Bouzid -->
+                <a href="https://www.booking.com/city/ma/sidi-bouzid.html" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-white rounded-2xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sidi-bouzid" data-region="atlantic">
+                    <div>
+                        <div class="w-full h-28 rounded-xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-vert/20 via-sable/20 to-vert/10">
+                            <div class="relative z-10 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl shadow-md border border-sable/30 group-hover:border-vert transition">
+                                <svg class="w-5 h-5 text-vert shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                <span class="font-bold text-sombre text-base tracking-tight">سيدي بوزيد</span>
+                            </div>
+                        </div>
+                        <span class="text-xs text-sable font-bold uppercase tracking-wider">ساحل الجديدة</span><h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">إقامات سيدي بوزيد</h3><p class="text-xs text-sombre/70 mt-2 leading-relaxed">شقق ساحلية وإقامات مطلة على الأطلسي جنوب الجديدة.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+                        <span>عرض جميع أماكن الإقامة</span>
+                        <span class="group-hover:translate-x-1 transition">→</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- SECTION FAQ SEO -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/15 my-12">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">دليل الإقامة</span>
+                <h2 class="text-3xl font-bold text-vert mt-1">أسئلة شائعة حول أماكن الإقامة في المغرب</h2>
+                <p class="text-sombre/70 text-sm mt-2">كل ما تحتاج معرفته لحجز رياض أو فندق أو مخيم صحراوي.</p>
+            </div>
+            <div class="space-y-4">
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-base">
+                        <span>ما الفرق بين الرياض التقليدي والدار؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">الرياض التقليدي يتميز بحديقة أو فناء داخلي به أشجار كبيرة (حمضيات أو نخيل) مفتوحة على السماء. أما الدار فهي منزل تقليدي أصغر مبني حول فناء مبلط بدون أشجار كبيرة. كلاهما يوفر خصوصية استثنائية وعمارة مغربية أصيلة.</p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-base">
+                        <span>هل الإفطار مشمول عند حجز الرياض المغربية؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">نعم! تقريباً جميع الرياض وبيوت الضيافة التقليدية في المغرب تشمل إفطاراً منزلياً سخياً: عصير برتقال طازج، شاي بالنعناع، مسمن، عسل، مربى منزلية وبيض، يُقدَّم على السطح أو في الفناء.</p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-base">
+                        <span>هل يجب حجز مخيم الصحراء في مرزوكة مسبقاً؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">بالتأكيد. مخيمات الفاخرة في كثبان عرق الشبي شائعة جداً، خاصة في فصلي الربيع والخريف. الحجز عبر Booking.com يضمن لك فئة الخيمة المفضلة وخيارات رحلة الجمل مسبقاً.</p>
+                </details>
+
+                <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-base">
+                        <span>هل يمكن الوصول إلى الرياض بالسيارة داخل المدن العتيقة؟</span>
+                        <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">معظم المدن العتيقة (مثل فاس البالي أو مدينة مراكش) مناطق للمشاة فقط. تقع الرياض في أزقة تاريخية. ومع ذلك، معظم المنشآت توفر مساعدة للأمتعة من أقرب موقف سيارات محروس أو باب المدينة.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- BANNIÈRE BOOKING AFFILIATION -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div id="stays-booking-banner" class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="max-w-xl text-left z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">قارن بين أكثر من 10,000 مكان إقامة موثوق</span>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight">اعثر على إقامتك المثالية</h3>
+                    <p class="text-creme/80 mt-2 text-sm leading-relaxed">استمتع بمقارنة الأسعار الفورية، خيارات الإلغاء المجاني، وتقييمات النزلاء الموثوقة للرياضات والفنادق في جميع أنحاء المغرب.</p>
+                </div>
+
+                <div class="w-full md:w-auto shrink-0 z-10 text-center">
+                    <a href="https://www.booking.com/country/ma.html" target="_blank" rel="noopener sponsored" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-8 py-4 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+                       <span>البحث عن جميع أماكن الإقامة في المغرب</span>
+                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <p class="text-[11px] text-creme/60 mt-2">✓ ضمان أفضل سعر وحجز آمن</p>
+                </div>
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+            <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+            <p class="text-xs text-creme/80 leading-relaxed">اكتشف. خطط. عش المغرب.
+دليل السياحة والثقافة المرجعي لاستكشاف المغرب.</p>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">صفحات موصى بها</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html">دليل مراكش</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html">دليل فاس</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html">دليل السفر إلى أزيلال</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html">دليل سفر سيدي إفني</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html">دليل سفر تزنيت</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html">أكادير والشواطئ</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html">شفشاون الجوهرة الزرقاء</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html">دليل الدار البيضاء</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">المدونة ونصائح السفر</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html">جميع الوجهات ←</a></li>
+        </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">فئات السفر</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+                <li><a class="hover:text-white transition" href="index.html">رياضات وفنادق أصيلة</a></li>
+                <li><a class="hover:text-white transition" href="../../gastronomy/">المأكولات المغربية</a></li>
+                <li><a class="hover:text-white transition" href="../experiences/index.html">جولات الصحراء والأنشطة</a></li>
+                <li><a class="hover:text-white transition" href="../transport/index.html">النقل وتأجير السيارات</a></li>
+                <li><a class="hover:text-white transition" href="../programmes/index.html">الدوائر والبرامج</a></li>
+                <li><a class="hover:text-white transition" href="../../blog/index.html">المدونة ونصائح السفر</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">تواصل</h4>
+            <p class="text-xs text-creme/80 mb-3">تابع قناتنا على يوتيوب لأدلة فيديو:</p>
+            <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                @moroccotripmap
+            </a>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+        <p>© MoroccoTripMap. جميع الحقوق محفوظة.</p>
+        <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+</footer>
+
+    <!-- Scripts JavaScript combinés (Menu mobile, Filtrage, Dropdowns, i18n) -->
+    <script>
+        function toggleMobileCategories() {
+            const dropdown = document.getElementById('mobile-categories-dropdown');
+            const arrow = document.getElementById('categories-arrow');
+            if (dropdown) {
+                dropdown.classList.toggle('hidden');
+                if (arrow) {
+                    arrow.classList.toggle('rotate-180');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Dropdown langue desktop
+            const langButton = document.getElementById('lang-menu-button');
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+
+            if (langButton && langDropdown) {
+                langButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Filtrage des villes et recherche
+            const tabs = document.querySelectorAll('.region-tab');
+            const cards = document.querySelectorAll('#destinations-grid .city-card');
+            const searchInput = document.getElementById('pageSearchInput');
+            const searchResults = document.getElementById('pageSearchResults');
+
+            if (searchInput && searchResults) {
+                const citiesData = Array.from(cards).map(card => {
+                    const titleEl = card.querySelector('h3');
+                    const cityName = card.getAttribute('data-city');
+                    return {
+                        name: titleEl ? titleEl.textContent.replace(' Stays', '') : cityName,
+                        element: card
+                    };
+                });
+
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase().trim();
+                    searchResults.innerHTML = '';
+
+                    if (query.length === 0) {
+                        searchResults.classList.add('hidden');
+                        cards.forEach(c => c.style.display = '');
+                        return;
+                    }
+
+                    const matches = citiesData.filter(item => item.name.toLowerCase().includes(query));
+
+                    if (matches.length > 0) {
+                        searchResults.classList.remove('hidden');
+                        matches.forEach(match => {
+                            const div = document.createElement('div');
+                            div.className = 'px-4 py-2.5 hover:bg-creme cursor-pointer text-sm font-medium text-sombre flex items-center justify-between';
+                            div.innerHTML = `<span>${match.name} Stays</span> <span class="text-xs text-vert font-bold">Voir →</span>`;
+                            div.addEventListener('click', function() {
+                                searchInput.value = match.name;
+                                searchResults.classList.add('hidden');
+                                cards.forEach(c => {
+                                    if (c === match.element) {
+                                        c.style.display = '';
+                                        c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                    } else {
+                                        c.style.display = 'none';
+                                    }
+                                });
+                            });
+                            searchResults.appendChild(div);
+                        });
+                    } else {
+                        searchResults.classList.remove('hidden');
+                        searchResults.innerHTML = '<div class="px-4 py-3 text-sm text-gray-500">No city found</div>';
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                        searchResults.classList.add('hidden');
+                    }
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    const region = this.getAttribute('data-region');
+                    tabs.forEach(t => {
+                        t.classList.remove('active', 'bg-vert', 'text-white');
+                        t.classList.add('bg-white', 'text-sombre');
+                    });
+                    this.classList.add('active', 'bg-vert', 'text-white');
+                    this.classList.remove('bg-white', 'text-sombre');
+
+                    cards.forEach(card => {
+                        const cardRegions = (card.getAttribute('data-region') || '').trim().split(/\s+/);
+                        card.style.display = (region === 'all' || cardRegions.includes(region)) ? '' : 'none';
+                    });
+                });
+            });
+
+        });
+    </script>
+
+
+    <!-- Carrousel galerie -->
+    <script>
+        (function () {
+            var root = document.getElementById('stays-carousel');
+            if (!root) return;
+            var track = root.querySelector('.carousel-track');
+            var slides = root.querySelectorAll('.carousel-slide');
+            var dotsBox = root.querySelector('.carousel-dots');
+            var dots = [];
+
+            slides.forEach(function (_, i) {
+                var d = document.createElement('button');
+                d.type = 'button';
+                d.className = 'carousel-dot';
+                d.setAttribute('role', 'tab');
+                d.setAttribute('aria-label', 'Photo ' + (i + 1));
+                d.addEventListener('click', function () { goTo(i); });
+                dotsBox.appendChild(d);
+                dots.push(d);
+            });
+
+            function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+            function goTo(i) {
+                i = Math.max(0, Math.min(slides.length - 1, i));
+                track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+            }
+            function sync() {
+                var c = current();
+                dots.forEach(function (d, i) {
+                    d.classList.toggle('active', i === c);
+                    d.setAttribute('aria-selected', i === c ? 'true' : 'false');
+                });
+            }
+
+            root.querySelector('.carousel-prev').addEventListener('click', function () { goTo(current() - 1); });
+            root.querySelector('.carousel-next').addEventListener('click', function () { goTo(current() + 1); });
+            track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+            track.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+            });
+            window.addEventListener('resize', function () { goTo(current()); });
+            sync();
+        })();
+    </script>
+
+
+    <script>
+        (function () {
+            function syncBannerDirection() {
+                var banner = document.getElementById('stays-booking-banner');
+                if (!banner) return;
+                var textBox = banner.querySelector('.max-w-xl');
+                var labelEl = document.getElementById('current-lang-label');
+                var langAttr = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+                var labelTxt = labelEl ? labelEl.textContent.trim().toLowerCase() : '';
+                var isArabic = langAttr === 'ar' || labelTxt === 'ar';
+
+                banner.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
+                if (textBox) {
+                    textBox.classList.toggle('text-right', isArabic);
+                    textBox.classList.toggle('text-left', !isArabic);
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                syncBannerDirection();
+                setTimeout(syncBannerDirection, 150);
+                setTimeout(syncBannerDirection, 600);
+            });
+
+            window.addEventListener('load', syncBannerDirection);
+
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('[onclick*="switchLanguage"]')) {
+                    setTimeout(syncBannerDirection, 50);
+                    setTimeout(syncBannerDirection, 250);
+                }
+            });
+        })();
+    </script>
+
+    <!-- i18n + search (chemin relatif depuis /riads/) -->
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

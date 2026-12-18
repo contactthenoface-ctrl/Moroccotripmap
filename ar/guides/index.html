@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+    <meta name="robots" content="index, follow">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="google" content="notranslate"/>
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>"/>
+
+    <!-- SEO & Metadata -->
+    <title data-i18n="guides_page.seo.title">Morocco Travel Guides &amp; Practical Advice | MoroccoTripMap</title>
+    <meta content="أدلة شاملة للمغرب: تأجير السيارات، الميزانية، الأمن، بطاقات SIM، التأشيرات، آداب الثقافة، المساومة، أفضل المواسم، الحمامات وقائمة التحقق قبل الرحلة." name="description"/>
+    <meta content="morocco travel guide, driving in morocco, morocco currency dirham, bargaining in souks, best time to visit morocco, traditional hammam etiquette" name="keywords"/>
+    <link href="https://moroccotripmap.com/ar/guides/index.html" rel="canonical"/>
+
+    <!-- Open Graph / Social Media -->
+    <meta content="website" property="og:type"/>
+    <meta content="أدلة عملية للمغرب ونصائح خبراء | MoroccoTripMap" property="og:title"/>
+    <meta content="جهّز رحلتك إلى المغرب بنصائح محلية حول القيادة والميزانية والأمن والآداب والمواسم والتقاليد الثقافية." property="og:description"/>
+    <meta content="https://moroccotripmap.com/guides/index.html" property="og:url"/>
+    <meta content="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+    <!-- Hreflang Tags -->
+    <link href="https://moroccotripmap.com/en/guides/index.html" hreflang="en" rel="alternate"/>
+    <link href="https://moroccotripmap.com/fr/guides/index.html" hreflang="fr" rel="alternate"/>
+    <link href="https://moroccotripmap.com/es/guides/index.html" hreflang="es" rel="alternate"/>
+    <link href="https://moroccotripmap.com/ar/guides/index.html" hreflang="ar" rel="alternate"/>
+    <link href="https://moroccotripmap.com/en/guides/index.html" hreflang="x-default" rel="alternate"/>
+
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        html, body {
+            overflow-x: hidden !important;
+            max-width: 100%;
+            width: 100%;
+        }
+        body { font-family: 'Outfit', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Empêche tout élément absolu (blur décoratif) d'élargir la page */
+        .hero-clip { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative overflow-x-hidden">
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+                <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../../images/logo.webp"/>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+                <a class="hover:text-vert transition" href="../destinations.html">الوجهات</a>
+                <div class="relative inline-block text-left" id="categories-menu-container">
+                    <button class="flex items-center gap-1.5 hover:text-vert transition" onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" type="button">
+                        <span>الفئات</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1" id="categories-menu-dropdown">
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/index.html">الإقامات والرياضات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">المأكولات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html">التجارب</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html">المعالم والمتاحف</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/index.html">النقل والتأجير</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../programmes/index.html">البرامج</a>
+                        <a class="block px-4 py-2.5 text-sm font-bold text-vert bg-creme transition" href="index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="hover:text-vert transition" href="histoire.html">التاريخ</a>
+                <a class="hover:text-vert transition" href="../../blog/index.html">المدونة</a>
+                <a class="hover:text-vert transition" href="../contact.html">اتصل بنا</a>
+            </nav>
+            
+            <!-- Lang Switcher & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="relative inline-block text-left" id="lang-menu-container">
+                    <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button">
+                        <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                        <span id="current-lang-label">EN</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    
+                    <div class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden" id="lang-menu-dropdown">
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('en')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+                            English
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('fr')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>
+                            Français
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('es')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>
+                            Español
+                        </button>
+                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('ar')">
+                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>
+                            العربية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" type="button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">اللغة / Language</span>
+                <div class="flex gap-2">
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('en')">EN</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('fr')">FR</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('es')">ES</button>
+                    <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('ar')">AR</button>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>الرئيسية</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>الوجهات</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <div>
+                    <button class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" onclick="document.getElementById('mobile-categories-dropdown').classList.toggle('hidden')">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                            <span>الفئات</span>
+                        </div>
+                        <svg class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm" id="mobile-categories-dropdown">
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/index.html">Stays &amp; Riads</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">Gastronomy</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html">Experiences</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html">Monuments &amp; Museums</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/index.html">Transport &amp; Rental</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../programmes/index.html">Itineraries</a>
+                        <a class="py-1.5 hover:text-vert transition text-vert font-bold" href="index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="histoire.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>التاريخ</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>المدونة</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        <span>اتصل بنا</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section (Sans overflow-hidden pour que les résultats ne soient pas coupés/cachés) -->
+        <div class="bg-vert text-creme py-14 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+                    <a class="hover:text-white transition" href="../index.html">الرئيسية</a>
+                    <span>/</span>
+                    <span class="text-white">أدلة السفر</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight"><span>أدلة أساسية ونصائح عملية للسفر في المغرب</span></h1>
+                <p class="text-creme/90 max-w-3xl text-sm sm:text-lg leading-relaxed"><span>جهّز رحلتك البرية بسلاسة بفضل رؤى محلية خبيرة. اللوجستيات، قواعد تأجير السيارات، الميزانية، الأمن، الاتصال، العادات، آداب الأسواق، والطقس الموسمي في أنحاء المغرب.</span></p>
+                <div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">100%</strong> <span>نصائح محلية موثّقة</span></span>
+                    <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">6</strong> <span>مناطق جغرافية مغطاة</span></span>
+                </div>
+
+                <!-- Instant Search Bar (avec w-full, relative et z-40) -->
+                <div class="mt-8 max-w-lg relative w-full z-40">
+                    <div class="relative">
+                        <input autocomplete="off" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-sombre placeholder-gray-400 outline-none shadow-md text-sm border border-sable/20 focus:border-sable transition" id="pageSearchInput" placeholder="Search guide (e.g. driving, dirham budget, hammam, bargaining, weather)..." data-i18n-placeholder="guides_page.search_placeholder" type="text"/>
+                        <svg class="w-5 h-5 text-sable absolute left-3.5 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <!-- Boîte de résultats (z-50 et absolute top-full) -->
+                    <div class="absolute top-full left-0 right-0 w-full mt-2 bg-white rounded-2xl shadow-2xl overflow-hidden hidden z-50 text-sombre text-sm border border-sable/20 max-h-64 overflow-y-auto divide-y divide-gray-100" id="pageSearchResults"></div>
+                </div>
+            </div>
+            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sable/10 rounded-full blur-3xl pointer-events-none"></div>
+        </div>
+
+        <!-- GUIDES CATEGORIES SECTION -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+            <!-- CATEGORY 1: LOGISTICS & PREPARATION -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-sable/15 text-sable rounded-xl">
+                        <svg class="w-6 h-6 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-sable uppercase tracking-wider">الخطوة 1</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-vert">اللوجستيات والنقل والميزانية</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Guide 1: Driving -->
+                    <article class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div class="h-36 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="Road trip Morocco" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                            <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">القيادة وتأجير السيارات</h3>
+                            <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4 flex-grow"><span>رسوم الطرق السريعة، حدود السرعة، ممرات الجبال (تيزي ن تيشكا)، نقاط التفتيش، والاختيار بين سيارة 4x4 أو سيارة صغيرة لرحلتك في المغرب.</span></p>
+                            <a class="inline-flex items-center gap-2 text-xs font-bold text-vert hover:text-sable transition pt-4 border-t border-sable/10" href="../../blog/driving-in-morocco.html">
+                                <span>اقرأ دليل القيادة الكامل</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Guide 2: Budget -->
+                    <article class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div class="h-36 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" alt="Moroccan Dirham" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                            <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">العملة وأجهزة الصراف والميزانية اليومية</h3>
+                            <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4 flex-grow"><span>إدارة الدرهم المغربي (MAD)، رسوم السحب، النقد مقابل البطاقات في الواحات النائية، الإكراميات (البقشيش)، والتكاليف اليومية الواقعية حسب نوع المسافر.</span></p>
+                            <a class="inline-flex items-center gap-2 text-xs font-bold text-vert hover:text-sable transition pt-4 border-t border-sable/10" href="../../blog/morocco-travel-budget.html">
+                                <span>اقرأ دليل الميزانية والمال</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Guide 3: Best Time to Visit -->
+                    <article class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div class="h-36 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=600&q=80" alt="Morocco seasons" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                            <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">متى تزور: الطقس والمواسم</h3>
+                            <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4 flex-grow"><span>مقارنة موسم بموسم: الشتاء في الصحراء، الصيف على شواطئ تاغازوت، والربيع في وديان الأطلس الكبير.</span></p>
+                            <a class="inline-flex items-center gap-2 text-xs font-bold text-vert hover:text-sable transition pt-4 border-t border-sable/10" href="../../blog/desert-packing-list.html">
+                                <span>اقرأ دليل المواسم والأمتعة</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Guide 4: Safety (NEW) -->
+                    <article id="safety-guide" class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div class="h-36 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Medina safety" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                            <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">الأمن والاحتيال والنصائح العملية</h3>
+                            <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4 flex-grow"><span>كيف تتجنب المرشدين المزيفين، المبالغة في أسعار التاكسي، والاحتيالات الشائعة في المدن العتيقة. نصائح سلامة للنساء والمسافرين المنفردين والمناطق النائية.</span></p>
+                            <a class="inline-flex items-center gap-2 text-xs font-bold text-vert hover:text-sable transition pt-4 border-t border-sable/10" href="../../blog/index.html">
+                                <span>اقرأ دليل الأمن والاحتيال</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Guide 5: Connectivity (NEW) -->
+                    <article class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div class="h-36 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="SIM card Morocco" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                            <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">بطاقات SIM والإنترنت والتطبيقات</h3>
+                            <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4 flex-grow"><span>أفضل مشغلي الهاتف (Orange، Maroc Telecom، Inwi)، أسعار الباقات، تطبيقات مفيدة (Careem، Google Maps غير متصل)، وwifi في الرياض والفنادق.</span></p>
+                            <a class="inline-flex items-center gap-2 text-xs font-bold text-vert hover:text-sable transition pt-4 border-t border-sable/10" href="../../blog/index.html">
+                                <span>اقرأ دليل الاتصال والإنترنت</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- CATEGORY 2: CULTURE & ETIQUETTE -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-sable/15 text-sable rounded-xl">
+                        <svg class="w-6 h-6 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-sable uppercase tracking-wider">الخطوة 2</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-vert">الثقافة والتراث وآداب المدن العتيقة</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Guide: Souks & Bargaining -->
+                    <article class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+                        <div class="sm:w-40 h-40 sm:h-auto shrink-0 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=400&q=80" alt="Moroccan souk" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 flex flex-col justify-between flex-grow">
+                            <div>
+                                <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">التسوق في الأسواق وآداب المساومة</h3>
+                                <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4"><span>أتقن فن التفاوض المحترم مع الحرفيين في مراكش وفاس. معايير أسعار عادلة للسجاد اليدوي، البلغة، المصابيح النحاسية، والتوابل.</span></p>
+                            </div>
+                            <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition" href="../experiences/index.html">
+                                <span>استكشف ورش الحرفيين وجولات الأسواق</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Guide: Hammam Culture -->
+                    <article class="guide-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-md transition flex flex-col sm:flex-row">
+                        <div class="sm:w-40 h-40 sm:h-auto shrink-0 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=400&q=80" alt="Traditional hammam" class="w-full h-full object-cover"/>
+                        </div>
+                        <div class="p-6 flex flex-col justify-between flex-grow">
+                            <div>
+                                <h3 class="font-bold text-sombre text-lg sm:text-xl mb-2">تجربة الحمام التقليدي</h3>
+                                <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed mb-4"><span>دليل خطوة بخطوة للحمامات المغربية: الفرق بين حمامات الأحياء وسبا الرياضات، المستلزمات الأساسية (الصابون الأسود، قفاز الكيسة)، وقواعد الاحتشام.</span></p>
+                            </div>
+                            <a class="inline-flex items-center gap-1 text-xs font-bold text-vert hover:text-sable transition" href="../riads/index.html">
+                                <span>اكتشف الرياضات ذات الحمام والسبا</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- CATEGORY 3: HISTORY HIGHLIGHT -->
+            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-xl z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">انغماس ثقافي عميق</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight"><span>تاريخ المغرب: من الممالك الأمازيغية إلى السلالات المتعاقبة</span></h2>
+                    <p class="text-creme/80 mt-3 text-sm leading-relaxed">
+                        <span>افهم النسيج التاريخي الغني وراء المدن الإمبراطورية، قصبات اليونسكو، العمارة المرابطية، والمعالم السعدية.</span>
+                    </p>
+                    <a class="inline-flex items-center gap-2 bg-sable hover:bg-[#b08a52] text-sombre font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition mt-6" href="histoire.html">
+                        <span>اقرأ دليل تاريخ المغرب</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </a>
+                </div>
+                <div class="w-full md:w-80 h-48 rounded-2xl overflow-hidden border border-white/10 z-10 shrink-0">
+                    <img alt="Moroccan Architectural History" class="w-full h-full object-cover" src="../../images/guides/architectural-history.webp"/>
+                </div>
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+
+
+            <!-- POPULAR DESTINATIONS (SEO + internal links) -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-sable/15 text-sable rounded-xl">
+                        <svg class="w-6 h-6 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-sable uppercase tracking-wider">استكشف</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-vert">الوجهات والأدلة الشائعة</h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="../marrakech.html" class="group relative rounded-2xl overflow-hidden h-40 border border-sable/20 shadow-sm hover:shadow-md transition">
+                        <img src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=400&q=80" alt="Marrakech" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <span class="text-white font-bold text-sm">مراكش</span>
+                        </div>
+                    </a>
+                    <a href="../fes.html" class="group relative rounded-2xl overflow-hidden h-40 border border-sable/20 shadow-sm hover:shadow-md transition">
+                        <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=400&q=80" alt="Fes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <span class="text-white font-bold text-sm">فاس</span>
+                        </div>
+                    </a>
+                    <a href="../chefchaouen.html" class="group relative rounded-2xl overflow-hidden h-40 border border-sable/20 shadow-sm hover:shadow-md transition">
+                        <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=400&q=80" alt="Chefchaouen" class="w-full h-full object-cover group-hover:scale-105 transition duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <span class="text-white font-bold text-sm">شفشاون</span>
+                        </div>
+                    </a>
+                    <a href="../destinations.html" class="group relative rounded-2xl overflow-hidden h-40 border border-sable/20 shadow-sm hover:shadow-md transition bg-vert flex items-center justify-center">
+                        <div class="text-center text-creme p-4">
+                            <span class="font-bold text-sm block">جميع الوجهات</span>
+                            <span class="text-sable text-xs mt-1 block">→</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PRE-TRIP CHECKLIST -->
+            <div class="bg-white rounded-3xl border border-sable/20 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="p-2.5 bg-sable/15 text-sable rounded-xl shrink-0">
+                            <svg class="w-6 h-6 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-vert">قائمة التحقق قبل الرحلة</h2>
+                            <p class="text-sm text-sombre/70 mt-1 max-w-xl">متطلبات التأشيرة، بطاقة SIM، النقد بالدرهم، اللباس المحتشم، الخرائط غير المتصلة، التأمين وقائمة الأمتعة حسب الموسم.</p>
+                        </div>
+                    </div>
+                    <a href="../../blog/desert-packing-list.html" class="inline-flex items-center justify-center gap-2 bg-vert hover:bg-[#0e3823] text-creme font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition shrink-0">
+                        <span>عرض قائمة الأمتعة الكاملة</span>
+                        <span>→</span>
+                    </a>
+                </div>
+                <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm text-sombre/80">
+                    <li class="flex items-center gap-2"><span class="text-vert font-bold">✓</span> <span>تحقق من قواعد التأشيرة/الدخول حسب جنسيتك</span></li>
+                    <li class="flex items-center gap-2"><span class="text-vert font-bold">✓</span> <span>أخبر بنكك واحصل على بعض النقد بالدرهم</span></li>
+                    <li class="flex items-center gap-2"><span class="text-vert font-bold">✓</span> <span>حمّل الخرائط غير المتصلة والتطبيقات المفيدة</span></li>
+                    <li class="flex items-center gap-2"><span class="text-vert font-bold">✓</span> <span>جهز ملابس محتشمة للمدن العتيقة والقرى</span></li>
+                    <li class="flex items-center gap-2"><span class="text-vert font-bold">✓</span> <span>احجز الليالي الأولى في رياض أو فندق</span></li>
+                    <li class="flex items-center gap-2"><span class="text-vert font-bold">✓</span> <span>تأمين السفر + نسخ من الوثائق</span></li>
+                </ul>
+            </div>
+
+            <!-- QUICK CULTURAL TIPS -->
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-2.5 bg-sable/15 text-sable rounded-xl">
+                        <svg class="w-6 h-6 text-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-sable uppercase tracking-wider">من الجيد معرفة</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-vert">نصائح ثقافية سريعة</h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl border border-sable/20 p-5 shadow-sm">
+                        <h3 class="font-bold text-sombre mb-2">التحية والاحترام</h3>
+                        <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed">كلمة «سلام» أو «بونجور» تقطع شوطاً طويلاً. استخدم اليد اليمنى للأكل وإعطاء المال. اسأل قبل تصوير الأشخاص.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-sable/20 p-5 shadow-sm">
+                        <h3 class="font-bold text-sombre mb-2">رمضان ويوم الجمعة</h3>
+                        <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed">خلال رمضان تغلق كثير من المطاعم نهاراً. الجمعة يوم مقدس — تفتح بعض المحلات لاحقاً. كن أكثر احتراماً قرب المساجد.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-sable/20 p-5 shadow-sm">
+                        <h3 class="font-bold text-sombre mb-2">آداب المساومة</h3>
+                        <p class="text-xs sm:text-sm text-sombre/70 leading-relaxed">ساوم دائماً بابتسامة في الأسواق. ابدأ حوالي 40-50٪ من السعر المطلوب. المغادرة غالباً تحسّن الصفقة.</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- FAQ ACCORDION SECTION -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/20" id="faq">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">أسئلة عملية</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">أسئلة شائعة للمسافرين في المغرب</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل أحتاج رخصة قيادة دولية لتأجير سيارة في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>تقبل معظم وكالات التأجير ونقاط التفتيش الرخص الوطنية المكتوبة بالحروف اللاتينية (الاتحاد الأوروبي، المملكة المتحدة، الولايات المتحدة، كندا). يُنصح برخصة دولية إذا كانت رخصتك مكتوبة بخط غير لاتيني.</span>
+                    </div>
+                </div>
+                <!-- Q2 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>ما قواعد اللباس عند زيارة المدن العتيقة والقرى الريفية؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>في المراكز السياحية الحضرية مثل مراكش أو منتجعات أكادير، يُقبل اللباس الصيفي العادي. أما في المدن العتيقة التقليدية، المعالم الدينية، وقرى الأطلس، فيُقدَّر اللباس المحتشم الذي يغطي الكتفين والركبتين.</span>
+                    </div>
+                </div>
+                <!-- Q3 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل تُقبل بطاقات الائتمان أم يجب حمل النقد؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>تقبل الفنادق الكبرى، المطاعم الحديثة، والمتاجر الرسمية البطاقات البنكية. لكن النقد بالدرهم المغربي (MAD) ضروري في الأسواق، سيارات الأجرة، الإكراميات، المحلات الصغيرة، والواحات الصحراوية أو الجبلية.</span>
+                    </div>
+                </div>
+                <!-- Q4 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل المغرب آمن للسياح والمسافرين المنفردين؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>نعم، المغرب يُعتبر آمناً نسبياً للسياح. احذر من المرشدين غير الرسميين والباعة الملحّين في المدن العتيقة، واستخدم التاكسيات الرسمية أو التطبيقات. تجنب المشي ليلاً في الأزقة الضيقة غير المضيئة.</span>
+                    </div>
+                </div>
+                <!-- Q5 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>كيف أحصل على بطاقة SIM وإنترنت في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>اشترِ بطاقة SIM عند الوصول في المطار (Orange أو Maroc Telecom أو Inwi). الباقات السياحية رخيصة وتشمل بيانات كافية. فعّل التجوال أو استخدم eSIM إذا كان هاتفك يدعمها.</span>
+                    </div>
+                </div>
+                <!-- Q6 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل أحتاج تأشيرة لدخول المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>مواطنو الاتحاد الأوروبي، المملكة المتحدة، الولايات المتحدة، كندا، وأستراليا لا يحتاجون تأشيرة للإقامة حتى 90 يوماً. تحقق دائماً من الشروط الحالية حسب جنسيتك.</span>
+                    </div>
+                </div>
+                <!-- Q7 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>ما أفضل وقت في السنة لزيارة المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>الربيع (مارس–مايو) والخريف (سبتمبر–نوفمبر) يوفران أفضل درجات الحرارة. الصيف حار في الداخل لكنه مثالي على الساحل الأطلسي. الشتاء معتدل في المدن لكنه بارد في الأطلس وقد يتساقط الثلج.</span>
+                    </div>
+                </div>
+                <!-- Q8 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل يمكن شرب ماء الصنبور في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>من الأفضل شرب المياه المعبأة أو المفلترة. معظم الفنادق والرياضات توفر مياه الشرب. تجنب الثلج في أكشاك العصير في الشارع إذا كان معدتك حساسة.</span>
+                    </div>
+                </div>
+                <!-- Q9 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>كم يجب أن أعطي إكرامية في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>الإكرامية (البقشيش) مقدّرة لكنها ليست دائماً إلزامية. قرّب أجرة التاكسي، اترك 5–10٪ في المطاعم المتوسطة، وأكرم المرشدين والسائقين وموظفي الرياض حسب جودة الخدمة.</span>
+                    </div>
+                </div>
+                <!-- Q10 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>ما اللغات المستخدمة في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>العربية (الدارجة) والأمازيغية هما اللغتان الرئيسيتان. الفرنسية منتشرة في المدن والإدارة والسياحة. الإنجليزية شائعة بشكل متزايد في المناطق السياحية، خاصة بين الشباب وفي الرياضات.</span>
+                    </div>
+                </div>
+                <!-- Q11 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>كيف تعمل سيارات الأجرة في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>التاكسي الصغير (في المدينة) يستخدم العداد — أصر عليه. التاكسي الكبير (بين المدن) له أسعار ثابتة للمقعد. في المطارات والمحطات، اتفق على السعر قبل الانطلاق أو استخدم المواقف الرسمية. تطبيقات مثل Careem تعمل في المدن الكبرى.</span>
+                    </div>
+                </div>
+                <!-- Q12 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل من الآمن للنساء السفر بمفردهن في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>كثير من النساء يسافرن بمفردهن في المغرب دون مشاكل كبيرة. ارتدِ ملابس محتشمة، تجاهل الإلحاح في المدن العتيقة، استخدم وسائل نقل موثوقة، وفضّل الرياضات على المناطق المعزولة ليلاً.</span>
+                    </div>
+                </div>
+                <!-- Q13 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>هل يمكن لغير المسلمين دخول المساجد في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>معظم المساجد النشطة مغلقة أمام غير المسلمين. الاستثناءات تشمل مسجد الحسن الثاني في الدار البيضاء (جولات مرشدة) وبعض المواقع التاريخية. ارتدِ دائماً ملابس محتشمة واخلع الحذاء عند الحاجة.</span>
+                    </div>
+                </div>
+                <!-- Q14 -->
+                <div class="bg-white rounded-2xl border border-sable/20 overflow-hidden shadow-sm">
+                    <button class="w-full text-left p-5 flex items-center justify-between font-bold text-sombre text-sm sm:text-base hover:text-vert transition" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                        <span>ما نوع مقابس الكهرباء المستخدمة في المغرب؟</span>
+                        <svg class="faq-icon w-5 h-5 text-sable transform transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    <div class="hidden px-5 pb-5 text-xs sm:text-sm text-sombre/80 leading-relaxed border-t border-sable/10 pt-3">
+                        <span>المغرب يستخدم مقابس من النوع C و E (نفس معظم أوروبا) بجهد 220 فولت. يجب على المسافرين من المملكة المتحدة أو الولايات المتحدة إحضار محول مناسب.</span>
+                    </div>
+                </div>
+                <!-- Q15 -->
+                
+            </div>
+        </section>
+    </main>
+
+    <!-- SCHEMA.ORG STRUCTURAL DATA (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need an International Driving Permit (IDP) to rent a car in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most rental agencies accept national driver licenses issued in Latin characters, though an IDP is recommended for non-Latin licenses." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the dress code when visiting medinas and rural villages?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Modest clothing covering shoulders and knees is recommended in traditional medinas, religious sites, and rural mountain villages." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are credit cards widely accepted or should I carry cash?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Credit cards work in major hotels, but cash in Dirhams is mandatory for souks, small shops, taxis, and rural oases." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Morocco safe for tourists and solo travelers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Morocco is generally safe for tourists. Be cautious of unofficial guides and persistent vendors, use official taxis or apps, and avoid poorly lit areas at night." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a SIM card and internet in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Buy a prepaid SIM on arrival from Orange, Maroc Telecom or Inwi. Tourist data packages are affordable and eSIM options are available." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a visa to enter Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Citizens of the EU, UK, USA, Canada and Australia can stay visa-free for up to 90 days. Check current requirements for your nationality." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best time of year to visit Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Spring (March–May) and autumn (September–November) offer the best temperatures. Summer is hot inland but good on the coast; winter is mild in cities but cold in the mountains." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I drink tap water in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is safer to drink bottled or filtered water. Most hotels and riads provide drinking water." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I tip in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tipping is appreciated. Round up taxi fares, leave 5–10% in restaurants, and tip guides and staff according to service." }
+        },
+        {
+          "@type": "Question",
+          "name": "What languages are spoken in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Arabic (Darija) and Amazigh are the main languages. French is widely spoken in cities and tourism. English is common in tourist areas." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do taxis work in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Petit taxis use a meter. Grand taxis have fixed prices. Agree the price at airports or use official ranks and ride apps." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe for women to travel alone in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Many women travel solo without major issues. Dress modestly, ignore hassle, use trusted transport and prefer riads at night." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can non-Muslims enter mosques in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most active mosques are closed to non-Muslims. Exceptions include Hassan II Mosque in Casablanca with guided tours." }
+        },
+        {
+          "@type": "Question",
+          "name": "What power plugs are used in Morocco?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Type C and Type E plugs at 220V (same as most of Europe). Bring an adapter if needed." }
+        }
+]
+    }
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+            <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+            <p class="text-xs text-creme/80 leading-relaxed">اكتشف. خطط. عش المغرب.
+دليل السياحة والثقافة المرجعي لاستكشاف المغرب.</p>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">صفحات موصى بها</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html">دليل مراكش</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html">دليل فاس</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html">دليل السفر إلى أزيلال</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html">دليل سفر سيدي إفني</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html">دليل سفر تزنيت</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html">أكادير والشواطئ</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html">شفشاون الجوهرة الزرقاء</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html">دليل الدار البيضاء</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">المدونة ونصائح السفر</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html">جميع الوجهات ←</a></li>
+        </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">فئات السفر</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+                <li><a class="hover:text-white transition" href="../riads/index.html">رياضات وفنادق أصيلة</a></li>
+                <li><a class="hover:text-white transition" href="../../gastronomy/">المأكولات المغربية</a></li>
+                <li><a class="hover:text-white transition" href="../experiences/index.html">جولات الصحراء والأنشطة</a></li>
+                <li><a class="hover:text-white transition" href="../transport/index.html">النقل وتأجير السيارات</a></li>
+                <li><a class="hover:text-white transition" href="../programmes/index.html">الدوائر والبرامج</a></li>
+                <li><a class="hover:text-white transition" href="../../blog/index.html">المدونة ونصائح السفر</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">تواصل</h4>
+            <p class="text-xs text-creme/80 mb-3">تابع قناتنا على يوتيوب لأدلة فيديو:</p>
+            <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                @moroccotripmap
+            </a>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+        <p>© MoroccoTripMap. جميع الحقوق محفوظة.</p>
+        <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+</footer>
+
+    <!-- INSTANT SEARCH SCRIPT MIS À JOUR POUR ARABE ET MULTILINGUE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Language menu toggle
+            const langButton = document.getElementById('lang-menu-button');
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+            if (langButton && langDropdown) {
+                langButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', function(e) {
+                    if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            const searchInput = document.getElementById('pageSearchInput');
+            const searchResults = document.getElementById('pageSearchResults');
+            const guideCards = document.querySelectorAll('.guide-card');
+
+            if (searchInput && searchResults) {
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase().trim();
+                    searchResults.innerHTML = '';
+
+                    if (query.length === 0) {
+                        searchResults.classList.add('hidden');
+                        return;
+                    }
+
+                    // Récupération dynamique des titres traduits à l'écran (supporte l'arabe, le français, etc.)
+                    const searchItems = Array.from(guideCards).map(card => {
+                        const titleEl = card.querySelector('h3');
+                        const linkEl = card.querySelector('a');
+                        return {
+                            title: titleEl ? titleEl.textContent.trim() : '',
+                            link: linkEl ? linkEl.getAttribute('href') : '#',
+                            element: card
+                        };
+                    });
+
+                    const matches = searchItems.filter(item => item.title.toLowerCase().includes(query));
+                    const isAr = document.documentElement.lang === 'ar';
+                    const noResultsText = isAr ? 'لم يتم العثور على أي دليل مطابق' : 'No matching guides found';
+                    const readGuideText = isAr ? 'اقرأ الدليل ←' : 'Read Guide →';
+
+                    if (matches.length > 0) {
+                        searchResults.classList.remove('hidden');
+                        matches.forEach(match => {
+                            const div = document.createElement('a');
+                            div.href = match.link;
+                            div.className = 'px-4 py-3 hover:bg-creme cursor-pointer text-sm font-medium text-sombre flex items-center justify-between block';
+                            div.innerHTML = `<div><span class="font-bold text-vert">${match.title}</span></div> <span class="text-xs text-sable font-bold">${readGuideText}</span>`;
+                            searchResults.appendChild(div);
+                        });
+                    } else {
+                        searchResults.classList.remove('hidden');
+                        searchResults.innerHTML = `<div class="px-4 py-3 text-sm text-gray-500 text-center">${noResultsText}</div>`;
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                        searchResults.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

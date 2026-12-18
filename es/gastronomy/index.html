@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="ltr" lang="es">
+<head>
+ <meta name="robots" content="noindex, nofollow">
+ <meta charset="utf-8"/>
+ <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
+ <meta name="google" content="notranslate"/>
+
+ <!-- Favicon SVG -->
+ <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>"/>
+
+ <!-- SEO & Metadata -->
+ <title data-i18n="gastronomy_page.seo.title">Moroccan Gastronomy & Food Guide | Best Dishes, Restaurants & Food Tours</title>
+ <meta content="Descubra el patrimonio culinario de Marruecos: cuscús, tajine, pastela, rfissa, tanjia, food tours, clases de cocina y especialidades regionales en más de 40 ciudades." name="description"/>
+ <meta content="Moroccan gastronomy, Moroccan food, tajine, couscous, pastilla, rfissa, tanjia, best restaurants Morocco, cooking class Marrakech, food tour Fes" name="keywords"/>
+ <link href="https://moroccotripmap.com/es/gastronomy/index.html" rel="canonical"/>
+
+ <!-- Open Graph / Social Media -->
+ <meta content="website" property="og:type"/>
+ <meta content="Gastronomía Marroquí y Guía Culinaria | MoroccoTripMap" property="og:title"/>
+ <meta content="Explore los sabores de Marruecos: talleres de cocina tradicionales, mercados de street food y delicias regionales." property="og:description"/>
+ <meta content="https://moroccotripmap.com/gastronomy/" property="og:url"/>
+ <meta content="https://moroccotripmap.com/images/gastronomy/couscous-maroc.webp" property="og:image"/>
+
+ <!-- Hreflang Tags -->
+ <link href="https://moroccotripmap.com/en/gastronomy/index.html" hreflang="en" rel="alternate"/>
+ <link href="https://moroccotripmap.com/fr/gastronomy/index.html" hreflang="fr" rel="alternate"/>
+ <link href="https://moroccotripmap.com/es/gastronomy/index.html" hreflang="es" rel="alternate"/>
+ <link href="https://moroccotripmap.com/ar/gastronomy/index.html" hreflang="ar" rel="alternate"/>
+ <link href="https://moroccotripmap.com/en/gastronomy/index.html" hreflang="x-default" rel="alternate"/>
+
+ <!-- Tailwind CSS CDN -->
+ <link rel="stylesheet" href="../../css/style.css">
+ <script>
+ tailwind.config = {
+ theme: {
+ extend: {
+ colors: {
+ creme: '#F9F6F0',
+ vert: '#185336',
+ sable: '#C29B62',
+ sombre: '#1A1A1A',
+ },
+ borderRadius: {
+ 'xl': '1rem',
+ '2xl': '1.5rem',
+ '3xl': '2rem',
+ }
+ }
+ }
+ }
+ </script>
+ <!-- Google Fonts -->
+ <link href="https://fonts.googleapis.com" rel="preconnect"/>
+ <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+ <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+ <style>
+ html {
+ max-width: 100%;
+ }
+ body {
+ max-width: 100%;
+ }
+ body { font-family: 'Outfit', sans-serif; }
+ .hide-scrollbar::-webkit-scrollbar { display: none; }
+ .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+ /* Empêche tout élément absolu (blur décoratif) d'élargir la page */
+ .hero-clip { overflow: hidden; }
+ </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative overflow-x-hidden">
+
+ <!-- Header Navigation -->
+ <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+ <!-- Logo -->
+ <a class="flex items-center gap-3 group shrink-0" href="../index.html">
+ <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.style.display='none';" src="../../images/logo.webp"/>
+ </a>
+ 
+ <!-- Desktop Nav -->
+ <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+ <a class="hover:text-vert transition" href="../destinations.html">Destinos</a>
+ <div class="relative inline-block text-left" id="categories-menu-container">
+ <button class="flex items-center gap-1.5 hover:text-vert transition" onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" type="button">
+ <span>Categorías</span>
+ <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ </button>
+ <div class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1" id="categories-menu-dropdown">
+ <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../riads/index.html">Alojamientos & Riads</a>
+ <a class="block px-4 py-2.5 text-sm font-bold text-vert bg-creme transition" href="index.html">Gastronomía</a>
+ <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../experiences/index.html">Experiencias</a>
+ <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../destinations.html">Monumentos & Museos</a>
+ <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../transport/index.html">Transporte & Alquiler</a>
+ <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../programmes/index.html">Itinerarios</a>
+ <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../guides/index.html">Guías de viaje</a>
+ </div>
+ </div>
+ <a class="hover:text-vert transition" href="../guides/histoire.html">Historia</a>
+ <a class="hover:text-vert transition" href="../../blog/index.html">Blog</a>
+ <a class="hover:text-vert transition" href="../contact.html">Contacto</a>
+ </nav>
+ 
+ <!-- Lang Switcher & Mobile Toggle -->
+ <div class="flex items-center gap-2 sm:gap-4">
+ <div class="relative inline-block text-left" id="lang-menu-container">
+ <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button">
+ <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+ <span id="current-lang-label">EN</span>
+ <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ </button>
+ 
+ <div class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden" id="lang-menu-dropdown">
+ <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('en')">
+ <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>
+ English
+ </button>
+ <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('fr')">
+ <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>
+ Français
+ </button>
+ <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('es')">
+ <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>
+ Español
+ </button>
+ <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage('ar')">
+ <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>
+ العربية
+ </button>
+ </div>
+ </div>
+
+ <!-- Mobile Menu Button -->
+ <button class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" id="mobile-menu-btn" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" type="button">
+ <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ </button>
+ </div>
+ </div>
+
+ <!-- Mobile Menu Drawer -->
+ <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+ <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+ <span class="text-xs font-bold text-sable uppercase tracking-wider">Idioma / Language</span>
+ <div class="flex gap-2">
+ <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('en')">EN</button>
+ <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('fr')">FR</button>
+ <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('es')">ES</button>
+ <button class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" onclick="switchLanguage('ar')">AR</button>
+ </div>
+ </div>
+
+ <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+ <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+ <div class="flex items-center gap-3">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+ <span>Inicio</span>
+ </div>
+ <span class="text-xs text-gray-400">→</span>
+ </a>
+ <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../destinations.html">
+ <div class="flex items-center gap-3">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ <span>Destinos</span>
+ </div>
+ <span class="text-xs text-gray-400">→</span>
+ </a>
+ <div>
+ <button class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" onclick="toggleMobileCategories()">
+ <div class="flex items-center gap-3">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ <span>Categorías</span>
+ </div>
+ <svg class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" id="categories-arrow" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ </button>
+ <div class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm" id="mobile-categories-dropdown">
+ <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../riads/index.html">Alojamientos & Riads</a>
+ <a class="py-1.5 hover:text-vert transition text-vert font-bold" href="index.html">Gastronomía</a>
+ <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../experiences/index.html">Experiencias</a>
+ <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../destinations.html">Monumentos & Museos</a>
+ <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../transport/index.html">Transporte & Alquiler</a>
+ <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../programmes/index.html">Itinerarios</a>
+ <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../guides/index.html">Guías de viaje</a>
+ </div>
+ </div>
+ <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../guides/histoire.html">
+ <div class="flex items-center gap-3">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ <span>Historia</span>
+ </div>
+ <span class="text-xs text-gray-400">→</span>
+ </a>
+ <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+ <div class="flex items-center gap-3">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ <span>Blog</span>
+ </div>
+ <span class="text-xs text-gray-400">→</span>
+ </a>
+ <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../contact.html">
+ <div class="flex items-center gap-3">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ <span>Contacto</span>
+ </div>
+ <span class="text-xs text-gray-400">→</span>
+ </a>
+ </nav>
+ </div>
+ </header>
+
+ <!-- Main Content -->
+ <main class="flex-grow">
+ <!-- Hero Section -->
+ <div class="bg-vert text-creme py-14 px-4 sm:px-6 lg:px-8 relative overflow-x-hidden">
+ <div class="max-w-7xl mx-auto relative z-10">
+ <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+ <a class="hover:text-white transition" href="../index.html">Inicio</a>
+ <span>/</span>
+ <span class="text-white">Gastronomía Marroquí y Patrimonio Culinario</span>
+ </div>
+ <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 leading-tight">Patrimonio Culinario Marroquí: Especialidades, Restaurantes y Food Tours</h1>
+ <p class="text-creme/90 max-w-3xl text-sm sm:text-lg leading-relaxed">La cocina marroquí es un extraordinario tapiz tejido con tradiciones amazigh, árabes, andalusíes, mediterráneas y saharauis. Del icónico cuscús al vapor a los tajines de cocción lenta, de la pastela real a la tanjia de street food, explore platos regionales auténticos y reserve talleres de cocina en más de 40 ciudades.</p>
+ <div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+ <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">12+</strong> <span>Platos Emblemáticos</span></span>
+ <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">50+</strong> <span>Ciudades Cubiertas</span></span>
+ <span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 backdrop-blur-sm"><strong class="text-sable">GetYourGuide &amp; Viator</strong> <span>Socio Seguro</span></span>
+ </div>
+
+ <!-- Instant Search Bar -->
+ <div class="mt-8 max-w-lg relative z-50">
+ <div class="relative">
+ <input autocomplete="off" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-sombre placeholder-gray-400 outline-none shadow-md text-sm border border-sable/20 focus:border-sable transition" id="pageSearchInput" placeholder="Search dish (e.g. Pastilla, Tajine) or city (e.g. Marrakech, Fes)..." data-i18n-placeholder="gastronomy_page.search_placeholder" type="text"/>
+ <svg class="w-5 h-5 text-sable absolute left-3.5 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+ </div>
+ <div id="pageSearchResults" class="absolute top-full left-0 right-0 w-full mt-2 bg-white rounded-2xl shadow-2xl overflow-hidden hidden z-[100] text-sombre text-sm border border-sable/20 max-h-72 overflow-y-auto divide-y divide-gray-100"></div>
+ </div>
+ </div>
+ <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-sable/10 rounded-full blur-3xl pointer-events-none"></div>
+ </div>
+
+ <!-- SECTION 1: DETAILED INTRO & ICONIC MOROCCAN DISHES -->
+ <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+ <div class="max-w-4xl mb-12">
+ <span class="text-xs font-bold text-sable uppercase tracking-widest">El Arte de la Mesa Marroquí</span>
+ <h2 class="text-3xl sm:text-4xl font-extrabold text-vert mt-1">Un Arte de Vivir: Especias, Hospitalidad y Rituales</h2>
+ <div class="mt-4 space-y-4 text-sombre/80 text-sm sm:text-base leading-relaxed">
+ <p>Clasificada entre las mejores cocinas del mundo, la gastronomía marroquí es un viaje sensorial definido por armonías agridulces, especias fragantes y una cálida hospitalidad. El alma de la cocina marroquí se basa en especias fundamentales: azafrán de Taliouine, comino de Alnif, pimentón dulce, jengibre, canela y la legendaria mezcla Ras el Hanout.</p>
+ <p>Comer en Marruecos es fundamentalmente comunitario. Las comidas se comparten en grandes mesas redondas, donde el pan redondo fresco (khobz) sirve de utensilio principal para mojar las salsas del tajine. Cada comida se abre con ensaladas de verduras cocidas como el zaalouk y se cierra con té de menta dulce —apodado «whisky bereber»— vertido desde lo alto para crear una espuma característica.</p>
+ </div>
+ </div>
+
+ <!-- DISHES GRID SHOWCASE -->
+ <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="dishes-grid">
+
+ <!-- 1. Couscous -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Couscous" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/couscous-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Plato del Patrimonio Nacional</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Cuscús (7 Verduras y Tfaya)</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Sémola al Vapor con Carne Tierna y Caldo Especiado</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Sémola de trigo duro enrollada a mano, triple cocción al vapor sobre un caldo aromático de ternera, cordero o pollo. El cuscús tradicional del viernes incluye 7 verduras de temporada (calabaza, calabacín, zanahorias, nabos, col, garbanzos, tomates), mientras que el Cuscús Tfaya se corona con cebolla caramelizada, pasas y canela.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Consejo: se sirve los viernes después de la oración</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 2. Tajine -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Tajine" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/tajine-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Cocción en Olla de Barro</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Tajine (Pollo al Limón y Cordero con Ciruelas)</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Guisos de Cocción Lenta en Ollas Cónicas de Barro</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">El icónico recipiente cónico de barro retiene el vapor para una carne tierna. Clásicos: tajine de pollo con limones confitados, aceitunas verdes y jengibre, o tajine de cordero estofado con ciruelas dulces, almendras tostadas, sésamo y azafrán.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Consejo: se come con pan fresco</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 3. Pastilla -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Pastilla" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/pastilla-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Festín Imperial Andalusí</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Pastela (Pollo/Paloma y Mariscos)</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Pastel de Hojaldre Crujiente Dulce-Salado</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Obra maestra del arte culinario marroquí: fina masa warqa rellena de paloma o pollo desmenuzado especiado, huevos en salsa de hierbas y almendras tostadas espolvoreadas con azúcar glas y canela. Versiones costeras con mariscos al ajo y fideos de arroz.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Especialidad de Fez y Rabat</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 4. Rfissa -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Rfissa" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/rfissa-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Consuelo y Celebración</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Rfissa (Pollo de Corral y Fenogreco)</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Pan Plano Desmenuzado con Pollo de Corral y Caldo Especiado</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Plato reconfortante de crepes finas (msemmen/trid) desmenuzadas bañadas en un caldo aromático de pollo de corral, semillas de fenogreco (halba), lentejas, azafrán, ras el hanout y cabezas de ajo enteras. Tradicionalmente se prepara para recibir a los recién nacidos y honrar a los invitados.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Caldo tonificante de hierbas</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 5. Tanjia Marrakchia -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Tanjia Marrakchia" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/tanjia-marrakchia-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Especialidad de Marrakech</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Tanjia Marrakchia</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Guiso en Urna de Barro Cocido en las Cenizas del Hammam</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">¡El plato del soltero de Marrakech! Jarrete de ternera o cordero sellado en una jarra de barro con limón confitado, ajo, comino, azafrán y smen. La urna se lleva al horno del hammam para cocinar bajo las cenizas calientes durante 6 horas hasta que se deshaga en la boca.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Imprescindible en la medina de Marrakech</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 6. Harira & Chebakia -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Harira Soup and Chebakia" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/harira-chebakia-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Ramadán y Street Food</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Harira y Chebakia</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Sopa Aterciopelada de Tomate y Lentejas con Pastelería de Miel</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">La sopa tradicional para romper el ayuno del Ramadán. Caldo aromático con tomates, lentejas, garbanzos, fideos, cilantro, apio y jengibre. Siempre acompañada de dátiles y chebakia: pastelería de sésamo en forma de flor frita y bañada en miel pura.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Se vende cada noche en las plazas de las medinas</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 7. Mechoui -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Mechoui Lamb" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/mechoui-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Asado Festivo</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Mechoui de Cordero</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Cordero Entero Asado en Foso con Comino y Sal</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Cordero entero asado lentamente en fosos de leña durante horas. La piel queda dorada y crujiente, la carne ultra jugosa, servido simplemente con cuencos de comino grueso y sal marina.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Famoso callejón del Mechoui en Marrakech</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 8. Zaalouk & Taktouka -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Salads Zaalouk" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/zaalouk-taktouka-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Ensaladas de Verduras Cocidas</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Zaalouk y Taktouka</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Caviares de Berenjena Ahumada y Pimientos</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Entrantes esenciales: el zaalouk es un caviar caliente de berenjena con tomates asados, ajo, aceite de oliva, pimentón y comino. La taktouka combina pimientos asados cocidos con tomates frescos y hierbas.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">100% vegetariano y vegano</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 9. Bsarra -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Bsarra Soup" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/bissara-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Consuelo del Norte</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Bsarra (Sopa de Habas)</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Puré de Habas con Aceite de Oliva y Comino</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Básico del desayuno en el norte (Chefchaouen, Tánger). Habas o guisantes verdes cocidos a fuego lento con ajo, triturados y servidos bien calientes con un chorro de aceite de oliva crudo, chili y comino.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Ideal por la mañana en puestos callejeros</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 10. Seffa Medfouna -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Seffa Medfouna" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/seffa-medfouna-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Tesoro Escondido</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Seffa Medfouna</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Cúpula de Fideos al Vapor que Esconde Pollo Especiado</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Fideos finos o cuscús al vapor con mantequilla y pasas, formados en cúpula espolvoreada de canela, azúcar glas y almendras tostadas. Dentro, pollo o cordero en salsa de azafrán y cebolla.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Sorpresa dulce-salada</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 11. Atlantic Seafood Chermoula -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Moroccan Seafood Chermoula" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/poisson-chermoula-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Especialidad Costera</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Pescado Atlántico a la Chermoula</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Mariscos a la Parrilla Marinados en Pesto de Hierbas</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">Lubina, sardinas o calamares marinados en chermoula — pasta verde de ajo, cilantro, pimentón, comino, limón y aceite de oliva — cocinados en tajine con pimientos y tomates o fritos en el puerto.</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Esauira, Safi, Casablanca y Dajla</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- 12. Amlou & Pâtisseries -->
+ <div class="dish-card bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
+ <div>
+ <div class="relative h-56 w-full overflow-hidden">
+ <img alt="Amlou and Moroccan Sweets" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/gastronomy/amlou-cornes-de-gazelle-maroc.webp"/>
+ <span class="absolute top-4 left-4 bg-vert/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Dulces</span>
+ </div>
+ <div class="p-6">
+ <h3 class="text-2xl font-bold text-sombre group-hover:text-vert transition">Amlou y Cuernos de Gacela</h3>
+ <p class="text-xs font-semibold text-sable mt-1">Cremas de Frutos Secos, Pastelería de Almendra y Té de Menta</p>
+ <p class="text-xs text-sombre/70 mt-3 leading-relaxed">El amlou del Souss es una crema de almendras tostadas, miel de azahar y aceite de argán culinario. Se disfruta con los Kaab el Ghazal (cuernos de gacela rellenos de pasta de almendra y agua de azahar).</p>
+ </div>
+ </div>
+ <div class="px-6 pb-6 pt-2 border-t border-sable/10 flex items-center justify-between">
+ <span class="text-[11px] text-gray-500 font-medium">Acompañado de té de menta Gunpowder</span>
+ <a href="#cities-section" class="text-xs font-bold text-vert hover:underline flex items-center gap-1">
+ <span>Buscar Food Tour</span>
+ <span>→</span>
+ </a>
+ </div>
+ </div>
+
+ </div>
+ </section>
+
+ <!-- SECTION 2: CITIES & GASTRONOMIC EXPERIENCES -->
+ <section class="bg-white py-16 border-t border-sable/15" id="cities-section">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center max-w-3xl mx-auto mb-10">
+ <span class="text-xs font-bold text-sable uppercase tracking-widest">Explorar 50+ Destinos</span>
+ <h2 class="text-3xl sm:text-4xl font-extrabold text-vert mt-1">Encontrar Food Tours y Clases de Cocina por Ciudad</h2>
+ <p class="text-sombre/70 text-sm sm:text-base mt-2">Seleccione un destino marroquí a continuación para descubrir especialidades locales, mercados y reservar experiencias culinarias en GetYourGuide / Viator.</p>
+ </div>
+
+ <!-- SELECTOR DROPDOWN & REGION TABS CONTROL -->
+ <div class="bg-creme rounded-3xl p-6 sm:p-8 border border-sable/20 mb-10 shadow-sm">
+ <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+ 
+ <!-- 50+ City Dropdown Picker -->
+ <div class="w-full md:w-1/2">
+ <label class="block text-xs font-bold text-sable uppercase tracking-wider mb-2" for="cityPickerSelect">Elegir un Destino (50+ Ciudades):</label>
+ <div class="relative">
+ <select class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-sable/30 text-sombre font-semibold text-sm outline-none shadow-sm focus:border-vert cursor-pointer appearance-none" id="cityPickerSelect">
+ <option value="all">Todas las Ciudades (Mostrar Todos los Destinos)</option>
+ <option value="marrakech">Marrakech (Tanjia &amp; Jemaa el-Fnaa)</option>
+ <option value="fes">Fes (Pastilla &amp; Royal Cuisine)</option>
+ <option value="essaouira">Essaouira (Grilled Fish &amp; Argan)</option>
+ <option value="casablanca">Casablanca (Marché Central &amp; Seafood)</option>
+ <option value="tangier">Tangier (Kalinte &amp; Café Hafa)</option>
+ <option value="chefchaouen">Chefchaouen (Goat Cheese &amp; Bsarra)</option>
+ <option value="agadir">Agadir (Amlou &amp; Souss Produce)</option>
+ <option value="rabat">Rabat (Imperial Pastries &amp; Couscous)</option>
+ <option value="meknes">Meknes (Gerrouane Wine &amp; Olives)</option>
+ <option value="safi">Safi (Clay Pot Fish Tajine)</option>
+ <option value="merzouga">Merzouga (Medfouna Berber Pizza)</option>
+ <option value="ouarzazate">Ouarzazate (Oasis Dates &amp; Tajine)</option>
+ <option value="tetouan">Tetouan (Hispano-Moorish Pastries)</option>
+ <option value="alhoceima">Al Hoceima (Mediterranean Grilled Sardines)</option>
+ <option value="dakhla">Dakhla (Oysters &amp; Sahrawi Tea)</option>
+ <option value="ifrane">Ifrane (Atlas Trout &amp; Honey)</option>
+ <option value="eljadida">El Jadida (Atlantic Seafood Markets)</option>
+ <option value="taroudant">Taroudant (Souss Valley Saffron &amp; Citrus)</option>
+ <option value="oujda">Oujda (Karan &amp; Barred Breads)</option>
+ <option value="zagora">Zagora (Draâ Dates &amp; Clay Tajines)</option>
+ <option value="nador">Nador (Rif Seafood &amp; Paella)</option>
+ <option value="laayoune">Laayoune (Sahrawi Roast Camel Meat)</option>
+ <option value="azilal">Azilal (High Atlas Berber Walnut Tajine)</option>
+ <option value="tinghir">Tinghir (Todra Gorge Herbs &amp; Lamb)</option>
+ <option value="asilah">Asilah (Atlantic Salt Crust Fish)</option>
+ <option value="benimellal">Beni Mellal (Tadla Olive Oils &amp; Honey)</option>
+ <option value="kenitra">Kenitra (Sebou River Fish &amp; Citrus)</option>
+ <option value="mohammedia">Mohammedia (Chiringuito Grilled Fish)</option>
+ <option value="guelmim">Guelmim (Gateway Camel Stews)</option>
+ <option value="errachidia">Errachidia (Madfouna &amp; Date Souk)</option>
+ <option value="midelt">Midelt (Apple Pastries &amp; Mountain Lamb)</option>
+ <option value="tiznit">Tiznit (Silver Coast Honey &amp; Almonds)</option>
+ <option value="tantan">Tan-Tan (Sahrawi Nomad Tea Ceremony)</option>
+ <option value="berkane">Berkane (Clementine &amp; Citrus Delights)</option>
+ <option value="khemisset">Khemisset (Zemmour Flatbreads &amp; Honey)</option>
+ <option value="settat">Settat (Chaouia Wheat &amp; Lamb Couscous)</option>
+ <option value="berrechid">Berrechid (Farm Fresh Organic Veggies)</option>
+ <option value="larache">Larache (Lixus Anchovies &amp; Tapas)</option>
+ <option value="ksarelkebir">Ksar El Kebir (Loukkos Valley Tajines)</option>
+ <option value="skoura">Skoura (Palm Oasis Figs &amp; Olive Oil)</option>
+ <option value="sale">Salé (Bouregreg Seafood & Medina Pastries)</option>
+ <option value="boujdour">Boujdour (Atlantic Fish & Sahrawi Tea)</option>
+ <option value="smara">Smara (Sahrawi Camel Meat & Nomadic Tea)</option>
+ <option value="erfoud">Erfoud (Tafilalet Dates & Medfouna)</option>
+ <option value="sidiifni">Sidi Ifni (Wild Coast Seafood & Prickly Pear)</option>
+ <option value="oualidia">Oualidia (Lagoon Oysters & Spider Crab)</option>
+ <option value="azrou">Azrou (Middle Atlas Trout & Cedar Honey)</option>
+ <option value="sefrou">Sefrou (Cherries, Khlea & Waterfall Cafés)</option>
+ <option value="figuig">Figuig (Oasis Dates & Ksour Breads)</option>
+ <option value="imilchil">Imilchil (High Atlas Lamb & Barley Couscous)</option>
+ </select>
+ <svg class="w-5 h-5 text-vert absolute left-3.5 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ </div>
+ </div>
+
+ <!-- Quick Region Quick Filters -->
+ <div class="w-full md:w-1/2">
+ <span class="block text-xs font-bold text-sable uppercase tracking-wider mb-2">Filtrar por Estilo Culinario Geográfico:</span>
+ <div class="flex flex-wrap gap-2" id="region-filters">
+ <button class="region-tab active px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-vert text-white transition cursor-pointer" data-region="all">Todos</button>
+ <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="imperial">Imperial</button>
+ <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="atlantic">Mariscos Atlánticos</button>
+ <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="north">Norte y Rif</button>
+ <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="desert">Sáhara y Oasis</button>
+ <button class="region-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition cursor-pointer" data-region="mountains">Montañas del Atlas</button>
+ </div>
+ </div>
+
+ </div>
+ </div>
+
+ <!-- CITIES CARDS GRID (50+ Villes complètes) -->
+ <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+
+ <a href="https://www.getyourguide.com/s/?q=Marrakech+cooking+class" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="marrakech" data-region="imperial">
+ <div>
+ <div id="gastronomy-booking-banner" class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Marrakech</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Tanjia Marrakchia y Puestos de Jemaa el-Fnaa</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Food Tours y Clases en Marrakech</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Famosa tanjia de cocción lenta, callejones de mechoui y degustación de especias en Jemaa el-Fnaa.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Fes+food+tour" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="fes" data-region="imperial">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Fez</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pastela de Paloma y Gastronomía Fassi</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Food Tours y Clases en Fez</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Capital culinaria imperial: pastela agridulce de paloma, khlea y recetas reales.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Essaouira+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="essaouira" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Essaouira</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pescado a la Brasa y Aceite de Argán</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Mariscos y Talleres en Essaouira</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Sardinas a la brasa en el puerto, catas de argán ecológico y talleres de mariscos atlánticos.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Casablanca+food+tour" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="casablanca" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Casablanca</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Marché Central y Gastronomía Moderna</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Food Tours en Casablanca</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Elija su pescado fresco en el Marché Central, mariscos frente al mar y cocina marroquí moderna.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Tangier+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tangier" data-region="north atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Tánger</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Kalinte y Té del Café Hafa</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Tánger</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Fusión andalusí-mediterránea, kalinte de garbanzos y té de menta en el Café Hafa.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Chefchaouen+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="chefchaouen" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Chefchaouen</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Queso de Cabra Jben y Bsarra</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Chefchaouen</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Queso de cabra de montaña, sopa bsarra de habas y ajo, y hierbas del Rif.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Agadir+cooking" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="agadir" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Agadir y Souss</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Amlou y Cocina con Argán</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Clases de Cocina en Agadir</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Origen del amlou de almendras-miel-argán, mieles silvestres y clases en el mercado del Souss.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Rabat+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="rabat" data-region="imperial">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Rabat</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pastelería Imperial y Cuscús</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Rabat</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Pastelería imperial refinada, cuscús del viernes y mesas junto al río en la capital.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Meknes+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="meknes" data-region="imperial">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Mequinez</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Vinos de Guerrouane y Aceite de Oliva</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Gastronomía y Vinos en Mequinez</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">País del vino marroquí: viñedos de Guerrouane, aceites de oliva y recetas de la era ismailí.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Safi+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="safi" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Safi</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Tajine de Arcilla y Capital de la Sardina</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Safi</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Cocina en tajine de arcilla de las colinas de alfarería y albóndigas de pescado con limón confitado.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Merzouga+desert+dinner" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="merzouga" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Merzouga y Sáhara</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Medfouna y Cenas en las Dunas</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina del Desierto en Merzouga</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Medfouna cocida en embers de arena, dátiles del Ziz y banquetes bajo las estrellas.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Ouarzazate+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ouarzazate" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Ouarzazate</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Dátiles de Oasis y Tajines de Kasbah</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Tours Culinarios en Ouarzazate</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Dátiles de oasis, tajines de kasbah y hospitalidad bereber cerca de Ait Benhaddou.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Tetouan+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tetouan" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Tetuán</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pastelería Hispano-Mora</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Tetuán</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Dulces de influencia andalusí, mariscos y recetas únicas del norte.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Al+Hoceima+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="alhoceima" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Alhucemas</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Sardinas a la Parrilla Mediterráneas</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Mariscos en Alhucemas</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Sardinas frescas del Mediterráneo, parrillas costeras del Rif y restaurantes en los acantilados.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Dakhla+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="dakhla" data-region="desert atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Dakhla</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Ostras y Té Saharaui</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Dakhla</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Ostras de laguna, ceremonia del té saharaui y fusión Atlántico-desierto.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Ifrane+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ifrane" data-region="mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Ifrane</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Trucha del Atlas y Miel de Cedro</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Montaña en Ifrane</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Trucha fresca del Atlas, miel de montaña y mesas entre los cedros.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=El+Jadida+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="eljadida" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de El Jadida</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Mercados de Mariscos Atlánticos</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Food Tours en El Jadida</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Mariscos del puerto portugués, mercados de pescado y cocina costera atlántica.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Taroudant+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="taroudant" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Taroudant</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Azafrán del Souss y Cítricos</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Tours Culinarios en Taroudant</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Azafrán del valle del Souss, huertos de cítricos y cocina de los mercados intramuros.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Oujda+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="oujda" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Oujda</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Karan y Panes Tradicionales</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Oujda</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Especialidades del Este: karan de garbanzos y panes barrados tradicionales.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Zagora+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="zagora" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Zagora</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Dátiles del Drâa y Tajines de Arcilla</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina del Desierto en Zagora</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Dátiles del valle del Drâa, tajines de arcilla de las palmeras y hospitalidad de oasis.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Nador+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="nador" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Nador</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Mariscos del Rif y Paella</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Nador</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Mariscos de laguna, paella de influencia española y comedores de marina.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Laayoune+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="laayoune" data-region="desert atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de El Aaiún</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Asado Saharaui y Té</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina Saharaui en El Aaiún</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Asado saharaui tradicional, rituales de té nómada y patrimonio Atlántico-desierto.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Azilal+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="azilal" data-region="mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Azilal</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Tajine Bereber de Nueces</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Montaña en Azilal</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Tajines de nueces del Alto Atlas, hierbas de montaña y cocina bereber cerca de Ouzoud.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Tinghir+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tinghir" data-region="desert mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Tinghir</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Hierbas de Todra y Cordero</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Tours Culinarios en Tinghir</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Hierbas de la garganta de Todra, cordero de valle y cocina de oasis a la puerta de los cañones.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Asilah+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="asilah" data-region="north atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Asilah</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pescado en Costra de Sal</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Mariscos en Asilah</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Pescado en costra de sal, cafés de medina artística y mesas tranquilas frente al Atlántico.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Beni+Mellal+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="benimellal" data-region="mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Beni Mellal</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Aceite de Oliva del Tadla y Miel</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Food Tours en Beni Mellal</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Aceite de oliva de las llanuras del Tadla, miel de montaña y recetas de la región de kasbahs.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Kenitra+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="kenitra" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Kenitra</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pescado del Sebou y Cítricos</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Kenitra</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Pescado del río Sebou, cítricos del Gharb y mariscos de Mehdia.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Mohammedia+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="mohammedia" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Mohammedia</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pescado a la Parrilla de Chiringuito</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Mesas de Playa en Mohammedia</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Pescado a la parrilla frente al mar, ambiente chiringuito y dining costero cerca de Casablanca.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Guelmim+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="guelmim" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Guelmim</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Guisos de Camello</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina del Desierto en Guelmim</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Guisos de camello de la puerta del Sáhara, especias saharianas y mercados del sur.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Errachidia+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="errachidia" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Errachidia</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Madfouna y Zoco de Dátiles</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Tours Culinarios en Errachidia</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Madfouna rellena, dátiles del valle del Ziz y gastronomía de los zocos de oasis.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Midelt+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="midelt" data-region="mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Midelt</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pastelería de Manzana y Cordero</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Montaña en Midelt</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Famosos manzanares, cordero de montaña y hospitalidad de los pasos del Atlas.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Tiznit+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tiznit" data-region="desert atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Tiznit</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Miel de la Costa y Almendras</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Tiznit</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Miel costera, dulces de almendra y cocina de los mercados de la ciudad de la plata.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Tan-Tan+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="tantan" data-region="desert atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Tan-Tan</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Ceremonia del Té Saharaui</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina Saharaui en Tan-Tan</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Ceremonias de té nómada, hospitalidad del desierto y cocina Atlántico-Sáhara.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Berkane+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="berkane" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Berkane</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Clementinas y Cítricos</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Cítricos en Berkane</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Especialidades del valle de cítricos, postres de clementina y mesas de montaña.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Khemisset+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="khemisset" data-region="imperial">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Khemisset</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Panes Planos Zemmour y Miel</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina Regional en Khemisset</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Panes planos del Zemmour, miel local y cocina tradicional de la meseta.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Settat+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="settat" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Settat</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Trigo de Chaouia y Cuscús de Cordero</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Settat</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Campos de trigo de Chaouia, cuscús de cordero clásico y hospitalidad de las llanuras.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Berrechid+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="berrechid" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Berrechid</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Verduras Ecológicas de Granja</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Granja en Berrechid</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Verduras ecológicas de granja, mercados periurbanos y mesas farm-to-table modernas.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Larache+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="larache" data-region="north atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Larache</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Anchoas de Lixus y Tapas</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina Costera en Larache</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Herencia de anchoas cerca de las ruinas de Lixus, tapas atlánticas y puerto hispano-marroquí.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Ksar+El+Kebir+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="ksarelkebir" data-region="north">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Ksar El Kebir</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Tajines del Valle del Loukkos</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Ksar El Kebir</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Tajines de la llanura del Loukkos, recetas del patrimonio del norte y hospitalidad regional.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Skoura+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="skoura" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Comida de Skoura</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Higos de Palmera y Aceite de Oliva</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Mesas de Oasis en Skoura</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Higos de palmeral, aceite de oliva de oasis y comidas en kasbah restaurada.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Sale+Morocco+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sale" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Salé</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Mariscos del Bu Regreg y Repostería de la Medina</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Experiencias Culinarias en Salé</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Hornos históricos de la medina, pescado fresco del río Bu Regreg y recetas familiares frente a Rabat.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Boujdour+Morocco+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="boujdour" data-region="atlantic desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Bojador</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Pescado del Atlántico y Té Saharaui</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina Costera y Saharaui en Bojador</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Pescado fresco del Atlántico, ceremonia del té saharaui y hospitalidad de la costa sur.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Smara+Morocco+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="smara" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Esmara</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Asado Saharaui y Ritual del Té Nómada</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Gastronomía Saharaui en Esmara</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Auténtica hospitalidad saharaui, especialidades de camello a fuego lento y té tradicional del desierto.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Erfoud+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="erfoud" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Erfoud</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Dátiles de Tafilalet y Medfouna Bereber</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Gastronomía de Oasis en Erfoud</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Capital de los dátiles marroquíes, pan relleno tradicional Medfouna y platos del oasis de Tafilalet.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Sidi+Ifni+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sidiifni" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Sidi Ifni</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Mariscos del Atlántico e Higo Chumbo Aknari</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina Costera en Sidi Ifni</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Pesca fresca a la parrilla, tapas de influencia española y dulce fruto de cactus Aknari.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Oualidia+oysters+seafood" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="oualidia" data-region="atlantic">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Oualidia</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Ostras de la Laguna y Centollo a la Brasa</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Tours de Ostras y Mariscos en Oualidia</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Capital marroquí de la ostra: degustación en la laguna, centollo a la brasa y erizos de mar.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Azrou+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="azrou" data-region="mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Azrou</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Trucha del Atlas Medio y Miel de Montaña</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Gastronomía de Montaña en Azrou</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Trucha fresca de arroyos de montaña, miel silvestre de cedro y platos amazigh en el Atlas Medio.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Sefrou+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="sefrou" data-region="imperial mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Sefrú</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Cerezas de Sefrú y Khlea Tradicional</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Patrimonio Culinario de Sefrú</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Especialidades de la cosecha de cerezas, carne curada Khlea y recetas tradicionales cerca de Fez.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Figuig+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="figuig" data-region="desert">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Figuig</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Dátiles Aziza y Cocina Tradicional de los Ksour</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina de Oasis en Figuig</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Exclusivos dátiles Aziza, panes de los ksour al horno de leña y hospitalidad ancestral del oasis oriental.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ <a href="https://www.getyourguide.com/s/?q=Imilchil+food" target="_blank" rel="noopener sponsored" class="city-card block group relative bg-creme rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 p-6 flex flex-col justify-between" data-city="imilchil" data-region="mountains">
+ <div>
+ <div class="w-full h-32 rounded-2xl mb-4 flex items-center justify-center border border-sable/20 relative overflow-hidden bg-gradient-to-br from-sable/25 via-vert/20 to-sable/10">
+ <div class="relative z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-md border border-sable/30 group-hover:border-vert transition">
+ <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <span class="font-bold text-sombre text-lg tracking-tight">Gastronomía de Imilchil</span>
+ </div>
+ </div>
+ <span class="text-xs text-sable font-bold uppercase tracking-wider">Cordero del Alto Atlas y Platos Amazigh de Cebada</span>
+ <h3 class="text-xl font-bold text-sombre mt-1 group-hover:text-vert transition">Cocina del Alto Atlas en Imilchil</h3>
+ <p class="text-xs text-sombre/70 mt-2 leading-relaxed">Cuscús tradicional amazigh de cebada, guisos de cordero de montaña y hospitalidad junto a los lagos.</p>
+ </div>
+ <div class="mt-6 pt-4 border-t border-sable/10 flex items-center justify-between text-xs font-bold text-vert">
+ <span>Reservar Food Tour / Clase</span>
+ <span class="group-hover:translate-x-1 transition">→</span>
+ </div>
+ </a>
+
+ </div>
+ </div>
+ </section>
+
+ <!-- SECTION 3: FAQ SEO -->
+ <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+ <div class="text-center mb-10">
+ <span class="text-xs font-bold text-sable uppercase tracking-widest">Guía Culinaria y Consejos</span>
+ <h2 class="text-3xl font-bold text-vert mt-1">Preguntas Frecuentes sobre la Gastronomía Marroquí</h2>
+ <p class="text-sombre/70 text-sm mt-2">Todo lo que necesita saber sobre costumbres de mesa, opciones vegetarianas, seguridad del street food y clases de cocina en Marruecos.</p>
+ </div>
+ <div class="space-y-4">
+ <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+ <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+ <span>¿Cuáles son los platos tradicionales imprescindibles en Marruecos?</span>
+ <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ </summary>
+ <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Los esenciales: tajines de cocción lenta (cordero con ciruelas, pollo con limones confitados), cuscús del viernes con 7 verduras, pastela dulce-salada, tanjia marrakchia y sopa harira con chebakia.</p>
+ </details>
+
+ <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+ <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+ <span>¿Hay opciones vegetarianas y veganas en la cocina marroquí?</span>
+ <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ </summary>
+ <p class="text-sm text-sombre/70 mt-3 leading-relaxed">¡Sí! Ensaladas cocidas (zaalouk, taktouka), cuscús de verduras, guisos de lentejas y garbanzos, aceitunas frescas y pan con za'atar: Marruecos acoge muy bien a los vegetarianos.</p>
+ </details>
+
+ <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+ <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+ <span>¿Es seguro comer street food en las medinas?</span>
+ <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ </summary>
+ <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Absolutamente. Elija puestos concurridos por locales donde se cocina a alta temperatura. Un food tour oficial también es una excelente forma de descubrir joyas culinarias con seguridad.</p>
+ </details>
+
+ <details class="bg-white rounded-2xl border border-sable/15 p-6 shadow-sm group">
+ <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
+ <span>¿Qué ocurre en un taller de cocina marroquí?</span>
+ <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+ </summary>
+ <p class="text-sm text-sombre/70 mt-3 leading-relaxed">La mayoría de talleres empiezan con una visita a los zocos de especias y productos frescos, seguida de cocina práctica en un riad o jardín con una Dada, y terminan con una comida de sus platos y té de menta.</p>
+ </details>
+ </div>
+ </section>
+
+ <!-- BANNIÈRE CULINAIRE AFFILIATION -->
+ <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+ <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+ <div class="max-w-xl text-left z-10">
+ <span class="text-xs font-bold text-sable uppercase tracking-wider">Talleres Culinarios Mejor Valorados</span>
+ <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight">Reserve Clases de Cocina y Food Tours Auténticos</h3>
+ <p class="text-creme/80 mt-2 text-sm leading-relaxed">Domine las especias del tajine, pruebe el street food de las medinas y reserve con los mejores anfitriones culinarios en GetYourGuide y Viator.</p>
+ </div>
+
+ <div class="w-full md:w-auto shrink-0 z-10 text-center">
+ <a href="https://www.getyourguide.com/s/?q=Morocco+cooking+class" target="_blank" rel="noopener sponsored" class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-8 py-4 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+ <span>Explorar Todos los Talleres de Cocina</span>
+ <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ </a>
+ <p class="text-[11px] text-creme/60 mt-2">✓ Cancelación gratuita hasta 24h antes</p>
+ </div>
+ <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+ </div>
+ </section>
+ </main>
+
+ <!-- Footer -->
+ <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+ <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+ <div>
+ <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+ <p class="text-xs text-creme/80 leading-relaxed">Descubrir. Planificar. Vivir Marruecos.
+La guía turística y cultural de referencia para explorar Marruecos.</p>
+ </div>
+ <div>
+ <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Páginas recomendadas</h4>
+ <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../marrakech.html">Guía de Marrakech</a></li>
+          <li><a class="hover:text-white transition" href="../fes.html">Guía de Fez</a></li>
+          <li><a class="hover:text-white transition" href="../azilal.html">Guía de viaje de Azilal</a></li>
+          <li><a class="hover:text-white transition" href="../sidi-ifni.html">Guía de viaje de Sidi Ifni</a></li>
+          <li><a class="hover:text-white transition" href="../tiznit.html">Guía de viaje de Tiznit</a></li>
+          <li><a class="hover:text-white transition" href="../agadir.html">Agadir Sol y Playa</a></li>
+          <li><a class="hover:text-white transition" href="../chefchaouen.html">Chefchaouen Perla Azul</a></li>
+          <li><a class="hover:text-white transition" href="../casablanca.html">Guía de Casablanca</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">Blog & Consejos de viaje</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../destinations.html">Todos los destinos →</a></li>
+        </ul>
+ </div>
+ <div>
+ <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Categorías de viaje</h4>
+ <ul class="text-xs space-y-2 text-creme/80">
+ <li><a class="hover:text-white transition" href="../riads/index.html">Riads & Hoteles auténticos</a></li>
+ <li><a class="hover:text-white transition" href="../../gastronomy/">Gastronomía marroquí</a></li>
+ <li><a class="hover:text-white transition" href="../experiences/index.html">Tours desierto & Actividades</a></li>
+ <li><a class="hover:text-white transition" href="../transport/index.html">Transporte & Alquiler de coches</a></li>
+ <li><a class="hover:text-white transition" href="../programmes/index.html">Circuitos & Itinerarios</a></li>
+ <li><a class="hover:text-white transition" href="../../blog/index.html">Blog & Consejos de viaje</a></li>
+ </ul>
+ </div>
+ <div>
+ <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Conectar</h4>
+ <p class="text-xs text-creme/80 mb-3">Sigue nuestro canal de YouTube para guías en vídeo:</p>
+ <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+ <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+ @moroccotripmap
+ </a>
+ </div>
+ </div>
+ <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+ <p>© MoroccoTripMap. Todos los derechos reservados.</p>
+ <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+ </div>
+ </footer>
+
+ <!-- Interactive Logic & Filtering JS -->
+ <script>
+ function toggleMobileCategories() {
+ const dropdown = document.getElementById('mobile-categories-dropdown');
+ const arrow = document.getElementById('categories-arrow');
+ if (dropdown) {
+ dropdown.classList.toggle('hidden');
+ if (arrow) arrow.classList.toggle('rotate-180');
+ }
+ }
+
+ document.addEventListener('DOMContentLoaded', function () {
+ // Language Menu Toggle
+ const langButton = document.getElementById('lang-menu-button');
+ const langDropdown = document.getElementById('lang-menu-dropdown');
+ if (langButton && langDropdown) {
+ langButton.addEventListener('click', function(e) {
+ e.stopPropagation();
+ langDropdown.classList.toggle('hidden');
+ });
+ document.addEventListener('click', function(e) {
+ if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+ langDropdown.classList.add('hidden');
+ }
+ });
+ }
+
+ // 50+ City Picker Select Logic & Filtering
+ const cityPickerSelect = document.getElementById('cityPickerSelect');
+ const regionTabs = document.querySelectorAll('.region-tab');
+ const cityCards = document.querySelectorAll('#destinations-grid .city-card');
+ const dishCards = document.querySelectorAll('#dishes-grid .dish-card');
+
+ // Handle Dropdown Change
+ if (cityPickerSelect) {
+ cityPickerSelect.addEventListener('change', function() {
+ const selectedCity = this.value;
+ 
+ regionTabs.forEach(t => {
+ t.classList.remove('active', 'bg-vert', 'text-white');
+ t.classList.add('bg-white', 'text-sombre');
+ });
+
+ cityCards.forEach(card => {
+ const cardCity = card.getAttribute('data-city');
+ if (selectedCity === 'all' || cardCity === selectedCity) {
+ card.style.display = '';
+ if (selectedCity !== 'all') {
+ card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ }
+ } else {
+ card.style.display = 'none';
+ }
+ });
+ });
+ }
+
+ // Region Tabs Handler
+ regionTabs.forEach(tab => {
+ tab.addEventListener('click', function () {
+ const region = this.getAttribute('data-region');
+ 
+ regionTabs.forEach(t => {
+ t.classList.remove('active', 'bg-vert', 'text-white');
+ t.classList.add('bg-white', 'text-sombre');
+ });
+ this.classList.add('active', 'bg-vert', 'text-white');
+ this.classList.remove('bg-white', 'text-sombre');
+
+ if (cityPickerSelect) cityPickerSelect.value = 'all';
+
+ cityCards.forEach(card => {
+ const cardRegions = (card.getAttribute('data-region') || '').trim().split(/\s+/);
+ card.style.display = (region === 'all' || cardRegions.includes(region)) ? '' : 'none';
+ });
+ });
+ });
+
+ // CORRECTION : Instant Search Input Logic (Multilingue Dynamique)
+ const searchInput = document.getElementById('pageSearchInput');
+ const searchResults = document.getElementById('pageSearchResults');
+
+ if (searchInput && searchResults) {
+ searchInput.addEventListener('input', function() {
+ const query = this.value.toLowerCase().trim();
+ searchResults.innerHTML = '';
+
+ if (query.length === 0) {
+ searchResults.classList.add('hidden');
+ dishCards.forEach(c => c.style.display = '');
+ cityCards.forEach(c => c.style.display = '');
+ return;
+ }
+
+ // Récupération dynamique à chaque frappe pour s'adapter à la langue active (Arabe, Français, etc.)
+ const currentSearchItems = [
+ ...Array.from(dishCards).map(c => ({
+ type: 'Dish',
+ title: c.querySelector('h3')?.textContent.trim() || '',
+ element: c
+ })),
+ ...Array.from(cityCards).map(c => ({
+ type: 'City Food Tour',
+ title: c.querySelector('h3')?.textContent.trim() || '',
+ element: c
+ }))
+ ];
+
+ const matches = currentSearchItems.filter(item => item.title.toLowerCase().includes(query));
+
+ if (matches.length > 0) {
+ searchResults.classList.remove('hidden');
+ matches.forEach(match => {
+ const div = document.createElement('div');
+ div.className = 'px-4 py-3 hover:bg-creme cursor-pointer text-sm font-medium text-sombre flex items-center justify-between';
+ div.innerHTML = `<div><span class="font-bold text-vert">${match.title}</span> <span class="text-xs text-gray-400">(${match.type})</span></div> <span class="text-xs text-sable font-bold">View →</span>`;
+ 
+ div.addEventListener('click', function() {
+ searchInput.value = match.title;
+ searchResults.classList.add('hidden');
+ match.element.style.display = '';
+ match.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ });
+ searchResults.appendChild(div);
+ });
+ } else {
+ searchResults.classList.remove('hidden');
+ searchResults.innerHTML = '<div class="px-4 py-3 text-sm text-gray-500">No dish or city food tour found</div>';
+ }
+ });
+
+ document.addEventListener('click', function(e) {
+ if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+ searchResults.classList.add('hidden');
+ }
+ });
+ }
+ });
+ </script>
+
+ <!-- i18n & Global Search Scripts -->
+ <script src="../../js/i18n.js"></script>
+ <script src="../../js/search.js"></script>
+ <!-- Bouton Retour en haut -->
+ <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+ <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+ </svg>
+ </button>
+
+ <script>
+ const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+ window.addEventListener('scroll', () => {
+ if (window.scrollY > 300) {
+ scrollToTopBtn.classList.remove('hidden');
+ } else {
+ scrollToTopBtn.classList.add('hidden');
+ }
+ });
+
+ scrollToTopBtn.addEventListener('click', () => {
+ window.scrollTo({
+ top: 0,
+ behavior: 'smooth'
+ });
+ });
+ </script>
+
+    <!-- Gastronomy RTL Sync -->
+    <script>
+        (function () {
+            function isArabicActive() {
+                var label = document.getElementById('current-lang-label');
+                var lbl = label ? label.textContent.trim().toLowerCase() : '';
+                var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+                var htmlDir = (document.documentElement.getAttribute('dir') || '').toLowerCase();
+                if (lbl === 'ar' || htmlLang === 'ar' || htmlDir === 'rtl') return true;
+                var mainEl = document.querySelector('main');
+                if (mainEl && /[\u0600-\u06FF]/.test(mainEl.textContent || '')) return true;
+                return false;
+            }
+
+            function applyGastronomyRTL() {
+                var rtl = isArabicActive();
+                document.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                if (rtl) {
+                    document.documentElement.setAttribute('lang', 'ar');
+                }
+
+                var mainEl = document.querySelector('main');
+                if (mainEl) {
+                    mainEl.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                }
+
+                var banner = document.getElementById('gastronomy-booking-banner');
+                if (banner) {
+                    banner.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+                    var textBox = banner.querySelector('.max-w-xl, .max-w-2xl') || banner.firstElementChild;
+                    if (textBox) {
+                        textBox.classList.toggle('text-right', rtl);
+                        textBox.classList.toggle('text-left', !rtl);
+                    }
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                applyGastronomyRTL();
+                setTimeout(applyGastronomyRTL, 120);
+                setTimeout(applyGastronomyRTL, 400);
+                setTimeout(applyGastronomyRTL, 900);
+            });
+
+            window.addEventListener('load', applyGastronomyRTL);
+
+            var origSwitch = window.switchLanguage;
+            if (typeof origSwitch === 'function') {
+                window.switchLanguage = function (lang) {
+                    var res = origSwitch.apply(this, arguments);
+                    setTimeout(applyGastronomyRTL, 60);
+                    setTimeout(applyGastronomyRTL, 250);
+                    return res;
+                };
+            }
+
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.closest('[onclick*="switchLanguage"]')) {
+                    setTimeout(applyGastronomyRTL, 60);
+                    setTimeout(applyGastronomyRTL, 250);
+                }
+            });
+        })();
+    </script>
+    <!-- /Gastronomy RTL Sync -->
+
+</body>
+</html>

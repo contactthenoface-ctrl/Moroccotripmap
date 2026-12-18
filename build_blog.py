@@ -157,14 +157,14 @@ def build_articles(items):
         base_html = fix_relative_paths(src_html.read_text(encoding="utf-8", errors="ignore"))
         alternates = {l: f"{BASE_URL}/{l}/blog/{raw_slug}.html" for l in LANGS}
 
-            for l in LANGS:
-                t_data = json.loads((ROOT / "js/translations" / l / f"{stem}.json").read_text(encoding="utf-8"))
-                page = inject_i18n_html(base_html, t_data)
-                seo_desc = get_by_path(t_data, f"{stem}.seo.description")
-                if isinstance(seo_desc, str) and seo_desc.strip():
-                    import re as _re_seo, html as _html_seo
-                    page = _re_seo.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")', rf'\1{_html_seo.escape(seo_desc)}\2', page, count=1)
-                page = set_seo_tags(page, l, alternates[l], alternates)
+for l in LANGS:
+    t_data = json.loads((ROOT / "js/translations" / l / f"{stem}.json").read_text(encoding="utf-8"))
+    page = inject_i18n_html(base_html, t_data)
+    seo_desc = get_by_path(t_data, f"{stem}.seo.description")
+    if isinstance(seo_desc, str) and seo_desc.strip():
+        import re as _re_seo, html as _html_seo
+        page = _re_seo.sub(r'(<meta\s+name="description"\s+content=")[^"]*(")', rf'\1{_html_seo.escape(seo_desc)}\2', page, count=1)
+    page = set_seo_tags(page, l, alternates[l], alternates)
             out_path = ROOT / l / "blog" / f"{raw_slug}.html"
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(page, encoding="utf-8")

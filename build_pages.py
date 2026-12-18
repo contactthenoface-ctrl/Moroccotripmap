@@ -235,9 +235,10 @@ def build_one(src_html: Path, lang: str):
     if isinstance(title_val, str):
         safe_title = title_val.replace("&", "&amp;")
         def repl_title(m):
-            t_open = strip_attr(m.group(1), "data-i18n")
+            t_open = re.sub(r'\s+data-i18n=["\'][^"\']*["\']', "", m.group(1), flags=re.I)
             return f"{t_open}{safe_title}{m.group(3)}"
-        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
+        if re.search(r'<title\b[^>]*>[\s\S]*?</title>', html, flags=re.I):
+            html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
 
     html = replace_data_i18n_tags(html, data, page_stem, missing, lang)
 

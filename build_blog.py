@@ -52,32 +52,53 @@ def inject_i18n(doc_html, translations):
 
 ALLOWED_HTML_TAGS = {"strong", "em", "b", "i", "br", "span", "a"}
 
+def _extract_href(attrs: str) -> str:
+    low = attrs.lower()
+    idx = low.find("href")
+    if idx == -1:
+        return ""
+    eq = attrs.find("=", idx + 4)
+    if eq == -1:
+        return ""
+    rest = attrs[eq + 1 :].lstrip()
+    if not rest:
+        return ""
+    quote = rest[0]
+    if quote in ("'", '"'):
+        end = rest.find(quote, 1)
+        return rest[1:end].strip() if end != -1 else ""
+    return rest.split()[0].strip()
+
 def _sanitize_i18n_html(raw: str) -> str:
     import html as _html, re as _re
-    q_pat = _re.compile(r'href\s*=\s*(["\'])([^"']+)\1', _re.I)
     def _tag_repl(m):
         closing = bool(m.group(1))
         tag = m.group(2).lower()
-        attrs = m.group(3) or ''
+        attrs = m.group(3) or ""
         if tag not in ALLOWED_HTML_TAGS:
-            return ''
+            return ""
         if closing:
-            return f'</{tag}>'
-        if tag == 'br':
-            return '<br>'
-        if tag == 'a':
-            hm = q_pat.search(attrs)
-            if not hm:
-                return ''
-            href = hm.group(2).strip()
-            if not (href.startswith('/') or href.startswith('./') or href.startswith('../') or href.startswith('https://') or href.startswith('http://')):
-                return ''
+            return f"</{tag}>"
+        if tag == "br":
+            return "<br>"
+        if tag == "a":
+            href = _extract_href(attrs)
+            if not href:
+                return ""
+            if not (
+                href.startswith("/")
+                or href.startswith("./")
+                or href.startswith("../")
+                or href.startswith("https://")
+                or href.startswith("http://")
+            ):
+                return ""
             safe_href = _html.escape(href, quote=True)
-            if href.startswith('http'):
+            if href.startswith("http"):
                 return f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">'
             return f'<a href="{safe_href}">'
-        return f'<{tag}>'
-    return _re.sub(r'<(/?)([a-zA-Z0-9]+)([^>]*)>', _tag_repl, raw)
+        return f"<{tag}>"
+    return _re.sub(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", _tag_repl, raw)
 
 def inject_i18n_html(doc_html, translations):
     pat = re.compile(r'(<[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(</[^>]+>)', re.I)

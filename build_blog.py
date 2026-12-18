@@ -267,7 +267,7 @@ def build_hubs(items):
 
             stem = MAPPING.get(raw_slug)
             has_4 = stem and all((ROOT / "js/translations" / x / f"{stem}.json").exists() for x in LANGS)
-            href = f"../{raw_slug}.html" if has_4 else f"../../blog/{raw_slug}.html"
+            href = f"{raw_slug}.html" if has_4 else f"../../blog/{raw_slug}.html"
 
             hero = it.get("hero_image") or ""
             if not hero and isinstance(it.get("hero_images"), list) and it["hero_images"]:
@@ -321,7 +321,20 @@ def build_hubs(items):
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{ui['title']} ({l.upper()}) — MoroccoTripMap</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { creme: "#F9E6F0", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },
+          borderRadius: { xl: "1rem", "2xl": "1.5rem", "3xl": "2rem" }
+        }
+      }
+    };
+  </script>
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/{l}/blog/" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/" />
   <link rel="alternate" hreflang="fr" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/fr/blog/" />
@@ -455,6 +468,23 @@ def build_hubs(items):
     paintTags();
     render();
   }})();
+  </script>
+
+  <script>
+  (function () {
+    const cur = (location.pathname.match(/\/(en|fr|es|ar)\/blog\//) || [])[1] || 'en';
+    document.addEventListener('click', function (e) {
+      const el = e.target.closest('[data-lang], [data-locale], a[href*="/blog/"]');
+      if (!el) return;
+      const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();
+      if (['en', 'fr', 'es', 'ar'].includes(raw)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        localStorage.setItem('preferred_lang', raw);
+        location.href = location.pathname.replace(new RegExp('/' + cur + '/blog/'), '/' + raw + '/blog/');
+      }
+    }, true);
+  })();
   </script>
 </body>
 </html>

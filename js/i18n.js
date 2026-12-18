@@ -401,3 +401,35 @@ if (document.readyState === 'loading') {
         }
     }, true);
 })();
+
+
+// [MOBILE-CATEGORIES-FIX]
+(function () {
+  document.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('#mobile-categories-btn') : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const candidates = [
+      btn.getAttribute('aria-controls'),
+      'mobile-categories-menu',
+      'mobile-categories-dropdown',
+      'categories-menu-dropdown'
+    ].filter(Boolean);
+    let panel = null;
+    for (const id of candidates) {
+      panel = document.getElementById(id);
+      if (panel) break;
+    }
+    if (!panel && btn.nextElementSibling) {
+      panel = btn.nextElementSibling;
+    }
+    if (panel) {
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      const arrow = btn.querySelector('[id*="arrow"], svg.transition-transform, .rotate-icon');
+      if (arrow) arrow.classList.toggle('rotate-180', willOpen);
+    }
+  }, true);
+})();

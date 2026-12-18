@@ -76,6 +76,15 @@ function collectI18nSections() {
 function updateLanguageDOM(langData) {
     currentTranslations = langData || {};
 
+    /* 0. HTML RICHE */
+    document.querySelectorAll('[data-i18n-html]').forEach((element) => {
+        const key = element.getAttribute('data-i18n-html');
+        const value = getNestedTranslation(langData, key);
+        if (value !== null && value !== undefined) {
+            element.innerHTML = value;
+        }
+    });
+
     /* 1. TEXTES */
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');

@@ -329,8 +329,6 @@ def build_hubs(items):
     tailwind.config = {
       theme: {
         extend: {
-          colors: { creme: "#F9E6F0", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },
-          borderRadius: { xl: "1rem", "2xl": "1.5rem", "3xl": "2rem" }
         }
       }
     };

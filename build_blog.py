@@ -207,6 +207,7 @@ def build_hubs(items):
   <link rel="canonical" href="{alternates[l]}" />
   {alt_tags}
   <link rel="stylesheet" href="../../css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="max-w-6xl mx-auto p-6">
   <header class="mb-8 flex items-center justify-between">

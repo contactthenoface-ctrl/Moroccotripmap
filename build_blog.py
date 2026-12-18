@@ -209,7 +209,10 @@ def build_hubs(items):
                 f'class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" '
                 f'onerror="this.closest(\'a\').style.display=\'none\'" /></a>'
             ) if hero else ""
-            meta = " · ".join(str(it.get(k) or "") for k in ("date", "reading_time") if it.get(k))
+            rt_val = it.get("reading_time")
+            if isinstance(rt_val, dict):
+                rt_val = rt_val.get(l) or rt_val.get("en") or ""
+            meta = " · ".join(str(x) for x in (it.get("date"), rt_val) if x)
             meta_html = f'<p class="text-xs opacity-65 mt-auto pt-2">{html.escape(meta)}</p>' if meta else ""
             cards.append(
                 f'<article class="group rounded-2xl border border-sable/25 bg-creme overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">'
@@ -243,6 +246,7 @@ def build_hubs(items):
   <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
+        <nav aria-label="Breadcrumb" class="text-xs text-sombre/70 mb-2"><a href="../../{l}/" class="hover:text-vert">Home</a> <span class="mx-1">/</span> <span>Blog</span></nav>
         <p class="text-xs uppercase tracking-widest text-vert font-semibold">MoroccoTripMap</p>
         <h1 class="text-3xl sm:text-4xl font-bold mt-1">Blog ({l.upper()})</h1>
       </div>

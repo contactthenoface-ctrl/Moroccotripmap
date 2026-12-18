@@ -342,7 +342,7 @@ def build_hubs(items):
         page = f"""{head_tpl}
 <body class="min-h-screen flex flex-col bg-[#F6F3EB] text-sombre">
   {header_html}
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><section class="bg-[#185336] text-white"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14"><nav class="text-xs font-semibold tracking-widest uppercase text-[#C29862] mb-4" aria-label="Breadcrumb"><a href="../../index.html" class="hover:underline">HOME</a><span class="mx-2 text-white/60">/</span><span class="text-white">BLOG</span></nav><h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">Morocco Travel Blog</h1><p class="text-white/90 text-base sm:text-lg max-w-3xl">Guides, itineraries, gastronomy and city notes.</p></div></section>
     <nav aria-label="Breadcrumb" class="text-xs text-sombre/70 mb-2">
       <a href="../../{l}/" class="hover:text-vert">{ui['home']}</a>
       <span class="mx-1">/</span>
@@ -464,7 +464,7 @@ def build_hubs(items):
   </script>
 
   __MTM_LANG_GUARD__
-</body>
+<script>(function(){const langs=["en","fr","es","ar"];function goLang(l){l=String(l||"").toLowerCase().trim();if(!langs.includes(l))return;try{localStorage.setItem("preferred_lang",l);}catch(e){}const p=location.pathname;const next=p.match(/\/(en|fr|es|ar)\/blog/)?p.replace(/\/(en|fr|es|ar)\/blog/,"/"+l+"/blog"):"../../"+l+"/blog/";location.href=next;}window.switchLanguage=goLang;document.addEventListener("click",function(e){const t=e.target.closest("[data-lang],[data-locale],[onclick*=switchLanguage],a[href*='/blog/']");if(t){const raw=(t.getAttribute("data-lang")||t.getAttribute("data-locale")||"").toLowerCase().trim();const oc=(t.getAttribute("onclick")||"").match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);const code=langs.includes(raw)?raw:(oc?oc[1].toLowerCase():"");if(code){e.preventDefault();e.stopImmediatePropagation();goLang(code);return;}}const tog=e.target.closest("[data-toggle='categories'],#mobile-categories-btn,.mobile-cat-toggle");if(tog){const panel=tog.nextElementSibling||document.getElementById("mobile-categories-panel");if(panel){panel.classList.toggle("hidden");}}},true);})();</script></body>
 </html>
 """
         out = ROOT / l / "blog" / "index.html"
@@ -474,7 +474,7 @@ def build_hubs(items):
             'tailwind.config = {\n'
             '  theme: {\n'
             '    extend: {\n'
-            '      colors: { creme: "#F9E6F0", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },\n'
+            '      colors: { creme: "#F6F3EB", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },\n'
             '      borderRadius: { xl: "1rem", "2xl": "1.5rem", "3xl": "2rem" }\n'
             '    }\n'
             '  }\n'

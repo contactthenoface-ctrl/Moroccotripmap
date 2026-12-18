@@ -9,6 +9,9 @@ BASE_URL = "https://contactthenoface-ctrl.github.io/Moroccotripmap"
 
 MAPPING = {
     "best-time-to-visit-fes": "best_time_fes",
+    "agadir-food-guide": "agadir_food_guide",
+    "al-hoceima-food-guide": "al_hoceima_food_guide",
+    "asilah-food-guide": "asilah_food_guide",
     "best-time-to-visit-marrakech": "best_time_marrakech",
     "fes-vs-marrakech": "fes_vs_marrakech",
     "first-time-in-marrakech": "first_time_marrakech",

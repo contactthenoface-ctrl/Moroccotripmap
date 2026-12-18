@@ -207,6 +207,30 @@ def update_links_seo(html: str, lang: str, page_name: str) -> str:
 
     return re.sub(r'<link\b[^>]*>', repl_link, html, flags=re.I)
 
+
+def _apply_guides_page_seo(html: str, rel_path: str, lang: str) -> str:
+    import json, re
+    if lang == 'en' or not rel_path.replace('\\', '/').endswith('guides/index.html'):
+        return html
+    p = Path(f'js/translations/{lang}/guides_page.json')
+    if not p.exists():
+        return html
+    try:
+        d = json.loads(p.read_text(encoding='utf-8', errors='replace'))
+    except Exception:
+        return html
+    title = (((d.get('guides_page') or {}).get('seo') or {}).get('title') or (d.get('seo') or {}).get('title') or '').strip()
+    if title:
+        safe = title.replace('&', '&amp;')
+        def _repl(m):
+            open_tag = re.sub(r'\s+data-i18n=["\'][^"\']*["\']', '', m.group(1), flags=re.I)
+            return f'{open_tag}{safe}{m.group(3)}'
+        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _repl, html, count=1, flags=re.I)
+    if lang == 'ar':
+        html = re.sub(r'(<html\b[^>]*\bdir=["\'])ltr(["\'])', r'\1rtl\2', html, count=1, flags=re.I)
+        html = re.sub(r'(<html\b[^>]*\blang=["\'])[^"\']*(["\'])', r'\1ar\2', html, count=1, flags=re.I)
+    return html
+
 def build_one(src_html: Path, lang: str):
     page_stem = src_html.stem
     page_name = src_html.name

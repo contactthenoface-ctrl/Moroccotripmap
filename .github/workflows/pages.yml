@@ -32,6 +32,7 @@ jobs:
           bad = {k: v for k, v in rep.items() if (len(v) if not isinstance(v, dict) else sum(len(x) for x in v.values())) != 0}
           assert not bad, f"Missing keys: {bad}"
           EOF
+          python3 build_blog.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

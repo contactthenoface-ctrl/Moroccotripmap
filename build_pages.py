@@ -259,7 +259,7 @@ def build_one(src_html: Path, lang: str):
     if _seo_title:
         _safe = _seo_title.replace("&", "&amp;")
         def _set_title(m_t):
-            open_tag = re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I)
+            open_tag = strip_attr(m_t.group(1), "data-i18n")
             return f"{open_tag}{_safe}{m_t.group(3)}"
         html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _set_title, html, count=1, flags=re.I)
     elif isinstance(data, dict):

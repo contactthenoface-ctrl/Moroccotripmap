@@ -94,13 +94,15 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
 def strip_attr(tag: str, attr_name: str) -> str:
     return re.sub(rf'\s+\b{re.escape(attr_name)}=(["\'])[^"\']*\1', "", tag, flags=re.I)
 
-def fix_paths(html: str, prefix: str = "../../") -> str:
+def fix_paths(html: str, prefix: str = "../") -> str:
     def repl(m):
         attr, quote, val = m.group(1), m.group(2), m.group(3)
         if val.startswith(("http://", "https://", "/", "#", "data:", "mailto:", "tel:")):
             return m.group(0)
-        return f"{attr}={quote}{prefix}{val}{quote}"
+        clean_val = val.lstrip("./")
+        return f"{attr}={quote}{prefix}{clean_val}{quote}"
     return re.sub(r'\b(href|src)=(["\'])([^"\']+)\2', repl, html, flags=re.I)
+
 
 def set_meta_desc(html: str, desc: str) -> str:
     safe_desc = desc.replace('"', "&quot;")
@@ -246,7 +248,7 @@ def build_one(src_html: Path, lang: str):
         html = set_meta_desc(html, desc_val)
 
     html = update_links_seo(html, lang, page_name)
-    html = fix_paths(html, "../../")
+    html = fix_paths(html, "../")
 
     out_dir = OUT_ROOT / lang
     out_dir.mkdir(parents=True, exist_ok=True)

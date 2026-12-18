@@ -115,6 +115,62 @@ def _lookup_city_page(lang: str, other_stem: str, sub_key: str):
     if isinstance(data, dict):
         return _lookup_exact(data, sub_key)
     return None
+
+_GLOBAL_FALLBACKS = {
+    "en": {
+        "hero.badge": "Morocco Travel Guide",
+        "hero.title_line1": "Explore Morocco",
+        "hero.title_line2": "City by City",
+        "hero.description": "Practical itineraries, places, and local guides across Morocco.",
+        "hero.search_button": "Search",
+        "partners.badge": "Trusted Partners",
+        "partners.title": "Plan, Stay & Explore with Our Official Partners",
+        "seo.title": "MoroccoTripMap",
+        "seo.description": "Interactive travel guide and city maps for Morocco.",
+        "seo.og_title": "MoroccoTripMap",
+        "seo.og_description": "Interactive travel guide and city maps for Morocco.",
+    },
+    "fr": {
+        "hero.badge": "Guide de voyage Maroc",
+        "hero.title_line1": "Explorer le Maroc",
+        "hero.title_line2": "Ville par ville",
+        "hero.description": "Itinéraires pratiques, lieux et guides locaux à travers le Maroc.",
+        "hero.search_button": "Rechercher",
+        "partners.badge": "Partenaires de confiance",
+        "partners.title": "Préparez, séjournez et explorez avec nos partenaires",
+        "seo.title": "MoroccoTripMap",
+        "seo.description": "Guide de voyage et cartes interactives du Maroc.",
+        "seo.og_title": "MoroccoTripMap",
+        "seo.og_description": "Guide de voyage et cartes interactives du Maroc.",
+    },
+    "es": {
+        "hero.badge": "Guía de viaje Marruecos",
+        "hero.title_line1": "Explora Marruecos",
+        "hero.title_line2": "Ciudad a ciudad",
+        "hero.description": "Itinerarios prácticos, lugares y guías locales por Marruecos.",
+        "hero.search_button": "Buscar",
+        "partners.badge": "Socios de confianza",
+        "partners.title": "Planifica, alójate y explora con nuestros socios",
+        "seo.title": "MoroccoTripMap",
+        "seo.description": "Guía de viaje y mapas interactivos de Marruecos.",
+        "seo.og_title": "MoroccoTripMap",
+        "seo.og_description": "Guía de viaje y mapas interactivos de Marruecos.",
+    },
+    "ar": {
+        "hero.badge": "دليل السفر إلى المغرب",
+        "hero.title_line1": "اكتشف المغرب",
+        "hero.title_line2": "مدينة بمدينة",
+        "hero.description": "مسارات عملية وأماكن وأدلة محلية في أنحاء المغرب.",
+        "hero.search_button": "بحث",
+        "partners.badge": "شركاء موثوقون",
+        "partners.title": "خطط وأقم واستكشف مع شركائنا الرسميين",
+        "seo.title": "MoroccoTripMap",
+        "seo.description": "دليل سفر وخرائط تفاعلية للمغرب.",
+        "seo.og_title": "MoroccoTripMap",
+        "seo.og_description": "دليل سفر وخرائط تفاعلية للمغرب.",
+    },
+}
+
 def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
     val = _lookup_exact(data, key_path)
     if val is not None:
@@ -166,6 +222,19 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
         alt = get_val(data, key_path[:-15] + ".description", page_stem, lang)
         if alt is not None:
             return alt
+
+    if key_path.startswith("faq."):
+        dest = SRC_ROOT / "js/translations" / lang / "destinations_page.json"
+        if dest.exists():
+            import json
+            data_dest = json.loads(dest.read_text(encoding="utf-8"))
+            val = _lookup_exact(data_dest, key_path)
+            if val is not None:
+                return val
+
+    fb = _GLOBAL_FALLBACKS.get(lang, {}).get(key_path)
+    if fb is not None:
+        return fb
 
     return None
 

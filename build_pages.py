@@ -158,6 +158,15 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
         val = _lookup_exact(data, tail)
         if val is not None:
             return val
+    if key_path.endswith(".seo.og_title"):
+        alt = get_val(data, key_path[:-9] + ".title", page_stem, lang)
+        if alt is not None:
+            return alt
+    if key_path.endswith(".seo.og_description"):
+        alt = get_val(data, key_path[:-15] + ".description", page_stem, lang)
+        if alt is not None:
+            return alt
+
     return None
 
 def strip_attr(tag: str, attr_name: str) -> str:

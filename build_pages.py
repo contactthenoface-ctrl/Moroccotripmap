@@ -226,9 +226,9 @@ def _apply_guides_page_seo(html: str, rel_path: str, lang: str) -> str:
             open_tag = re.sub(r'\s+data-i18n=["\'][^"\']*["\']', '', m.group(1), flags=re.I)
             return f'{open_tag}{safe}{m.group(3)}'
         html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _repl, html, count=1, flags=re.I)
+    html = re.sub(r'(<html\b[^>]*\blang=["\'])[^"\']*(["\'])', rf'\1{lang}\2', html, count=1, flags=re.I)
     if lang == 'ar':
         html = re.sub(r'(<html\b[^>]*\bdir=["\'])ltr(["\'])', r'\1rtl\2', html, count=1, flags=re.I)
-        html = re.sub(r'(<html\b[^>]*\blang=["\'])[^"\']*(["\'])', r'\1ar\2', html, count=1, flags=re.I)
     return html
 
 def build_one(src_html: Path, lang: str):

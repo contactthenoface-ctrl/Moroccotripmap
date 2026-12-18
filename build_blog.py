@@ -54,30 +54,30 @@ ALLOWED_HTML_TAGS = {"strong", "em", "b", "i", "br", "span", "a"}
 
 def _sanitize_i18n_html(raw: str) -> str:
     import html as _html, re as _re
+    q_pat = _re.compile(r'href\s*=\s*(["\'])([^"']+)\1', _re.I)
     def _tag_repl(m):
-        full = m.group(0)
         closing = bool(m.group(1))
         tag = m.group(2).lower()
-        attrs = m.group(3) or ""
+        attrs = m.group(3) or ''
         if tag not in ALLOWED_HTML_TAGS:
-            return ""
+            return ''
         if closing:
-            return f"</{tag}>"
-        if tag == "br":
-            return "<br>"
-        if tag == "a":
-            hm = _re.search(r'href\s*=\s*(["'])([^"']+)\1', attrs, _re.I)
+            return f'</{tag}>'
+        if tag == 'br':
+            return '<br>'
+        if tag == 'a':
+            hm = q_pat.search(attrs)
             if not hm:
-                return ""
+                return ''
             href = hm.group(2).strip()
-            if not (href.startswith("/") or href.startswith("./") or href.startswith("../") or href.startswith("https://") or href.startswith("http://")):
-                return ""
+            if not (href.startswith('/') or href.startswith('./') or href.startswith('../') or href.startswith('https://') or href.startswith('http://')):
+                return ''
             safe_href = _html.escape(href, quote=True)
-            if href.startswith("http"):
+            if href.startswith('http'):
                 return f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">'
             return f'<a href="{safe_href}">'
-        return f"<{tag}>"
-    return _re.sub(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", _tag_repl, raw)
+        return f'<{tag}>'
+    return _re.sub(r'<(/?)([a-zA-Z0-9]+)([^>]*)>', _tag_repl, raw)
 
 def inject_i18n_html(doc_html, translations):
     pat = re.compile(r'(<[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(</[^>]+>)', re.I)

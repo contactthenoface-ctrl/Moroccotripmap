@@ -75,6 +75,25 @@ def _lookup_other_page(lang: str, other_stem: str, sub_key: str):
     other_data = _OTHER_PAGE_CACHE[cache_key]
     return _lookup_exact(other_data, f"{other_stem}_page.{sub_key}") or _lookup_exact(other_data, sub_key)
 
+
+_CITY_PAGE_CACHE = {}
+def _lookup_city_page(lang: str, other_stem: str, sub_key: str):
+    key = (lang, other_stem)
+    if key not in _CITY_PAGE_CACHE:
+        hits = sorted((SRC_ROOT / "js/translations" / lang).glob(f"*_{other_stem}_page.json"))
+        if len(hits) == 1:
+            try:
+                import json
+                _CITY_PAGE_CACHE[key] = json.loads(hits[0].read_text(encoding="utf-8"))
+            except Exception:
+                _CITY_PAGE_CACHE[key] = {}
+        else:
+            _CITY_PAGE_CACHE[key] = {}
+    data = _CITY_PAGE_CACHE[key]
+    if isinstance(data, dict):
+        return _lookup_exact(data, sub_key)
+    return None
+
 def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
     val = _lookup_exact(data, key_path)
     if val is not None:
@@ -93,6 +112,11 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
             val = _lookup_other_page(lang, ns, rest)
             if val is not None:
                 return val
+            if ns.endswith("_page"):
+                stem = ns[:-5]
+                val = _lookup_city_page(lang, stem, rest)
+                if val is not None:
+                    return val
     for shared in ("common", "core"):
         val = _lookup_other_page(lang, shared, key_path)
         if val is not None:

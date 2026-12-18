@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="ltr" lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/style.css" />
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="google" content="notranslate"/>
+<!-- Remplacer par index, follow à la mise en production :
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+-->
+
+<!-- Favicon SVG (Pin de carte vert, cohérent avec le logo MoroccoTripMap) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 1.5C7.44 1.5 3.75 5.19 3.75 9.75c0 6.12 7.13 12.24 7.72 12.73a.85.85 0 0 0 1.06 0c.59-.49 7.72-6.61 7.72-12.73C20.25 5.19 16.56 1.5 12 1.5Zm0 11.63a3.38 3.38 0 1 1 0-6.76 3.38 3.38 0 0 1 0 6.76Z'/></svg>"/>
+
+<!-- SEO & Metadata -->
+<title>Explorer toutes les destinations</title>
+<meta content="Des villes impériales et des rues bleues de Chefchaouen aux ports atlantiques, vallées de l’Atlas et dunes d’Erg Chebbi — parcourez les régions, filtrez par ambiance et ouvrez le guide complet." name="description"/>
+<meta content="Morocco destinations, cities to visit in Morocco, best places to visit in Morocco, Morocco travel map, imperial cities Morocco" name="keywords"/>
+<link href="https://moroccotripmap.com/fr/destinations.html" rel="canonical"/>
+
+<!-- Open Graph / Social Media -->
+<meta content="website" property="og:type"/>
+<meta content="Destinations au Maroc & Guides de Villes" property="og:title"/>
+<meta content="Explorez toutes les destinations au Maroc avec nos guides complets, itinéraires et conseils locaux." property="og:description"/>
+<meta content="https://moroccotripmap.com/destinations.html" property="og:url"/>
+<meta content="https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+<!-- Hreflang Tags (Multilingual SEO) -->
+<link href="https://moroccotripmap.com/en/destinations.html" hreflang="en" rel="alternate"/>
+<link href="https://moroccotripmap.com/fr/destinations.html" hreflang="fr" rel="alternate"/>
+<link href="https://moroccotripmap.com/es/destinations.html" hreflang="es" rel="alternate"/>
+<link href="https://moroccotripmap.com/ar/destinations.html" hreflang="ar" rel="alternate"/>
+<link href="https://moroccotripmap.com/en/destinations.html" hreflang="x-default" rel="alternate"/>
+
+<!-- Schema.org JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "All Destinations in Morocco",
+  "url": "https://moroccotripmap.com/destinations.html",
+  "description": "Directory of Moroccan cities and regions covered by MoroccoTripMap.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "MoroccoTripMap",
+    "url": "https://moroccotripmap.com/"
+  }
+}
+</script>
+
+<!-- Tailwind CSS CDN -->
+
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+  
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<a class="flex items-center gap-3 group shrink-0" href="../../index.html">
+<img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../../images/logo.webp"/>
+</a>
+<nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+    <a class="text-vert font-bold transition" href="../../destinations.html">Destinations</a>
+    <div class="relative inline-block text-left" id="categories-menu-container">
+        <button onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" class="flex items-center gap-1.5 hover:text-vert transition" type="button">
+            <span>Catégories</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        <div id="categories-menu-dropdown" class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../riads/index.html">Séjours & Riads</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">Gastronomie</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../experiences/index.html">Expériences</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../destinations.html">Monuments & Musées</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../transport/index.html">Transport & Location</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../programmes/index.html">Itinéraires</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../guides/index.html">Guides de voyage</a>
+        </div>
+    </div>
+    <a class="hover:text-vert transition" href="../../guides/histoire.html">Histoire</a>
+    <a class="hover:text-vert transition" href="../../blog/index.html">Blog</a>
+    <a class="hover:text-vert transition" href="../../contact.html">Contact</a>
+</nav>
+<div class="flex items-center gap-2 sm:gap-4">
+<!-- Custom Language Dropdown Selector -->
+<div class="relative inline-block text-left">
+  <button id="lang-menu-button" onclick="document.getElementById('lang-menu-dropdown').classList.toggle('hidden')" class="bg-white border border-sable/20 hover:border-sable text-sm font-semibold rounded-xl px-3 py-2 flex items-center gap-2 text-sombre transition shadow-sm" type="button">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+    <span id="current-lang-label">EN</span>
+    <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+  </button>
+  <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-lg border border-sable/15 py-1 z-50">
+    <button data-lang="en" class="w-full text-left px-4 py-2 text-sm hover:bg-creme flex items-center gap-2 font-medium text-sombre">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg> English
+    </button>
+    <button data-lang="fr" class="w-full text-left px-4 py-2 text-sm hover:bg-creme flex items-center gap-2 font-medium text-sombre">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg> Français
+    </button>
+    <button data-lang="es" class="w-full text-left px-4 py-2 text-sm hover:bg-creme flex items-center gap-2 font-medium text-sombre">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg> Español
+    </button>
+    <button data-lang="ar" class="w-full text-left px-4 py-2 text-sm hover:bg-creme flex items-center gap-2 font-medium text-sombre">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg> العربية
+    </button>
+  </div>
+</div>
+<!-- Bouton Hamburger -->
+<button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+
+<!-- Mobile Menu Drawer -->
+<div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+    <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+        <span class="text-xs font-bold text-sable uppercase tracking-wider">Language / Langue</span>
+        <div class="flex gap-2">
+            <button data-lang="en" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">EN</button>
+            <button data-lang="fr" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">FR</button>
+            <button data-lang="es" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">ES</button>
+            <button data-lang="ar" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">AR</button>
+        </div>
+    </div>
+
+    <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>Accueil</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+    <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../destinations.html">
+        <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6"></path></svg>
+            <span>Villes & Destinations</span>
+        </div>
+        <span class="text-xs text-gray-400">→</span>
+    </a>
+    <div>
+        <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                <span>Catégories</span>
+            </div>
+            <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        <div id="mobile-categories-dropdown" class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm">
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../riads/index.html">Séjours & Riads</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">Gastronomie</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../experiences/index.html">Expériences</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../destinations.html">Monuments & Musées</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../transport/index.html">Transport & Location</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../programmes/index.html">Itinéraires</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../guides/index.html">Guides de voyage</a>
+        </div>
+    </div>
+    <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../guides/histoire.html">
+        <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <span>Histoire</span>
+        </div>
+        <span class="text-xs text-gray-400">→</span>
+    </a>
+    <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+        <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            <span>Blog</span>
+        </div>
+        <span class="text-xs text-gray-400">→</span>
+    </a>
+    <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../contact.html">
+        <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            <span>Contact</span>
+        </div>
+        <span class="text-xs text-gray-400">→</span>
+    </a>
+</nav>
+</div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Page Header -->
+<div class="bg-vert text-creme py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
+<a class="hover:text-white transition" href="../../index.html">Accueil</a>
+<span>/</span>
+<span class="text-white">Destinations</span>
+</div>
+<h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Explorer toutes les destinations</h1>
+<p class="text-creme/80 max-w-3xl text-sm sm:text-base leading-relaxed">Des villes impériales et des rues bleues de Chefchaouen aux ports atlantiques, vallées de l’Atlas et dunes d’Erg Chebbi — parcourez les régions, filtrez par ambiance et ouvrez le guide complet.</p>
+<div class="mt-6 flex flex-wrap gap-4 text-xs sm:text-sm text-creme/90">
+<span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5"><strong class="text-sable">38+</strong> <span>Villes & régions</span></span>
+<span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5"><strong class="text-sable">Guides</strong> <span>Avec itinéraires & séjours</span></span>
+<span class="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 py-1.5"><strong class="text-sable">4</strong> <span>Langues</span></span>
+</div>
+<!-- Search Bar -->
+<div class="mt-8 max-w-md relative">
+<div class="relative">
+<input autocomplete="off" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-sombre placeholder-gray-400 outline-none shadow-sm text-sm border border-sable/20 focus:border-sable transition" id="searchInput" data-i18n="destinations_page.search_placeholder" placeholder="Search destinations (e.g. Marrakech, Desert, Blue)..." type="text"/>
+<svg class="w-5 h-5 text-sable absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="absolute top-full left-0 w-full mt-2 bg-white rounded-xl shadow-xl overflow-hidden hidden z-50 text-sombre text-sm border border-gray-100" id="searchResults"></div>
+</div>
+</div>
+</div>
+
+
+<!-- Video intro -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
+  <div class="rounded-3xl overflow-hidden shadow-lg border border-sable/10 bg-sombre" style="aspect-ratio: 16 / 9;">
+    <video
+        class="w-full h-full object-cover"
+        controls
+        preload="metadata"
+        poster="images/moroccotripmap-thumbnail.webp">
+
+        <source src="../../images/moroccotripmap-video.mp4" type="video/mp4"/>
+
+        Your browser does not support HTML5 video.
+    </video>
+  </div>
+</section>
+
+<!-- How to use -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="bg-white rounded-2xl border border-sable/10 p-5 shadow-sm">
+      <span class="text-sable font-bold text-lg">01</span>
+      <h3 class="font-bold text-vert mt-2">Choisir une région</h3>
+      <p class="text-xs text-sombre/70 mt-1 leading-relaxed">Utilisez les filtres pour Villes impériales, Côte, Désert ou Atlas — ou recherchez par nom.</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-sable/10 p-5 shadow-sm">
+      <span class="text-sable font-bold text-lg">02</span>
+      <h3 class="font-bold text-vert mt-2">Ouvrir le guide de la ville</h3>
+      <p class="text-xs text-sombre/70 mt-1 leading-relaxed">Chaque guide inclut l’essentiel, un itinéraire de 3 jours, hébergements, restaurants et conseils pratiques en 4 langues.</p>
+    </div>
+    <div class="bg-white rounded-2xl border border-sable/10 p-5 shadow-sm">
+      <span class="text-sable font-bold text-lg">03</span>
+      <h3 class="font-bold text-vert mt-2">Combiner les destinations</h3>
+      <p class="text-xs text-sombre/70 mt-1 leading-relaxed">Les circuits classiques relient Marrakech–Sahara, Fès–Chefchaouen ou la route atlantique. Partez de la carte après la grille.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Destinations Grid Section -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<!-- Region Filter Tabs -->
+<div class="flex flex-wrap gap-2 mb-8" id="region-filters">
+<button class="region-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-vert text-white transition" data-region="all">Toutes les régions</button>
+<button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="imperial">Villes impériales</button>
+<button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="north">Nord & Rif</button>
+<button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="atlantic">Côte atlantique</button>
+<button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="desert">Désert & Sud</button>
+<button class="region-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-sable/20 bg-white text-sombre hover:border-vert transition" data-region="mountains">Montagnes de l’Atlas</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+<!-- Marrakech -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="imperial" href="../../marrakech.html">
+<img alt="Historic Koutoubia mosque and streets in Marrakech, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-marrakech.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Ville impériale</span>
+<h3 class="text-xl font-bold">Marrakech</h3>
+<p class="text-xs text-white/80 mt-1">Médina ancienne, palais historiques et porte du désert</p>
+</div>
+</a>
+
+<!-- Chefchaouen -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north mountains" href="../../chefchaouen.html">
+<img alt="Traditional blue painted streets in Chefchaouen, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-chefchaouen.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Montagnes du Rif</span>
+<h3 class="text-xl font-bold">Chefchaouen</h3>
+<p class="text-xs text-white/80 mt-1">La perle bleue emblématique du Maroc</p>
+</div>
+</a>
+
+<!-- Fes -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="imperial" href="../../fes.html">
+<img alt="Panoramic view of ancient medina in Fes, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-fes.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Capitale culturelle</span>
+<h3 class="text-xl font-bold">Fès</h3>
+<p class="text-xs text-white/80 mt-1">Médina ancestrale et patrimoine spirituel</p>
+</div>
+</a>
+
+<!-- Casablanca -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../casablanca.html">
+<img alt="Casablanca" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-casablanca.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Cœur économique</span>
+<h3 class="text-xl font-bold">Casablanca</h3>
+<p class="text-xs text-white/80 mt-1">Plus grande ville du Maroc et mosquée Hassan II</p>
+</div>
+</a>
+
+<!-- Essaouira -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../essaouira.html">
+<img alt="Essaouira" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-essaouira.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte atlantique</span>
+<h3 class="text-xl font-bold">Essaouira</h3>
+<p class="text-xs text-white/80 mt-1">Ville venteuse, remparts et fruits de mer</p>
+</div>
+</a>
+
+<!-- Agadir -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../agadir.html">
+<img alt="Agadir" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-agadir.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Soleil & plage</span>
+<h3 class="text-xl font-bold">Agadir</h3>
+<p class="text-xs text-white/80 mt-1">Plages dorées et stations modernes</p>
+</div>
+</a>
+
+<!-- Tangier -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north atlantic" href="../../tanger.html">
+<img alt="Tangier" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-tanger.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Détroit de Gibraltar</span>
+<h3 class="text-xl font-bold">Tanger</h3>
+<p class="text-xs text-white/80 mt-1">Porte entre l’Europe et l’Afrique</p>
+</div>
+</a>
+
+<!-- Ouarzazate -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../ouarzazate.html">
+<img alt="Ouarzazate" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-ouarzazate.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Porte du désert</span>
+<h3 class="text-xl font-bold">Ouarzazate</h3>
+<p class="text-xs text-white/80 mt-1">Paysages de cinéma et kasbahs historiques</p>
+</div>
+</a>
+
+<!-- Kenitra -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../kenitra.html">
+<img alt="Kenitra and Atlantic coast in Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-kenitra.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte atlantique</span>
+<h3 class="text-xl font-bold">Kénitra</h3>
+<p class="text-xs text-white/80 mt-1">Plages de Mehdiya, fleuve Sebou & Sidi Boughaba</p>
+</div>
+</a>
+
+<!-- Sale -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../sale.html">
+<img alt="Sale medina and Bouregreg coast in Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-sale.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte atlantique</span>
+<h3 class="text-xl font-bold">Salé</h3>
+<p class="text-xs text-white/80 mt-1">Médina historique, artisanat & rives du Bouregreg</p>
+</div>
+</a>
+
+<!-- Rabat -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="imperial atlantic" href="../../rabat.html">
+<img alt="Rabat" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-rabat.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Ville impériale</span>
+<h3 class="text-xl font-bold">Rabat</h3>
+<p class="text-xs text-white/80 mt-1">Jardins historiques et brises atlantiques</p>
+</div>
+</a>
+
+<!-- Meknes -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="imperial" href="../../meknes.html">
+<img alt="Meknes" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-meknes.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Ville impériale</span>
+<h3 class="text-xl font-bold">Meknès</h3>
+<p class="text-xs text-white/80 mt-1">Portes monumentales et ruines romaines</p>
+</div>
+</a>
+
+<!-- Tetouan -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north" href="../../tetouan.html">
+<img alt="Tetouan" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-tetouan.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte méditerranéenne</span>
+<h3 class="text-xl font-bold">Tétouan</h3>
+<p class="text-xs text-white/80 mt-1">Héritage andalou et montagnes du Rif</p>
+</div>
+</a>
+
+<!-- Ifrane -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="mountains" href="../../ifrane.html">
+<img alt="Ifrane" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-ifrane.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Moyen Atlas</span>
+<h3 class="text-xl font-bold">Ifrane</h3>
+<p class="text-xs text-white/80 mt-1">Architecture alpine et forêts de cèdres</p>
+</div>
+</a>
+
+<!-- El Jadida -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../el-jadida.html">
+<img alt="El Jadida" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-el-jadida.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte atlantique</span>
+<h3 class="text-xl font-bold">El Jadida</h3>
+<p class="text-xs text-white/80 mt-1">Citerne portugaise et forteresses maritimes</p>
+</div>
+</a>
+
+<!-- Taroudant -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../taroudant.html">
+<img alt="Taroudant" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-taroudant.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Vallée du Souss</span>
+<h3 class="text-xl font-bold">Taroudant</h3>
+<p class="text-xs text-white/80 mt-1">Remparts massifs et souks authentiques</p>
+</div>
+</a>
+
+<!-- Dakhla -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert atlantic" href="../../dakhla.html">
+<img alt="Dakhla" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-dakhla.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Extrême Sud</span>
+<h3 class="text-xl font-bold">Dakhla</h3>
+<p class="text-xs text-white/80 mt-1">Lagunes spectaculaires et paradis du kitesurf</p>
+</div>
+</a>
+
+<!-- Al Hoceima -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north" href="../../al-hoceima.html">
+<img alt="Al Hoceima" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-al-hoceima.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte méditerranéenne</span>
+<h3 class="text-xl font-bold">Al Hoceima</h3>
+<p class="text-xs text-white/80 mt-1">Eaux turquoise et falaises du Rif</p>
+</div>
+</a>
+
+<!-- Nador -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north" href="../../nador.html">
+<img alt="Nador" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-nador.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Lagune méditerranéenne</span>
+<h3 class="text-xl font-bold">Nador</h3>
+<p class="text-xs text-white/80 mt-1">Lagune de Marchica et brises côtières</p>
+</div>
+</a>
+
+<!-- Merzouga -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../merzouga.html">
+<img alt="Merzouga" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-merzouga.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Désert du Sahara</span>
+<h3 class="text-xl font-bold">Merzouga</h3>
+<p class="text-xs text-white/80 mt-1">Dunes d’Erg Chebbi et camps du désert</p>
+</div>
+</a>
+
+<!-- Zagora -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../zagora.html">
+<img alt="Zagora" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-zagora.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Vallée du Draa</span>
+<h3 class="text-xl font-bold">Zagora</h3>
+<p class="text-xs text-white/80 mt-1">Palmeraies luxuriantes et portes du désert</p>
+</div>
+</a>
+
+<!-- Safi -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../safi.html">
+<img alt="Safi" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-safi.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte atlantique</span>
+<h3 class="text-xl font-bold">Safi</h3>
+<p class="text-xs text-white/80 mt-1">Capitale de la poterie et château de mer</p>
+</div>
+</a>
+
+<!-- Boujdour -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic desert" href="../../boujdour.html">
+<img alt="Boujdour Atlantic coast and desert horizon in Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-boujdour.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte atlantique</span>
+<h3 class="text-xl font-bold">Boujdour</h3>
+<p class="text-xs text-white/80 mt-1">Vagues de l'Atlantique, phare du cap & horizon saharien</p>
+</div>
+</a>
+<!-- Smara -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../smara.html">
+<img alt="Smara desert plains and southern horizon in Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-smara.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Plaines sahariennes</span>
+<h3 class="text-xl font-bold">Smara</h3>
+<p class="text-xs text-white/80 mt-1">Horizons désertiques, patrimoine & accueil du sud</p>
+</div>
+</a>
+
+
+<!-- Laayoune -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert atlantic" href="../../laayoune.html">
+<img alt="Laayoune" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-laayoune.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Porte du désert</span>
+<h3 class="text-xl font-bold">Laâyoune</h3>
+<p class="text-xs text-white/80 mt-1">Culture sahraouie et horizon atlantique</p>
+</div>
+</a>
+
+<!-- Azilal -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="mountains" href="../../azilal.html">
+<img alt="Azilal" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-azilal.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Cœur de l’Atlas</span>
+<h3 class="text-xl font-bold">Azilal</h3>
+<p class="text-xs text-white/80 mt-1">Cascades d’Ouzoud et vallées vertes</p>
+</div>
+</a>
+
+<!-- Tinghir -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert mountains" href="../../tinghir.html">
+<img alt="Tinghir" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-tinghir.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Gorges de Todra</span>
+<h3 class="text-xl font-bold">Tinghir</h3>
+<p class="text-xs text-white/80 mt-1">Gorges spectaculaires et oasis de palmiers</p>
+</div>
+</a>
+
+<!-- Oujda -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north" href="../../oujda.html">
+<img alt="Oujda" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-oujda.webp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Perle de l’Est</span>
+<h3 class="text-xl font-bold">Oujda</h3>
+<p class="text-xs text-white/80 mt-1">Porte de l’est et côte méditerranéenne proche</p>
+</div>
+</a>
+
+<!-- Asilah -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north atlantic" href="../../asilah.html">
+<img alt="Asilah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-asilah.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Atlantique nord</span>
+<h3 class="text-xl font-bold">Asilah</h3>
+<p class="text-xs text-white/80 mt-1">Médina blanche, fresques et remparts</p>
+</div>
+</a>
+
+<!-- Erfoud -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../erfoud.html">
+<img alt="Erfoud" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-erfoud.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Porte des fossiles</span>
+<h3 class="text-xl font-bold">Erfoud</h3>
+<p class="text-xs text-white/80 mt-1">Fossiles, palmeraies et route vers Merzouga</p>
+</div>
+</a>
+
+<!-- Tiznit -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../tiznit.html">
+<img alt="Tiznit" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-tiznit.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Ville de l’argent</span>
+<h3 class="text-xl font-bold">Tiznit</h3>
+<p class="text-xs text-white/80 mt-1">Remparts, souks d’argent et porte du sud</p>
+</div>
+</a>
+
+<!-- Sidi Ifni -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../sidi-ifni.html">
+<img alt="Sidi Ifni" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-sidi-ifni.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Côte sauvage</span>
+<h3 class="text-xl font-bold">Sidi Ifni</h3>
+<p class="text-xs text-white/80 mt-1">Ville Art déco, arches de Legzira et Mirleft</p>
+</div>
+</a>
+
+<!-- Guelmim -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../guelmim.html">
+<img alt="Guelmim" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-guelmim.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Porte du désert</span>
+<h3 class="text-xl font-bold">Guelmim</h3>
+<p class="text-xs text-white/80 mt-1">Marché aux chameaux, oasis et route vers Dakhla</p>
+</div>
+</a>
+
+<!-- ===== NOUVELLES DESTINATIONS ===== -->
+
+<!-- Oualidia -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="atlantic" href="../../oualidia.html">
+<img alt="Oualidia lagoon and oyster beds, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-oualidia.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Lagune aux huîtres</span>
+<h3 class="text-xl font-bold">Oualidia</h3>
+<p class="text-xs text-white/80 mt-1">Huîtres, lagune et plages sereines</p>
+</div>
+</a>
+
+<!-- Azrou -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="mountains" href="../../azrou.html">
+<img alt="Cedar forest and monkeys near Azrou, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-azrou.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Capitale des cèdres</span>
+<h3 class="text-xl font-bold">Azrou</h3>
+<p class="text-xs text-white/80 mt-1">Forêts de cèdres et macaques de Barbarie</p>
+</div>
+</a>
+
+<!-- Sefrou -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="imperial mountains" href="../../sefrou.html">
+<img alt="Sefrou medina and waterfalls, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-sefrou.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Ville des cerises</span>
+<h3 class="text-xl font-bold">Sefrou</h3>
+<p class="text-xs text-white/80 mt-1">Vieille médina, cascades et cerisiers</p>
+</div>
+</a>
+
+<!-- Errachidia -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../errachidia.html">
+<img alt="Errachidia desert landscapes and kasbahs, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-errachidia.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Oasis du désert</span>
+<h3 class="text-xl font-bold">Errachidia</h3>
+<p class="text-xs text-white/80 mt-1">Portes du désert, ksars de la vallée du Ziz</p>
+</div>
+</a>
+
+<!-- Larache -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="north atlantic" href="../../larache.html">
+<img alt="Larache medina and Atlantic coast, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-larache.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Perle du Loukkos</span>
+<h3 class="text-xl font-bold">Larache</h3>
+<p class="text-xs text-white/80 mt-1">Ruines de Lixus et médina atlantique tranquille</p>
+</div>
+</a>
+
+<!-- Beni Mellal -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="mountains" href="../../beni-mellal.html">
+<img alt="Beni Mellal and Middle Atlas mountains, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-beni-mellal.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Porte du Moyen Atlas</span>
+<h3 class="text-xl font-bold">Beni Mellal</h3>
+<p class="text-xs text-white/80 mt-1">Aïn Asserdoun, montagnes et accès à Ouzoud</p>
+</div>
+</a>
+
+<!-- Figuig -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="desert" href="../../figuig.html">
+<img alt="Figuig palm oasis, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-figuig.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Oasis ancienne</span>
+<h3 class="text-xl font-bold">Figuig</h3>
+<p class="text-xs text-white/80 mt-1">Palmeraies et ksour traditionnels à l’extrême est</p>
+</div>
+</a>
+
+<!-- Midelt -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="mountains desert" href="../../midelt.html">
+<img alt="Midelt high plains and Atlas, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-midelt.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Capitale de la pomme</span>
+<h3 class="text-xl font-bold">Midelt</h3>
+<p class="text-xs text-white/80 mt-1">Vergers, fossiles et cols de l’Atlas</p>
+</div>
+</a>
+
+<!-- Imilchil -->
+<a class="city-card block group relative h-80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300" data-region="mountains" href="../../imilchil.html">
+<img alt="Imilchil lakes and High Atlas, Morocco" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-imilchil.webp" loading="lazy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-sombre/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 text-white">
+<span class="text-xs text-sable font-bold uppercase tracking-wider">Pays des lacs</span>
+<h3 class="text-xl font-bold">Imilchil</h3>
+<p class="text-xs text-white/80 mt-1">Lacs de montagne et célèbre festival des fiançailles</p>
+</div>
+</a>
+</div>
+</div>
+</main>
+
+<!-- SECTION CARTE INTERACTIVE : MAROC SATELLITE ÉPURÉE -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" id="map">
+  <div class="bg-white p-6 sm:p-8 rounded-3xl border border-sable/15 shadow-lg">
+    <div class="mb-6">
+      <span class="text-xs font-bold uppercase tracking-widest text-sable">Orientation</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-sombre mt-1">Carte du Maroc</h2>
+      <p class="text-sm text-sombre/70 mt-1">Une carte satellite interactive du Royaume — de la Méditerranée et du Rif à l’Atlantique, au désert et aux provinces du Sud.</p>
+    </div>
+
+    <!-- Carte Leaflet -->
+    <div id="morocco-map"
+         class="w-full rounded-2xl overflow-hidden border border-sable/20 shadow-inner"
+         style="height:480px; isolation:isolate;"
+         role="region"
+         aria-label="Morocco satellite map"></div>
+
+    <p class="text-[11px] text-sombre/50 mt-3">Astuce : les étapes désert (Merzouga, Zagora, Tinghir) sont à l’est du Haut Atlas ; les villes atlantiques longent la côte ouest jusqu’à Dakhla et Laâyoune.</p>
+  </div>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Noms de quartiers, lieux et rues (OpenStreetMap via OpenFreeMap, sans clé API) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0/leaflet-maplibre-gl.js"></script>
+  <style>
+    #morocco-map .city-pin { background: transparent; border: 0; }
+    #morocco-map .city-pin span {
+      display: block; width: 14px; height: 14px; margin: 5px;
+      background: #C29B62; border: 2px solid #fff; border-radius: 50%;
+      box-shadow: 0 1px 5px rgba(0,0,0,.55);
+      transition: transform .15s, background .15s;
+    }
+    #morocco-map .city-pin:hover span,
+    #morocco-map .city-pin:focus span { transform: scale(1.5); background: #185336; }
+    #morocco-map .leaflet-tooltip.city-label {
+      background: transparent; border: 0; box-shadow: none; padding: 0;
+      color: #fff; font: 700 12px Outfit, sans-serif; white-space: nowrap;
+      text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px rgba(0,0,0,.9);
+      pointer-events: none;
+    }
+    #morocco-map .leaflet-tooltip.city-label::before { display: none; }
+    /* Petites villes : noms visibles seulement quand on zoome */
+    #morocco-map:not(.zoomed) .leaflet-tooltip.minor { display: none; }
+    /* En zoom rapproché, les noms de lieux de la carte prennent le relais : on garde juste le point */
+    #morocco-map.close .leaflet-tooltip.city-label { display: none; }
+    #morocco-map .leaflet-popup-content-wrapper { border-radius: 12px; }
+    #morocco-map .leaflet-popup-content { margin: 10px 14px; font: 600 14px Outfit, sans-serif; }
+    #morocco-map .leaflet-popup-content a { color: #185336; text-decoration: none; }
+    #morocco-map .leaflet-control-attribution {
+      background: rgba(0,0,0,.35); color: rgba(255,255,255,.8); font-size: 9px; padding: 0 5px;
+    }
+  </style>
+  <script>
+    (function () {
+      // Chaque ville : [latitude, longitude, EN, FR, ES, AR]
+      // Le lien est automatiquement  <clé>.html  (ex. marrakech.html)
+      const CITIES = {
+        'marrakech':[31.6295,-7.9811,'Marrakech','Marrakech','Marrakech','مراكش'],
+        'chefchaouen':[35.1688,-5.2636,'Chefchaouen','Chefchaouen','Chefchaouen','شفشاون'],
+        'fes':[34.0331,-5.0003,'Fes','Fès','Fez','فاس'],
+        'casablanca':[33.5731,-7.5898,'Casablanca','Casablanca','Casablanca','الدار البيضاء'],
+        'essaouira':[31.5085,-9.7595,'Essaouira','Essaouira','Esauira','الصويرة'],
+        'agadir':[30.4278,-9.5981,'Agadir','Agadir','Agadir','أكادير'],
+        'tanger':[35.7595,-5.8340,'Tangier','Tanger','Tánger','طنجة'],
+        'ouarzazate':[30.9189,-6.8934,'Ouarzazate','Ouarzazate','Uarzazate','ورزازات'],
+        'rabat':[34.0209,-6.8416,'Rabat','Rabat','Rabat','الرباط'],
+        'kenitra':[34.2610,-6.5802,'Kenitra','Kénitra','Kenitra','القنيطرة'],
+        'sale':[34.0531,-6.7985,'Sale','Salé','Salé','سلا'],
+        'meknes':[33.8935,-5.5473,'Meknes','Meknès','Mequinez','مكناس'],
+        'tetouan':[35.5785,-5.3684,'Tetouan','Tétouan','Tetuán','تطوان'],
+        'ifrane':[33.5228,-5.1106,'Ifrane','Ifrane','Ifrane','إفران'],
+        'el-jadida':[33.2316,-8.5007,'El Jadida','El Jadida','El Yadida','الجديدة'],
+        'taroudant':[30.4703,-8.8770,'Taroudant','Taroudant','Taroudant','تارودانت'],
+        'dakhla':[23.6848,-15.9579,'Dakhla','Dakhla','Dajla','الداخلة'],
+        'al-hoceima':[35.2517,-3.9372,'Al Hoceima','Al Hoceïma','Alhucemas','الحسيمة'],
+        'nador':[35.1681,-2.9335,'Nador','Nador','Nador','الناظور'],
+        'zagora':[30.3324,-5.8384,'Zagora','Zagora','Zagora','زاكورة'],
+        'safi':[32.2994,-9.2372,'Safi','Safi','Safi','آسفي'],
+        'boujdour':[26.1267,-14.4846,'Boujdour','Boujdour','Boujdour','بوجدور'],
+        'laayoune':[27.1253,-13.1625,'Laayoune','Laâyoune','El Aaiún','العيون'],
+        'merzouga':[31.0999,-4.0121,'Merzouga','Merzouga','Merzouga','مرزوكة'],
+        'azilal':[31.9600,-6.5700,'Azilal','Azilal','Azilal','أزيلال'],
+        'tinghir':[31.5147,-5.5328,'Tinghir','Tinghir','Tinghir','تنغير'],
+        'oujda':[34.6867,-1.9114,'Oujda','Oujda','Uchda','وجدة'],
+        'asilah':[35.4650,-6.0340,'Asilah','Asilah','Arcila','أصيلة'],
+        'erfoud':[31.4300,-4.2300,'Erfoud','Erfoud','Erfoud','أرفود'],
+        'tiznit':[29.6974,-9.7316,'Tiznit','Tiznit','Tiznit','تيزنيت'],
+        'sidi-ifni':[29.3797,-10.1731,'Sidi Ifni','Sidi Ifni','Sidi Ifni','سيدي إفني'],
+        'guelmim':[28.9870,-10.0574,'Guelmim','Guelmim','Guelmim','كلميم'],
+        'oualidia':[32.7340,-9.0390,'Oualidia','Oualidia','Oualidia','الوليدية'],
+        'azrou':[33.4342,-5.2210,'Azrou','Azrou','Azrou','أزرو'],
+        'sefrou':[33.8307,-4.8352,'Sefrou','Sefrou','Sefrou','صفرو'],
+        'errachidia':[31.9314,-4.4244,'Errachidia','Errachidia','Errachidia','الراشيدية'],
+        'larache':[35.1932,-6.1557,'Larache','Larache','Larache','العرائش'],
+        'beni-mellal':[32.3373,-6.3498,'Beni Mellal','Béni Mellal','Beni Mellal','بني ملال'],
+        'figuig':[32.1090,-1.2290,'Figuig','Figuig','Figuig','فجيج'],
+        'midelt':[32.6852,-4.7450,'Midelt','Midelt','Midelt','ميدلت'],
+        'imilchil':[32.1560,-5.5700,'Imilchil','Imilchil','Imilchil','إميلشيل']
+      };
+      const LANG_INDEX = { en: 2, fr: 3, es: 4, ar: 5 };
+
+      // Langue courante : on lit l'étiquette du sélecteur de langue (EN / FR / ES / AR)
+      function currentLang() {
+        const el = document.getElementById('current-lang-label');
+        let l = el ? el.textContent.trim().toLowerCase() : '';
+        if (!LANG_INDEX[l]) {
+          try { l = (localStorage.getItem('preferred_lang') || '').toLowerCase(); } catch (e) {}
+        }
+        if (!LANG_INDEX[l]) l = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+        return LANG_INDEX[l] ? l : 'en';
+      }
+      function nameOf(key) { return CITIES[key][LANG_INDEX[currentLang()]]; }
+
+      const map = L.map('morocco-map', {
+        zoomControl: false,
+        attributionControl: false,
+        scrollWheelZoom: false,
+        zoomSnap: 0.25,
+        maxZoom: 15
+      });
+
+      L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { maxNativeZoom: 15, maxZoom: 15 }
+      ).addTo(map);
+
+      // Noms de quartiers, lieux et rues, dans la langue du site (EN / FR / ES / AR)
+      map.createPane('labels');
+      map.getPane('labels').style.zIndex = 450;
+      map.getPane('labels').style.pointerEvents = 'none';
+
+      function labelText(lang) {
+        return ['coalesce', ['get', 'name:' + lang], ['get', 'name:latin'], ['get', 'name']];
+      }
+      const haloColor = 'rgba(0,0,0,0.85)';
+      const labelStyle = {
+        version: 8,
+        glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+        sources: { omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+        layers: [
+          { // quartiers, villages, hameaux
+            id: 'lbl-place', type: 'symbol', source: 'omt', 'source-layer': 'place', minzoom: 9.5,
+            filter: ['in', ['get', 'class'], ['literal', ['suburb', 'neighbourhood', 'quarter', 'village', 'hamlet', 'town', 'isolated_dwelling']]],
+            layout: { 'text-field': labelText('en'), 'text-font': ['Noto Sans Bold'],
+                      'text-size': ['match', ['get', 'class'], 'town', 15, 'suburb', 14, 13] },
+            paint: { 'text-color': '#ffffff', 'text-halo-color': haloColor, 'text-halo-width': 1.6 }
+          },
+          { // lieux (mosquées, musées, parcs...)
+            id: 'lbl-poi', type: 'symbol', source: 'omt', 'source-layer': 'poi', minzoom: 12.5,
+            filter: ['<=', ['get', 'rank'], 25],
+            layout: { 'text-field': labelText('en'), 'text-font': ['Noto Sans Regular'], 'text-size': 11,
+                      'text-anchor': 'top', 'text-offset': [0, 0.4] },
+            paint: { 'text-color': '#ffe9b8', 'text-halo-color': haloColor, 'text-halo-width': 1.4 }
+          },
+          { // noms de rues
+            id: 'lbl-road', type: 'symbol', source: 'omt', 'source-layer': 'transportation_name', minzoom: 12.5,
+            layout: { 'symbol-placement': 'line', 'text-field': labelText('en'),
+                      'text-font': ['Noto Sans Regular'], 'text-size': 11 },
+            paint: { 'text-color': '#ffffff', 'text-halo-color': haloColor, 'text-halo-width': 1.4 }
+          }
+        ]
+      };
+
+      let glLayer = null;
+      if (typeof L.maplibreGL === 'function') {
+        try { glLayer = L.maplibreGL({ style: labelStyle, pane: 'labels' }).addTo(map); }
+        catch (e) { console.warn('Labels layer unavailable', e); }
+      }
+
+      map.fitBounds([[22.5, -17.0], [36.2, -0.8]]);
+
+      L.control.attribution({ prefix: false, position: 'bottomright' })
+        .addAttribution('MoroccoTripMap ©')
+        .addTo(map);
+
+      const canHover = window.matchMedia('(hover: hover)').matches;
+      const icon = L.divIcon({
+        className: 'city-pin',
+        html: '<span></span>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+
+      // Villes dont le nom est toujours affiché (les autres apparaissent au zoom)
+      const MAJOR = ['marrakech','casablanca','rabat','fes','tanger','agadir','essaouira',
+                     'chefchaouen','ouarzazate','merzouga','laayoune','dakhla','oujda'];
+      // Villes côtières : nom à gauche du point (sinon à droite)
+      const LEFT = ['casablanca','rabat','essaouira','agadir','dakhla','laayoune','safi','el-jadida',
+                    'oualidia','tiznit','sidi-ifni','guelmim','larache','asilah','tanger'];
+
+      const markers = [];
+
+      Object.keys(CITIES).forEach(function (key) {
+        const href = key + '.html';
+        const left = LEFT.indexOf(key) !== -1;
+        const marker = L.marker([CITIES[key][0], CITIES[key][1]], {
+          icon: icon, keyboard: true, title: nameOf(key)
+        }).addTo(map);
+
+        marker.bindTooltip(nameOf(key), {
+          permanent: true,
+          direction: left ? 'left' : 'right',
+          offset: [left ? -8 : 8, 0],
+          className: 'city-label' + (MAJOR.indexOf(key) === -1 ? ' minor' : '')
+        });
+        marker._key = key;
+        markers.push(marker);
+
+        if (canHover) {
+          marker.on('click', function () { window.location.href = href; });
+        } else {
+          marker.bindPopup(function () {
+            return '<a href="' + href + '">' + nameOf(key) + ' →</a>';
+          }, { closeButton: false, offset: [0, -6] });
+        }
+      });
+
+      function updateZoomClass() {
+        const c = map.getContainer();
+        c.classList.toggle('zoomed', map.getZoom() >= 6.5);
+      }
+
+      function applyLang() {
+        const lang = currentLang();
+        if (glLayer && glLayer.getMaplibreMap) {
+          const gl = glLayer.getMaplibreMap();
+          const setLang = function () {
+            ['lbl-place', 'lbl-poi', 'lbl-road'].forEach(function (id) {
+              if (gl.getLayer(id)) gl.setLayoutProperty(id, 'text-field', labelText(lang));
+            });
+          };
+          if (gl.isStyleLoaded()) setLang(); else gl.once('load', setLang);
+        }
+        markers.forEach(function (m) { m.setTooltipContent(nameOf(m._key)); });
+        updateZoomClass();
+      }
+
+      map.on('zoomend', updateZoomClass);
+      applyLang();
+
+      // Mise à jour quand on change de langue dans le menu
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[onclick*="switchLanguage"], [data-lang]')) {
+          setTimeout(applyLang, 250);
+        }
+      });
+      // Au cas où la langue est appliquée un peu après le chargement de la page
+      window.addEventListener('load', function () { setTimeout(applyLang, 400); });
+    })();
+  </script>
+</section>
+
+<!-- Intro / Trust Text -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="bg-vert rounded-3xl px-6 sm:px-12 py-10 sm:py-12 text-creme shadow-lg">
+    <span class="inline-block text-xs font-bold uppercase tracking-widest text-sable mb-3">Guide de voyage</span>
+    <p class="text-lg sm:text-2xl font-medium leading-relaxed max-w-3xl">Découvrez les incontournables, conseils pratiques et idées d'itinéraires pour préparer votre séjour.</p>
+  </div>
+</section>
+
+
+<!-- Blog / travel ideas -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end mb-8 gap-3">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-widest text-sable">Du blog</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-sombre mt-1">Idées pour relier les destinations</h2>
+      <p class="text-sm text-sombre/70 mt-1">Lectures pratiques pour choisir routes, saisons et étapes.</p>
+    </div>
+    <a class="text-sm font-semibold text-vert hover:text-sable transition self-start sm:self-auto" href="../../blog/index.html">Tous les articles →</a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <a href="../../blog/index.html" class="block bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-md transition group">
+      <div class="h-44 overflow-hidden">
+        <img alt="Sahara dunes Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/destinations/dest-1.webp" loading="lazy"/>
+      </div>
+      <div class="p-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sable">Désert</span>
+        <h3 class="text-base font-semibold text-sombre mt-1 group-hover:text-vert transition">De Marrakech à Merzouga : combien de jours faut-il vraiment ?</h3>
+      </div>
+    </a>
+    <a href="../../blog/index.html" class="block bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-md transition group">
+      <div class="h-44 overflow-hidden">
+        <img alt="Atlantic coast Morocco" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/destinations/dest-25.webp" loading="lazy"/>
+      </div>
+      <div class="p-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sable">Côte</span>
+        <h3 class="text-base font-semibold text-sombre mt-1 group-hover:text-vert transition">Road trip atlantique : Essaouira, Agadir et au-delà</h3>
+      </div>
+    </a>
+    <a href="../../blog/index.html" class="block bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-md transition group">
+      <div class="h-44 overflow-hidden">
+        <img alt="Chefchaouen blue city" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/destinations/dest-32.webp" loading="lazy"/>
+      </div>
+      <div class="p-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sable">Nord</span>
+        <h3 class="text-base font-semibold text-sombre mt-1 group-hover:text-vert transition">Fès, Chefchaouen et Tanger en une boucle nord</h3>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<!-- FAQ Destinations & Itineraries -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/10" id="faq">
+  <div class="mb-8 text-center">
+    <span class="text-xs font-bold text-sable uppercase tracking-wider">FAQ pratique</span>
+    <h2 class="text-2xl sm:text-3xl font-bold text-vert mt-1">FAQ destinations & itinéraires</h2>
+    <p class="text-sm text-sombre/70 mt-2 max-w-xl mx-auto">Réponses rapides pour planifier les trajets entre les grandes régions du Maroc.</p>
+  </div>
+  <div class="space-y-3">
+    <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+      <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+        <span>Combien de jours pour un premier voyage au Maroc ?</span>
+        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <p class="text-sm text-sombre/70 mt-3 leading-relaxed">7 à 10 jours suffisent pour une boucle classique (Marrakech + Sahara, ou Fès + Chefchaouen). Deux semaines permettent de combiner villes impériales, côte et désert sans se presser.</p>
+    </details>
+    <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+      <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+        <span>Marrakech ou Fès en premier ?</span>
+        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Marrakech est plus animée et la porte habituelle vers le Haut Atlas et le Sahara. Fès est plus dense, traditionnelle, et se couple bien avec Chefchaouen et le nord. Beaucoup font les deux en 10 jours ou plus.</p>
+    </details>
+    <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+      <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+        <span>Comment combiner le désert avec les villes ?</span>
+        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Depuis Marrakech, prévoyez 2–3 nuits pour Merzouga (Erg Chebbi) via le Haut Atlas et les gorges. Depuis Fès, le désert est plus loin ; des étapes à Midelt ou Errachidia aident. Transfert privé ou circuit organisé est le plus simple.</p>
+    </details>
+    <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+      <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+        <span>Chefchaouen mérite-t-elle le détour ?</span>
+        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Oui si vous avez au moins 2 nuits. Elle se situe entre Tanger/Tétouan et Fès. Idéale pour une pause calme, avec excursions aux cascades d’Akchour.</p>
+    </details>
+    <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+      <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+        <span>Quelle région pour une étape plage ?</span>
+        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Essaouira et Agadir sur l’Atlantique ; Al Hoceima ou Oued Laou sur la Méditerranée. Essaouira se couple bien avec Marrakech (2h30–3h). Agadir convient aux longs séjours plage et à Taghazout à proximité.</p>
+    </details>
+    <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+      <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+        <span>Faut-il une voiture pour plusieurs destinations ?</span>
+        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </summary>
+      <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Pas toujours : bus CTM/Supratours et trains relient les grandes villes. Une location (ou chauffeur) est mieux pour villages de l’Atlas, portes du désert et excursions flexibles.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+            <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+            <p class="text-xs text-creme/80 leading-relaxed">Découvrir. Planifier. Vivre le Maroc.
+Le guide touristique et culturel de référence pour explorer le Maroc.</p>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Pages recommandées</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../../marrakech.html">Guide de Marrakech</a></li>
+          <li><a class="hover:text-white transition" href="../../fes.html">Guide de Fès</a></li>
+          <li><a class="hover:text-white transition" href="../../azilal.html">Guide de voyage Azilal</a></li>
+          <li><a class="hover:text-white transition" href="../../sidi-ifni.html">Guide de voyage Sidi Ifni</a></li>
+          <li><a class="hover:text-white transition" href="../../tiznit.html">Guide de voyage Tiznit</a></li>
+          <li><a class="hover:text-white transition" href="../../agadir.html">Agadir Soleil & Plage</a></li>
+          <li><a class="hover:text-white transition" href="../../chefchaouen.html">Chefchaouen la Perle Bleue</a></li>
+          <li><a class="hover:text-white transition" href="../../casablanca.html">Guide de Casablanca</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">Blog & Conseils voyage</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../../destinations.html">Toutes les destinations →</a></li>
+        </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Catégories de voyage</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+                <li><a class="hover:text-white transition" href="../../riads/index.html">Riads & Hôtels authentiques</a></li>
+                <li><a class="hover:text-white transition" href="../../gastronomy/">Gastronomie marocaine</a></li>
+                <li><a class="hover:text-white transition" href="../../experiences/index.html">Tours désert & Activités</a></li>
+                <li><a class="hover:text-white transition" href="../../transport/index.html">Transport & Location de voitures</a></li>
+                <li><a class="hover:text-white transition" href="../../programmes/index.html">Circuits & Itinéraires</a></li>
+                <li><a class="hover:text-white transition" href="../../blog/index.html">Blog & Conseils voyage</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Nous suivre</h4>
+            <p class="text-xs text-creme/80 mb-3">Suivez notre chaîne YouTube pour des guides vidéo :</p>
+            <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4 rtl:rotate-180" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                @moroccotripmap
+            </a>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+        <p>© MoroccoTripMap. Tous droits réservés.</p>
+        <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+</footer>
+
+<!-- Filtre par région -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tabs = document.querySelectorAll('.region-tab');
+    const cards = document.querySelectorAll('#destinations-grid .city-card');
+
+    function applyRegionFilter(region) {
+
+        // Mettre à jour l'apparence des boutons
+        tabs.forEach(tab => {
+            const tabRegion = tab.getAttribute('data-region');
+
+            tab.classList.remove(
+                'active',
+                'bg-vert',
+                'text-white'
+            );
+
+            tab.classList.add(
+                'bg-white',
+                'text-sombre'
+            );
+
+            if (tabRegion === region) {
+                tab.classList.add(
+                    'active',
+                    'bg-vert',
+                    'text-white'
+                );
+
+                tab.classList.remove(
+                    'bg-white',
+                    'text-sombre'
+                );
+            }
+        });
+
+        // Afficher / masquer les destinations
+        cards.forEach(card => {
+            const cardRegions = (card.getAttribute('data-region') || '')
+                .trim()
+                .split(/\s+/);
+
+            const match =
+                region === 'all' ||
+                cardRegions.includes(region);
+
+            card.style.display = match ? '' : 'none';
+        });
+    }
+
+    // Clic sur les filtres
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+            const region = tab.getAttribute('data-region');
+
+            applyRegionFilter(region);
+
+            // Mettre à jour l'URL
+            const url = new URL(window.location.href);
+
+            if (region === 'all') {
+                url.searchParams.delete('region');
+            } else {
+                url.searchParams.set('region', region);
+            }
+
+            window.history.replaceState({}, '', url);
+        });
+    });
+
+    // Lire le filtre présent dans l'URL
+    const urlRegion = new URLSearchParams(
+        window.location.search
+    ).get('region');
+
+    if (urlRegion) {
+        const matchingTab = document.querySelector(
+            `.region-tab[data-region="${urlRegion}"]`
+        );
+
+        if (matchingTab) {
+            applyRegionFilter(urlRegion);
+
+            // Scroll direct vers la section filtres + grille (saute l'intro / vidéo)
+            const target = document.getElementById('region-filters')
+                || document.getElementById('destinations-grid');
+
+            if (target) {
+                // Petit délai pour laisser le filtre s'appliquer et le layout se stabiliser
+                setTimeout(() => {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 80);
+            }
+        }
+    }
+});
+</script>
+
+<!-- Scripts externes (i18n.js et search.js) -->
+<script src="../../js/i18n.js"></script>
+<script src="../../js/search.js"></script>
+<script>
+    function toggleMobileCategories() {
+        const dropdown = document.getElementById('mobile-categories-dropdown');
+        const arrow = document.getElementById('categories-arrow');
+        
+        if (dropdown) {
+            dropdown.classList.toggle('hidden');
+        }
+        if (arrow) {
+            arrow.classList.toggle('rotate-180');
+        }
+    }
+
+    // Gestion de la sélection de langue pour tous les boutons [data-lang] (Desktop & Mobile)
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-lang]').forEach(button => {
+            button.addEventListener('click', function () {
+                const lang = this.getAttribute('data-lang');
+                if (typeof switchLanguage === 'function') {
+                    switchLanguage(lang);
+                }
+                const langDropdown = document.getElementById('lang-menu-dropdown');
+                if (langDropdown) langDropdown.classList.add('hidden');
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const savedLang = localStorage.getItem('preferred_lang') || 'en';
+        if (typeof switchLanguage === 'function') {
+            switchLanguage(savedLang);
+        }
+    });
+</script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

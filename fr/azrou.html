@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="ltr" lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <title>Guide Azrou : forêt de cèdres, macaques et Moyen Atlas | MoroccoTripMap</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="google" content="notranslate"/>
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 1.5C7.44 1.5 3.75 5.19 3.75 9.75c0 6.12 7.13 12.24 7.72 12.73a.85.85 0 0 0 1.06 0c.59-.49 7.72-6.61 7.72-12.73C20.25 5.19 16.56 1.5 12 1.5Zm0 11.63a3.38 3.38 0 1 1 0-6.76 3.38 3.38 0 0 1 0 6.76Z'/></svg>"/>
+
+  <!-- SEO & Metadata -->
+  <meta content="Visit Azrou in Morocco's Middle Atlas: cedar forests, Barbary macaques, mountain air, local stays, restaurants and practical tips near Ifrane." name="description"/>
+  <meta content="Azrou, cedar forest Morocco, Barbary macaques, Middle Atlas, Ifrane, visit Azrou, cèdres" name="keywords"/>
+  <link href="https://moroccotripmap.com/fr/azrou.html" rel="canonical"/>
+
+  <!-- Open Graph / Social Media -->
+  <meta content="website" property="og:type"/>
+  <meta content="Azrou : cèdres et macaques dans le Moyen Atlas | MoroccoTripMap" property="og:title"/>
+  <meta content="Ville de montagne connue pour ses forêts de cèdres, ses macaques de Barbarie, sa culture amazighe et une halte fraîche entre Fès et les routes du Haut Atlas." property="og:description"/>
+  <meta content="https://moroccotripmap.com/azrou.html" property="og:url"/>
+  <meta content="https://moroccotripmap.com/images/home/city-azrou.webp" property="og:image"/>
+
+  <!-- Hreflang Tags (Multilingual SEO) -->
+  <link href="https://moroccotripmap.com/en/azrou.html" hreflang="en" rel="alternate"/>
+  <link href="https://moroccotripmap.com/fr/azrou.html" hreflang="fr" rel="alternate"/>
+  <link href="https://moroccotripmap.com/es/azrou.html" hreflang="es" rel="alternate"/>
+  <link href="https://moroccotripmap.com/ar/azrou.html" hreflang="ar" rel="alternate"/>
+  <link href="https://moroccotripmap.com/en/azrou.html" hreflang="x-default" rel="alternate"/>
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    "name": "Azrou",
+    "url": "https://moroccotripmap.com/azrou.html",
+    "description": "Visit Azrou in Morocco's Middle Atlas: cedar forests, Barbary macaques, mountain air and practical tips near Ifrane.",
+    "touristType": ["Nature", "Forest", "Wildlife", "Mountain"],
+    "geo": {"@type": "GeoCoordinates", "latitude": 33.434, "longitude": -5.221},
+    "containedInPlace": {
+      "@type": "Country",
+      "name": "Morocco"
+    }
+  }
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: '#F9F6F0',
+            vert: '#185336',
+            sable: '#C29B62',
+            sombre: '#1A1A1A',
+          },
+          borderRadius: {
+            'xl': '1rem',
+            '2xl': '1.5rem',
+            '3xl': '2rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+
+    .itinerary-section { max-width: 1200px; margin: 40px auto; padding: 0 1rem; }
+    .itinerary-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #E5E7EB; padding-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn { background: #F9F6F0; border: 1px solid rgba(194, 155, 98, 0.3); padding: 10px 20px; cursor: pointer; font-weight: 600; border-radius: 0.75rem; transition: 0.3s; color: #1A1A1A; font-size: 0.95rem; }
+    .tab-btn.active { background: #185336; color: #fff; border-color: #185336; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .day-card { background: #fff; border: 1px solid rgba(194, 155, 98, 0.2); padding: 30px; border-radius: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+    .day-card h3 { color: #185336; border-left: 4px solid #C29B62; padding-left: 12px; margin-top: 25px; font-size: 1.25rem; font-weight: 700; }
+    .day-card h3:first-of-type { margin-top: 0; }
+
+    .carousel-dot { width: 10px; height: 10px; border-radius: 9999px; background: rgba(194, 155, 98, 0.35); transition: 0.2s; border: 0; padding: 0; cursor: pointer; }
+    .carousel-dot.active { background: #185336; width: 26px; }
+    .carousel-btn:focus-visible, .carousel-dot:focus-visible { outline: 2px solid #185336; outline-offset: 2px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a class="flex items-center gap-3 group shrink-0" href="../../index.html">
+        <img alt="MoroccoTripMap logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='../../images/home/city-azrou.webp';" src="../../images/logo.webp"/>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+        <a class="text-vert font-bold transition" href="../../destinations.html">Destinations</a>
+        <div class="relative inline-block text-left" id="categories-menu-container">
+          <button onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" class="flex items-center gap-1.5 hover:text-vert transition" type="button">
+            <span>Catégories</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="categories-menu-dropdown" class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../riads/index.html">Séjours & Riads</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">Gastronomie</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../experiences/index.html">Expériences</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../destinations.html">Monuments & Musées</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../transport/index.html">Transport & Location</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../programmes/index.html">Itinéraires</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../guides/index.html">Guides de voyage</a>
+          </div>
+        </div>
+        <a class="hover:text-vert transition" href="../../guides/histoire.html">Histoire</a>
+        <a class="hover:text-vert transition" href="../../blog/index.html">Blog</a>
+        <a class="hover:text-vert transition" href="../../contact.html">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="relative inline-block text-left" id="lang-menu-container">
+          <button id="lang-menu-button" class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+            <span id="current-lang-label">EN</span>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+
+          <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
+            <button onclick="switchLanguage('en')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+              English
+            </button>
+            <button onclick="switchLanguage('fr')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>
+              Français
+            </button>
+            <button onclick="switchLanguage('es')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
+              Español
+            </button>
+            <button onclick="switchLanguage('ar')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>
+              العربية
+            </button>
+          </div>
+        </div>
+
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" id="mobile-menu-btn" class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" type="button">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+        <span class="text-xs font-bold text-sable uppercase tracking-wider">Language / Langue</span>
+        <div class="flex gap-2">
+          <button onclick="switchLanguage('en')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">EN</button>
+          <button onclick="switchLanguage('fr')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">FR</button>
+          <button onclick="switchLanguage('es')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">ES</button>
+          <button onclick="switchLanguage('ar')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">AR</button>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../index.html">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+            <span>Accueil</span>
+          </div>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../destinations.html">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6"></path></svg>
+            <span>Villes & Destinations</span>
+          </div>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <div>
+          <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+              <span>Catégories</span>
+            </div>
+            <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div id="mobile-categories-dropdown" class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm">
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../riads/index.html">Séjours & Riads</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">Gastronomie</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../experiences/index.html">Expériences</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../destinations.html">Monuments & Musées</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../transport/index.html">Transport & Location</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../programmes/index.html">Itinéraires</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../guides/index.html">Guides de voyage</a>
+          </div>
+        </div>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../guides/histoire.html">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <span>Histoire</span>
+          </div>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            <span>Blog</span>
+          </div>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../contact.html">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            <span>Contact</span>
+          </div>
+          <span class="text-xs text-gray-400">→</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <div class="relative h-[400px] sm:h-[480px] lg:h-[520px] flex items-end">
+      <img alt="Azrou cedar forest and Middle Atlas landscape" class="absolute inset-0 w-full h-full object-cover" src="../../images/home/city-azrou.webp"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-sombre via-sombre/40 to-transparent"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full text-white">
+        <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
+          <a class="hover:text-white transition" href="../../index.html">Accueil</a>
+          <span>/</span>
+          <a class="hover:text-white transition" href="../../destinations.html">Destinations</a>
+          <span>/</span>
+          <span class="text-white">Azrou</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-3">Azrou</h1>
+        <p class="text-lg sm:text-xl text-creme/90 max-w-2xl font-light">Moyen Atlas — forêts de cèdres, macaques de Barbarie et air de montagne près d'Ifrane.</p>
+      </div>
+    </div>
+
+    <!-- Quick Info Bar -->
+    <div class="bg-vert text-creme py-6 border-b border-sable/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-sable font-semibold">Meilleure période</span>
+          <span class="text-base font-bold">Avril – juin & septembre – octobre · journées douces en forêt</span>
+        </div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-sable font-semibold">Séjour idéal</span>
+          <span class="text-base font-bold">1 – 2 nuits</span>
+        </div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-sable font-semibold">Ambiance</span>
+          <span class="text-base font-bold">Cèdres · Macaques · Ville de montagne</span>
+        </div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-sable font-semibold">Accès</span>
+          <span class="text-base font-bold">Fès (FEZ) ≈ 1h30–2h · Meknès ≈ 1h30 · route via Ifrane</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-4">Bienvenue à Azrou — cèdres et macaques</h2>
+        <p class="text-sombre/80 leading-relaxed text-base mb-4">Azrou se situe dans le Moyen Atlas au Maroc, à environ 1 250 mètres d'altitude, une ville de montagne dont le nom signifie « le rocher » en amazigh. C'est une base pratique pour les forêts de cèdres centenaires, l'observation des macaques de Barbarie et l'air frais entre Fès, Meknès et la route vers Midelt ou Béni Mellal.</p>
+        <p class="text-sombre/80 leading-relaxed text-base">Au-delà des sentiers forestiers, la ville offre un souk hebdomadaire vivant, un rocher emblématique au centre, le tissage de la laine et un accès facile aux lacs voisins et à Ifrane. Prévoyez une ou deux nuits pour une matinée en forêt, l'observation de la faune et un contraste apaisant avec les villes impériales.</p>
+      </div>
+    </section>
+
+    <!-- Must-Visit Places Section -->
+    <section id="places" class="py-16 bg-creme">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">À Azrou</p>
+          <h2 class="text-3xl font-bold text-vert">Lieux incontournables à Azrou</h2>
+          <p class="text-sm text-sombre/70 mt-2 max-w-md mx-auto">Tout sur cette page — ouvrez une carte pour aller à la section.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="#place-cedars" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-sable/20 hover:shadow-md transition flex flex-col">
+            <div class="relative h-44 overflow-hidden">
+              <img alt="Cedar forest" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/azrou/cedars-01.webp" loading="lazy"/>
+              <span class="absolute top-3 left-3 text-xs font-semibold bg-vert/90 text-white px-2 py-1 rounded-lg">Forêt</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1" id="place-cedar-forest">
+              <h3 class="text-base font-bold text-sombre">Forêt de cèdres</h3>
+              <p class="text-sm text-sombre/70 mt-2 flex-1">Cèdres emblématiques du Moyen Atlas, arbres anciens et pistes ombragées près de la ville.</p>
+              <span class="mt-4 text-sm font-semibold text-sable group-hover:text-vert transition">Voir les détails ↓</span>
+            </div>
+          </a>
+
+          <a href="#place-macaques" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-sable/20 hover:shadow-md transition flex flex-col" id="place-barbary-macaques">
+            <div class="relative h-44 overflow-hidden">
+              <img alt="Barbary macaques" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/azrou/macaques-01.webp" loading="lazy"/>
+              <span class="absolute top-3 left-3 text-xs font-semibold bg-vert/90 text-white px-2 py-1 rounded-lg">Faune</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-sombre">Macaques de Barbarie</h3>
+              <p class="text-sm text-sombre/70 mt-2 flex-1">Singes sauvages menacés dans les cédraies — à observer calmement à distance.</p>
+              <span class="mt-4 text-sm font-semibold text-sable group-hover:text-vert transition">Voir les détails ↓</span>
+            </div>
+          </a>
+
+          <a href="#place-rock" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-sable/20 hover:shadow-md transition flex flex-col" id="place-azrou-rock-centre">
+            <div class="relative h-44 overflow-hidden">
+              <img alt="Azrou rock &amp; centre" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/azrou/rock-01.webp" loading="lazy"/>
+              <span class="absolute top-3 left-3 text-xs font-semibold bg-vert/90 text-white px-2 py-1 rounded-lg">Repère</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-sombre">Rocher d'Azrou et centre</h3>
+              <p class="text-sm text-sombre/70 mt-2 flex-1">Le rocher qui donne son nom à la ville et le centre compact qui l'entoure.</p>
+              <span class="mt-4 text-sm font-semibold text-sable group-hover:text-vert transition">Voir les détails ↓</span>
+            </div>
+          </a>
+
+          <a href="#place-souk" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-sable/20 hover:shadow-md transition flex flex-col" id="place-souk-local-life">
+            <div class="relative h-44 overflow-hidden">
+              <img alt="Souk &amp; local life" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/azrou/souk-01.webp" loading="lazy"/>
+              <span class="absolute top-3 left-3 text-xs font-semibold bg-vert/90 text-white px-2 py-1 rounded-lg">Marché</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-sombre">Souk et vie locale</h3>
+              <p class="text-sm text-sombre/70 mt-2 flex-1">Animation du marché hebdomadaire, artisanat amazigh et rues de montagne.</p>
+              <span class="mt-4 text-sm font-semibold text-sable group-hover:text-vert transition">Voir les détails ↓</span>
+            </div>
+          </a>
+
+          <a href="#place-forest_walks" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-sable/20 hover:shadow-md transition flex flex-col" id="place-forest-walks-viewpoints">
+            <div class="relative h-44 overflow-hidden">
+              <img alt="Forest walks &amp; viewpoints" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/azrou/forest_walks-01.webp" loading="lazy"/>
+              <span class="absolute top-3 left-3 text-xs font-semibold bg-vert/90 text-white px-2 py-1 rounded-lg">Nature</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-sombre">Balades en forêt et points de vue</h3>
+              <p class="text-sm text-sombre/70 mt-2 flex-1">Sentiers ombragés, clairières et panoramas d'altitude pour respirer l'air de l'Atlas.</p>
+              <span class="mt-4 text-sm font-semibold text-sable group-hover:text-vert transition">Voir les détails ↓</span>
+            </div>
+          </a>
+
+          <a href="#place-ifrane_link" class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-sable/20 hover:shadow-md transition flex flex-col" id="place-road-to-ifrane">
+            <div class="relative h-44 overflow-hidden">
+              <img alt="Road to Ifrane" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/azrou/ifrane_link-01.webp" loading="lazy"/>
+              <span class="absolute top-3 left-3 text-xs font-semibold bg-vert/90 text-white px-2 py-1 rounded-lg">À proximité</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-sombre">Route vers Ifrane</h3>
+              <p class="text-sm text-sombre/70 mt-2 flex-1">Court trajet sur une route agréable vers Ifrane et les lacs du Moyen Atlas.</p>
+              <span class="mt-4 text-sm font-semibold text-sable group-hover:text-vert transition">Voir les détails ↓</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Place Sections -->
+    <section id="place-cedars" class="py-14 border-t border-sable/20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">Forêt</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-6">Forêt de cèdres</h2>
+
+        <div id="carousel-cedars" class="relative max-w-5xl mx-auto mb-8" role="region" aria-roledescription="carousel" aria-label="Cedar forest">
+          <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/cedars-01.webp" alt="Cedar forest" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Forêt de cèdres</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/cedars-02.webp" alt="Cedar forest" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Forêt de cèdres</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/cedars-03.webp" alt="Cedar forest" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Forêt de cèdres</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist"></div>
+        </div>
+        <p class="text-sombre/80 leading-relaxed mb-3">Les forêts de cèdres autour d'Azrou sont la principale raison de faire halte. De grands cèdres de l'Atlas, une ombre fraîche et des pistes forestières se trouvent à quelques minutes du centre — l'un des paysages de montagne les plus accessibles du Moyen Atlas.</p>
+        <p class="text-sombre/80 leading-relaxed mb-3">Partez tôt pour profiter d'une lumière douce et de moins de voitures. Restez sur les pistes balisées ou fréquentées, protégez les jeunes pousses et ne laissez aucun déchet ; la forêt est partagée avec la faune, les bergers et les promeneurs.</p>
+        <p class="text-sm text-sable font-medium">À combiner avec l'observation des macaques le même matin. Prévoyez plusieurs couches de vêtements : l'ombre reste fraîche même en été.</p>
+      </div>
+    </section>
+
+    <section id="place-macaques" class="py-14 border-t border-sable/20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">Faune</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-6">Macaques de Barbarie</h2>
+
+        <div id="carousel-macaques" class="relative max-w-5xl mx-auto mb-8" role="region" aria-roledescription="carousel" aria-label="Barbary macaques">
+          <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/macaques-01.webp" alt="Barbary macaques" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Macaques de Barbarie</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/macaques-02.webp" alt="Barbary macaques" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Macaques de Barbarie</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/macaques-03.webp" alt="Barbary macaques" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Macaques de Barbarie</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist"></div>
+        </div>
+        <p class="text-sombre/80 leading-relaxed mb-3">Les macaques de Barbarie vivent dans les cédraies près d'Azrou. Les observations sont fréquentes le long des routes forestières connues, mais ce sont des animaux sauvages — pas un zoo.</p>
+        <p class="text-sombre/80 leading-relaxed mb-3">Ne les nourrissez pas. Gardez la nourriture rangée, laissez-leur de l'espace et évitez les selfies rapprochés. Les nourrir perturbe leur alimentation naturelle et peut entraîner morsures ou maladies pour l'homme comme pour les singes.</p>
+        <p class="text-sm text-sable font-medium">Les visites tôt le matin sont souvent plus calmes. Respectez les consignes locales et éloignez-vous si un groupe s'approche trop.</p>
+      </div>
+    </section>
+
+    <section id="place-rock" class="py-14 border-t border-sable/20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">Repère</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-6">Rocher d'Azrou et centre</h2>
+
+        <div id="carousel-rock" class="relative max-w-5xl mx-auto mb-8" role="region" aria-roledescription="carousel" aria-label="Azrou rock & centre">
+          <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/rock-01.webp" alt="Azrou rock &amp; centre" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Rocher d'Azrou et centre</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/rock-02.webp" alt="Azrou rock &amp; centre" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Rocher d'Azrou et centre</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/rock-03.webp" alt="Azrou rock &amp; centre" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Rocher d'Azrou et centre</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist"></div>
+        </div>
+        <p class="text-sombre/80 leading-relaxed mb-3">Azrou tire son nom d'un grand affleurement rocheux en ville — un repère simple qui structure le centre compact de cette cité montagnarde.</p>
+        <p class="text-sombre/80 leading-relaxed mb-3">Profitez du centre pour les cafés, boulangeries, petites boutiques et une balade tranquille avant ou après la forêt. C'est un lieu pratique et authentique plutôt qu'un long circuit touristique.</p>
+        <p class="text-sm text-sable font-medium">Idéal pour un café et des pâtisseries après une matinée fraîche sous les cèdres.</p>
+      </div>
+    </section>
+
+    <section id="place-souk" class="py-14 border-t border-sable/20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">Marché</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-6">Souk et vie locale</h2>
+
+        <div id="carousel-souk" class="relative max-w-5xl mx-auto mb-8" role="region" aria-roledescription="carousel" aria-label="Souk & local life">
+          <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/souk-01.webp" alt="Souk &amp; local life" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Souk et vie locale</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/souk-02.webp" alt="Souk &amp; local life" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Souk et vie locale</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/souk-03.webp" alt="Souk &amp; local life" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Souk et vie locale</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist"></div>
+        </div>
+        <p class="text-sombre/80 leading-relaxed mb-3">Le souk d'Azrou apporte une énergie authentique les jours de marché : produits frais, denrées de saison, tapis en laine et échanges locaux plutôt qu'un bazar touristique figé.</p>
+        <p class="text-sombre/80 leading-relaxed mb-3">Vérifiez le jour du marché sur place à votre arrivée. Venez tôt, habillez-vous sobrement, prévoyez de petites coupures en dirhams et demandez avant de photographier des personnes de près.</p>
+        <p class="text-sm text-sable font-medium">Associez la visite du souk à une promenade dans le centre en matinée.</p>
+      </div>
+    </section>
+
+    <section id="place-forest_walks" class="py-14 border-t border-sable/20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">Nature</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-6">Balades en forêt et points de vue</h2>
+
+        <div id="carousel-forest_walks" class="relative max-w-5xl mx-auto mb-8" role="region" aria-roledescription="carousel" aria-label="Forest walks & viewpoints">
+          <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/forest_walks-01.webp" alt="Forest walks &amp; viewpoints" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Balades en forêt et points de vue</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/forest_walks-02.webp" alt="Forest walks &amp; viewpoints" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Balades en forêt et points de vue</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/forest_walks-03.webp" alt="Forest walks &amp; viewpoints" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Balades en forêt et points de vue</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist"></div>
+        </div>
+        <p class="text-sombre/80 leading-relaxed mb-3">Les courtes marches et clairières en bord de route autour de la zone des cèdres offrent l'air vif de l'Atlas, de beaux points de vue et un rythme plus lent que les grandes villes impériales.</p>
+        <p class="text-sombre/80 leading-relaxed mb-3">Portez des chaussures fermées et stables, emportez de l'eau et surveillez la météo : en montagne, le temps change vite avec l'altitude, le vent, la pluie ou la neige hors été.</p>
+        <p class="text-sm text-sable font-medium">La lumière de fin d'après-midi réchauffe joliment les cèdres.</p>
+      </div>
+    </section>
+
+    <section id="place-ifrane_link" class="py-14 border-t border-sable/20">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">À proximité</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-6">Route vers Ifrane</h2>
+
+        <div id="carousel-ifrane_link" class="relative max-w-5xl mx-auto mb-8" role="region" aria-roledescription="carousel" aria-label="Road to Ifrane">
+          <div class="carousel-track no-scrollbar flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/ifrane_link-01.webp" alt="Road to Ifrane" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Route vers Ifrane</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/ifrane_link-02.webp" alt="Road to Ifrane" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Route vers Ifrane</span>
+                </figcaption>
+              </div>
+            </figure>
+            <figure class="carousel-slide relative shrink-0 w-full snap-center">
+              <div class="relative aspect-[16/10] sm:aspect-[21/9] overflow-hidden rounded-2xl bg-sombre/80">
+                <img class="absolute inset-0 w-full h-full object-cover" src="../../images/azrou/ifrane_link-03.webp" alt="Road to Ifrane" loading="lazy"/>
+                <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-4 pb-3 pt-8">
+                  <span class="text-white text-sm font-medium">Route vers Ifrane</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="carousel-dots flex justify-center items-center gap-2 mt-4" role="tablist"></div>
+        </div>
+        <p class="text-sombre/80 leading-relaxed mb-3">Ifrane se trouve à une courte distance au nord d'Azrou — une ville de montagne fleurie et structurée à l'ambiance très différente, souvent associée à Azrou lors d'une étape dans le Moyen Atlas.</p>
+        <p class="text-sombre/80 leading-relaxed mb-3">Facile sur une demi-journée ou une nuit si vous souhaitez combiner sentiers forestiers autour d'Azrou et parcs et avenues d'Ifrane.</p>
+        <p class="text-sm text-sable font-medium">En voiture ou grand taxi ; prévoyez du temps pour les arrêts en forêt en chemin.</p>
+      </div>
+    </section>
+
+    <!-- Where to Stay Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs font-bold text-sable uppercase tracking-wider">Hébergement</span>
+          <h2 class="text-3xl font-bold text-vert mt-1">Où dormir à Azrou</h2>
+        </div>
+        <p class="text-sm text-sombre/70 max-w-md">Lodges bien notés, maisons d'hôtes et hôtels — pratiques pour les matins en forêt et les nuits fraîches.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <!-- Pick 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+          <div class="relative h-48 overflow-hidden">
+            <img src="../../images/azrou/stay-palais-cerisiers.webp" alt="Le Palais des Cerisiers near Azrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Très noté</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-lg font-bold text-sombre">Le Palais des Cerisiers</h3>
+            <p class="text-xs text-sombre/70 mt-2 flex-grow">Adresse bien notée à quelques kilomètres d'Azrou avec piscine, espace spa et cadre paisible dans le Moyen Atlas.</p>
+            <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-vert">Près d'Azrou</span>
+              <a href="https://www.booking.com/city/ma/azrou.html" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">Réserver →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+          <div class="relative h-48 overflow-hidden">
+            <img src="../../images/azrou/stay-atgal-maison-hotes.webp" alt="Atgal Maison d'hôtes in Azrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-sable text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Maison d'hôtes</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-lg font-bold text-sombre">Atgal Maison d'hôtes</h3>
+            <p class="text-xs text-sombre/70 mt-2 flex-grow">Maison d'hôtes chaleureuse appréciée pour son accueil et son bon rapport qualité-prix près des axes d'Azrou.</p>
+            <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-vert">Azrou</span>
+              <a href="https://www.booking.com/city/ma/azrou.html" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">Réserver →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+          <div class="relative h-48 overflow-hidden">
+            <img src="../../images/azrou/stay-auberge-jomana-park.webp" alt="Auberge Jomana Park in Azrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Jardin & Piscine</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-lg font-bold text-sombre">Auberge Jomana Park</h3>
+            <p class="text-xs text-sombre/70 mt-2 flex-grow">Hébergement apprécié à Azrou doté d'un jardin, d'une terrasse, d'une piscine saisonnière et d'une restauration sur place.</p>
+            <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-vert">Azrou</span>
+              <a href="https://www.booking.com/city/ma/azrou.html" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">Réserver →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pick 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+          <div class="relative h-48 overflow-hidden">
+            <img src="../../images/azrou/stay-riad-gold.webp" alt="Riad Gold in Azrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+            <span class="absolute top-3 left-3 bg-sombre text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">En ville</span>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <h3 class="text-lg font-bold text-sombre">Riad Gold</h3>
+            <p class="text-xs text-sombre/70 mt-2 flex-grow">Option bien notée en ville avec jardin, terrasse et accès pratique à Azrou et aux routes alentour.</p>
+            <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-vert">Azrou</span>
+              <a href="https://www.booking.com/city/ma/azrou.html" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">Réserver →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOOKING REDIRECTION BANNER -->
+      <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="max-w-xl text-start z-10">
+          <span class="text-xs font-bold text-sable uppercase tracking-wider">Plus de 20 hébergements</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-tight">Explorez tous les séjours à Azrou</h3>
+          <p class="text-creme/80 mt-2 text-sm leading-relaxed">Comparez les prix en direct, lisez les avis vérifiés et profitez de l'annulation gratuite sur la plupart des établissements.</p>
+        </div>
+
+        <div class="w-full md:w-auto shrink-0 z-10 text-center">
+          <a href="https://www.booking.com/city/ma/azrou.html"
+             target="_blank"
+             rel="noopener sponsored"
+             class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-7 py-3.5 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+            <span>Voir tous les hébergements</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+          </a>
+          <p class="text-[11px] text-creme/60 mt-2">✓ Meilleur prix garanti et réservation sécurisée</p>
+        </div>
+
+        <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+      </div>
+    </section>
+
+    <!-- Where to Eat Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between">
+        <div>
+          <span class="text-xs font-bold text-sable uppercase tracking-wider">Cuisine</span>
+          <h2 class="text-3xl font-bold text-vert mt-1">Où manger à Azrou</h2>
+        </div>
+        <p class="text-xs text-sombre/60 mt-2 md:mt-0">Grillades appréciées, cafés et adresses locales pour tajines, brochettes et thé à la menthe.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+          <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+            <img src="../../images/azrou/eat-snack-la-foret.webp" alt="Snack la forêt in Azrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+              <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span>4.6</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-sable uppercase">Grillades & Tajines</span>
+                <span class="text-xs text-gray-400">Azrou</span>
+              </div>
+              <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">Snack la forêt</h3>
+              <p class="text-xs text-sombre/70 mt-2">Adresse locale bien notée réputée pour ses brochettes grillées, tajines et plats généreux de montagne.</p>
+            </div>
+          </div>
+        </a>
+
+        <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+          <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+            <img src="../../images/azrou/eat-azrou-city.webp" alt="Azrou City café and pastry" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+              <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span>4.2</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-sable uppercase">Café & Pâtisserie</span>
+                <span class="text-xs text-gray-400">Centre</span>
+              </div>
+              <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">Azrou City</h3>
+              <p class="text-xs text-sombre/70 mt-2">Café et pâtisserie très fréquentés en ville pour le café, le petit-déjeuner, un en-cas ou une pause l'après-midi.</p>
+            </div>
+          </div>
+        </a>
+
+        <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+          <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+            <img src="../../images/azrou/eat-cafe-restaurant-rif.webp" alt="Café Restaurant Rif - Chez Khalid in Azrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+              <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span>4.0</span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-grow">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-sable uppercase">Classiques marocains</span>
+                <span class="text-xs text-gray-400">Place Hassan II</span>
+              </div>
+              <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">Café Restaurant Rif - Chez Khalid</h3>
+              <p class="text-xs text-sombre/70 mt-2">Adresse centrale proposant tajines traditionnels, grillades et cuisine marocaine familiale.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Practical Travel Tips -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl font-bold text-vert mb-6">Conseils pratiques pour Azrou</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="bg-white p-5 rounded-xl border border-sable/10">
+          <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+            <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-9 5h10M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2zM7 9h.01M17 9h.01"/></svg>
+            <span>Se déplacer</span>
+          </h3>
+          <p class="text-sombre/70 text-xs leading-relaxed">Le centre se fait à pied, tandis qu'une voiture ou un grand taxi facilite l'accès à la forêt de cèdres et à Ifrane ; restez attentif aux virages et à la météo en montagne.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-sable/10">
+          <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+            <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span>Respect de la faune</span>
+          </h3>
+          <p class="text-sombre/70 text-xs leading-relaxed">Ne nourrissez jamais les macaques de Barbarie. Gardez la nourriture hors de vue, n'approchez pas de trop près et ne laissez aucun déchet en forêt.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-sable/10">
+          <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+            <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+            <span>Quand venir</span>
+          </h3>
+          <p class="text-sombre/70 text-xs leading-relaxed">Le printemps et l'automne offrent des journées douces pour marcher en forêt. L'hiver peut être froid avec risques de neige ; l'été est plus frais que la plaine mais animé le week-end.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggested 3-Day Itinerary -->
+    <section class="itinerary-section max-w-5xl mx-auto px-4 py-12">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold text-sable uppercase tracking-wider">Organisation</span>
+        <h2 class="text-3xl font-bold text-vert">Itinéraire suggéré sur 3 jours</h2>
+        <p class="text-sm text-sombre/70 max-w-2xl mx-auto mt-2">Un programme équilibré entre forêts de cèdres, macaques et air du Moyen Atlas sans se presser.</p>
+      </div>
+      <div class="itinerary-tabs">
+        <button class="tab-btn active" onclick="openDay(event,'day1')">Jour 1 — Cèdres & Macaques</button>
+        <button class="tab-btn" onclick="openDay(event,'day2')">Jour 2 — Ifrane & Montagne</button>
+        <button class="tab-btn" onclick="openDay(event,'day3')">Jour 3 — Nature ou cap sur Fès</button>
+      </div>
+      <div class="tab-content active" id="day1">
+        <div class="day-card">
+          <h3>Matin — Forêt de cèdres</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Rejoignez les cèdres près d'Azrou quand la lumière est douce et l'air frais. Marchez sur les pistes ombragées et profitez du calme avant l'affluence du week-end.</p>
+          <h3>Après-midi — Macaques de Barbarie</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Repérez les macaques le long des routes forestières fréquentées. Gardez vos provisions rangées, laissez-leur de l'espace et ne les nourrissez jamais — ce sont des animaux sauvages.</p>
+          <h3>Soir — Centre d'Azrou</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Retour au centre près du rocher. Pause café, grillades ou tajine et nuit fraîche à la montagne.</p>
+        </div>
+      </div>
+      <div class="tab-content" id="day2">
+        <div class="day-card">
+          <h3>Matin — Route vers Ifrane</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Court trajet vers Ifrane pour découvrir une autre facette du Moyen Atlas : parcs, avenues arborées et air pur d'altitude.</p>
+          <h3>Après-midi — Ifrane ou lisière forestière</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Flânez dans Ifrane ou revenez vers des clairières et points de vue plus calmes sous les cèdres si vous préférez la forêt.</p>
+          <h3>Soir — Dîner de montagne</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Installez-vous pour un tajine chaud ou des grillades à Azrou lorsque la fraîcheur tombe.</p>
+        </div>
+      </div>
+      <div class="tab-content" id="day3">
+        <div class="day-card">
+          <h3>Matin — Balade supplémentaire ou souk</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Explorez une autre piste de cèdres par temps clair, ou parcourez le souk hebdomadaire s'il a lieu durant votre séjour pour la vie locale.</p>
+          <h3>Après-midi — Vers Fès ou Midelt</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Poursuivez au nord vers Fès et sa médina impériale, ou mettez le cap au sud vers Midelt et les abords du Haut Atlas selon votre itinéraire.</p>
+          <h3>Soir — Dernier thé à la menthe</h3>
+          <p class="text-sm text-sombre/75 leading-relaxed">Un dernier arrêt café à Azrou ou sur la route pour clore cette étape dans le Moyen Atlas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day Trips from Azrou -->
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-wider text-sable font-semibold mb-2">Excursions</p>
+          <h2 class="text-3xl font-bold text-vert">Depuis Azrou</h2>
+          <p class="text-sm text-sombre/70 mt-2">Villes et nature du Moyen Atlas à portée.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a href="../../ifrane.html" class="relative rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition h-48 block">
+            <img alt="Ifrane" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-ifrane.webp" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-base font-bold">Ifrane (≈ 30–40 min)</h3>
+              <p class="text-xs text-white/80 mt-1">Ville de montagne fleurie et air vif juste au nord d'Azrou.</p>
+            </div>
+          </a>
+
+          <a href="../../azrou.html#place-cedars" class="relative rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition h-48 block">
+            <img alt="Cedar forest near Azrou" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-azrou.webp" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-base font-bold">Forêt de cèdres (≈ 15–25 min)</h3>
+              <p class="text-xs text-white/80 mt-1">Principales pistes forestières, peuplements de cèdres et zones des macaques à proximité.</p>
+            </div>
+          </a>
+
+          <a href="../../fes.html" class="relative rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition h-48 block">
+            <img alt="Fez" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-fes.webp" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-base font-bold">Fès (≈ 1h30–2h)</h3>
+              <p class="text-xs text-white/80 mt-1">Cité impériale historique et médina au nord du Moyen Atlas.</p>
+            </div>
+          </a>
+
+          <a href="../../midelt.html" class="relative rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition h-48 block">
+            <img alt="Midelt" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-midelt.webp" loading="lazy"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-base font-bold">Midelt (≈ 2h–2h30)</h3>
+              <p class="text-xs text-white/80 mt-1">Ville d'altitude réputée pour ses pommes et porte vers le Haut Atlas au sud d'Azrou.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/10">
+      <div class="mb-8 text-center">
+        <span class="text-xs font-bold text-sable uppercase tracking-wider">Bon à savoir</span>
+        <h2 class="text-3xl font-bold text-vert mt-1">Questions sur Azrou</h2>
+      </div>
+      <div class="space-y-3">
+        <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+            <span>Combien de temps rester à Azrou ?</span>
+            <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </summary>
+          <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Une nuit suffit pour une matinée en forêt et le centre-ville ; deux nuits si vous souhaitez inclure Ifrane, les marchés locaux et un rythme plus posé.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+            <span>Où voir des macaques de Barbarie ?</span>
+            <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </summary>
+          <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Dans les forêts de cèdres près d'Azrou, souvent le long des routes forestières fréquentées. Observez à distance respectueuse et ne les nourrissez jamais.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+            <span>Comment aller à Azrou ?</span>
+            <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </summary>
+          <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Par la route depuis Fès ou Meknès (environ 1h30 à 2h). Grands taxis et bus desservent l'axe ; une voiture offre plus de souplesse pour la forêt et Ifrane.</p>
+        </details>
+        <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+            <span>Fait-il froid à Azrou ?</span>
+            <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </summary>
+          <p class="text-sm text-sombre/70 mt-3 leading-relaxed">Globalement plus frais que dans les plaines toute l'année. Prévoyez des vêtements à superposer ; en hiver, les températures peuvent descendre bas avec neige possible en altitude.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      <div>
+        <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+        <p class="text-xs text-creme/80 leading-relaxed">Découvrir. Planifier. Vivre le Maroc.
+Le guide touristique et culturel de référence pour explorer le Maroc.</p>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Pages recommandées</h4>
+        <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../../marrakech.html">Guide de Marrakech</a></li>
+          <li><a class="hover:text-white transition" href="../../fes.html">Guide de Fès</a></li>
+          <li><a class="hover:text-white transition" href="../../azilal.html">Guide de voyage Azilal</a></li>
+          <li><a class="hover:text-white transition" href="../../sidi-ifni.html">Guide de voyage Sidi Ifni</a></li>
+          <li><a class="hover:text-white transition" href="../../tiznit.html">Guide de voyage Tiznit</a></li>
+          <li><a class="hover:text-white transition" href="../../agadir.html">Agadir Soleil & Plage</a></li>
+          <li><a class="hover:text-white transition" href="../../chefchaouen.html">Chefchaouen la Perle Bleue</a></li>
+          <li><a class="hover:text-white transition" href="../../casablanca.html">Guide de Casablanca</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">Blog & Conseils voyage</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../../destinations.html">Toutes les destinations →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Catégories de voyage</h4>
+        <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../../riads/index.html">Riads & Hôtels authentiques</a></li>
+          <li><a class="hover:text-white transition" href="../../gastronomy/">Gastronomie marocaine</a></li>
+          <li><a class="hover:text-white transition" href="../../experiences/index.html">Tours désert & Activités</a></li>
+          <li><a class="hover:text-white transition" href="../../transport/index.html">Transport & Location de voitures</a></li>
+          <li><a class="hover:text-white transition" href="../../programmes/index.html">Circuits & Itinéraires</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/index.html">Blog & Conseils voyage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">Nous suivre</h4>
+        <p class="text-xs text-creme/80 mb-3">Suivez notre chaîne YouTube pour des guides vidéo :</p>
+        <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+          @moroccotripmap
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+      <p>© MoroccoTripMap. Tous droits réservés.</p>
+      <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts JavaScript -->
+  <script>
+    function openDay(evt, dayId) {
+      var tabContents = document.getElementsByClassName("tab-content");
+      for (var i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove("active");
+      }
+      var tabBtns = document.getElementsByClassName("tab-btn");
+      for (var i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].classList.remove("active");
+      }
+      document.getElementById(dayId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    function toggleMobileCategories() {
+      const dropdown = document.getElementById('mobile-categories-dropdown');
+      const arrow = document.getElementById('categories-arrow');
+      if (dropdown) {
+        dropdown.classList.toggle('hidden');
+        if (arrow) {
+          arrow.classList.toggle('rotate-180');
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const langButton = document.getElementById('lang-menu-button');
+      const langDropdown = document.getElementById('lang-menu-dropdown');
+
+      if (langButton && langDropdown) {
+        langButton.addEventListener('click', function(e) {
+          e.stopPropagation();
+          langDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+            langDropdown.classList.add('hidden');
+          }
+        });
+      }
+
+      const savedLang = localStorage.getItem('preferred_lang') || 'en';
+      switchLanguage(savedLang);
+    });
+
+    const FLAG_SVGS = {
+      en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s-2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+      fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
+      es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
+      ar: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>'
+    };
+
+    function switchLanguage(lang) {
+      const langLabel = document.getElementById('current-lang-label');
+      const langButton = document.getElementById('lang-menu-button');
+
+      if (langLabel) {
+        langLabel.textContent = lang.toUpperCase();
+      }
+
+      if (langButton && FLAG_SVGS[lang]) {
+        const svgElement = langButton.querySelector('svg');
+        if (svgElement) {
+          svgElement.outerHTML = FLAG_SVGS[lang];
+        }
+      }
+
+      const langDropdown = document.getElementById('lang-menu-dropdown');
+      if (langDropdown) {
+        langDropdown.classList.add('hidden');
+      }
+
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      if (typeof changeLanguage === 'function') {
+        changeLanguage(lang);
+      }
+    }
+  </script>
+
+  <script src="../../js/i18n.js"></script>
+  <script src="../../js/search.js"></script>
+
+  <!-- Bouton Retour en haut -->
+  <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script>
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollToTopBtn.classList.remove('hidden');
+      } else {
+        scrollToTopBtn.classList.add('hidden');
+      }
+    });
+
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+
+  <script>
+  (function () {
+    document.querySelectorAll('[id^="carousel-"]').forEach(function (root) {
+      var track = root.querySelector('.carousel-track');
+      var slides = root.querySelectorAll('.carousel-slide');
+      var dotsBox = root.querySelector('.carousel-dots');
+      if (!track || !slides.length || !dotsBox) return;
+      var dots = [];
+      slides.forEach(function (_, i) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'carousel-dot';
+        d.setAttribute('role', 'tab');
+        d.setAttribute('aria-label', 'Photo ' + (i + 1));
+        d.addEventListener('click', function () { goTo(i); });
+        dotsBox.appendChild(d);
+        dots.push(d);
+      });
+      function current() { return Math.round(track.scrollLeft / (track.clientWidth || 1)); }
+      function goTo(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+      }
+      function sync() {
+        var c = current();
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === c);
+          d.setAttribute('aria-selected', i === c ? 'true' : 'false');
+        });
+      }
+      track.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+      });
+      window.addEventListener('resize', function () { goTo(current()); });
+      sync();
+    });
+  })();
+  </script>
+</body>
+</html>

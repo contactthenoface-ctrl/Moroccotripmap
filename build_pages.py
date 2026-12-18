@@ -1,0 +1,272 @@
+import json
+import re
+from pathlib import Path
+
+LANGS = ("en", "fr", "es", "ar")
+BASE_URL = "https://moroccotripmap.com"
+SRC_ROOT = Path(".")
+OUT_ROOT = Path(".")
+SHARED_JSONS = ("core.json", "common.json", "footer.json")
+SKIP_FILES = {"index.html", "404.html", "google_verification.html"}
+
+def discover_pages() -> list[Path]:
+    pages = []
+    for p in sorted(SRC_ROOT.glob("*.html")):
+        if p.name in SKIP_FILES:
+            continue
+        if any(part.lower() == "blog" for part in p.parts):
+            continue
+        pages.append(p)
+    return pages
+
+def deep_merge(base: dict, extra: dict) -> dict:
+    for k, v in extra.items():
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            deep_merge(base[k], v)
+        else:
+            base[k] = v
+    return base
+
+def load_page_data(lang: str, page_stem: str) -> dict:
+    merged = {}
+    lang_dir = SRC_ROOT / "js/translations" / lang
+    for fname in (*SHARED_JSONS, f"{page_stem}_page.json", f"{page_stem}.json"):
+        fp = lang_dir / fname
+        if fp.exists():
+            try:
+                d = json.loads(fp.read_text(encoding="utf-8", errors="ignore"))
+                if isinstance(d, dict):
+                    deep_merge(merged, d)
+            except Exception:
+                pass
+    return merged
+
+def _lookup_exact(data: dict, key_path: str):
+    if key_path in data and isinstance(data[key_path], str):
+        return data[key_path]
+    cur = data
+    for part in key_path.split("."):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        else:
+            return None
+    return cur if isinstance(cur, str) else None
+
+_OTHER_PAGE_CACHE = {}
+
+def _lookup_other_page(lang: str, other_stem: str, sub_key: str):
+    cache_key = (lang, other_stem)
+    if cache_key not in _OTHER_PAGE_CACHE:
+        fp = SRC_ROOT / "js/translations" / lang / f"{other_stem}_page.json"
+        if fp.exists():
+            try:
+                d = json.loads(fp.read_text(encoding="utf-8", errors="ignore"))
+                _OTHER_PAGE_CACHE[cache_key] = d if isinstance(d, dict) else {}
+            except Exception:
+                _OTHER_PAGE_CACHE[cache_key] = {}
+        else:
+            _OTHER_PAGE_CACHE[cache_key] = {}
+    other_data = _OTHER_PAGE_CACHE[cache_key]
+    return _lookup_exact(other_data, f"{other_stem}_page.{sub_key}") or _lookup_exact(other_data, sub_key)
+
+def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
+    val = _lookup_exact(data, key_path)
+    if val is not None:
+        return val
+    prefix = f"{page_stem}_page."
+    if key_path.startswith(prefix):
+        val = _lookup_exact(data, key_path[len(prefix):])
+        if val is not None:
+            return val
+    if "_page." in key_path:
+        other_stem, rest = key_path.split("_page.", 1)
+        if other_stem and rest:
+            val = _lookup_other_page(lang, other_stem, rest)
+            if val is not None:
+                return val
+    if "." in key_path:
+        tail = key_path.split(".")[-1]
+        val = _lookup_exact(data, tail)
+        if val is not None:
+            return val
+    return None
+
+def strip_attr(tag: str, attr_name: str) -> str:
+    return re.sub(rf'\s+\b{re.escape(attr_name)}=(["\'])[^"\']*\1', "", tag, flags=re.I)
+
+def fix_paths(html: str, prefix: str = "../../") -> str:
+    def repl(m):
+        attr, quote, val = m.group(1), m.group(2), m.group(3)
+        if val.startswith(("http://", "https://", "/", "#", "data:", "mailto:", "tel:")):
+            return m.group(0)
+        return f"{attr}={quote}{prefix}{val}{quote}"
+    return re.sub(r'\b(href|src)=(["\'])([^"\']+)\2', repl, html, flags=re.I)
+
+def set_meta_desc(html: str, desc: str) -> str:
+    safe_desc = desc.replace('"', "&quot;")
+    def repl_meta(m):
+        tag = m.group(0)
+        if not re.search(r'\bname=["\']description["\']', tag, flags=re.I):
+            return tag
+        if re.search(r'\bcontent=', tag, flags=re.I):
+            return re.sub(r'\bcontent=(["\'])[^"\']*\1', f'content="{safe_desc}"', tag, count=1, flags=re.I)
+        return re.sub(r'\s*/?>$', lambda g: f' content="{safe_desc}"{g.group(0)}', tag)
+    return re.sub(r'<meta\b[^>]*>', repl_meta, html, flags=re.I)
+
+def replace_data_i18n_tags(html: str, data: dict, page_stem: str, missing_keys: set, lang: str = "en") -> str:
+    pattern = re.compile(r'<([a-zA-Z0-9:-]+)\b([^>]*?\bdata-i18n=["\']([^"\']+)["\'][^>]*)>', re.I)
+    pos = 0
+    out = []
+    while True:
+        m = pattern.search(html, pos)
+        if not m:
+            out.append(html[pos:])
+            break
+        tag_name = m.group(1)
+        open_tag = m.group(0)
+        key = m.group(3)
+        if tag_name.lower() == "title":
+            out.append(html[pos:m.end()])
+            pos = m.end()
+            continue
+
+        val = get_val(data, key, page_stem, lang)
+        if not isinstance(val, str):
+            # Clé absente : on conserve la balise et l'attribut data-i18n intacts
+            missing_keys.add(key)
+            out.append(html[pos:m.end()])
+            pos = m.end()
+            continue
+
+        open_re = re.compile(rf'<{re.escape(tag_name)}\b[^>]*?(?<!/)>', re.I)
+        close_re = re.compile(rf'</{re.escape(tag_name)}\s*>', re.I)
+        depth = 1
+        scan = m.end()
+        close_match = None
+        while depth > 0:
+            next_close = close_re.search(html, scan)
+            if not next_close:
+                break
+            next_open = open_re.search(html, scan, next_close.start())
+            if next_open:
+                depth += 1
+                scan = next_open.end()
+            else:
+                depth -= 1
+                close_match = next_close
+                scan = next_close.end()
+
+        if close_match:
+            clean_open = strip_attr(open_tag, "data-i18n")
+            out.append(html[pos:m.start()])
+            out.append(clean_open)
+            out.append(val)
+            out.append(close_match.group(0))
+            pos = close_match.end()
+        else:
+            out.append(html[pos:m.end()])
+            pos = m.end()
+    return "".join(out)
+
+def update_links_seo(html: str, lang: str, page_name: str) -> str:
+    canon_url = f"{BASE_URL}/{lang}/{page_name}"
+    xdef_url = f"{BASE_URL}/en/{page_name}"
+
+    def repl_link(m):
+        tag = m.group(0)
+        if re.search(r'\brel=["\']canonical["\']', tag, flags=re.I):
+            return re.sub(r'\bhref=(["\'])[^"\']*\1', f'href="{canon_url}"', tag, count=1, flags=re.I)
+        m_hl = re.search(r'\bhreflang=["\']([^"\']+)["\']', tag, flags=re.I)
+        if m_hl:
+            hl = m_hl.group(1).lower()
+            target = xdef_url if hl == "x-default" else f"{BASE_URL}/{hl}/{page_name}"
+            return re.sub(r'\bhref=(["\'])[^"\']*\1', f'href="{target}"', tag, count=1, flags=re.I)
+        return tag
+
+    return re.sub(r'<link\b[^>]*>', repl_link, html, flags=re.I)
+
+def build_one(src_html: Path, lang: str):
+    page_stem = src_html.stem
+    page_name = src_html.name
+    data = load_page_data(lang, page_stem)
+    html = src_html.read_text(encoding="utf-8", errors="ignore")
+    dir_val = "rtl" if lang == "ar" else "ltr"
+    missing = set()
+
+    def repl_html(m):
+        tag = m.group(0)
+        if re.search(r'\blang=', tag, flags=re.I):
+            tag = re.sub(r'\blang=["\'][^"\']*["\']', f'lang="{lang}"', tag, flags=re.I)
+        else:
+            tag = tag[:-1] + f' lang="{lang}">'
+        if re.search(r'\bdir=', tag, flags=re.I):
+            tag = re.sub(r'\bdir=["\'][^"\']*["\']', f'dir="{dir_val}"', tag, flags=re.I)
+        else:
+            tag = tag[:-1] + f' dir="{dir_val}">'
+        return tag
+    html = re.sub(r'<html\b[^>]*>', repl_html, html, count=1, flags=re.I)
+
+    title_val = get_val(data, f"{page_stem}_page.seo.title", page_stem, lang) or get_val(data, "seo.title", page_stem, lang)
+    if isinstance(title_val, str):
+        safe_title = title_val.replace("&", "&amp;")
+        def repl_title(m):
+            t_open = strip_attr(m.group(1), "data-i18n")
+            return f"{t_open}{safe_title}{m.group(3)}"
+        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
+
+    html = replace_data_i18n_tags(html, data, page_stem, missing, lang)
+
+    def repl_attr(m):
+        tag = m.group(0)
+        m_attr = re.search(r'\bdata-i18n-attr=["\']([^"\']+)["\']', tag, flags=re.I)
+        if not m_attr:
+            return tag
+        all_resolved = True
+        for pair in [x.strip() for x in m_attr.group(1).split(",") if ":" in x]:
+            attr_name, key = [p.strip() for p in pair.split(":", 1)]
+            val = get_val(data, key, page_stem, lang)
+            if isinstance(val, str):
+                safe_val = val.replace('"', "&quot;")
+                if re.search(rf'\b{re.escape(attr_name)}=', tag, flags=re.I):
+                    tag = re.sub(rf'\b{re.escape(attr_name)}=(["\'])[^"\']*\1', f'{attr_name}="{safe_val}"', tag, flags=re.I)
+                else:
+                    tag = re.sub(r'\s*/?>$', lambda g: f' {attr_name}="{safe_val}"{g.group(0)}', tag)
+            else:
+                missing.add(key)
+                all_resolved = False
+        return strip_attr(tag, "data-i18n-attr") if all_resolved else tag
+    html = re.sub(r'<[^>]*\bdata-i18n-attr=["\'][^"\']+["\'][^>]*/?>', repl_attr, html, flags=re.I)
+
+    desc_val = (
+        get_val(data, f"{page_stem}_page.seo.description", page_stem, lang)
+        or get_val(data, "seo.description", page_stem, lang)
+        or get_val(data, "seo.desc", page_stem, lang)
+    )
+    if isinstance(desc_val, str):
+        html = set_meta_desc(html, desc_val)
+
+    html = update_links_seo(html, lang, page_name)
+    html = fix_paths(html, "../../")
+
+    out_dir = OUT_ROOT / lang
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / page_name
+    out_file.write_text(html, encoding="utf-8")
+    return sorted(missing)
+
+if __name__ == "__main__":
+    pages = discover_pages()
+    by_lang = {l: set() for l in LANGS}
+    for p in pages:
+        for l in LANGS:
+            by_lang[l].update(build_one(p, l))
+
+    report_path = OUT_ROOT / "missing_keys_report.json"
+    report_path.write_text(
+        json.dumps({l: sorted(v) for l, v in by_lang.items()}, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+    print(f"Pages générées : {len(pages)} x {len(LANGS)} langues -> {OUT_ROOT}")
+    for l in LANGS:
+        print(f"  [{l}] clés uniques manquantes : {len(by_lang[l])}")
+    print(f"Rapport sauvegardé dans : {report_path}")

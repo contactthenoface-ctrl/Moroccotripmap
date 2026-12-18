@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/style.css" />
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    
+    <meta name="google" content="notranslate"/>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Favicon SVG (Pin de carte vert, cohérent avec le logo MoroccoTripMap) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23185336' d='M12 1.5C7.44 1.5 3.75 5.19 3.75 9.75c0 6.12 7.13 12.24 7.72 12.73a.85.85 0 0 0 1.06 0c.59-.49 7.72-6.61 7.72-12.73C20.25 5.19 16.56 1.5 12 1.5Zm0 11.63a3.38 3.38 0 1 1 0-6.76 3.38 3.38 0 0 1 0 6.76Z'/></svg>"/>
+
+    <!-- SEO & Metadata -->
+    <title data-i18n="el_jadida_page.seo.title">El Jadida Travel Guide 2026 | Portuguese City, Cistern &amp; Beaches | MoroccoTripMap</title>
+    <meta content="جهّز إقامتك في الجديدة: المدينة البرتغالية المدرجة في اليونسكو، الصهريج البرتغالي، الأسوار، شواطئ الحوزية وسيدي بوزيد، ميناء الصيد، الملاح والواجهة البحرية الأطلسية." name="description"/>
+    <meta content="El Jadida, Portuguese City, Portuguese Cistern, Mazagan, ramparts, Haouzia, Sidi Bouzid, mellah, fishing port" name="keywords"/>
+    <link href="https://moroccotripmap.com/ar/el-jadida.html" rel="canonical"/>
+
+    <!-- Open Graph / Social Media -->
+    <meta content="website" property="og:type"/>
+    <meta content="دليل سفر الجديدة | المدينة البرتغالية والشواطئ | MoroccoTripMap" property="og:title"/>
+    <meta content="المدينة البرتغالية اليونسكو، الصهريج السحري، الأسوار، الشواطئ وميناء الصيد على الساحل الأطلسي للمغرب." property="og:description"/>
+    <meta content="https://moroccotripmap.com/el-jadida.html" property="og:url"/>
+    <meta content="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+
+    <!-- Hreflang Tags (Multilingual SEO) -->
+    <link href="https://moroccotripmap.com/en/el-jadida.html" hreflang="en" rel="alternate"/>
+    <link href="https://moroccotripmap.com/fr/el-jadida.html" hreflang="fr" rel="alternate"/>
+    <link href="https://moroccotripmap.com/es/el-jadida.html" hreflang="es" rel="alternate"/>
+    <link href="https://moroccotripmap.com/ar/el-jadida.html" hreflang="ar" rel="alternate"/>
+    <link href="https://moroccotripmap.com/en/el-jadida.html" hreflang="x-default" rel="alternate"/>
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristDestination",
+      "name": "El Jadida",
+      "url": "https://moroccotripmap.com/el-jadida.html",
+      "description": "El Jadida travel guide covering the UNESCO Portuguese City, Portuguese Cistern, ramparts, beaches and fishing port on Morocco’s Atlantic coast.",
+      "touristType": ["Adventure", "Nature", "Water Sports"],
+      "containedInPlace": {
+        "@type": "Country",
+        "name": "Morocco"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creme: '#F9F6F0',
+                        vert: '#185336',
+                        sable: '#C29B62',
+                        sombre: '#1A1A1A',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                        '3xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+
+        /* Styles intégrés pour l'itinéraire et les filtres */
+        .itinerary-section { max-width: 1200px; margin: 40px auto; padding: 0 1rem; }
+        .itinerary-tabs { 
+            display: flex; 
+            flex-direction: column; /* Aligne les boutons les uns sous les autres */
+            align-items: flex-start; /* Aligne les boutons à gauche (ou 'center' si vous préférez au centre) */
+            gap: 10px; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #E5E7EB; 
+            padding-bottom: 15px; 
+        }
+        .tab-btn { 
+            background: #F9F6F0; 
+            border: 1px solid rgba(194, 155, 98, 0.3); 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            border-radius: 0.75rem; 
+            transition: 0.3s; 
+            color: #1A1A1A; 
+            font-size: 0.95rem; 
+            width: auto; /* Ajuste la largeur automatiquement selon le texte */
+            display: inline-block;
+        }
+        .tab-btn.active { background: #185336; color: #fff; border-color: #185336; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .day-card { background: #fff; border: 1px solid rgba(194, 155, 98, 0.2); padding: 30px; border-radius: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .day-card h3 { color: #185336; border-left: 4px solid #C29B62; padding-left: 12px; margin-top: 25px; font-size: 1.25rem; font-weight: 700; }
+        .day-card h3:first-of-type { margin-top: 0; }
+        .steps-list { list-style: none; padding: 0; margin-top: 15px; }
+        .step-item { margin-bottom: 15px; line-height: 1.6; position: relative; padding-left: 24px; color: #1A1A1A; font-size: 0.95rem; }
+    </style>
+<style>
+.safi-daytrip-card:hover .safi-daytrip-title,
+.safi-daytrip-card:focus .safi-daytrip-title,
+.safi-daytrip-card:active .safi-daytrip-title {
+  color: #C29B62 !important;
+}
+</style>
+</head>
+<body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
+    
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a class="flex items-center gap-3 group shrink-0" href="../../index.html">
+                <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&amp;fit=crop&amp;w=100&amp;q=80';" src="../../images/logo.webp"/>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
+                <a class="text-vert font-bold transition" href="../../destinations.html">الوجهات</a>
+                <div class="relative inline-block text-left" id="categories-menu-container">
+                    <button onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" class="flex items-center gap-1.5 hover:text-vert transition" type="button">
+                        <span>الفئات</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="categories-menu-dropdown" class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../riads/index.html">الإقامات والرياضات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../gastronomy/">المأكولات</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../experiences/index.html">التجارب</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../destinations.html">المعالم والمتاحف</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../transport/index.html">النقل والتأجير</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../programmes/index.html">البرامج</a>
+                        <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme hover:text-vert transition" href="../../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="hover:text-vert transition" href="../../guides/histoire.html">التاريخ</a>
+                <a class="hover:text-vert transition" href="../../blog/index.html">المدونة</a>
+                <a class="hover:text-vert transition" href="../../contact.html">اتصل بنا</a>
+            </nav>
+            
+            <!-- Lang Switcher & Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- SÉLECTEUR DE LANGUE -->
+                <div class="relative inline-block text-left" id="lang-menu-container">
+                    <button id="lang-menu-button" class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+                        <span id="current-lang-label">EN</span>
+                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    
+                    <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
+                        <button onclick="switchLanguage('en')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+                            English
+                        </button>
+                        <button onclick="switchLanguage('fr')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>
+                            Français
+                        </button>
+                        <button onclick="switchLanguage('es')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>
+                            Español
+                        </button>
+                        <button onclick="switchLanguage('ar')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>
+                            العربية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" id="mobile-menu-btn" class="md:hidden bg-white p-2 rounded-xl border border-sable/20 text-sombre hover:text-vert transition focus:outline-none" type="button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="hidden md:hidden absolute top-20 left-0 w-full bg-creme/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">اللغة / Language</span>
+                <div class="flex gap-2">
+                    <button onclick="switchLanguage('en')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">EN</button>
+                    <button onclick="switchLanguage('fr')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">FR</button>
+                    <button onclick="switchLanguage('es')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">ES</button>
+                    <button onclick="switchLanguage('ar')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition">AR</button>
+                </div>
+            </div>
+
+            <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
+        <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="/Moroccotripmap/">
+            <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>الرئيسية</span>
+            </div>
+            <span class="text-xs text-gray-400">→</span>
+        </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../destinations.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0v-5a2 2 0 012-2h2a2 2 0 012 2v5m-6 0h6"></path></svg>
+                        <span>المدن والوجهات</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <div>
+                    <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                            <span>الفئات</span>
+                        </div>
+                        <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="mobile-categories-dropdown" class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm">
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../riads/index.html">الإقامات والرياضات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/">المأكولات</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../experiences/index.html">التجارب</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../destinations.html">المعالم والمتاحف</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../transport/index.html">النقل والتأجير</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../programmes/index.html">البرامج</a>
+                        <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../guides/index.html">أدلة السفر</a>
+                    </div>
+                </div>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../guides/histoire.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span>التاريخ</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../blog/index.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        <span>المدونة</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+                <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../contact.html">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5 text-vert shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <span>اتصل بنا</span>
+                    </div>
+                    <span class="text-xs text-gray-400">→</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <div class="relative h-[400px] sm:h-[480px] lg:h-[520px] flex items-end">
+            <img alt="El Jadida citadel and Desert" class="absolute inset-0 w-full h-full object-cover" src="../../images/el-jadida/el-jadida-hero.webp"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-sombre via-sombre/40 to-transparent"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full text-white">
+                <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-3 uppercase tracking-wider">
+                    <a class="hover:text-white transition" href="../../index.html">الرئيسية</a>
+                    <span>/</span>
+                    <a class="hover:text-white transition" href="../../destinations.html">الوجهات</a>
+                    <span>/</span>
+                    <span class="text-white">الجديدة</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-3">الجديدة</h1>
+                <p class="text-lg sm:text-xl text-creme/90 max-w-2xl font-light">حيث تعلو قلعة برتغالية من القرن السادس عشر فوق الأطلسي: أسوار، صهريج تحت الأرض وشواطئ ذهبية.</p>
+            </div>
+        </div>
+
+        <!-- Quick Info Bar -->
+        <div class="bg-vert text-creme py-6 border-b border-sable/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <span class="block text-xs uppercase tracking-wider text-sable font-semibold">أفضل فترة</span>
+                    <span class="text-base font-bold">أبريل–يونيو وسبتمبر–أكتوبر؛ والصيف للشاطئ.</span>
+                </div>
+                <div>
+                    <span class="block text-xs uppercase tracking-wider text-sable font-semibold">المدة المثالية</span>
+                    <span class="text-base font-bold">يومان</span>
+                </div>
+                <div>
+                    <span class="block text-xs uppercase tracking-wider text-sable font-semibold">الأجواء الرئيسية</span>
+                    <span class="text-base font-bold">تراث وشواطئ</span>
+                </div>
+                <div>
+                    <span class="block text-xs uppercase tracking-wider text-sable font-semibold">أقرب مطار</span>
+                    <span class="text-base font-bold">CMN (الدار البيضاء محمد الخامس)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="max-w-3xl">
+                <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-4">مرحباً بكم في الجديدة — قلعة برتغالية وشواطئ أطلسية</h2>
+                <p class="text-sombre/80 leading-relaxed text-base mb-4">تحتفظ الجديدة — مازاغان سابقاً — بواحدة من أبرز القلاع البرتغالية في شمال أفريقيا والمدرجة ضمن قائمة اليونسكو؛ حيث ترتفع أسوارها الضخمة مباشرة فوق المحيط، وتمنح أبراجها إطلالات بانورامية، بينما يخلق الصهريج تحت الأرض مشهداً فريداً من الضوء والانعكاسات.</p>
+                <p class="text-sombre/80 leading-relaxed text-base mb-4">خارج الأسوار: ميناء صيد نابض بالحياة، وكورنيش طويل، وشاطئا سيدي بوزيد والحوزية، والملاح التاريخي والأسواق النابضة بالألوان. تحافظ المدينة على طابع أصيل وهدوء أكبر مقارنة بالوجهات السياحية المزدحمة، ما يجعلها محطة مثالية من الدار البيضاء أو على طول الساحل.</p>
+                <p class="text-sombre/80 leading-relaxed text-base">ثلاثة أيام مناسبة لاستكشاف المدينة البرتغالية وتذوق المأكولات البحرية والاسترخاء على الشواطئ والقيام برحلة ساحلية قصيرة قريبة.</p>
+            </div>
+        </section>
+
+        <!-- Must-Visit Places Section (8 Lieux Incontournables) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-sable/10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">أماكن لا تُفوَّت</span>
+                    <h2 class="text-3xl font-bold text-vert">ما يجب رؤيته في الجديدة</h2>
+                </div>
+                <p class="text-sm text-sombre/70 max-w-md">القلعة اليونسكو، الصهريج، الأسوار، الشواطئ والميناء.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- 1. Portuguese Cistern -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/portuguese-cistern.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Portuguese Cistern El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-portuguese-cistern/portuguese-cistern-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">يونسكو</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col" id="place-portuguese-cistern">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">الصهريج البرتغالي</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">قاعة تحت الأرض بأقواس وأعمدة تنعكس في الماء — جوهرة المدينة.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 2. Ramparts -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/ramparts.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Ramparts El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-ramparts/ramparts-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">أسوار</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">الأسوار والحصون</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">دائرة الأسوار المواجهة للمحيط، حصن الملاك والروح القدس، مدافع قديمة.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 3. Church -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/church-of-the-assumption.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Church of the Assumption El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-church-of-the-assumption/church-of-the-assumption-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">تراث</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">كنيسة الصعود</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">كنيسة مانويلية نادرة ما زالت قائمة داخل القلعة.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 4. Fishing Port -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/fishing-port.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Fishing Port El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-fishing-port/fishing-port-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">ميناء</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">ميناء الصيد</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">قوارب زرقاء، وصول السمك ونشاط يومي على الرصيف.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 5. Beach & Corniche -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/beach-corniche.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Beach Corniche El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-beach-corniche/beach-corniche-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">شاطئ</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">الشاطئ والواجهة البحرية</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">شريط رملي طويل ونزهة حيوية عند سفح الأسوار.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 6. Haouzia Beach -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/haouzia-beach.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Haouzia Beach" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-haouzia-beach/haouzia-beach-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">شاطئ</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">شاطئ الحوزية</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">شاطئ كبير بالكثبان شمالاً، غالباً أقل ازدحاماً.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 7. Mellah -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/mellah.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Mellah El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-mellah/mellah-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">حي</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">الملاح</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">الحي اليهودي السابق داخل الأسوار، أزقة وآثار معابد.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+                <!-- 8. Souks -->
+                <a class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-sable/10 flex flex-col" href="../../places/el-jadida-places/souks-market.html">
+                    <div class="relative h-48 overflow-hidden">
+                        <img alt="Souks El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-souks-market/souks-market-hero.webp"/>
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">سوق</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-sombre group-hover:text-vert transition">الأسواق والسوق المركزي</h3>
+                        <p class="text-xs text-sombre/70 mt-2 line-clamp-2">توابل وسمك طازج وحرف يدوية في قلب المدينة التجاري.</p>
+                        <span class="mt-auto pt-3 text-vert text-xs font-semibold">استكشف المكان ←</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Recommended Itinerary Section (3 jours mis à jour proprement) -->
+        <section class="itinerary-section">
+            <div class="text-center mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">التخطيط</span>
+                <h2 class="text-3xl font-bold text-vert">برنامج مقترح لـ 3 أيام في الجديدة</h2>
+                <p class="text-sm text-sombre/70 max-w-2xl mx-auto mt-2">القلعة والميناء أولاً، ثم الأسواق، الشواطئ والاسترخاء.</p>
+            </div>
+            
+            <!-- Les 3 boutons d'onglets reliés aux clés i18n -->
+            <div class="itinerary-tabs">
+                <button class="tab-btn active" onclick="openDay(event,'day1')">اليوم 1 — المدينة البرتغالية والميناء</button>
+                <button class="tab-btn" onclick="openDay(event,'day2')">اليوم 2 — الملاح والأسواق</button>
+                <button class="tab-btn" onclick="openDay(event,'day3')">اليوم 3 — شاطئ الحوزية والواجهة البحرية</button>
+            </div>
+
+            <!-- Day 1 -->
+            <div class="tab-content active" id="day1">
+                <div class="day-card">
+                    <h3>صباحاً — الوصول والصهريج</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">الوصول من الدار البيضاء؛ زيارة الصهريج البرتغالي وتأمل جمال التصميم المعماري.</p>
+                    <h3>بعد الظهر — الأسوار والحصون</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">جولة كاملة حول الأسوار التاريخية، كنيسة الصعود والاستمتاع ببريق المحيط.</p>
+                    <h3>مساءً — الميناء والمأكولات البحرية</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">نزهة مسائية في ميناء الصيد وعشاء سمك طازج مشوي.</p>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="tab-content" id="day2">
+                <div class="day-card">
+                    <h3>صباحاً — الملاح والأزقة القديمة</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">تجول في الحي اليهودي السابق (الملاح) واكتشف الأزقة التاريخية داخل القلعة.</p>
+                    <h3>بعد الظهر — السوق المركزي والتسوق</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">استكشاف الأسواق المحلية والحرف اليدوية وحيوية وسط المدينة.</p>
+                    <h3>مساءً — مقهى المطل على الأطلسي</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">استراحة واسترخاء مع شاي مغربي بالنعناع أمام غروب المحيط.</p>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="tab-content" id="day3">
+                <div class="day-card">
+                    <h3>صباحاً — شاطئ الحوزية</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">التوجه شمالاً لنزهة على شاطئ الحوزية الشهير برماله الذهبية ورؤية السفينة المهجورة.</p>
+                    <h3>بعد الظهر — كورنيش الجديدة أو سيدي بوزيد</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">جولة على طول الواجهة البحرية، أو الاسترخاء على رمال شاطئ سيدي بوزيد.</p>
+                    <h3>مساءً — عشاء الوداع</h3>
+                    <p class="text-sm text-sombre/75 leading-relaxed">عشاء مغربي ختامي فاخر مع إطلالة على الأسوار المضاءة ليلاً.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION HÉBERGEMENTS HYBRIDE : COUPS DE CŒUR + BANNIÈRE BOOKING -->
+        <!-- ========================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">الإقامة</span>
+                    <h2 class="text-3xl font-bold text-vert mt-1">اعثر على إقامتك المثالية في الجديدة</h2>
+                </div>
+                <p class="text-sm text-sombre/70 max-w-md">فنادق في المدينة، رياض قرب القلعة ومنتجعات شاطئية.</p>
+            </div>
+
+            <!-- Top Pick Grid (4 Targeted Cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                
+                <!-- Pick 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="../../images/el-jadida/hotel-iglesia.webp" alt="Hôtel L'Iglesia" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">★ القلعة</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre">فندق ليغليسيا</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow">كنيسة سابقة تحولت إلى فندق ساحر في قلب المدينة البرتغالية.</p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert">المدينة البرتغالية</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=El Jadida+Iglesia" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">احجز ←</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pick 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="../../images/el-jadida/mazagan.webp" alt="Mazagan Beach & Golf Resort" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-sable text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">★ منتجع</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre">مازاغان بيتش آند غولف ريزورت</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow">منتجع 5 نجوم مع غولف وشاطئ خاص وسبا على بعد كيلومترات شمالاً.</p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert">شمال المدينة</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=Mazagan+El Jadida" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">احجز ←</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pick 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="../../images/el-jadida/pullman.webp" alt="Hôtel Pullman" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-vert text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">★ المركز</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre">فندق بولمان مازاغان</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow">فندق حديث مريح قرب الواجهة البحرية والمطاعم.</p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert">وسط المدينة</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=Pullman+El Jadida" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">احجز ←</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pick 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-sable/10 shadow-sm hover:shadow-xl transition duration-300 flex flex-col group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="../../images/el-jadida/sidi-bouzid-stay.webp" alt="Résidence Sidi Bouzid" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+                        <span class="absolute top-3 left-3 bg-sombre text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">★ الشاطئ</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-sombre">إقامة سيدي بوزيد</h3>
+                        <p class="text-xs text-sombre/70 mt-2 flex-grow">شقق وغرف مواجهة للبحر، مثالية لإقامة شاطئية هادئة.</p>
+                        <div class="mt-4 pt-3 border-t border-sable/10 flex items-center justify-between">
+                            <span class="text-xs font-bold text-vert">سيدي بوزيد</span>
+                            <a href="https://www.booking.com/searchresults.html?ss=Sidi Bouzid" target="_blank" rel="noopener sponsored" class="text-xs font-bold text-sable hover:underline">احجز ←</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOOKING REDIRECTION BANNER -->
+            <div class="bg-gradient-to-br from-vert to-[#0e3823] text-creme rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <div class="max-w-xl text-start z-10">
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">أكثر من 40 فندقاً ورياضاً في الجديدة</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 leading-tight">استكشف جميع أماكن الإقامة في الجديدة</h3>
+                    <p class="text-creme/80 mt-2 text-sm leading-relaxed">قارن الأسعار في الوقت الحقيقي، اقرأ التقييمات الموثوقة واستفد من الإلغاء المجاني.</p>
+                </div>
+
+                <div class="w-full md:w-auto shrink-0 z-10 text-center">
+                    <a href="https://www.booking.com/city/ma/el-jadida.html" 
+                       target="_blank" 
+                       rel="noopener sponsored" 
+                       class="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-sable hover:bg-[#b08a52] text-sombre font-bold text-base px-7 py-3.5 rounded-2xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+                       <span>عرض جميع أماكن الإقامة</span>
+                       <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                       </svg>
+                    </a>
+                    <p class="text-[11px] text-creme/60 mt-2">✓ أفضل سعر مضمون وحجز آمن</p>
+                </div>
+
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-sable/10 rounded-full blur-2xl pointer-events-none"></div>
+            </div>
+
+        </section>
+        
+        <!-- Where to Eat Section (6 Restaurants) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between">
+                <div>
+                    <span class="text-xs font-bold text-sable uppercase tracking-wider">المأكولات</span>
+                    <h2 class="text-3xl font-bold text-vert mt-1">أين تأكل في الجديدة</h2>
+                </div>
+                <p class="text-xs text-sombre/60 mt-2 md:mt-0">سمك مشوي ومأكولات بحرية وطاولات على الماء</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. Oyster tables -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="../../images/el-jadida/eat-oysters.webp" alt="Oyster tables El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.6</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase">منتجع</span>
+                                <span class="text-xs text-gray-400">الشمال</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">مطاعم المنتجع</h3>
+                            <p class="text-xs text-sombre/70 mt-2">مطبخ دولي ومأكولات بحرية في إطار أنيق.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 2. Town cafés -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="../../images/el-jadida/eat-cafes.webp" alt="Town cafés El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.3</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase">محلي</span>
+                                <span class="text-xs text-gray-400">المدينة</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">طاولات المدينة القديمة</h3>
+                            <p class="text-xs text-sombre/70 mt-2">مطبخ مغربي بسيط وأصيل قرب القلعة.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 3. Grilled fish -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="../../images/el-jadida/eat-grilled-fish.webp" alt="Grilled fish El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.4</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase">شاطئ</span>
+                                <span class="text-xs text-gray-400">سيدي بوزيد</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">طاولات الشاطئ</h3>
+                            <p class="text-xs text-sombre/70 mt-2">مشاوي ومشروبات أمام الأمواج.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 4. Camp meals -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="../../images/el-jadida/eat-camp-meals.webp" alt="Camp meals El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.5</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase">سوق</span>
+                                <span class="text-xs text-gray-400">المركز</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">السوق المركزي</h3>
+                            <p class="text-xs text-sombre/70 mt-2">اشترِ سمكاً طازجاً واطلب طهيه في الأكشاك الصغيرة.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 5. Hotel restaurants -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="../../images/el-jadida/eat-hotel-restaurants.webp" alt="Hotel restaurants El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.4</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase">مقهى</span>
+                                <span class="text-xs text-gray-400">الواجهة</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">مقاهي الواجهة البحرية</h3>
+                            <p class="text-xs text-sombre/70 mt-2">شاي وعصير وإطلالة بحرية لاستراحة مريحة.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 6. Shore café -->
+                <a class="group bg-white rounded-2xl border border-sable/10 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col" href="../../gastronomy/">
+                    <div class="relative h-48 w-full overflow-hidden bg-gray-100">
+                        <img src="../../images/el-jadida/eat-shore-cafe.webp" alt="Shore café El Jadida" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-sombre flex items-center gap-1 shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-yellow-500 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <span>4.5</span>
+                            <span class="text-gray-400 font-normal text-[10px]">(Google)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-grow">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-sable uppercase">مأكولات بحرية</span>
+                                <span class="text-xs text-gray-400">الميناء</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-sombre group-hover:text-vert transition">مطاعم الميناء</h3>
+                            <p class="text-xs text-sombre/70 mt-2">سمك اليوم مشوي على بعد أمتار من القوارب.</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Practical Travel Tips -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <h2 class="text-2xl font-bold text-vert mb-6">نصائح عملية للجديدة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div class="bg-white p-5 rounded-xl border border-sable/10">
+                    <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8m-9 5h10M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H5a2 2 0 00-2 2v5a2 2 0 002 2zM7 9h.01M17 9h.01"/></svg>
+                        <span>التنقل</span>
+                    </h3>
+                    <p class="text-sombre/70 text-xs leading-relaxed">قطار أو حافلة من الدار البيضاء (حوالي ساعة ونصف). سيارات أجرة صغيرة في المدينة؛ اتفق على السعر لرحلات الشواطئ.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-sable/10">
+                    <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span>الشمس والريح</span>
+                    </h3>
+                    <p class="text-sombre/70 text-xs leading-relaxed">نسيم الأطلسي ينعش. واقي الشمس وقبعة وسترة خفيفة مفيدة حتى في الصيف.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-sable/10">
+                    <h3 class="font-bold text-vert mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sable shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+                        <span>النقد والساعات</span>
+                    </h3>
+                    <p class="text-sombre/70 text-xs leading-relaxed">احمل دراهم للصهريج والمحلات الصغيرة. تحقق من ساعات فتح الصهريج (غالباً مغلق يوم الثلاثاء).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day Trips from El Jadida (4 cartes) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/10">
+            <div class="mb-8">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">حول الجديدة</span>
+                <h2 class="text-3xl font-bold text-vert">أفضل الرحلات حول الجديدة</h2>
+                <p class="text-sm text-sombre/70 mt-1 max-w-xl">شواطئ وبحيرة وقرى ساحلية.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 1. Oualidia -->
+                <a href="../../oualidia.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
+                    <img alt="Oualidia" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/el-jadida/oualidia.webp" loading="lazy"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold">الوليدية والمحار</h3>
+                        <p class="text-xs text-white/80 mt-1">بحيرة شهيرة ومزارع محار على بعد ساعة جنوباً تقريباً.</p>
+                    </div>
+                </a>
+
+                <!-- 2. Safi (doré uniquement au clic / focus / survol) -->
+                <a href="../../safi.html" class="safi-daytrip-card relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
+                    <img alt="Safi" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/home/city-safi.webp" loading="lazy" onerror="this.onerror=null;this.src='../../images/el-jadida/el-jadida-hero.webp';"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="safi-daytrip-title text-base font-bold transition-colors">آسفي</h3>
+                        <p class="text-xs text-white/80 mt-1 line-clamp-2">ميناء أطلسي تاريخي يشتهر بصناعة الفخار التقليدي وقصر البحر والمنحدرات الساحلية جنوب الجديدة.</p>
+                    </div>
+                </a>
+
+                <!-- 3. Haouzia -->
+                <a href="../../places/el-jadida-places/haouzia-beach.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
+                    <img alt="Haouzia" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/places/el-jadida-haouzia-beach/haouzia-beach-02.webp" loading="lazy"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold">شاطئ الحوزية</h3>
+                        <p class="text-xs text-white/80 mt-1">شاطئ كبير بالكثبان ليوم من الرمل والبحر.</p>
+                    </div>
+                </a>
+
+                <!-- 4. Casablanca -->
+                <a href="../../casablanca.html" class="relative h-56 rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition block">
+                    <img alt="Casablanca" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" src="../../images/casablanca/hero.webp" loading="lazy"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-sombre/85 via-sombre/10 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <h3 class="text-base font-bold">الدار البيضاء</h3>
+                        <p class="text-xs text-white/80 mt-1">العودة أو المغادرة عبر المدينة الكبرى (ساعة إلى ساعة ونصف).</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        
+
+        <!-- FAQ -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-sable/10">
+            <div class="mb-8 text-center">
+                <span class="text-xs font-bold text-sable uppercase tracking-wider">من الجيد معرفته</span>
+                <h2 class="text-3xl font-bold text-vert mt-1">الأسئلة الشائعة — الجديدة</h2>
+            </div>
+            <div class="space-y-3">
+                <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+                        <span>كم يوماً في الجديدة؟</span>
+                        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">يوم واحد يكفي لرؤية المدينة البرتغالية والصهريج. يومان إلى ثلاثة يتيحان الشواطئ والميناء ورحلة محتملة إلى الوليدية.</p>
+                </details>
+                <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+                        <span>هل الجديدة مثيرة خارج الشاطئ؟</span>
+                        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">نعم: القلعة اليونسكو والصهريج والأسوار والميناء يشكلون مجموعة تراثية فريدة على الساحل الأطلسي.</p>
+                </details>
+                <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+                        <span>كيف تصل إلى الجديدة؟</span>
+                        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">قطار أو حافلة من الدار البيضاء (حوالي ساعة ونصف). أقرب مطار هو الدار البيضاء محمد الخامس (CMN)، ثم حوالي ساعة وعشرين دقيقة نقل.</p>
+                </details>
+                <details class="bg-white rounded-2xl border border-sable/10 p-5 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold text-sombre text-sm sm:text-base">
+                        <span>ما أفضل فترة؟</span>
+                        <svg class="w-4 h-4 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </summary>
+                    <p class="text-sm text-sombre/70 mt-3 leading-relaxed">أبريل إلى يونيو وسبتمبر-أكتوبر توازن جيد بين الحرارة والازدحام. الصيف مثالي للشاطئ لكنه أكثر حيوية.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16 rounded-t-3xl">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+            <h3 class="text-xl font-bold mb-3 text-white">Morocco<span class="text-sable">TripMap</span></h3>
+            <p class="text-xs text-creme/80 leading-relaxed">اكتشف. خطط. عش المغرب.
+دليل السياحة والثقافة المرجعي لاستكشاف المغرب.</p>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">صفحات موصى بها</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+          <li><a class="hover:text-white transition" href="../../marrakech.html">دليل مراكش</a></li>
+          <li><a class="hover:text-white transition" href="../../fes.html">دليل فاس</a></li>
+          <li><a class="hover:text-white transition" href="../../azilal.html">دليل السفر إلى أزيلال</a></li>
+          <li><a class="hover:text-white transition" href="../../sidi-ifni.html">دليل سفر سيدي إفني</a></li>
+          <li><a class="hover:text-white transition" href="../../tiznit.html">دليل سفر تزنيت</a></li>
+          <li><a class="hover:text-white transition" href="../../agadir.html">أكادير والشواطئ</a></li>
+          <li><a class="hover:text-white transition" href="../../chefchaouen.html">شفشاون الجوهرة الزرقاء</a></li>
+          <li><a class="hover:text-white transition" href="../../casablanca.html">دليل الدار البيضاء</a></li>
+          <li><a class="hover:text-white transition" href="../../blog/">المدونة ونصائح السفر</a></li>
+          <li><a class="hover:text-white transition font-semibold text-sable" href="../../destinations.html">جميع الوجهات ←</a></li>
+        </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">فئات السفر</h4>
+            <ul class="text-xs space-y-2 text-creme/80">
+                <li><a class="hover:text-white transition" href="../../riads/index.html">رياضات وفنادق أصيلة</a></li>
+                <li><a class="hover:text-white transition" href="../../gastronomy/">المأكولات المغربية</a></li>
+                <li><a class="hover:text-white transition" href="../../experiences/index.html">جولات الصحراء والأنشطة</a></li>
+                <li><a class="hover:text-white transition" href="../../transport/index.html">النقل وتأجير السيارات</a></li>
+                <li><a class="hover:text-white transition" href="../../programmes/index.html">الدوائر والبرامج</a></li>
+                <li><a class="hover:text-white transition" href="../../blog/index.html">المدونة ونصائح السفر</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-sm font-semibold text-sable mb-3 uppercase tracking-wider">تواصل</h4>
+            <p class="text-xs text-creme/80 mb-3">تابع قناتنا على يوتيوب لأدلة فيديو:</p>
+            <a class="inline-flex items-center gap-2 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-xl hover:bg-red-700 transition" href="https://youtube.com/@moroccotripmap" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4 rtl:rotate-180" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                @moroccotripmap
+            </a>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-creme/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-creme/70">
+        <p>© MoroccoTripMap. جميع الحقوق محفوظة.</p>
+        <p>Created by <a class="text-sable underline font-semibold hover:text-white transition" href="https://kamliseo.com" rel="noopener noreferrer" target="_blank">Kamliseo</a></p>
+    </div>
+</footer>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        function openDay(evt, dayId) {
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            var tabBtns = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+            document.getElementById(dayId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function toggleMobileCategories() {
+            const dropdown = document.getElementById('mobile-categories-dropdown');
+            const arrow = document.getElementById('categories-arrow');
+            if (dropdown) {
+                dropdown.classList.toggle('hidden');
+                if (arrow) {
+                    arrow.classList.toggle('rotate-180');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const langButton = document.getElementById('lang-menu-button');
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+
+            if (langButton && langDropdown) {
+                langButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!langButton.contains(e.target) && !langDropdown.contains(e.target)) {
+                        langDropdown.classList.add('hidden');
+                    }
+                });
+            }
+
+            const savedLang = localStorage.getItem('preferred_lang') || 'en';
+            switchLanguage(savedLang);
+        });
+
+        const FLAG_SVGS = {
+            en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s-2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t-2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+            fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
+            es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
+            ar: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>'
+        };
+
+        function switchLanguage(lang) {
+            const langLabel = document.getElementById('current-lang-label');
+            const langButton = document.getElementById('lang-menu-button');
+
+            if (langLabel) {
+                langLabel.textContent = lang.toUpperCase();
+            }
+
+            if (langButton && FLAG_SVGS[lang]) {
+                const svgElement = langButton.querySelector('svg');
+                if (svgElement) {
+                    svgElement.outerHTML = FLAG_SVGS[lang];
+                }
+            }
+
+            const langDropdown = document.getElementById('lang-menu-dropdown');
+            if (langDropdown) {
+                langDropdown.classList.add('hidden');
+            }
+
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            if (typeof changeLanguage === 'function') {
+                changeLanguage(lang);
+            }
+        }
+    </script>
+    
+      <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        // Afficher ou masquer le bouton selon le scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        // Remonter en haut de page en douceur au clic
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+    
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/search.js"></script>
+    <!-- Bouton Retour en haut -->
+    <button id="scrollToTopBtn-2" aria-label="Retour en haut" class="fixed bottom-6 right-6 z-50 hidden bg-sable/60 hover:bg-sable text-vert p-3 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script>
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -267,7 +267,7 @@ def build_hubs(items):
 
             stem = MAPPING.get(raw_slug)
             has_4 = stem and all((ROOT / "js/translations" / x / f"{stem}.json").exists() for x in LANGS)
-            href = f"{raw_slug}.html" if has_4 else f"../../blog/{raw_slug}.html"
+            href = f"{raw_slug}.html" if (ROOT / l / "blog" / f"{raw_slug}.html").exists() else f"../../blog/{raw_slug}.html"
 
             hero = it.get("hero_image") or ""
             if not hero and isinstance(it.get("hero_images"), list) and it["hero_images"]:

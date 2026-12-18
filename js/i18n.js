@@ -256,20 +256,35 @@ function initI18n() {
         });
     }
 
-    // Repli générique pour le bouton menu hamburger si aucun autre handler ne l'ouvre
+    // Bascule propre (ouvrir / fermer) pour le bouton menu hamburger
     const hamCandidates = document.querySelectorAll('#mobile-menu-button, #hamburger-btn, [data-mobile-menu-toggle], [aria-label*="menu" i], [aria-label*="Menu" i]');
     hamCandidates.forEach((btn) => {
         if (btn.id === 'lang-menu-button' || btn.closest('#lang-menu-container') || btn.dataset.hamBound) return;
         btn.dataset.hamBound = '1';
-        btn.addEventListener('click', function () {
-            setTimeout(() => {
-                const mobileMenu = document.getElementById('mobile-menu') || document.getElementById('mobile-nav') || document.querySelector('[data-mobile-menu]');
-                if (mobileMenu && mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.remove('hidden');
-                }
-            }, 0);
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const mobileMenu = document.getElementById('mobile-menu') || document.getElementById('mobile-nav') || document.querySelector('[data-mobile-menu]');
+            if (mobileMenu) {
+                const willOpen = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !willOpen);
+                btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            }
         });
     });
+
+    // Fermer le menu mobile avec la touche Escape ou au clic sur un lien interne du menu
+    if (!document.body.dataset.hamEscBound) {
+        document.body.dataset.hamEscBound = '1';
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const mobileMenu = document.getElementById('mobile-menu') || document.getElementById('mobile-nav') || document.querySelector('[data-mobile-menu]');
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        });
+    }
 
     // Écoute globale pour intercepter :
     // 1. Les clics sur les boutons [data-lang="..."] (comme sur destinations.html)

@@ -87,6 +87,12 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
         val = _lookup_other_page(lang, "casablanca_corniche", sub)
         if val is not None:
             return val
+    if "." in key_path:
+        ns, rest = key_path.split(".", 1)
+        if ns.endswith("_nearby"):
+            val = _lookup_other_page(lang, ns, rest)
+            if val is not None:
+                return val
     prefix = f"{page_stem}_page."
     if key_path.startswith(prefix):
         val = _lookup_exact(data, key_path[len(prefix):])

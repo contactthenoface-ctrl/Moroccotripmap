@@ -346,6 +346,9 @@ def build_one(src_html: Path, lang: str):
 
     out_file = OUT_ROOT / lang / rel_path
     out_file.parent.mkdir(parents=True, exist_ok=True)
+    # --- apply localized guides seo before write ---
+    if str(out_file).replace('\\', '/').endswith('guides/index.html'):
+        html = _apply_guides_page_seo(html, str(out_file), lang)
     out_file.write_text(html, encoding="utf-8")
     return sorted(missing)
 

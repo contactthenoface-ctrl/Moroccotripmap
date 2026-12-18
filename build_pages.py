@@ -253,6 +253,8 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
 def strip_attr(tag: str, attr_name: str) -> str:
     return re.sub(rf'\s+\b{re.escape(attr_name)}=(["\'])[^"\']*\1', "", tag, flags=re.I)
 
+_PATH_FILE_CACHE = {}
+
 def fix_paths(html: str, prefix: str = "../", src_html: Path | None = None, lang: str = "en") -> str:
     def repl(m):
         attr, quote, val = m.group(1), m.group(2), m.group(3)
@@ -266,7 +268,12 @@ def fix_paths(html: str, prefix: str = "../", src_html: Path | None = None, lang
         clean_val = raw_path.lstrip("./")
         if src_html is not None and clean_val:
             cand_src = (src_html.parent / raw_path).resolve()
-            if cand_src.exists() and cand_src.is_file():
+            _rp = str(cand_src.resolve())
+            _hit = _PATH_FILE_CACHE.get(_rp)
+            if _hit is None:
+                _hit = cand_src.exists() and cand_src.is_file()
+                _PATH_FILE_CACHE[_rp] = _hit
+            if _hit:
                 try:
                     target_rel = cand_src.relative_to(SRC_ROOT.resolve())
                     out_page_dir = (OUT_ROOT / lang / src_html.relative_to(SRC_ROOT)).parent.resolve()

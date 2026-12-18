@@ -229,7 +229,11 @@ def build_one(src_html: Path, lang: str):
     html = re.sub(r'<html\b[^>]*>', repl_html, html, count=1, flags=re.I)
 
     seo_key = f"{page_stem}.seo.title" if page_stem.endswith("_page") else f"{page_stem}_page.seo.title"
-        title_val = get_val(data, seo_key, page_stem, lang) or get_val(data, f"{page_stem}_page.seo.title", page_stem, lang) or get_val(data, "seo.title", page_stem, lang)
+        title_val = (
+            get_val(data, seo_key, page_stem, lang)
+            or get_val(data, f"{page_stem}_page.seo.title", page_stem, lang)
+            or get_val(data, "seo.title", page_stem, lang)
+        )
     if isinstance(title_val, str):
         safe_title = title_val.replace("&", "&amp;")
         def repl_title(m):

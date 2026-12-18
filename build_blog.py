@@ -322,6 +322,12 @@ def build_hubs(items):
   <title>{ui['title']} ({l.upper()}) — MoroccoTripMap</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="../../css/styles.css" />
+  <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/{l}/blog/" />
+  <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/" />
+  <link rel="alternate" hreflang="fr" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/fr/blog/" />
+  <link rel="alternate" hreflang="es" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/es/blog/" />
+  <link rel="alternate" hreflang="ar" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/ar/blog/" />
+  <link rel="alternate" hreflang="x-default" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/" />
 </head>"""
 
         header_html = HUB_HEADER.format(lang=l) if "{lang" in HUB_HEADER else HUB_HEADER

@@ -98,11 +98,11 @@ def _lookup_city_page(lang: str, other_stem: str, sub_key: str):
     key = (lang, other_stem)
     if key not in _CITY_PAGE_CACHE:
         alias = _CITY_PAGE_ALIASES.get(other_stem)
-            if alias:
-                alias_file = SRC_ROOT / "js/translations" / lang / f"{alias}_page.json"
-                hits = [alias_file] if alias_file.exists() else []
-            else:
-                hits = sorted((SRC_ROOT / "js/translations" / lang).glob(f"*_{other_stem}_page.json"))
+        if alias:
+            alias_file = SRC_ROOT / "js/translations" / lang / f"{alias}_page.json"
+            hits = [alias_file] if alias_file.exists() else []
+        else:
+            hits = sorted((SRC_ROOT / "js/translations" / lang).glob(f"*_{other_stem}_page.json"))
         if len(hits) == 1:
             try:
                 import json
@@ -115,7 +115,6 @@ def _lookup_city_page(lang: str, other_stem: str, sub_key: str):
     if isinstance(data, dict):
         return _lookup_exact(data, sub_key)
     return None
-
 def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
     val = _lookup_exact(data, key_path)
     if val is not None:

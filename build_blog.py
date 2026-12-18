@@ -190,13 +190,36 @@ def build_hubs(items):
             stem = MAPPING.get(raw_slug)
             has_4 = stem and all((ROOT / "js/translations" / x / f"{stem}.json").exists() for x in LANGS)
             href = f"./{raw_slug}.html" if has_4 else f"../../blog/{raw_slug}.html"
-            badge = f'<span class="text-xs uppercase opacity-75">{html.escape(city)}</span>' if city else ""
+            cat_lbl = it.get("category_label") or it.get("category") or ""
+            if isinstance(cat_lbl, dict):
+                cat_lbl = cat_lbl.get(l) or cat_lbl.get("en") or ""
+            badge_txt = " · ".join(x for x in (city, str(cat_lbl)) if x)
+            badge = f'<span class="text-xs uppercase tracking-wide text-vert font-medium">{html.escape(badge_txt)}</span>' if badge_txt else ""
+            hero = it.get("hero_image") or ""
+            if not hero and isinstance(it.get("hero_images"), list) and it["hero_images"]:
+                h0 = it["hero_images"][0]
+                hero = (h0.get("url") or h0.get("src") or "") if isinstance(h0, dict) else str(h0)
+            if not hero:
+                hero = it.get("city_hero") or ""
+            if hero and not hero.startswith(("http://", "https://", "/")):
+                hero = "../../" + hero.lstrip("./")
+            img_html = (
+                f'<a href="{href}" class="block aspect-[16/10] w-full overflow-hidden bg-sable/20">'
+                f'<img src="{html.escape(hero)}" alt="{html.escape(title)}" loading="lazy" '
+                f'class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" '
+                f'onerror="this.closest(\'a\').style.display=\'none\'" /></a>'
+            ) if hero else ""
+            meta = " · ".join(str(it.get(k) or "") for k in ("date", "reading_time") if it.get(k))
+            meta_html = f'<p class="text-xs opacity-65 mt-auto pt-2">{html.escape(meta)}</p>' if meta else ""
             cards.append(
-                f'<article class="rounded-xl border p-5 flex flex-col gap-2">'
+                f'<article class="group rounded-2xl border border-sable/25 bg-creme overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">'
+                f'{img_html}'
+                f'<div class="p-5 sm:p-6 flex flex-col gap-2.5 flex-1">'
                 f'{badge}'
-                f'<h2 class="text-lg font-semibold"><a href="{href}">{html.escape(title)}</a></h2>'
-                f'<p class="text-sm opacity-85">{html.escape(excerpt)}</p>'
-                f'</article>'
+                f'<h2 class="text-lg font-semibold leading-snug"><a href="{href}" class="hover:text-vert transition-colors">{html.escape(title)}</a></h2>'
+                f'<p class="text-sm opacity-85 line-clamp-3">{html.escape(excerpt)}</p>'
+                f'{meta_html}'
+                f'</div></article>'
             )
 
         alt_tags = "\n  ".join(
@@ -215,9 +238,17 @@ def build_hubs(items):
   <script src="https://cdn.tailwindcss.com"></script>
   {HUB_TW_CONFIG}
 </head>
-<body class="max-w-6xl mx-auto p-6">
+<body class="min-h-screen flex flex-col bg-creme text-sombre">
   {HUB_HEADER}
-  <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-vert font-semibold">MoroccoTripMap</p>
+        <h1 class="text-3xl sm:text-4xl font-bold mt-1">Blog ({l.upper()})</h1>
+      </div>
+      <p class="text-sm opacity-75">{len(cards)} articles</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
     {"".join(cards)}
   {HUB_FOOTER}
   <script src="../../js/i18n.js"></script>

@@ -325,14 +325,7 @@ def build_hubs(items):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/style.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-        }
-      }
-    };
-  </script>
+  __MTM_TAILWIND_CONFIG__
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/{l}/blog/" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/" />
   <link rel="alternate" hreflang="fr" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/fr/blog/" />

@@ -329,7 +329,7 @@ def build_hubs(items):
     tailwind.config = {
       theme: {
         extend: {
-          colors: {{ creme: "#F9E6F0", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" }},
+          colors: { creme: "#F9E6F0", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },
           borderRadius: { xl: "1rem", "2xl": "1.5rem", "3xl": "2rem" }
         }
       }
@@ -491,6 +491,7 @@ def build_hubs(items):
 """
         out = ROOT / l / "blog" / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
+        page = page.replace("__MTM_TAILWIND_CONFIG__", tw_block)
         out.write_text(page, encoding="utf-8")
     print("Hubs générés pour:", ", ".join(LANGS))
 def main():

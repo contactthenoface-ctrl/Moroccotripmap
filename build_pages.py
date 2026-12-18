@@ -247,6 +247,10 @@ def build_one(src_html: Path, lang: str):
             t_open = re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I)
             return f"{t_open}{_st}{m_t.group(3)}"
         html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _force_title, html, count=1, flags=re.I)
+        def _force_title(m_t):
+            t_open = re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I)
+            return f"{t_open}{_st}{m_t.group(3)}"
+        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _force_title, html, count=1, flags=re.I)
 
     def repl_attr(m):
         tag = m.group(0)

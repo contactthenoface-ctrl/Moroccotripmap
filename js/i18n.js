@@ -172,11 +172,8 @@ window.switchLanguage = window.changeLanguage = async function(lang) {
 
     currentLang = lang;
     localStorage.setItem('preferred_lang', lang);
-
-    // Update du bouton principal (drapeau + label)
     syncLanguageSwitcherUI(lang);
 
-    // Fermeture automatique du dropdown s'il existe
     const dropdown = document.getElementById('lang-menu-dropdown');
     if (dropdown) {
         dropdown.classList.add('hidden');
@@ -185,12 +182,17 @@ window.switchLanguage = window.changeLanguage = async function(lang) {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
 
+    const targetUrl = buildTargetLangUrl(lang);
+    const currentFull = window.location.pathname + window.location.search + window.location.hash;
+    if (targetUrl && targetUrl !== currentFull) {
+        window.location.href = targetUrl;
+        return;
+    }
+
     try {
         const sections = collectI18nSections();
         const dict = await ensureLangData(lang, sections);
-
         updateLanguageDOM(dict);
-
         window.dispatchEvent(
             new CustomEvent('languageChanged', {
                 detail: { lang, translations: dict }
@@ -222,6 +224,34 @@ window.i18n = {
 /* =========================================================
    5. ÉCOUTEURS D'ÉVÉNEMENTS (ONCLICK & DATA-LANG)
    ========================================================= */
+
+function buildTargetLangUrl(targetLang) {
+    if (!SUPPORTED_LANGS.includes(targetLang)) return null;
+    const pathname = window.location.pathname || '/';
+    const parts = pathname.split('/').filter(Boolean);
+    const langIdx = parts.findIndex((seg) => SUPPORTED_LANGS.includes(seg.toLowerCase()));
+
+    let newParts;
+    if (langIdx !== -1) {
+        newParts = parts.slice();
+        newParts[langIdx] = targetLang;
+    } else if (parts.length > 0 && parts[0].toLowerCase() === 'moroccotripmap') {
+        const rest = parts.slice(1);
+        if (rest.length > 0 && rest[rest.length - 1].endsWith('.html')) {
+            newParts = ['Moroccotripmap', targetLang, ...rest];
+        } else {
+            newParts = ['Moroccotripmap', targetLang, ...rest];
+        }
+    } else {
+        newParts = [targetLang, ...parts];
+    }
+
+    let nextPath = '/' + newParts.join('/');
+    if (pathname.endsWith('/') && !nextPath.endsWith('/')) {
+        nextPath += '/';
+    }
+    return nextPath + window.location.search + window.location.hash;
+}
 
 function detectUrlLang() {
     const parts = window.location.pathname.split('/').filter(Boolean);

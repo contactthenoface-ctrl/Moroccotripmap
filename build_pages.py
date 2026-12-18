@@ -77,10 +77,32 @@ def _lookup_other_page(lang: str, other_stem: str, sub_key: str):
 
 
 _CITY_PAGE_CACHE = {}
+
+_CITY_PAGE_ALIASES = {
+    "birds": "agadir_birds",
+    "crocoparc": "agadir_crocoparc",
+    "iles": "essaouira_iles",
+    "paradise": "agadir_paradise",
+    "plage": "essaouira_plage",
+    "skala_port": "essaouira_skala_port",
+    "skala_ville": "essaouira_skala_ville",
+    "taghazout": "agadir_taghazout",
+    # À ajuster selon la page prioritaire :
+    "beach": "agadir_beach",
+    "marina": "agadir_marina",
+    "souk": "agadir_souk",
+    "souks": "essaouira_souks",
+}
+
 def _lookup_city_page(lang: str, other_stem: str, sub_key: str):
     key = (lang, other_stem)
     if key not in _CITY_PAGE_CACHE:
-        hits = sorted((SRC_ROOT / "js/translations" / lang).glob(f"*_{other_stem}_page.json"))
+        alias = _CITY_PAGE_ALIASES.get(other_stem)
+            if alias:
+                alias_file = SRC_ROOT / "js/translations" / lang / f"{alias}_page.json"
+                hits = [alias_file] if alias_file.exists() else []
+            else:
+                hits = sorted((SRC_ROOT / "js/translations" / lang).glob(f"*_{other_stem}_page.json"))
         if len(hits) == 1:
             try:
                 import json

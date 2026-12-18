@@ -461,30 +461,15 @@ def build_hubs(items):
   }})();
   </script>
 
-  <script>
-  (function () {
-    const langs = ['en', 'fr', 'es', 'ar'];
-    const cur = langs.find((x) => location.pathname.includes('/' + x + '/blog/')) || 'en';
-    document.addEventListener('click', function (e) {
-      const el = e.target.closest('[data-lang], [data-locale]');
-      if (!el) return;
-      const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();
-      if (langs.includes(raw)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        localStorage.setItem('preferred_lang', raw);
-        location.href = location.pathname.replace('/' + cur + '/blog/', '/' + raw + '/blog/');
-      }
-    }, true);
-  })();
-  </script>
+  __MTM_LANG_GUARD__
 </body>
 </html>
 """
         out = ROOT / l / "blog" / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         page = page.replace("__MTM_TAILWIND_CONFIG__", tw_block)
-        out.write_text(page, encoding="utf-8")
+        page = page.replace("  __MTM_LANG_GUARD__", "  <script>\n  (function () {\n    const langs = ['en', 'fr', 'es', 'ar'];\n    const cur = langs.find((x) => location.pathname.includes('/' + x + '/blog/')) || 'en';\n    document.addEventListener('click', function (e) {\n      const el = e.target.closest('[data-lang], [data-locale]');\n      if (!el) return;\n      const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();\n      if (langs.includes(raw)) {\n        e.preventDefault();\n        e.stopImmediatePropagation();\n        localStorage.setItem('preferred_lang', raw);\n        location.href = location.pathname.replace('/' + cur + '/blog/', '/' + raw + '/blog/');\n      }\n    }, true);\n  })();\n  </script>")
+            out.write_text(page, encoding="utf-8")
     print("Hubs générés pour:", ", ".join(LANGS))
 def main():
     items = json.loads((ROOT / "blog/articles.json").read_text(encoding="utf-8"))

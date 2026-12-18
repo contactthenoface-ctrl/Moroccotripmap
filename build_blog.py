@@ -161,13 +161,13 @@ def build_articles(items):
             t_data = json.loads((ROOT / "js/translations" / l / f"{stem}.json").read_text(encoding="utf-8"))
             page = inject_i18n(base_html, t_data)
         page = inject_i18n_html(page, t_data)
-        seo_desc = get_by_path(t_data, f"{stem}.seo.description")
+            seo_desc = get_by_path(t_data, f"{stem}.seo.description")
             if isinstance(seo_desc, str) and seo_desc.strip():
                 import re, html as _html
-                page = re.sub(
-                    r'(<meta\s+name="description"\s+content=")[^"]*(")',
+            page = re.sub(
+            r'(<meta\s+name="description"\s+content=")[^"]*(")',
                     rf'\1{_html.escape(seo_desc)}\2',
-                    page,
+            page,
                     count=1,
                 )
             page = set_seo_tags(page, l, alternates[l], alternates)

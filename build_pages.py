@@ -112,11 +112,11 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
             val = _lookup_other_page(lang, ns, rest)
             if val is not None:
                 return val
-            if ns.endswith("_page"):
-                stem = ns[:-5]
-                val = _lookup_city_page(lang, stem, rest)
-                if val is not None:
-                    return val
+        if ns.endswith("_page"):
+            stem = ns[:-5]
+            val = _lookup_city_page(lang, stem, rest)
+            if val is not None:
+                return val
     for shared in ("common", "core"):
         val = _lookup_other_page(lang, shared, key_path)
         if val is not None:

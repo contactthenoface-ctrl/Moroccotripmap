@@ -243,7 +243,10 @@ def build_one(src_html: Path, lang: str):
     html = replace_data_i18n_tags(html, data, page_stem, missing, lang)
     if isinstance(title_val, str) and title_val.strip():
         _st = title_val.replace("&", "&amp;")
-        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', lambda m_t: re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I) + _st + m_t.group(3), html, count=1, flags=re.I)
+        def _force_title(m_t):
+            t_open = re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I)
+            return f"{t_open}{_st}{m_t.group(3)}"
+        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _force_title, html, count=1, flags=re.I)
 
     def repl_attr(m):
         tag = m.group(0)

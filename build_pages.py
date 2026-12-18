@@ -283,8 +283,6 @@ def build_one(src_html: Path, lang: str):
             open_tag = strip_attr(m_t.group(1), "data-i18n")
             return f"{open_tag}{_safe}{m_t.group(3)}"
         html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _set_title, html, count=1, flags=re.I)
-            return f"{t_open}{_st}{m_t.group(3)}"
-        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _force_title, html, count=1, flags=re.I)
 
     def repl_attr(m):
         tag = m.group(0)

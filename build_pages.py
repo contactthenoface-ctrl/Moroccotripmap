@@ -211,17 +211,16 @@ def update_links_seo(html: str, lang: str, page_name: str) -> str:
 def _apply_guides_page_seo(html: str, rel_path: str, lang: str) -> str:
     import json, re
     from pathlib import Path
-    if lang == 'en':
-        return html
 
-    html = re.sub(r'(<html\b[^>]*\blang=["\'])[^"\']*(["\'])', rf'\1{lang}\2', html, count=1, flags=re.I)
-    if lang == 'ar':
-        html = re.sub(r'(<html\b[^>]*\bdir=["\'])ltr(["\'])', r'\1rtl\2', html, count=1, flags=re.I)
+    if lang in ("fr", "es", "ar"):
+        html = re.sub(r'(<html\b[^>]*\blang=["\'])[^"\']*(["\'])', rf'\1{lang}\2', html, count=1, flags=re.I)
+        if lang == "ar":
+            html = re.sub(r'(<html\b[^>]*\bdir=["\'])ltr(["\'])', r'\1rtl\2', html, count=1, flags=re.I)
 
-    t_dir = Path(f'js/translations/{lang}')
+    t_dir = Path(f"js/translations/{lang}")
     def _lookup(obj, key_path):
         cur = obj
-        for part in key_path.split('.'):
+        for part in key_path.split("."):
             if isinstance(cur, dict) and part in cur:
                 cur = cur[part]
             else:
@@ -230,45 +229,47 @@ def _apply_guides_page_seo(html: str, rel_path: str, lang: str) -> str:
 
     m_title = re.search(r'<title\b([^>]*)>([\s\S]*?)</title>', html, flags=re.I)
     key = None
-    attrs = ''
+    attrs = ""
+    current_title = ""
     if m_title:
         attrs = m_title.group(1)
+        current_title = re.sub(r'\s+', ' ', m_title.group(2)).strip()
         mk = re.search(r'\bdata-i18n=["\']([^"\']+)["\']', attrs, flags=re.I)
         if mk:
             key = mk.group(1).strip()
 
     title_val = None
     if t_dir.exists():
-        files = sorted(t_dir.glob('*.json'))
+        files = sorted(t_dir.glob("*.json"))
         if key:
-            prefix = key.split('.', 1)[0]
-            ordered = [t_dir / f'{prefix}.json'] + [f for f in files if f.name != f'{prefix}.json']
+            prefix = key.split(".", 1)[0]
+            ordered = [t_dir / f"{prefix}.json"] + [f for f in files if f.name != f"{prefix}.json"]
             for f in ordered:
                 if not f.exists():
                     continue
                 try:
-                    data = json.loads(f.read_text(encoding='utf-8', errors='replace'))
+                    data = json.loads(f.read_text(encoding="utf-8", errors="replace"))
                 except Exception:
                     continue
                 title_val = _lookup(data, key)
                 if title_val:
                     break
         if not title_val:
-            norm = rel_path.replace('\\', '/').lower()
+            norm = rel_path.replace("\\", "/").lower()
             sec_map = {
-                'experiences/': 'experiences_page.seo.title',
-                'gastronomy/': 'gastronomy_page.seo.title',
-                'programmes/': 'itineraries_page.seo.title',
-                'restaurants/': 'restaurants_page.seo.title',
-                'riads/': 'stays_page.seo.title',
-                'transport/': 'transport_page.seo.title',
-                'guides/': 'guides_page.seo.title',
+                "experiences/": "experiences_page.seo.title",
+                "gastronomy/": "gastronomy_page.seo.title",
+                "programmes/": "itineraries_page.seo.title",
+                "restaurants/": "restaurants_page.seo.title",
+                "riads/": "stays_page.seo.title",
+                "transport/": "transport_page.seo.title",
+                "guides/": "guides_page.seo.title",
             }
             for seg, k in sec_map.items():
-                if f'/{seg}' in norm or norm.startswith(seg):
+                if f"/{seg}" in norm or norm.startswith(seg):
                     for f in files:
                         try:
-                            data = json.loads(f.read_text(encoding='utf-8', errors='replace'))
+                            data = json.loads(f.read_text(encoding="utf-8", errors="replace"))
                         except Exception:
                             continue
                         title_val = _lookup(data, k)
@@ -276,11 +277,12 @@ def _apply_guides_page_seo(html: str, rel_path: str, lang: str) -> str:
                             break
                     break
 
-    if title_val:
-        safe = title_val.replace('&', '&amp;')
+    final_title = (title_val or current_title).strip()
+    if final_title:
+        safe = final_title.replace("&amp;", "&").replace("&", "&amp;")
         if m_title:
-            clean_attrs = re.sub(r'\s+data-i18n=["\'][^"\']*["\']', '', attrs, flags=re.I)
-            html = html[:m_title.start()] + f'<title{clean_attrs}>{safe}</title>' + html[m_title.end():]
+            clean_attrs = re.sub(r'\s+data-i18n=["\'][^"\']*["\']', "", attrs, flags=re.I)
+            html = html[:m_title.start()] + f"<title{clean_attrs}>{safe}</title>" + html[m_title.end():]
         else:
             html = re.sub(r'(<head\b[^>]*>)', rf'\1\n  <title>{safe}</title>', html, count=1, flags=re.I)
     return html

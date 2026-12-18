@@ -241,6 +241,14 @@ def build_one(src_html: Path, lang: str):
             html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
 
     html = replace_data_i18n_tags(html, data, page_stem, missing, lang)
+        _gp_title = None
+        if isinstance(title_val, str) and title_val.strip():
+            _gp_title = title_val.strip()
+        elif isinstance(data, dict):
+            _gp_title = (data.get('guides_page') or {}).get('seo', {}).get('title')
+        if isinstance(_gp_title, str) and _gp_title.strip():
+            _st_final = _gp_title.replace('&', '&amp;')
+            html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', lambda m_f: strip_attr(m_f.group(1), 'data-i18n') + _st_final + m_f.group(3), html, count=1, flags=re.I)
     if isinstance(title_val, str) and title_val.strip():
         _st = title_val.replace("&", "&amp;")
         def _force_title(m_t):

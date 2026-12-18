@@ -348,3 +348,56 @@ if (document.readyState === 'loading') {
 } else {
     initI18n();
 }
+
+
+// [GLOBAL-LANG-CAPTURE-FIX]
+(function () {
+    function getDropdown() {
+        return document.getElementById('lang-menu-dropdown');
+    }
+    function getLangBtn() {
+        return document.getElementById('lang-menu-button');
+    }
+    document.addEventListener('click', function (e) {
+        const target = e.target;
+        if (!target || !target.closest) return;
+
+        const langOption = target.closest('[data-lang]');
+        if (langOption) {
+            const chosen = (langOption.getAttribute('data-lang') || '').toLowerCase().trim();
+            if (typeof SUPPORTED_LANGS !== 'undefined' && SUPPORTED_LANGS.includes(chosen)) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (typeof window.switchLanguage === 'function') {
+                    window.switchLanguage(chosen);
+                }
+                return;
+            }
+        }
+
+        const btn = target.closest('#lang-menu-button');
+        if (btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const dd = getDropdown();
+            if (dd) {
+                const willOpen = dd.classList.contains('hidden');
+                dd.classList.toggle('hidden', !willOpen);
+                btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            }
+            return;
+        }
+
+        const insideMenu = target.closest('#lang-menu-container, #lang-menu-button, #lang-menu-dropdown');
+        if (!insideMenu) {
+            const dd = getDropdown();
+            const b = getLangBtn();
+            if (dd && !dd.classList.contains('hidden')) {
+                dd.classList.add('hidden');
+            }
+            if (b) {
+                b.setAttribute('aria-expanded', 'false');
+            }
+        }
+    }, true);
+})();

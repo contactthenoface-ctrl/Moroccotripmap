@@ -62,6 +62,8 @@ def _lookup_other_page(lang: str, other_stem: str, sub_key: str):
     cache_key = (lang, other_stem)
     if cache_key not in _OTHER_PAGE_CACHE:
         fp = SRC_ROOT / "js/translations" / lang / f"{other_stem}_page.json"
+        if not fp.exists():
+            fp = SRC_ROOT / "js/translations" / lang / f"{other_stem}.json"
         if fp.exists():
             try:
                 d = json.loads(fp.read_text(encoding="utf-8", errors="ignore"))
@@ -77,6 +79,14 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
     val = _lookup_exact(data, key_path)
     if val is not None:
         return val
+    if key_path.startswith("casablanca_corniche."):
+        sub = key_path[len("casablanca_corniche."):]
+        val = _lookup_exact(data, sub)
+        if val is not None:
+            return val
+        val = _lookup_other_page(lang, "casablanca_corniche", sub)
+        if val is not None:
+            return val
     prefix = f"{page_stem}_page."
     if key_path.startswith(prefix):
         val = _lookup_exact(data, key_path[len(prefix):])

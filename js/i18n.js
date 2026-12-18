@@ -223,12 +223,53 @@ window.i18n = {
    5. ÉCOUTEURS D'ÉVÉNEMENTS (ONCLICK & DATA-LANG)
    ========================================================= */
 
+function detectUrlLang() {
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    for (const seg of parts) {
+        const low = seg.toLowerCase();
+        if (SUPPORTED_LANGS.includes(low)) return low;
+    }
+    return null;
+}
+
 function initI18n() {
+    const urlLang = detectUrlLang();
     const savedLang = localStorage.getItem('preferred_lang');
-    const initialLang = SUPPORTED_LANGS.includes(savedLang) ? savedLang : DEFAULT_LANG;
+    const initialLang = urlLang || (SUPPORTED_LANGS.includes(savedLang) ? savedLang : DEFAULT_LANG);
 
     // Charger la langue active
     window.switchLanguage(initialLang);
+
+    // Toggle explicite du bouton menu langue
+    const langBtn = document.getElementById('lang-menu-button');
+    if (langBtn && !langBtn.dataset.i18nBound) {
+        langBtn.dataset.i18nBound = '1';
+        langBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const dropdown = document.getElementById('lang-menu-dropdown');
+            if (dropdown) {
+                const isHidden = dropdown.classList.contains('hidden');
+                dropdown.classList.toggle('hidden', !isHidden);
+                langBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            }
+        });
+    }
+
+    // Repli générique pour le bouton menu hamburger si aucun autre handler ne l'ouvre
+    const hamCandidates = document.querySelectorAll('#mobile-menu-button, #hamburger-btn, [data-mobile-menu-toggle], [aria-label*="menu" i], [aria-label*="Menu" i]');
+    hamCandidates.forEach((btn) => {
+        if (btn.id === 'lang-menu-button' || btn.closest('#lang-menu-container') || btn.dataset.hamBound) return;
+        btn.dataset.hamBound = '1';
+        btn.addEventListener('click', function () {
+            setTimeout(() => {
+                const mobileMenu = document.getElementById('mobile-menu') || document.getElementById('mobile-nav') || document.querySelector('[data-mobile-menu]');
+                if (mobileMenu && mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                }
+            }, 0);
+        });
+    });
 
     // Écoute globale pour intercepter :
     // 1. Les clics sur les boutons [data-lang="..."] (comme sur destinations.html)

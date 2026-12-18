@@ -66,7 +66,7 @@ def _sanitize_i18n_html(raw: str) -> str:
         if tag == "br":
             return "<br>"
         if tag == "a":
-            hm = _re.search(r'href\s*=\s*(["\'])([^"']+)\1', attrs, _re.I)
+            hm = _re.search(r'href\s*=\s*(["'])([^"']+)\1', attrs, _re.I)
             if not hm:
                 return ""
             href = hm.group(2).strip()

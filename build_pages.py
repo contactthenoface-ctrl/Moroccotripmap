@@ -241,9 +241,27 @@ def build_one(src_html: Path, lang: str):
             html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
 
     html = replace_data_i18n_tags(html, data, page_stem, missing, lang)
-    _gp_title = None
-    if isinstance(title_val, str) and title_val.strip():
-        _gp_title = title_val.strip()
+    _seo_title = title_val if isinstance(title_val, str) and title_val.strip() else None
+    if not _seo_title and isinstance(data, dict):
+        _gp = data.get("guides_page")
+        if isinstance(_gp, dict):
+            _seo = _gp.get("seo")
+            if isinstance(_seo, dict) and isinstance(_seo.get("title"), str):
+                _seo_title = _seo["title"].strip()
+    if not _seo_title:
+        _p = Path(f"js/translations/{lang}/{page_stem}_page.json")
+        if _p.exists():
+            try:
+                _d = json.loads(_p.read_text(encoding="utf-8", errors="ignore"))
+                _seo_title = (((_d.get(f"{page_stem}_page") or {}).get("seo") or {}).get("title") or "").strip()
+            except Exception:
+                _seo_title = ""
+    if _seo_title:
+        _safe = _seo_title.replace("&", "&amp;")
+        def _set_title(m_t):
+            open_tag = re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I)
+            return f"{open_tag}{_safe}{m_t.group(3)}"
+        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _set_title, html, count=1, flags=re.I)
     elif isinstance(data, dict):
         _gp_title = (data.get('guides_page') or {}).get('seo', {}).get('title')
     if isinstance(_gp_title, str) and _gp_title.strip():

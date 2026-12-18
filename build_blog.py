@@ -467,6 +467,18 @@ def build_hubs(items):
 """
         out = ROOT / l / "blog" / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
+        tw_block = (
+            '<script>\n'
+            'tailwind.config = {\n'
+            '  theme: {\n'
+            '    extend: {\n'
+            '      colors: { creme: "#F9E6F0", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },\n'
+            '      borderRadius: { xl: "1rem", "2xl": "1.5rem", "3xl": "2rem" }\n'
+            '    }\n'
+            '  }\n'
+            '};\n'
+            '</script>'
+        )
         page = page.replace("__MTM_TAILWIND_CONFIG__", tw_block)
         page = page.replace("  __MTM_LANG_GUARD__", "  <script>\n  (function () {\n    const langs = ['en', 'fr', 'es', 'ar'];\n    const cur = langs.find((x) => location.pathname.includes('/' + x + '/blog/')) || 'en';\n    document.addEventListener('click', function (e) {\n      const el = e.target.closest('[data-lang], [data-locale]');\n      if (!el) return;\n      const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();\n      if (langs.includes(raw)) {\n        e.preventDefault();\n        e.stopImmediatePropagation();\n        localStorage.setItem('preferred_lang', raw);\n        location.href = location.pathname.replace('/' + cur + '/blog/', '/' + raw + '/blog/');\n      }\n    }, true);\n  })();\n  </script>")
         out.write_text(page, encoding="utf-8")

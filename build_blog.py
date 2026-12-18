@@ -163,6 +163,12 @@ def build_articles(items):
         page = inject_i18n_html(page, t_data)
             seo_desc = get_by_path(t_data, f"{stem}.seo.description")
             if isinstance(seo_desc, str) and seo_desc.strip():
+                import re as _re_seo, html as _html_seo
+                page = _re_seo.sub(
+                    r'(<meta\s+name="description"\s+content=")[^"]*(")',
+                    f'\1{_html_seo.escape(seo_desc)}\2',
+                    page,
+                )
                 import re, html as _html
             page = re.sub(
             r'(<meta\s+name="description"\s+content=")[^"]*(")',

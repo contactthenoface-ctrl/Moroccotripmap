@@ -236,10 +236,13 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
     if fb is not None:
         return fb
 
+
     if key_path.endswith(".overview.p3"):
-        alt = get_val(data, key_path[:-3] + "p2", page_stem, lang)
-        if alt is not None:
-            return alt
+        base = key_path[:-2]
+        for alt_key in (base + "p2", base + "p1"):
+            alt = get_val(data, alt_key, page_stem, lang)
+            if alt is not None:
+                return alt
     if key_path.endswith(".food.p2"):
         alt = get_val(data, key_path[:-2] + "p1", page_stem, lang)
         if alt is not None:

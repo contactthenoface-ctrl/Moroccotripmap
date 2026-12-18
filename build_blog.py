@@ -311,8 +311,8 @@ def build_hubs(items):
             for t in tags_sorted
         )
 
-        data_json = _json.dumps(records, ensure_ascii=False).replace("</", "<\\/")
-        ui_json = _json.dumps(ui, ensure_ascii=False).replace("</", "<\\/")
+        data_json = _json.dumps(records, ensure_ascii=False).replace("</", r"<\/")
+        ui_json = _json.dumps(ui, ensure_ascii=False).replace("</", r"<\/")
 
         head_tpl = HUB_HEAD.format(lang=l, dir=dir_val, title=f"{ui['title']} ({l.upper()}) — MoroccoTripMap") if "HUB_HEAD" in globals() else f"""<!doctype html>
 <html lang="{l}" dir="{dir_val}">

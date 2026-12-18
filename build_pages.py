@@ -241,6 +241,9 @@ def build_one(src_html: Path, lang: str):
             html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
 
     html = replace_data_i18n_tags(html, data, page_stem, missing, lang)
+    if isinstance(title_val, str) and title_val.strip():
+        _st = title_val.replace("&", "&amp;")
+        html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', lambda m_t: re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I) + _st + m_t.group(3), html, count=1, flags=re.I)
 
     def repl_attr(m):
         tag = m.group(0)

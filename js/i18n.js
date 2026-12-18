@@ -442,3 +442,18 @@ if (document.readyState === 'loading') {
     }
   }, true);
 })();
+
+// --- UNIVERSAL_CAT_ACCORDION_GUARD ---
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('[data-categories-toggle], #categories-btn, #categories-menu-btn, #mobile-categories-btn, button[aria-controls*="categories"]');
+  if (!btn) return;
+  const panel =
+    (btn.getAttribute('aria-controls') && document.getElementById(btn.getAttribute('aria-controls'))) ||
+    btn.closest('[data-categories-container], .categories-group, li, div')?.querySelector('[data-categories-panel], #categories-menu, #categories-dropdown, #categories-menu-dropdown, ul, div.hidden, div:not([class*="flex-row"])');
+  if (!panel || panel === btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const willOpen = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !willOpen);
+  btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+}, true);

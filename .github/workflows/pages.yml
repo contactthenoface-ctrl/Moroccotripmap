@@ -33,6 +33,8 @@ jobs:
           assert not bad, f"Missing keys: {bad}"
           EOF
           python3 build_blog.py
+      - name: Guardrail blog build & i18n
+        run: python3 scripts/check_blog.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

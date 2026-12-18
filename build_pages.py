@@ -93,6 +93,10 @@ def get_val(data: dict, key_path: str, page_stem: str, lang: str = "en"):
             val = _lookup_other_page(lang, ns, rest)
             if val is not None:
                 return val
+    for shared in ("common", "core"):
+        val = _lookup_other_page(lang, shared, key_path)
+        if val is not None:
+            return val
     prefix = f"{page_stem}_page."
     if key_path.startswith(prefix):
         val = _lookup_exact(data, key_path[len(prefix):])

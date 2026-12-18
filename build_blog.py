@@ -463,18 +463,17 @@ def build_hubs(items):
 
   <script>
   (function () {
-    const parts = location.pathname.split('/').filter(Boolean);
-    const bIdx = parts.indexOf ? parts.indexOf('blog') : -1;
-    const cur = (bIdx > 0 && ['en','fr','es','ar'].includes(parts[bIdx - 1])) ? parts[bIdx - 1] : 'en';
+    const langs = ['en', 'fr', 'es', 'ar'];
+    const cur = langs.find((x) => location.pathname.includes('/' + x + '/blog/')) || 'en';
     document.addEventListener('click', function (e) {
-      const el = e.target.closest('[data-lang], [data-locale], a[href*="/blog/"]');
+      const el = e.target.closest('[data-lang], [data-locale]');
       if (!el) return;
       const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();
-      if (['en', 'fr', 'es', 'ar'].includes(raw)) {
+      if (langs.includes(raw)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         localStorage.setItem('preferred_lang', raw);
-        location.href = location.pathname.replace(new RegExp('/' + cur + '/blog/'), '/' + raw + '/blog/');
+        location.href = location.pathname.replace('/' + cur + '/blog/', '/' + raw + '/blog/');
       }
     }, true);
   })();

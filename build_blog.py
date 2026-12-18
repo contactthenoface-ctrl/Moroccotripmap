@@ -464,7 +464,6 @@ def build_hubs(items):
   </script>
 
   __MTM_LANG_GUARD__
-<script>(function(){const langs=["en","fr","es","ar"];function goLang(l){l=String(l||"").toLowerCase().trim();if(!langs.includes(l))return;try{localStorage.setItem("preferred_lang",l);}catch(e){}const p=location.pathname;const next=p.match(/\/(en|fr|es|ar)\/blog/)?p.replace(/\/(en|fr|es|ar)\/blog/,"/"+l+"/blog"):"../../"+l+"/blog/";location.href=next;}window.switchLanguage=goLang;document.addEventListener("click",function(e){const t=e.target.closest("[data-lang],[data-locale],[onclick*=switchLanguage],a[href*='/blog/']");if(t){const raw=(t.getAttribute("data-lang")||t.getAttribute("data-locale")||"").toLowerCase().trim();const oc=(t.getAttribute("onclick")||"").match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);const code=langs.includes(raw)?raw:(oc?oc[1].toLowerCase():"");if(code){e.preventDefault();e.stopImmediatePropagation();goLang(code);return;}}const tog=e.target.closest("[data-toggle='categories'],#mobile-categories-btn,.mobile-cat-toggle");if(tog){const panel=tog.nextElementSibling||document.getElementById("mobile-categories-panel");if(panel){panel.classList.toggle("hidden");}}},true);})();</script></body>
 </html>
 """
         out = ROOT / l / "blog" / "index.html"

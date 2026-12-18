@@ -463,7 +463,7 @@ def build_hubs(items):
 
   <script>
   (function () {
-    const cur = (location.pathname.match(/\/(en|fr|es|ar)\/blog\//) || [])[1] || 'en';
+    const cur = (location.pathname.match(/\\/(en|fr|es|ar)\\/blog\\/) || [])[1] || 'en';
     document.addEventListener('click', function (e) {
       const el = e.target.closest('[data-lang], [data-locale], a[href*="/blog/"]');
       if (!el) return;

@@ -235,7 +235,7 @@ def build_one(src_html: Path, lang: str):
     if isinstance(title_val, str):
         safe_title = title_val.replace("&", "&amp;")
         def repl_title(m):
-            t_open = re.sub(r'\s+data-i18n=["\'][^"\']*["\']', "", m.group(1), flags=re.I)
+            t_open = strip_attr(m_t.group(1), "data-i18n")
             return f"{t_open}{safe_title}{m.group(3)}"
         if re.search(r'<title\b[^>]*>[\s\S]*?</title>', html, flags=re.I):
             html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', repl_title, html, count=1, flags=re.I)
@@ -248,7 +248,7 @@ def build_one(src_html: Path, lang: str):
             return f"{t_open}{_st}{m_t.group(3)}"
         html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _force_title, html, count=1, flags=re.I)
         def _force_title(m_t):
-            t_open = re.sub(r'\s+data-i18n=["'][^"']*["']', "", m_t.group(1), flags=re.I)
+            t_open = strip_attr(m_t.group(1), "data-i18n")
             return f"{t_open}{_st}{m_t.group(3)}"
         html = re.sub(r'(<title\b[^>]*>)([\s\S]*?)(</title>)', _force_title, html, count=1, flags=re.I)
 

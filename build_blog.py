@@ -49,6 +49,46 @@ def inject_i18n(doc_html, translations):
     out = pattern.sub(lambda m: f'data-i18n="{m.group(1)}"{m.group(2)}>{html.escape(get_by_path(translations, m.group(1))) if isinstance(get_by_path(translations, m.group(1)), str) else m.group(3)}<', doc_html)
     return out
 
+
+ALLOWED_HTML_TAGS = {"strong", "em", "b", "i", "br", "span", "a"}
+
+def _sanitize_i18n_html(raw: str) -> str:
+    import html as _html, re as _re
+    def _tag_repl(m):
+        full = m.group(0)
+        closing = bool(m.group(1))
+        tag = m.group(2).lower()
+        attrs = m.group(3) or ""
+        if tag not in ALLOWED_HTML_TAGS:
+            return ""
+        if closing:
+            return f"</{tag}>"
+        if tag == "br":
+            return "<br>"
+        if tag == "a":
+            hm = _re.search(r'href\s*=\s*(["\'])([^"']+)\1', attrs, _re.I)
+            if not hm:
+                return ""
+            href = hm.group(2).strip()
+            if not (href.startswith("/") or href.startswith("./") or href.startswith("../") or href.startswith("https://") or href.startswith("http://")):
+                return ""
+            safe_href = _html.escape(href, quote=True)
+            if href.startswith("http"):
+                return f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">'
+            return f'<a href="{safe_href}">'
+        return f"<{tag}>"
+    return _re.sub(r"<(/?)([a-zA-Z0-9]+)([^>]*)>", _tag_repl, raw)
+
+def inject_i18n_html(doc_html, translations):
+    pat = re.compile(r'(<[^>]*\bdata-i18n-html="([^"]+)"[^>]*>)([\s\S]*?)(</[^>]+>)', re.I)
+    def _repl(m):
+        open_t, key, _old, close_t = m.groups()
+        val = get_by_path(translations, key)
+        if not isinstance(val, str):
+            return m.group(0)
+        return f"{open_t}{_sanitize_i18n_html(val)}{close_t}"
+    return pat.sub(_repl, doc_html)
+
 def set_seo_tags(doc_html, lang, canonical_url, alternates):
     dir_val = "rtl" if lang == "ar" else "ltr"
     doc_html = re.sub(r'<html\b[^>]*>', f'<html class="scroll-smooth" dir="{dir_val}" lang="{lang}">', doc_html, count=1)
@@ -99,6 +139,7 @@ def build_articles(items):
         for l in LANGS:
             t_data = json.loads((ROOT / "js/translations" / l / f"{stem}.json").read_text(encoding="utf-8"))
             page = inject_i18n(base_html, t_data)
+        page = inject_i18n_html(page, t_data)
             seo_desc = get_by_path(t_data, f"{stem}.seo.description")
             if isinstance(seo_desc, str) and seo_desc.strip():
                 import re, html as _html

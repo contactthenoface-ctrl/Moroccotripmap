@@ -1094,22 +1094,25 @@ def _mtm_fix_months_and_dup_text():
     import re as _re
     months = {
         'fr': {
-            'january': 'Janvier', 'february': 'F\u00e9vrier', 'march': 'Mars',
+            'all 12 months': 'Tous les mois (12)',
+            'january': 'Janvier', 'february': 'Février', 'march': 'Mars',
             'april': 'Avril', 'may': 'Mai', 'june': 'Juin',
-            'july': 'Juillet', 'august': 'Ao\u00fbt', 'september': 'Septembre',
-            'october': 'Octobre', 'november': 'Novembre', 'december': 'D\u00e9cembre',
+            'july': 'Juillet', 'august': 'Août', 'september': 'Septembre',
+            'october': 'Octobre', 'november': 'Novembre', 'december': 'Décembre',
         },
         'es': {
+            'all 12 months': 'Todos los meses (12)',
             'january': 'Enero', 'february': 'Febrero', 'march': 'Marzo',
             'april': 'Abril', 'may': 'Mayo', 'june': 'Junio',
             'july': 'Julio', 'august': 'Agosto', 'september': 'Septiembre',
             'october': 'Octubre', 'november': 'Noviembre', 'december': 'Diciembre',
         },
         'ar': {
-            'january': '\u064a\u0646\u0627\u064a\u0631', 'february': '\u0641\u0628\u0631\u0627\u064a\u0631', 'march': '\u0645\u0627\u0631\u0633',
-            'april': '\u0623\u0628\u0631\u064a\u0644', 'may': '\u0645\u0627\u064a\u0648', 'june': '\u064a\u0648\u0646\u064a\u0648',
-            'july': '\u064a\u0648\u0644\u064a\u0648', 'august': '\u0623\u063a\u0633\u0637\u0633', 'september': '\u0633\u0628\u062a\u0645\u0628\u0631',
-            'october': '\u0623\u0643\u062a\u0648\u0628\u0631', 'november': '\u0646\u0648\u0641\u0645\u0628\u0631', 'december': '\u062f\u064a\u0633\u0645\u0628\u0631',
+            'all 12 months': 'جميع الأشهر (12)',
+            'january': 'يناير', 'february': 'فبراير', 'march': 'مارس',
+            'april': 'أبريل', 'may': 'مايو', 'june': 'يونيو',
+            'july': 'يوليو', 'august': 'أغسطس', 'september': 'سبتمبر',
+            'october': 'أكتوبر', 'november': 'نوفمبر', 'december': 'ديسمبر',
         },
     }
     for loc, mmap in months.items():
@@ -1121,8 +1124,11 @@ def _mtm_fix_months_and_dup_text():
                 continue
             h = fp.read_text(encoding='utf-8', errors='ignore')
             def _opt(m):
-                txt = m.group(2).strip()
-                key = _re.sub(r'\s*\(\d+\)\s*$', '', txt).strip().lower()
+                txt = _re.sub(r'<[^>]+>', '', m.group(2)).strip()
+                low = txt.lower()
+                if low in mmap:
+                    return f'{m.group(1)}{mmap[low]}{m.group(3)}'
+                key = _re.sub(r'\s*\(\d+\)\s*$', '', low).strip()
                 if key in mmap:
                     suffix = txt[len(_re.sub(r'\s*\(\d+\)\s*$', '', txt)):]
                     return f'{m.group(1)}{mmap[key]}{suffix}{m.group(3)}'
@@ -1136,9 +1142,11 @@ def _mtm_fix_months_and_dup_text():
                 '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
                 f'var M={m_json};'
                 'function fix(){var opts=document.querySelectorAll("option");'
-                'for(var i=0;i<opts.length;i++){var t=opts[i].textContent||"";'
-                'var k=t.replace(/\\s*\\(\\d+\\)\\s*$/,"").trim().toLowerCase();'
-                'if(M[k]){var suf=t.slice(t.replace(/\\s*\\(\\d+\\)\\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
+                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").trim();'
+                'var low=t.toLowerCase();'
+                'if(M[low]){opts[i].textContent=M[low];continue;}'
+                'var k=low.replace(/\\s*\\(\\d+\\)\\s*$/,"").trim();'
+                'if(M[k]){var suf=t.slice(t.replace(/\s*\(\d+\)\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
                 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
                 'setTimeout(fix,250);setTimeout(fix,900);'
                 '})();</script>'

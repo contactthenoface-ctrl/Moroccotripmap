@@ -180,6 +180,9 @@ HUB_FOOTER = '<footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 
 GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'es\', \'ar\'];\n    function targetBlogUrl(lang) {\n      const m = location.pathname.match(/^(.*\\/)(en|fr|es|ar)\\/blog(\\/.*)?$/);\n      if (m) return m[1] + lang + \'/blog/\';\n      return \'../../\' + lang + \'/blog/\';\n    }\n    window.switchLanguage = function (lang) {\n      const raw = String(lang || \'\').toLowerCase().trim();\n      if (!langs.includes(raw)) return;\n      localStorage.setItem(\'preferred_lang\', raw);\n      location.href = targetBlogUrl(raw);\n    };\n    document.addEventListener(\'click\', function (e) {\n      const el = e.target.closest(\'[data-lang], [data-locale], [onclick*="switchLanguage"]\');\n      if (!el) return;\n      const attr = (el.getAttribute(\'data-lang\') || el.getAttribute(\'data-locale\') || \'\').toLowerCase().trim();\n      const onclick = el.getAttribute(\'onclick\') || \'\';\n      const match = onclick.match(/switchLanguage\\([\'"]([a-z]{2})[\'"]\\)/i);\n      const raw = langs.includes(attr) ? attr : (match ? match[1].toLowerCase() : \'\');\n      if (langs.includes(raw)) {\n        e.preventDefault();\n        e.stopImmediatePropagation();\n        window.switchLanguage(raw);\n      }\n    }, true);\n  })();\n  </script>'
 
 
+
+MTM_NAV_FIX = '<script data-mtm-nav-fix="1">(function(){function t(id){var e=document.getElementById(id);if(e)e.classList.toggle("hidden");}window.toggleMobileCategories=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();var d=document.getElementById("mobile-categories-dropdown"),a=document.getElementById("categories-arrow");if(!d)return;var o=d.classList.contains("hidden");d.classList.toggle("hidden",!o);if(a)a.classList.toggle("rotate-180",o);};document.addEventListener("click",function(ev){var x=ev.target;var lb=x.closest&&x.closest("#lang-menu-button");var cb=x.closest&&x.closest("#categories-menu-container>button");var mb=x.closest&&x.closest("#mobile-menu-btn");var mcb=x.closest&&x.closest("[onclick*=\"toggleMobileCategories\"]");if(lb){ev.preventDefault();ev.stopPropagation();t("lang-menu-dropdown");return;}if(cb){ev.preventDefault();ev.stopPropagation();t("categories-menu-dropdown");return;}if(mb){ev.preventDefault();ev.stopPropagation();t("mobile-menu");return;}if(mcb){ev.preventDefault();ev.stopPropagation();window.toggleMobileCategories(ev);return;}["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){var d=document.getElementById(id);if(d&&!d.contains(x))d.classList.add("hidden");});},true);})();</script>'
+
 def _mtm_finalize_hub(page, lang):
     import re as _re
     titles = {
@@ -275,6 +278,8 @@ def _mtm_finalize_hub(page, lang):
     )
     page = page[0] if isinstance(page, tuple) else page
     page = str(page) + "\n" + (str(js[0]) if isinstance(js, tuple) else str(js))
+    if "data-mtm-nav-fix" not in page:
+        page = page + MTM_NAV_FIX
     return page
 
 def build_hubs(items):

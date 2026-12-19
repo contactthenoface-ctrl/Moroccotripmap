@@ -440,9 +440,7 @@ def build_hubs(items):
         page = f"""{head_tpl}
 <body class="min-h-screen flex flex-col bg-[#F6F3EB] text-sombre">
   {header_html}
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><div class="mb-6 flex items-center justify-end"><p id="mtm-count" class="text-sm opacity-75">{len(records)} {ui['showing']}</p></div>
-
-    <section class="mb-8 rounded-2xl border border-sable/30 bg-white/70 p-4 sm:p-5 shadow-sm space-y-4">
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><section class="mb-8 rounded-2xl border border-sable/30 bg-white/70 p-4 sm:p-5 shadow-sm space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
         <div class="md:col-span-6">
           <input id="mtm-search" type="search" placeholder="{html.escape(ui['search_ph'])}"
@@ -468,7 +466,8 @@ def build_hubs(items):
       </div>
     </section>
 
-    <div id="mtm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+    <div class="mt-3 mb-6 flex items-center justify-end"><p id="mtm-count" class="text-sm opacity-75">{len(records)} {ui['showing']}</p></div>
+<div id="mtm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
     <p id="mtm-empty" class="hidden text-center py-12 text-sm opacity-75">{html.escape(ui['empty'])}</p>
   </main>
   {footer_html}

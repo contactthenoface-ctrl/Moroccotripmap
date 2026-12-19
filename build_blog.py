@@ -184,6 +184,13 @@ GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'e
 
 
 
+
+def _mtm_inject_nav_fix(html: str) -> str:
+    html = re.sub(r'<script[^>]*data-mtm-nav-fix[^>]*>.*?</script>\s*', '', html, flags=re.S)
+    if "</body>" in html:
+        return html.replace("</body>", MTM_NAV_FIX + "\n</body>", 1)
+    return html + "\n" + MTM_NAV_FIX + "\n"
+
 MTM_NAV_FIX = '<script data-mtm-nav-fix="6">(function(){\nif(window.__mtmNavFix6)return;window.__mtmNavFix6=true;\nvar LANGS=["en","fr","es","ar"];\nfunction targetUrl(lang){\n  var m=location.pathname.match(/^(.*\\/)(en|fr|es|ar)(\\/blog(?:\\/.*)?)$/);\n  return m?m[1]+lang+m[3]:"/Moroccotripmap/"+lang+"/blog/";\n}\nfunction isOpen(el){\n  if(!el)return false;\n  var cs=getComputedStyle(el);\n  return !el.classList.contains("hidden") && cs.display!=="none" && cs.visibility!=="hidden";\n}\nfunction setPanel(id,open){\n  var el=document.getElementById(id);if(!el)return null;\n  el.classList.toggle("hidden",!open);\n  el.style.setProperty("display",open?"block":"none","important");\n  if(id==="mobile-categories-dropdown"||id==="lang-menu-dropdown"){\n    if(open)el.style.setProperty("display","flex","important");\n  }\n  return open;\n}\nfunction togglePanel(id){\n  var el=document.getElementById(id);if(!el)return null;\n  return setPanel(id,!isOpen(el));\n}\nwindow.toggleMobileCategories=function(e){\n  if(e&&e.preventDefault)e.preventDefault();\n  var open=togglePanel("mobile-categories-dropdown");\n  var ar=document.getElementById("categories-arrow");\n  if(ar&&open!==null)ar.classList.toggle("rotate-180",open);\n};\nwindow.switchLanguage=function(lang){\n  var code=String(lang||"").toLowerCase().trim();\n  if(LANGS.indexOf(code)===-1)return;\n  try{localStorage.setItem("preferred_lang",code);}catch(_){}\n  location.assign(targetUrl(code));\n};\nfunction bindTap(el,fn){\n  if(!el||el.dataset.mtmBound)return;\n  el.dataset.mtmBound="1";\n  var last=0;\n  function run(e){\n    var now=Date.now();\n    if(now-last<350)return;\n    last=now;\n    if(e&&e.preventDefault)e.preventDefault();\n    if(e&&e.stopPropagation)e.stopPropagation();\n    fn(e);\n  }\n  el.addEventListener("pointerup",run,{passive:false});\n  el.addEventListener("click",run,{passive:false});\n}\nfunction wire(){\n  var langBtn=document.getElementById("lang-menu-button");\n  if(langBtn)bindTap(langBtn,function(){\n    setPanel("categories-menu-dropdown",false);\n    togglePanel("lang-menu-dropdown");\n  });\n  var mobBtn=document.getElementById("mobile-menu-btn");\n  if(mobBtn)bindTap(mobBtn,function(){\n    togglePanel("mobile-menu");\n  });\n  document.querySelectorAll(\'[onclick*="toggleMobileCategories"]\').forEach(function(btn){\n    btn.removeAttribute("onclick");\n    bindTap(btn,function(e){window.toggleMobileCategories(e);});\n  });\n  document.querySelectorAll(\'#lang-menu-dropdown [onclick*="switchLanguage"], #mobile-menu [onclick*="switchLanguage"], [data-lang], [data-locale]\').forEach(function(el){\n    var code=el.getAttribute("data-lang")||el.getAttribute("data-locale")||"";\n    if(!code){\n      var oc=el.getAttribute("onclick")||"";\n      var m=oc.match(/switchLanguage\\([\'"]([a-z]{2})[\'"]\\)/i);\n      if(m)code=m[1];\n    }\n    code=code.toLowerCase().trim();\n    if(LANGS.indexOf(code)!==-1){\n      el.removeAttribute("onclick");\n      bindTap(el,function(){window.switchLanguage(code);});\n    }\n  });\n}\nif(document.readyState==="loading"){\n  document.addEventListener("DOMContentLoaded",wire);\n}else{\n  wire();\n}\nsetTimeout(wire,200);\ndocument.addEventListener("click",function(e){\n  var t=e.target;if(!t||!t.closest)return;\n  ["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){\n    var dd=document.getElementById(id);\n    var btn=id==="lang-menu-dropdown"?document.getElementById("lang-menu-button"):document.querySelector("#categories-menu-container > button");\n    if(dd&&isOpen(dd)&&!dd.contains(t)&&!(btn&&btn.contains(t))){\n      setPanel(id,false);\n    }\n  });\n});\n})();</script>'
 def _mtm_finalize_hub(page, lang):
     import re as _re
@@ -280,8 +287,7 @@ def _mtm_finalize_hub(page, lang):
     )
     page = page[0] if isinstance(page, tuple) else page
     page = str(page) + "\n" + (str(js[0]) if isinstance(js, tuple) else str(js))
-    if "data-mtm-nav-fix" not in page:
-        page = page + "\n" + MTM_NAV_FIX + "\n"
+    page = _mtm_inject_nav_fix(page)
 
     return page
 

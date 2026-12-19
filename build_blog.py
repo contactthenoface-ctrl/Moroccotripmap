@@ -226,7 +226,7 @@ def _mtm_finalize_hub(page, lang):
         "function targetUrl(l){"
         "l=String(l||'').toLowerCase().trim();"
         "if(LANGS.indexOf(l)===-1)return null;"
-        "var m=location.pathname.match(/^(.*\/)(en|fr|es|ar)\/blog(\/.*)?$/);"
+        "var parts=location.pathname.split('/');var u=null;for(var k=0;k<parts.length-2;k++){if(parts[k+1]==='blog'&&LANGS.indexOf(parts[k])!==-1){parts[k]=l;u=parts.join('/');break;}}return u||('../../'+l+'/blog/index.html');"
         "return m?(m[1]+l+'/blog/index.html'):('../../'+l+'/blog/index.html');"
         "}"
         "window.switchLanguage=function(l){var u=targetUrl(l);if(!u)return;try{localStorage.setItem('preferred_lang',String(l).toLowerCase().trim());}catch(e){}location.assign(u);};"

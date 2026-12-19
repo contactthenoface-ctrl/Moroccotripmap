@@ -655,3 +655,98 @@ def _mtm_sync_native_lang_menu():
         _fp.write_text(_h, encoding='utf-8')
 if __name__ == '__main__':
     _mtm_sync_native_lang_menu()
+
+# --- MTM hub footer i18n ---
+def _mtm_translate_hub_footers():
+    from pathlib import Path as _P
+    import re as _re
+    maps = {
+        'fr': {
+            'Discover. Plan. Experience Morocco.': 'Découvrir. Planifier. Vivre le Maroc.',
+            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'Le guide touristique et culturel de référence pour explorer le Maroc.',
+            'RECOMMENDED PAGES': 'PAGES RECOMMANDÉES',
+            'TRAVEL CATEGORIES': 'CATÉGORIES DE VOYAGE',
+            'CONNECT': 'SUIVEZ-NOUS',
+            'Follow our YouTube channel for video travel guides:': 'Suivez notre chaîne YouTube pour nos guides vidéo :', 'All Destinations ->': 'Toutes les destinations ->',
+            'Travel Blog & Tips': 'Blog Voyage & Conseils',
+            'Authentic Riads & Hotels': 'Riads & Hôtels Authentiques',
+            'Moroccan Gastronomy & Food': 'Gastronomie & Cuisine Marocaine',
+            'Desert Tours & Activities': 'Désert & Activités',
+            'Transport & Rental Cars': 'Transport & Location de Voiture',
+            'Circuits & Itineraries': 'Circuits & Itinéraires',
+        },
+        'es': {
+            'Discover. Plan. Experience Morocco.': 'Descubre. Planifica. Vive Marruecos.',
+            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'La guía turística y cultural de referencia para recorrer Marruecos.',
+            'RECOMMENDED PAGES': 'PÁGINAS RECOMENDADAS',
+            'TRAVEL CATEGORIES': 'CATEGORÍAS DE VIAJE',
+            'CONNECT': 'CONECTA',
+            'Follow our YouTube channel for video travel guides:': 'Sigue nuestro canal de YouTube para guías en vídeo:', 'All Destinations ->': 'Todos los destinos ->',
+            'Travel Blog & Tips': 'Blog de Viajes y Consejos',
+            'Authentic Riads & Hotels': 'Riads y Hoteles Auténticos',
+            'Moroccan Gastronomy & Food': 'Gastronomía y Cocina Marroquí',
+            'Desert Tours & Activities': 'Desierto y Actividades',
+            'Transport & Rental Cars': 'Transporte y Alquiler de Coches',
+            'Circuits & Itineraries': 'Circuitos e Itinerarios',
+        },
+        'ar': {
+            'Discover. Plan. Experience Morocco.': 'اكتشف. خطط. عش تجربة المغرب.',
+            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'الدليل السياحي والثقافي الشامل لاستكشاف المغرب.',
+            'RECOMMENDED PAGES': 'صفحات مقترحة',
+            'TRAVEL CATEGORIES': 'تصنيفات السفر',
+            'CONNECT': 'تواصل معنا',
+            'Follow our YouTube channel for video travel guides:': 'تابع قناتنا على يوتيوب لأدلة السفر المصورة:',
+            'All Destinations ->': 'جميع الوجهات ->',
+            'Travel Blog & Tips': 'مدونة السفر والنصائح',
+            'Authentic Riads & Hotels': 'رياض وفنادق أصيلة',
+            'Moroccan Gastronomy & Food': 'المطبخ المغربي وفن الطهي',
+            'Desert Tours & Activities': 'رحلات الصحراء والأنشطة',
+            'Transport & Rental Cars': 'النقل وكراء السيارات',
+            'Circuits & Itineraries': 'مسارات وجولات',
+        },
+    }
+    breadcrumb = {
+        'fr': ('ACCUEIL', 'BLOG'),
+        'es': ('INICIO', 'BLOG'),
+        'ar': ('الرئيسية', 'المدونة'),
+    }
+    city_words = {
+        'fr': {'Travel Guide': 'Guide de', 'Wild Coast': 'Côte Sauvage', 'Silver City': "Ville d'Argent", 'Sun & Beach': 'Soleil & Plage', 'Blue Pearl': 'Perle Bleue', 'Guide': 'Guide'},
+        'es': {'Travel Guide': 'Guía de', 'Wild Coast': 'Costa Salvaje', 'Silver City': 'Ciudad de la Plata', 'Sun & Beach': 'Sol y Playa', 'Blue Pearl': 'Perla Azul', 'Guide': 'Guía'},
+        'ar': {'Travel Guide': 'دليل', 'Wild Coast': 'ساحل', 'Silver City': 'مدينة الفضة', 'Sun & Beach': 'شاطئ و', 'Blue Pearl': 'الجوهرة الزرقاء', 'Guide': 'دليل'},
+    }
+    for loc, dic in maps.items():
+        fp = _P(loc) / 'blog' / 'index.html'
+        if not fp.exists():
+            continue
+        html = fp.read_text(encoding='utf-8')
+        home_lbl, blog_lbl = breadcrumb[loc]
+        html = _re.sub(
+            r'(<a\b[^>]*>)\s*HOME\s*(</a>\s*/\s*<span\b[^>]*>)\s*BLOG\s*(</span>)',
+            lambda m, h=home_lbl, b=blog_lbl: m.group(1) + h + m.group(2) + b + m.group(3),
+            html, count=1, flags=_re.I,
+        )
+        html = _re.sub(
+            r'(>)\s*HOME\s*/\s*BLOG\s*(<)',
+            lambda m, h=home_lbl, b=blog_lbl: m.group(1) + h + ' / ' + b + m.group(2),
+            html, count=1, flags=_re.I,
+        )
+        def _tr_footer(m):
+            seg = m.group(0)
+            for k, v in dic.items():
+                seg = seg.replace(k, v)
+            def _city_sub(cm):
+                city, suffix = cm.group(1).strip(), cm.group(2).strip()
+                cw = city_words[loc]
+                if loc == 'ar':
+                    return '>' + cw.get(suffix, suffix) + ' ' + city + '<'
+                if suffix == 'Travel Guide':
+                    return '>' + cw[suffix] + ' ' + city + '<'
+                return '>' + city + ' — ' + cw.get(suffix, suffix) + '<'
+            seg = _re.sub(r'>([A-Za-zÀ-ÿ -]+?)\s+(Travel Guide|Wild Coast|Silver City|Sun & Beach|Blue Pearl|Guide)<', _city_sub, seg)
+            return seg
+        html = _re.sub(r'<footer\b[^>]*>.*?</footer>', _tr_footer, html, count=1, flags=_re.S)
+        fp.write_text(html, encoding='utf-8')
+
+if __name__ == '__main__':
+    _mtm_translate_hub_footers()

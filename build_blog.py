@@ -188,7 +188,14 @@ def _mtm_finalize_hub(page, lang):
         "es": "Blog de Viajes a Marruecos",
         "ar": "مدونة السفر إلى المغرب",
     }
-    descs = {
+    seo_descs = {
+    "en": "Complete Morocco travel blog: city guides, itineraries, local food, architecture, and practical tips to plan your trip across Marrakech, Chefchaouen, Fes, and the coast.",
+    "fr": "Blog voyage Maroc complet : guides par ville, itinéraires, gastronomie locale, architecture et conseils pratiques pour préparer votre séjour à Marrakech, Chefchaouen, Fès et sur la côte.",
+    "es": "Blog completo de viajes a Marruecos: guías por ciudad, itinerarios, gastronomía local, arquitectura y consejos prácticos para organizar tu ruta.",
+    "ar": "مدونة سفر شاملة إلى المغرب: أدلة المدن، مسارات الرحلات، المأكولات المحلية، العمارة ونصائح عملية لتخطيط رحلتك.",
+}
+
+descs = {
         "en": "Field guides, city itineraries, Moroccan gastronomy, architecture, and practical travel notes.",
         "fr": "Guides terrain, itinéraires, gastronomie marocaine, architecture et conseils pratiques.",
         "es": "Guías prácticas, itinerarios, gastronomía marroquí, arquitectura y consejos de viaje.",
@@ -196,14 +203,14 @@ def _mtm_finalize_hub(page, lang):
     }
     hero = (
         '<section data-mtm-hero="1" class="w-full bg-[#185336] text-white">'
-        '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">'
+        '<div class="max-w-[90rem] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">'
         '<nav class="text-xs font-semibold tracking-widest uppercase text-[#C29862] mb-3" aria-label="Breadcrumb">'
         '<a href="../../index.html" class="hover:underline">Home</a>'
         '<span class="mx-2 text-white/60">/</span>'
         '<span class="text-white">Blog</span>'
         '</nav>'
         f'<h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">{titles.get(lang, titles["en"])}</h1>'
-        f'<p class="text-white/90 text-base sm:text-lg max-w-3xl">{descs.get(lang, descs["en"])}</p>'
+        f'<p class="text-white/90 text-base sm:text-lg max-w-3xl">{seo_descs.get(lang, descs.get(lang, descs["en"]))}</p>'
         '</div></section>'
     )
     page = _re.sub(r'<section[^>]*data-mtm-hero="1"[^>]*>.*?</section>\s*', '', page, flags=_re.S)
@@ -433,18 +440,7 @@ def build_hubs(items):
         page = f"""{head_tpl}
 <body class="min-h-screen flex flex-col bg-[#F6F3EB] text-sombre">
   {header_html}
-  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><nav aria-label="Breadcrumb" class="text-xs text-sombre/70 mb-2">
-      <a href="../../{l}/" class="hover:text-vert">{ui['home']}</a>
-      <span class="mx-1">/</span>
-      <span>{ui['blog']}</span>
-    </nav>
-    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="text-xs uppercase tracking-widest text-vert font-semibold">{ui['kicker']}</p>
-        <h2 class="text-2xl sm:text-3xl font-bold mt-1">{ui['title']} ({l.upper()})</h2>
-      </div>
-      <p id="mtm-count" class="text-sm opacity-75">{len(records)} {ui['showing']}</p>
-    </div>
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><div class="mb-6 flex items-center justify-end"><p id="mtm-count" class="text-sm opacity-75">{len(records)} {ui['showing']}</p></div>
 
     <section class="mb-8 rounded-2xl border border-sable/30 bg-white/70 p-4 sm:p-5 shadow-sm space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3">

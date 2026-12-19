@@ -1051,12 +1051,15 @@ def _mtm_final_hero_sync():
                 tag = m.group(0)
                 if 'id="article-hero-img"' not in tag and "id='article-hero-img'" not in tag:
                     return tag
-                tm = _re.search(r'data-topic-hero=["\']([^"\']+)["\']', tag)
-                if not tm:
+                cands = []
+                for pat in (r'data-topic-hero=["\']([^"\']+)["\']', r"this\.src=['\"]([^'\"]+)['\"]"):
+                    mm = _re.search(pat, tag)
+                    if mm:
+                        cands.append(mm.group(1))
+                cand = next((c for c in cands if _P(c.replace('../../', '')).exists()), None)
+                if not cand:
                     return tag
-                cand = tm.group(1)
-                if not _P(cand.replace('../../', '')).exists():
-                    return tag
+                tag = _re.sub(r'data-topic-hero=["\'][^"\']*["\']', f'data-topic-hero="{cand}"', tag)
                 tag = _re.sub(r'data-city-hero=["\'][^"\']*["\']', f'data-city-hero="{cand}"', tag)
                 tag = _re.sub(r'(\s)src=["\'][^"\']*["\']', lambda x: x.group(1) + f'src="{cand}"', tag, count=1)
                 return tag

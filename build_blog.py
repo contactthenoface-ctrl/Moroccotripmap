@@ -181,7 +181,100 @@ GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'e
 
 
 
-MTM_NAV_FIX = '<script data-mtm-nav-fix="1">(function(){function t(id){var e=document.getElementById(id);if(e)e.classList.toggle("hidden");}window.toggleMobileCategories=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();var d=document.getElementById("mobile-categories-dropdown"),a=document.getElementById("categories-arrow");if(!d)return;var o=d.classList.contains("hidden");d.classList.toggle("hidden",!o);if(a)a.classList.toggle("rotate-180",o);};document.addEventListener("click",function(ev){var x=ev.target;var lb=x.closest&&x.closest("#lang-menu-button");var cb=x.closest&&x.closest("#categories-menu-container>button");var mb=x.closest&&x.closest("#mobile-menu-btn");var mcb=x.closest&&x.closest("[onclick*=\"toggleMobileCategories\"]");if(lb){ev.preventDefault();ev.stopPropagation();t("lang-menu-dropdown");return;}if(cb){ev.preventDefault();ev.stopPropagation();t("categories-menu-dropdown");return;}if(mb){ev.preventDefault();ev.stopPropagation();t("mobile-menu");return;}if(mcb){ev.preventDefault();ev.stopPropagation();window.toggleMobileCategories(ev);return;}["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){var d=document.getElementById(id);if(d&&!d.contains(x))d.classList.add("hidden");});},true);})();</script>'
+
+
+MTM_NAV_FIX = """<script data-mtm-nav-fix="1">
+(function(){
+  var LANGS = ["en","fr","es","ar"];
+  function targetBlogUrl(lang){
+    var m = location.pathname.match(/^(.*\/)(en|fr|es|ar)(\/blog(?:\/.*)?)$/);
+    if (m) return m[1] + lang + m[3];
+    return "/Moroccotripmap/" + lang + "/blog/";
+  }
+  function switchLang(lang){
+    if (!lang) return;
+    lang = String(lang).toLowerCase().trim();
+    if (LANGS.indexOf(lang) === -1) return;
+    try { localStorage.setItem("preferred_lang", lang); } catch(e){}
+    location.href = targetBlogUrl(lang);
+  }
+  function toggleHidden(id){
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle("hidden");
+  }
+  window.toggleMobileCategories = function(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var dd = document.getElementById("mobile-categories-dropdown");
+    var ar = document.getElementById("categories-arrow");
+    if (!dd) return;
+    var open = dd.classList.contains("hidden");
+    dd.classList.toggle("hidden", !open);
+    if (ar) ar.classList.toggle("rotate-180", open);
+  };
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var langItem = t.closest("[onclick*='switchLanguage'], [data-lang]");
+    if (langItem){
+      var code = langItem.getAttribute("data-lang") || "";
+      if (!code){
+        var oc = langItem.getAttribute("onclick") || "";
+        var m = oc.match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);
+        if (m) code = m[1];
+      }
+      if (code){
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        switchLang(code);
+        return;
+      }
+    }
+
+    if (t.closest("#lang-menu-button")){
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      var cat = document.getElementById("categories-menu-dropdown");
+      if (cat) cat.classList.add("hidden");
+      toggleHidden("lang-menu-dropdown");
+      return;
+    }
+
+    if (t.closest("#categories-menu-container > button")){
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      var lng = document.getElementById("lang-menu-dropdown");
+      if (lng) lng.classList.add("hidden");
+      toggleHidden("categories-menu-dropdown");
+      return;
+    }
+
+    if (t.closest("#mobile-menu-btn")){
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      toggleHidden("mobile-menu");
+      return;
+    }
+
+    if (t.closest("[onclick*='toggleMobileCategories']")){
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      window.toggleMobileCategories(e);
+      return;
+    }
+
+    ["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){
+      var dd = document.getElementById(id);
+      if (dd && !dd.contains(t)) dd.classList.add("hidden");
+    });
+  }, true);
+})();
+</script>"""
 
 def _mtm_finalize_hub(page, lang):
     import re as _re
@@ -280,6 +373,9 @@ def _mtm_finalize_hub(page, lang):
     page = str(page) + "\n" + (str(js[0]) if isinstance(js, tuple) else str(js))
     if "data-mtm-nav-fix" not in page:
         page = page + MTM_NAV_FIX
+    if "data-mtm-nav-fix" not in page:
+        page = page + MTM_NAV_FIX
+
     return page
 
 def build_hubs(items):

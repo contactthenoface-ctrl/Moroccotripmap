@@ -115,36 +115,7 @@
   }
 
   function syncLangMenu() {
-    var btn = document.getElementById("lang-menu-button");
-    if (btn) {
-      cleanFlagNodes(btn);
-      var badge = btn.querySelector('[data-lang-badge="1"]') || btn.querySelector("span");
-      if (!badge) {
-        badge = document.createElement("span");
-        badge.dataset.langBadge = "1";
-        btn.appendChild(badge);
-      }
-      badge.dataset.langBadge = "1";
-      badge.textContent = cur.badge;
-
-      var flagSpan = document.createElement("span");
-      flagSpan.textContent = cur.flag;
-      btn.insertBefore(flagSpan, badge);
-    }
-
-    var dd = document.getElementById("lang-menu-dropdown");
-    if (dd) {
-      dd.innerHTML = LANGS.map(function (item) {
-        var active = item.code === lang ? " font-bold bg-[#f6f3ec]" : "";
-        return (
-          '<a href="' + item.href + '" data-lang="' + item.code + '" ' +
-          'class="flex items-center gap-2 px-4 py-2.5 text-sm text-sombre hover:bg-[#f6f3ec] transition' + active + '">' +
-          '<span>' + item.flag + '</span>' +
-          '<span>' + item.label + '</span>' +
-          '</a>'
-        );
-      }).join("");
-    }
+    // Géré par le composant natif injecté depuis la référence
   }
 
   function translateSubs(root) {

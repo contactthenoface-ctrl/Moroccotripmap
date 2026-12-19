@@ -1115,6 +1115,7 @@ def _mtm_fix_months_and_dup_text():
             'october': 'أكتوبر', 'november': 'نوفمبر', 'december': 'ديسمبر',
         },
     }
+    opt_re = _re.compile(r'(<option\b[^>]*>)([\s\S]*?)(</option>)', _re.I)
     for loc, mmap in months.items():
         bdir = _P(loc) / 'blog'
         if not bdir.exists():
@@ -1124,16 +1125,17 @@ def _mtm_fix_months_and_dup_text():
                 continue
             h = fp.read_text(encoding='utf-8', errors='ignore')
             def _opt(m):
-                txt = _re.sub(r'<[^>]+>', '', m.group(2)).strip()
+                inner = _re.sub(r'<[^>]+>', '', m.group(2))
+                txt = ' '.join(inner.split()).strip()
                 low = txt.lower()
                 if low in mmap:
                     return f'{m.group(1)}{mmap[low]}{m.group(3)}'
                 key = _re.sub(r'\s*\(\d+\)\s*$', '', low).strip()
                 if key in mmap:
-                    suffix = txt[len(_re.sub(r'\s*\(\d+\)\s*$', '', txt)):]
-                    return f'{m.group(1)}{mmap[key]}{suffix}{m.group(3)}'
+                    suf = txt[len(_re.sub(r'\s*\(\d+\)\s*$', '', txt)):]
+                    return f'{m.group(1)}{mmap[key]}{suf}{m.group(3)}'
                 return m.group(0)
-            h = _re.sub(r'(<option\b[^>]*>)(.*?)(</option>)', _opt, h, flags=_re.S | _re.I)
+            h = opt_re.sub(_opt, h)
             if loc == 'ar':
                 h = _re.sub(r'([\u0600-\u06FF]\.?\s*)[A-Z][a-z]+(?:\s+[a-zA-Z\-\.]+){4,}', r'\1', h)
                 h = _re.sub(r'\.\.+', '.', h)
@@ -1142,7 +1144,7 @@ def _mtm_fix_months_and_dup_text():
                 '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
                 f'var M={m_json};var rx=new RegExp("\\s*\\(\\d+\\)\\s*$");'
                 'function fix(){var opts=document.querySelectorAll("option");'
-                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").trim();'
+                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").replace(/\s+/g," ").trim();'
                 'var low=t.toLowerCase();if(M[low]){opts[i].textContent=M[low];continue;}'
                 'var m=rx.exec(low);var k=m?low.slice(0,m.index).trim():low;'
                 'if(M[k]){var suf=m?t.slice(m.index):"";opts[i].textContent=M[k]+suf;}}}'

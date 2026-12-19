@@ -20,47 +20,116 @@
   ];
 
   var LABELS = {
-    en: { home: "Home", cities: "Cities & Destinations", cats: "Categories", history: "History of Morocco", blog: "Blog", contact: "Contact", guides: "City Guides" },
-    fr: { home: "Accueil", cities: "Villes & Destinations", cats: "Catégories", history: "Histoire du Maroc", blog: "Blog", contact: "Contact", guides: "Guides villes" },
-    es: { home: "Inicio", cities: "Ciudades y Destinos", cats: "Categorías", history: "Historia de Marruecos", blog: "Blog", contact: "Contacto", guides: "Guías de ciudades" },
-    ar: { home: "الرئيسية", cities: "المدن والوجهات", cats: "التصنيفات", history: "تاريخ المغرب", blog: "المدونة", contact: "اتصل بنا", guides: "أدلة المدن" }
+    en: {
+      home: "Home", cities: "Cities & Destinations", cats: "Categories",
+      history: "History of Morocco", blog: "Blog", contact: "Contact", guides: "City Guides",
+      subs: {
+        stays: "Stays & Riads",
+        gastronomy: "Gastronomy",
+        experiences: "Experiences",
+        monuments: "Monuments & Museums",
+        transport: "Transport & Rental",
+        itineraries: "Itineraries",
+        guides: "Travel Guides"
+      }
+    },
+    fr: {
+      home: "Accueil", cities: "Villes & Destinations", cats: "Catégories",
+      history: "Histoire du Maroc", blog: "Blog", contact: "Contact", guides: "Guides villes",
+      subs: {
+        stays: "Riads & Hébergements",
+        gastronomy: "Gastronomie",
+        experiences: "Expériences",
+        monuments: "Monuments & Musées",
+        transport: "Transport & Location",
+        itineraries: "Itinéraires",
+        guides: "Guides de voyage"
+      }
+    },
+    es: {
+      home: "Inicio", cities: "Ciudades y Destinos", cats: "Categorías",
+      history: "Historia de Marruecos", blog: "Blog", contact: "Contacto", guides: "Guías de ciudades",
+      subs: {
+        stays: "Riads y Alojamientos",
+        gastronomy: "Gastronomía",
+        experiences: "Experiencias",
+        monuments: "Monumentos y Museos",
+        transport: "Transporte y Alquiler",
+        itineraries: "Itinerarios",
+        guides: "Guías de viaje"
+      }
+    },
+    ar: {
+      home: "الرئيسية", cities: "المدن والوجهات", cats: "الفئات",
+      history: "تاريخ المغرب", blog: "المدونة", contact: "اتصل بنا", guides: "أدلة المدن",
+      subs: {
+        stays: "الإقامة والرياض",
+        gastronomy: "المطبخ المغربي",
+        experiences: "تجارب سياحية",
+        monuments: "المآثر والمتاحف",
+        transport: "النقل والكراء",
+        itineraries: "مسارات الرحلات",
+        guides: "أدلة السفر"
+      }
+    }
   };
 
   var cur = LANGS.find(function (x) { return x.code === lang; }) || LANGS[0];
   var t = LABELS[lang] || LABELS.en;
 
-  function replaceLabelInElement(el, newText) {
-    // Si un enfant direct contient le libellé (ex. <span>Home</span>), on ne remplace que lui pour garder flèches/icônes
+  function setTextPreserveIcons(el, val) {
     var kids = Array.prototype.slice.call(el.children || []);
     for (var i = 0; i < kids.length; i++) {
       var k = kids[i];
-      var kt = (k.textContent || "").trim();
-      if (/^(Home|Accueil|Inicio|الرئيسية|Cities\s*&\s*Destinations|Villes\s*&\s*Destinations|Ciudades\s*y\s*Destinos|المدن\s*والوجهات|Categories|Catégories|Categorías|التصنيفات|History\s*of\s*Morocco|Histoire\s*du\s*Maroc|Historia\s*de\s*Marruecos|تاريخ\s*المغرب|Blog|المدونة|Contact|Contacto|اتصل\s*بنا)$/i.test(kt)) {
-        k.textContent = newText;
+      if (!k.querySelector("svg,img") && (k.textContent || "").trim()) {
+        k.textContent = val;
         return;
       }
     }
-    // Sinon remplacer le premier nœud texte non vide
     for (var j = 0; j < el.childNodes.length; j++) {
       var n = el.childNodes[j];
       if (n.nodeType === 3 && n.nodeValue.trim()) {
-        n.nodeValue = " " + newText + " ";
+        n.nodeValue = " " + val + " ";
         return;
       }
     }
-    el.textContent = newText;
+    el.textContent = val;
+  }
+
+  function cleanFlagNodes(btn) {
+    // Supprime les emojis drapeaux en double (ex. 🇬🇧 à côté de 🇲🇦)
+    var flagRe = /[\uD83C][\uDDE6-\uDDFF]{2}/g;
+    for (var i = btn.childNodes.length - 1; i >= 0; i--) {
+      var n = btn.childNodes[i];
+      if (n.nodeType === 3 && flagRe.test(n.nodeValue)) {
+        btn.removeChild(n);
+      }
+    }
+    btn.querySelectorAll("span").forEach(function (sp) {
+      if (sp.dataset.langBadge === "1") return;
+      var txt = (sp.textContent || "").trim();
+      if (txt && flagRe.test(txt) && txt.replace(flagRe, "").trim() === "") {
+        sp.remove();
+      }
+    });
   }
 
   function syncLangMenu() {
     var btn = document.getElementById("lang-menu-button");
     if (btn) {
-      var badgeEl = btn.querySelector("[data-lang-badge], span");
-      if (badgeEl) badgeEl.textContent = cur.badge;
-      var flagEl = btn.querySelector("[data-lang-flag]");
-      if (flagEl) flagEl.textContent = cur.flag;
-      else if (btn.firstChild && btn.firstChild.nodeType === 3 && btn.firstChild.nodeValue.trim().length <= 4) {
-        btn.firstChild.nodeValue = cur.flag + " ";
+      cleanFlagNodes(btn);
+      var badge = btn.querySelector('[data-lang-badge="1"]') || btn.querySelector("span");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.dataset.langBadge = "1";
+        btn.appendChild(badge);
       }
+      badge.dataset.langBadge = "1";
+      badge.textContent = cur.badge;
+
+      var flagSpan = document.createElement("span");
+      flagSpan.textContent = cur.flag;
+      btn.insertBefore(flagSpan, badge);
     }
 
     var dd = document.getElementById("lang-menu-dropdown");
@@ -78,6 +147,28 @@
     }
   }
 
+  function translateSubs(root) {
+    var map = [
+      [/^Stays\s*&\s*Riads$/i, t.subs.stays],
+      [/^Gastronomy$/i, t.subs.gastronomy],
+      [/^Experiences$/i, t.subs.experiences],
+      [/^Monuments\s*&\s*Museums$/i, t.subs.monuments],
+      [/^Transport\s*&\s*Rental$/i, t.subs.transport],
+      [/^Itineraries$/i, t.subs.itineraries],
+      [/^Travel\s*Guides$/i, t.subs.guides]
+    ];
+    root.querySelectorAll("a, button, span").forEach(function (el) {
+      if (el.closest("#lang-menu-dropdown")) return;
+      var txt = (el.textContent || "").trim();
+      for (var i = 0; i < map.length; i++) {
+        if (map[i][0].test(txt)) {
+          setTextPreserveIcons(el, map[i][1]);
+          break;
+        }
+      }
+    });
+  }
+
   function syncDrawer() {
     var dr = document.getElementById("mobile-menu");
     if (!dr) return;
@@ -90,14 +181,16 @@
     dr.querySelectorAll("a, button, span").forEach(function (el) {
       if (el.closest("#lang-menu-dropdown")) return;
       var txt = (el.textContent || "").trim();
-      if (/^(Home|Accueil|Inicio|الرئيسية)$/i.test(txt)) replaceLabelInElement(el, t.home);
-      else if (/^(Cities\s*&\s*Destinations|Villes\s*&\s*Destinations|Ciudades\s*y\s*Destinos|المدن\s*والوجهات)$/i.test(txt)) replaceLabelInElement(el, t.cities);
-      else if (/^(Categories|Catégories|Categorías|التصنيفات)$/i.test(txt)) replaceLabelInElement(el, t.cats);
-      else if (/^(History\s*of\s*Morocco|Histoire\s*du\s*Maroc|Historia\s*de\s*Marruecos|تاريخ\s*المغرب)$/i.test(txt)) replaceLabelInElement(el, t.history);
-      else if (/^(Blog|المدونة)$/i.test(txt)) replaceLabelInElement(el, t.blog);
-      else if (/^(Contact|Contacto|اتصل\s*بنا)$/i.test(txt)) replaceLabelInElement(el, t.contact);
-      else if (/^City\s*Guides$/i.test(txt)) replaceLabelInElement(el, t.guides);
+      if (/^(Home|Accueil|Inicio|الرئيسية)$/i.test(txt)) setTextPreserveIcons(el, t.home);
+      else if (/^(Cities\s*&\s*Destinations|Villes\s*&\s*Destinations|Ciudades\s*y\s*Destinos|المدن\s*والوجهات)$/i.test(txt)) setTextPreserveIcons(el, t.cities);
+      else if (/^(Categories|Catégories|Categorías|التصنيفات|الفئات)$/i.test(txt)) setTextPreserveIcons(el, t.cats);
+      else if (/^(History\s*of\s*Morocco|Histoire\s*du\s*Maroc|Historia\s*de\s*Marruecos|تاريخ\s*المغرب)$/i.test(txt)) setTextPreserveIcons(el, t.history);
+      else if (/^(Blog|المدونة)$/i.test(txt)) setTextPreserveIcons(el, t.blog);
+      else if (/^(Contact|Contacto|اتصل\s*بنا)$/i.test(txt)) setTextPreserveIcons(el, t.contact);
+      else if (/^(City\s*Guides|أدلة\s*المدن)$/i.test(txt)) setTextPreserveIcons(el, t.guides);
     });
+
+    translateSubs(dr);
   }
 
   function syncAll() {
@@ -110,6 +203,6 @@
   } else {
     syncAll();
   }
-  setTimeout(syncAll, 200);
-  setTimeout(syncAll, 700);
+  setTimeout(syncAll, 250);
+  setTimeout(syncAll, 800);
 })();

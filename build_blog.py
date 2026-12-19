@@ -1142,9 +1142,9 @@ def _mtm_fix_months_and_dup_text():
             m_json = _json.dumps(mmap, ensure_ascii=False)
             js = (
                 '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
-                f'var M={m_json};var rx=new RegExp("\\s*\\(\\d+\\)\\s*$");'
+                f'var M={m_json};var rx=new RegExp("\\s*\\(\\d+\\)\\s*$");var sp=new RegExp("\\s+","g");'
                 'function fix(){var opts=document.querySelectorAll("option");'
-                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").replace(/\s+/g," ").trim();'
+                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").replace(sp," ").trim();'
                 'var low=t.toLowerCase();if(M[low]){opts[i].textContent=M[low];continue;}'
                 'var m=rx.exec(low);var k=m?low.slice(0,m.index).trim():low;'
                 'if(M[k]){var suf=m?t.slice(m.index):"";opts[i].textContent=M[k]+suf;}}}'

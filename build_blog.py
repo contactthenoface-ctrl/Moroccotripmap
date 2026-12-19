@@ -776,3 +776,64 @@ def _mtm_translate_hub_footers():
 
 if __name__ == '__main__':
     _mtm_translate_hub_footers()
+
+# --- MTM hub footer cities i18n ---
+def _mtm_translate_hub_footer_cities():
+    from pathlib import Path as _P
+    import re as _re
+    cities = {
+        'Marrakech': {'fr': 'Marrakech', 'es': 'Marrakech', 'ar': '\u0645\u0631\u0627\u0643\u0634'},
+        'Fes':       {'fr': 'F\u00e8s',       'es': 'Fez',       'ar': '\u0641\u0627\u0633'},
+        'Azilal':    {'fr': 'Azilal',    'es': 'Azilal',    'ar': '\u0623\u0632\u064a\u0644\u0627\u0644'},
+        'Sidi Ifni': {'fr': 'Sidi Ifni', 'es': 'Sidi Ifni', 'ar': '\u0633\u064a\u062f\u064a \u0625\u0641\u0646\u064a'},
+        'Tiznit':    {'fr': 'Tiznit',    'es': 'Tiznit',    'ar': '\u062a\u064a\u0632\u0646\u064a\u062a'},
+        'Agadir':    {'fr': 'Agadir',    'es': 'Agadir',    'ar': '\u0623\u0643\u0627\u062f\u064a\u0631'},
+        'Chefchaouen': {'fr': 'Chefchaouen', 'es': 'Chefchaouen', 'ar': '\u0634\u0641\u0634\u0627\u0648\u0646'},
+        'Casablanca': {'fr': 'Casablanca', 'es': 'Casablanca', 'ar': '\u0627\u0644\u062f\u0627\u0631 \u0627\u0644\u0628\u064a\u0636\u0627\u0621'},
+    }
+    all_dest = {
+        'fr': 'Toutes les destinations \u2192',
+        'es': 'Todos los destinos \u2192',
+        'ar': '\u062c\u0645\u064a\u0639 \u0627\u0644\u0648\u062c\u0647\u0627\u062a \u2190',
+    }
+    labels = {
+        'fr': {'guide': 'Guide de', 'coast': 'C\u00f4te Sauvage', 'silver': "Ville d'Argent", 'beach': 'Soleil & Plage', 'pearl': 'Perle Bleue'},
+        'es': {'guide': 'Gu\u00eda de', 'coast': 'Costa Salvaje', 'silver': 'Ciudad de la Plata', 'beach': 'Sol y Playa', 'pearl': 'Perla Azul'},
+        'ar': {'guide': '\u062f\u0644\u064a\u0644', 'coast': '\u0633\u0627\u062d\u0644', 'silver': '\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0641\u0636\u0629', 'beach': '\u0634\u0627\u0637\u0626', 'pearl': '\u0627\u0644\u062c\u0648\u0647\u0631\u0629 \u0627\u0644\u0632\u0631\u0642\u0627\u0621'},
+    }
+    city_pat = '|'.join(_re.escape(k) for k in cities)
+    for loc in ('fr', 'es', 'ar'):
+        fp = _P(loc) / 'blog' / 'index.html'
+        if not fp.exists():
+            continue
+        html = fp.read_text(encoding='utf-8')
+        def _tr_footer(m):
+            seg = m.group(0)
+            seg = _re.sub(r'(?:All Destinations\s*(?:->|\u2192)|->\s*All Destinations)', all_dest[loc], seg)
+            def _sub_link(lm):
+                open_tag, txt, close_tag = lm.group(1), lm.group(2).strip(), lm.group(3)
+                cm = _re.search(rf'({city_pat})', txt)
+                if not cm:
+                    return lm.group(0)
+                en_city = cm.group(1)
+                c_loc = cities[en_city][loc]
+                lb = labels[loc]
+                low = txt.lower()
+                if 'wild coast' in low or '\u0633\u0627\u062d\u0644' in txt:
+                    new_txt = f"{c_loc} \u2014 {lb['coast']}" if loc != 'ar' else f"{lb['coast']} {c_loc}"
+                elif 'silver city' in low or '\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0641\u0636\u0629' in txt:
+                    new_txt = f"{c_loc} \u2014 {lb['silver']}" if loc != 'ar' else f"{lb['silver']} {c_loc}"
+                elif 'sun & beach' in low or 'sun &amp; beach' in low or '\u0634\u0627\u0637\u0626' in txt:
+                    new_txt = f"{c_loc} \u2014 {lb['beach']}" if loc != 'ar' else f"{lb['beach']} {c_loc}"
+                elif 'blue pearl' in low or '\u0627\u0644\u062c\u0648\u0647\u0631\u0629 \u0627\u0644\u0632\u0631\u0642\u0627\u0621' in txt:
+                    new_txt = f"{c_loc} \u2014 {lb['pearl']}" if loc != 'ar' else f"{lb['pearl']} {c_loc}"
+                else:
+                    new_txt = f"{lb['guide']} {c_loc}"
+                return open_tag + new_txt + close_tag
+            seg = _re.sub(r'(<a\b[^>]*>)(.*?)(</a>)', _sub_link, seg, flags=_re.S | _re.I)
+            return seg
+        html = _re.sub(r'<footer\b[^>]*>.*?</footer>', _tr_footer, html, count=1, flags=_re.S)
+        fp.write_text(html, encoding='utf-8')
+
+if __name__ == '__main__':
+    _mtm_translate_hub_footer_cities()

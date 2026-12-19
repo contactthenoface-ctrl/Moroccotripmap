@@ -138,7 +138,7 @@ def fix_relative_paths(doc_html):
 
 def _mtm_normalize_img_paths(html: str) -> str:
     import re as _r
-    html = _r.sub(r'(?i)(?:(?<=["\'= (]))(?:\.\./)+images/', '/Moroccotripmap/images/', html)
+    html = _r.sub(r'(?i)(?:\.\./)+images/', '/Moroccotripmap/images/', html)
     html = _r.sub(r'(?i)/(?:en|fr|es|ar)/images/', '/Moroccotripmap/images/', html)
     aliases = {
         "/Moroccotripmap/images/marrakech/marrakech-food-guide.webp": "/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp",
@@ -545,7 +545,7 @@ def build_hubs(items):
         page = page.replace("__MTM_TAILWIND_CONFIG__", tw_block)
         page = page.replace("  __MTM_LANG_GUARD__", "  <script>\n  (function () {\n    const langs = ['en', 'fr', 'es', 'ar'];\n    const cur = langs.find((x) => location.pathname.includes('/' + x + '/blog/')) || 'en';\n    document.addEventListener('click', function (e) {\n      const el = e.target.closest('[data-lang], [data-locale]');\n      if (!el) return;\n      const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();\n      if (langs.includes(raw)) {\n        e.preventDefault();\n        \n        localStorage.setItem('preferred_lang', raw);\n        location.href = location.pathname.replace('/' + cur + '/blog/', '/' + raw + '/blog/');\n      }\n    }, true);\n  })();\n  </script>")
         page = _mtm_finalize_hub(page, l)
-        out.write_text(page, encoding="utf-8")
+        out.write_text(_mtm_normalize_img_paths(page), encoding="utf-8")
     print("Hubs générés pour:", ", ".join(LANGS))
 def main():
     items = json.loads((ROOT / "blog/articles.json").read_text(encoding="utf-8"))
@@ -571,7 +571,7 @@ def _mtm_attach_hub_script():
                 _h = _h.replace("</body>", tag + "</body>", 1)
             else:
                 _h = _h + tag
-            _fp.write_text(_h, encoding="utf-8")
+            _fp.write_text(_mtm_normalize_img_paths(_h), encoding="utf-8")
 
 if __name__ == "__main__":
     _mtm_attach_hub_script()
@@ -669,7 +669,7 @@ def _mtm_sync_native_lang_menu():
         _h = _re.sub(r'(<span[^>]*id="current-lang"[^>]*>)[^<]*(</span>)', lambda m, c=_loc.upper(): m.group(1) + c + m.group(2), _h, count=1)
         inject = sync_js + nav_js
         _h = _h.replace('</body>', inject + '</body>', 1) if '</body>' in _h else _h + inject
-        _fp.write_text(_h, encoding='utf-8')
+        _fp.write_text(_mtm_normalize_img_paths(_h), encoding="utf-8")
 if __name__ == '__main__':
     _mtm_sync_native_lang_menu()
 
@@ -789,7 +789,7 @@ def _mtm_translate_hub_footers():
             seg = _re.sub(r'>([A-Za-zÀ-ÿ -]+?)\s+(Travel Guide|Wild Coast|Silver City|Sun & Beach|Blue Pearl|Guide)<', _city_sub, seg)
             return seg
         html = _re.sub(r'<footer\b[^>]*>.*?</footer>', _tr_footer, html, count=1, flags=_re.S)
-        fp.write_text(html, encoding='utf-8')
+        fp.write_text(_mtm_normalize_img_paths(html), encoding="utf-8")
 
 if __name__ == '__main__':
     _mtm_translate_hub_footers()
@@ -850,7 +850,7 @@ def _mtm_translate_hub_footer_cities():
             seg = _re.sub(r'(<a\b[^>]*>)(.*?)(</a>)', _sub_link, seg, flags=_re.S | _re.I)
             return seg
         html = _re.sub(r'<footer\b[^>]*>.*?</footer>', _tr_footer, html, count=1, flags=_re.S)
-        fp.write_text(html, encoding='utf-8')
+        fp.write_text(_mtm_normalize_img_paths(html), encoding="utf-8")
 
 if __name__ == '__main__':
     _mtm_translate_hub_footer_cities()
@@ -896,7 +896,7 @@ def _mtm_translate_hub_filter_topics():
         )
         html = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubTopicTr\).*?</script>', '', html, flags=_re.S)
         html = html.replace('</body>', hook_js + '</body>', 1) if '</body>' in html else html + hook_js
-        fp.write_text(html, encoding='utf-8')
+        fp.write_text(_mtm_normalize_img_paths(html), encoding="utf-8")
 
 if __name__ == '__main__':
     _mtm_translate_hub_filter_topics()
@@ -975,7 +975,7 @@ def _mtm_translate_hub_card_topics():
         )
         html = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubCardTopicTr\).*?</script>', '', html, flags=_re.S)
         html = html.replace('</body>', hook_js + '</body>', 1) if '</body>' in html else html + hook_js
-        fp.write_text(html, encoding='utf-8')
+        fp.write_text(_mtm_normalize_img_paths(html), encoding="utf-8")
 
 if __name__ == '__main__':
     _mtm_translate_hub_card_topics()
@@ -1016,7 +1016,7 @@ def _mtm_fix_article_summaries_and_hero():
                     fallback = '/Moroccotripmap/images/hero.webp'
                 return full.replace(src_rel, fallback, 1)
             h = _re.sub(r'<img\b[^>]*src="(\.\./\.\./images/[^"]+\.webp)"[^>]*>', _fix_img, h)
-            fp.write_text(h, encoding='utf-8')
+            fp.write_text(_mtm_normalize_img_paths(h), encoding="utf-8")
 if __name__ == '__main__':
     _mtm_fix_article_summaries_and_hero()
 
@@ -1047,7 +1047,7 @@ def _mtm_fix_article_hero_and_faq():
             h = _re.sub(r'(jemaa[^<]*</a>)\s*(<a[^>]*riads[^>]*>)', r'\1 &middot; \2', h, flags=_re.I)
             h = h.replace('Jemaa-El-fnaariads', 'Jemaa el-Fnaa &middot; Riads')
             h = h.replace("fetch('../js/translations/'", "fetch('../../js/translations/'")
-            fp.write_text(h, encoding='utf-8')
+            fp.write_text(_mtm_normalize_img_paths(h), encoding="utf-8")
 if __name__ == '__main__':
     _mtm_fix_article_hero_and_faq()
 
@@ -1082,7 +1082,7 @@ def _mtm_final_hero_sync():
                 return tag
             h2 = img_re.sub(_sync, h)
             if h2 != h:
-                fp.write_text(h2, encoding='utf-8')
+                fp.write_text(_mtm_normalize_img_paths(h2), encoding="utf-8")
 
 _mtm_final_hero_sync()
 
@@ -1101,7 +1101,7 @@ def _mtm_normalize_article_images():
             h2 = _re.sub(r'(src|data-city-hero|data-topic-hero)=(["\'])\./images/', r'\1=\2/Moroccotripmap/images/', h2)
             h2 = _re.sub(r'(["\'])(?:/?(?:en|fr|es|ar)/)?images/([a-zA-Z0-9_/-]+\.webp)', lambda m: m.group(1) + '/Moroccotripmap/images/' + m.group(2) if _P('images/' + m.group(2)).exists() else m.group(0), h2)
             if h2 != h:
-                fp.write_text(h2, encoding='utf-8')
+                fp.write_text(_mtm_normalize_img_paths(h2), encoding="utf-8")
 _mtm_normalize_article_images()
 
 

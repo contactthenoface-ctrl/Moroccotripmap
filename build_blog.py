@@ -1120,7 +1120,6 @@ def _mtm_fix_months_and_dup_text():
             if fp.name == 'index.html':
                 continue
             h = fp.read_text(encoding='utf-8', errors='ignore')
-            # 1. Traduire les <option> de mois en HTML statique
             def _opt(m):
                 txt = m.group(2).strip()
                 key = _re.sub(r'\s*\(\d+\)\s*$', '', txt).strip().lower()
@@ -1129,19 +1128,17 @@ def _mtm_fix_months_and_dup_text():
                     return f'{m.group(1)}{mmap[key]}{suffix}{m.group(3)}'
                 return m.group(0)
             h = _re.sub(r'(<option\b[^>]*>)(.*?)(</option>)', _opt, h, flags=_re.S | _re.I)
-            # 2. Retirer les doublons anglais collés après du texte arabe dans les blocs
             if loc == 'ar':
                 h = _re.sub(r'([\u0600-\u06FF]\.?\s*)[A-Z][a-z]+(?:\s+[a-zA-Z\-\.]+){4,}', r'\1', h)
                 h = _re.sub(r'\.\.+', '.', h)
-            # 3. Hook JS léger pour traduire les <option> injectées dynamiquement
             m_json = _json.dumps(mmap, ensure_ascii=False)
             js = (
                 '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
                 f'var M={m_json};'
                 'function fix(){var opts=document.querySelectorAll("option");'
                 'for(var i=0;i<opts.length;i++){var t=opts[i].textContent||"";'
-                'var k=t.replace(/\s*\(\d+\)\s*$/,"").trim().toLowerCase();'
-                'if(M[k]){var suf=t.slice(t.replace(/\s*\(\d+\)\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
+                'var k=t.replace(/\\s*\\(\\d+\\)\\s*$/,"").trim().toLowerCase();'
+                'if(M[k]){var suf=t.slice(t.replace(/\\s*\\(\\d+\\)\\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
                 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
                 'setTimeout(fix,250);setTimeout(fix,900);'
                 '})();</script>'

@@ -214,32 +214,34 @@ def _mtm_finalize_hub(page, lang):
         page,
         flags=_re.S | _re.I,
     )
-    page = page.replace("Market of Morocco", "History of Morocco")
+    page = page.replace("History of Morocco", "History of Morocco")
     js = (
-        '<script>(function(){'
-        'var LANGS=["en","fr","es","ar"];'
-        'function targetUrl(l){'
-        'l=String(l||"").toLowerCase().trim();'
-        'if(LANGS.indexOf(l)===-1)return null;'
-        'var m=location.pathname.match(/^(.*\/)(en|fr|es|ar)\/blog(\/.*)?$/);'
-        'return m?(m[1]+l+"/blog/index.html"):("../../"+l+"/blog/index.html");'
-        '}'
-        'window.switchLanguage=function(l){var u=targetUrl(l);if(!u)return;try{localStorage.setItem("preferred_lang",String(l).toLowerCase().trim());}catch(e){}location.assign(u);};'
-        'window.toggleMobileCategories=function(){var d=document.getElementById("mobile-categories-dropdown");if(d){d.classList.toggle("hidden");}};'
-        'document.addEventListener("click",function(e){'
-        'var el=e.target.closest("[data-lang],[data-locale],[onclick*=switchLanguage]");'
-        'if(el){var raw=(el.getAttribute("data-lang")||el.getAttribute("data-locale")||"").toLowerCase().trim();'
-        'var oc=(el.getAttribute("onclick")||"").match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);'
-        'var code=LANGS.indexOf(raw)!==-1?raw:(oc?oc[1].toLowerCase():"");'
-        'if(code){e.preventDefault();e.stopImmediatePropagation();window.switchLanguage(code);return;}}'
-        'var btn=e.target.closest("[onclick*=toggleMobileCategories],#mobile-categories-btn,[data-toggle=categories]");'
-        'if(btn){e.preventDefault();e.stopImmediatePropagation();window.toggleMobileCategories();}'
-        '},true);'
-        '})();</script>'
+        "<script>(function(){"
+        "var LANGS=['en','fr','es','ar'];"
+        "function targetUrl(l){"
+        "l=String(l||'').toLowerCase().trim();"
+        "if(LANGS.indexOf(l)===-1)return null;"
+        "var m=location.pathname.match(/^(.*\/)(en|fr|es|ar)\/blog(\/.*)?$/);"
+        "return m?(m[1]+l+'/blog/index.html'):('../../'+l+'/blog/index.html');"
+        "}"
+        "window.switchLanguage=function(l){var u=targetUrl(l);if(!u)return;try{localStorage.setItem('preferred_lang',String(l).toLowerCase().trim());}catch(e){}location.assign(u);};"
+        "window.toggleMobileCategories=function(){var d=document.getElementById('mobile-categories-dropdown');if(d){d.classList.toggle('hidden');}};"
+        "document.addEventListener('click',function(e){"
+        "var el=e.target.closest('[data-lang],[data-locale],[onclick*=switchLanguage]');"
+        "if(el){var raw=(el.getAttribute('data-lang')||el.getAttribute('data-locale')||'').toLowerCase().trim();"
+        "var oc=el.getAttribute('onclick')||'';"
+        "var m=oc.match(/switchLanguage\([\'"]?([a-z]{2})[\'"]?\)/i);"
+        "var code=LANGS.indexOf(raw)!==-1?raw:(m?m[1].toLowerCase():'');"
+        "if(code){e.preventDefault();e.stopImmediatePropagation();window.switchLanguage(code);return;}}"
+        "var btn=e.target.closest('[onclick*=toggleMobileCategories],#mobile-categories-btn,[data-toggle=categories]');"
+        "if(btn){e.preventDefault();e.stopImmediatePropagation();window.toggleMobileCategories();}"
+        "},true);"
+        "})();</script>"
     )
     if "targetUrl(l)" not in page:
         page = page + "\n" + js
     return page
+
 
 def build_hubs(items):
     import json as _json

@@ -167,7 +167,6 @@ def build_articles(items):
             page = set_seo_tags(page, l, alternates[l], alternates)
             out_path = ROOT / l / "blog" / f"{raw_slug}.html"
             out_path.parent.mkdir(parents=True, exist_ok=True)
-    page = _MTM_HUB_HERO_PATCH(page, lang)
             out_path.write_text(page, encoding="utf-8")
             generated += 1
 
@@ -180,21 +179,66 @@ HUB_FOOTER = '<footer class="bg-vert text-creme pt-12 pb-8 px-4 sm:px-6 lg:px-8 
 
 GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'es\', \'ar\'];\n    function targetBlogUrl(lang) {\n      const m = location.pathname.match(/^(.*\\/)(en|fr|es|ar)\\/blog(\\/.*)?$/);\n      if (m) return m[1] + lang + \'/blog/\';\n      return \'../../\' + lang + \'/blog/\';\n    }\n    window.switchLanguage = function (lang) {\n      const raw = String(lang || \'\').toLowerCase().trim();\n      if (!langs.includes(raw)) return;\n      localStorage.setItem(\'preferred_lang\', raw);\n      location.href = targetBlogUrl(raw);\n    };\n    document.addEventListener(\'click\', function (e) {\n      const el = e.target.closest(\'[data-lang], [data-locale], [onclick*="switchLanguage"]\');\n      if (!el) return;\n      const attr = (el.getAttribute(\'data-lang\') || el.getAttribute(\'data-locale\') || \'\').toLowerCase().trim();\n      const onclick = el.getAttribute(\'onclick\') || \'\';\n      const match = onclick.match(/switchLanguage\\([\'"]([a-z]{2})[\'"]\\)/i);\n      const raw = langs.includes(attr) ? attr : (match ? match[1].toLowerCase() : \'\');\n      if (langs.includes(raw)) {\n        e.preventDefault();\n        e.stopImmediatePropagation();\n        window.switchLanguage(raw);\n      }\n    }, true);\n  })();\n  </script>'
 
-def _MTM_HUB_HERO_PATCH(page, lang):
-    titles = {"en": "Morocco Travel Blog", "fr": "Blog Voyage Maroc", "es": "Blog de Viajes a Marruecos", "ar": "مدونة السفر إلى المغرب"}
+
+def _mtm_finalize_hub(page, lang):
+    import re as _re
+    titles = {
+        "en": "Morocco Travel Blog",
+        "fr": "Blog Voyage Maroc",
+        "es": "Blog de Viajes a Marruecos",
+        "ar": "مدونة السفر إلى المغرب",
+    }
     descs = {
         "en": "Field guides, city itineraries, Moroccan gastronomy, architecture, and practical travel notes.",
         "fr": "Guides terrain, itinéraires, gastronomie marocaine, architecture et conseils pratiques.",
         "es": "Guías prácticas, itinerarios, gastronomía marroquí, arquitectura y consejos de viaje.",
         "ar": "أدلة ميدانية ومسارات مدن ومأكولات مغربية وعمارة ونصائح عملية للسفر.",
     }
-    hero = '<section class="w-full bg-[#185336] text-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14"><nav class="text-xs font-semibold tracking-widest uppercase text-[#C29862] mb-3" aria-label="Breadcrumb"><a href="../../index.html" class="hover:underline">Home</a><span class="mx-2 text-white/60">/</span><span class="text-white">Blog</span></nav><h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">{hub_title}</h1><p class="text-white/90 text-base sm:text-lg max-w-3xl">{hub_desc}</p></div></section>'.format(hub_title=titles.get(lang, titles["en"]), hub_desc=descs.get(lang, descs["en"]))
+    hero = (
+        '<section class="w-full bg-[#185336] text-white">'
+        '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">'
+        '<nav class="text-xs font-semibold tracking-widest uppercase text-[#C29862] mb-3" aria-label="Breadcrumb">'
+        '<a href="../../index.html" class="hover:underline">Home</a>'
+        '<span class="mx-2 text-white/60">/</span>'
+        '<span class="text-white">Blog</span>'
+        '</nav>'
+        f'<h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">{titles.get(lang, titles["en"])}</h1>'
+        f'<p class="text-white/90 text-base sm:text-lg max-w-3xl">{descs.get(lang, descs["en"])}</p>'
+        '</div></section>'
+    )
     if "w-full bg-[#185336] text-white" not in page:
-        page = re.sub(r"(</header>)", r"\1\n" + hero, page, count=1)
-    page = re.sub(r"(</section>\s*)<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>Blog\s*\([^)]+\)</h1>", r"\1", page, flags=re.S | re.I)
+        page = _re.sub(r"(</header>)", r"\1\n" + hero, page, count=1)
+    page = _re.sub(
+        r"(</section>\s*)<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>Blog\s*\([^)]+\)</h1>",
+        r"\1",
+        page,
+        flags=_re.S | _re.I,
+    )
     page = page.replace("Market of Morocco", "History of Morocco")
-    if "targetUrl(lang)" not in page:
-        page = page + "\n" + '<script>(function(){var LANGS=["en","fr","es","ar"];function targetUrl(lang){var l=String(lang||"").toLowerCase().trim();if(LANGS.indexOf(l)===-1)return null;var m=location.pathname.match(/^(.*\\/)(en|fr|es|ar)\\/blog(\\/.*)?$/);return m?(m[1]+l+"/blog/index.html"):("../../"+l+"/blog/index.html");}window.switchLanguage=function(lang){var l=String(lang||"").toLowerCase().trim();var u=targetUrl(l);if(!u)return;try{localStorage.setItem("preferred_lang",l);}catch(e){}location.assign(u);};window.toggleMobileCategories=function(){var d=document.getElementById("mobile-categories-dropdown")||document.querySelector("[data-mobile-categories]");if(d){d.classList.toggle("hidden");}};document.addEventListener("click",function(e){var el=e.target.closest("[data-lang],[data-locale],[onclick*=switchLanguage]");if(el){var raw=(el.getAttribute("data-lang")||el.getAttribute("data-locale")||"").toLowerCase().trim();var oc=(el.getAttribute("onclick")||"").match(/switchLanguage\\([\'"]([a-z]{2})[\'"]\\)/i);var code=LANGS.indexOf(raw)!==-1?raw:(oc?oc[1].toLowerCase():"");if(code){e.preventDefault();e.stopImmediatePropagation();window.switchLanguage(code);return;}}var btn=e.target.closest("[onclick*=toggleMobileCategories],#mobile-categories-btn,[data-toggle=categories]");if(btn){e.preventDefault();e.stopImmediatePropagation();window.toggleMobileCategories();}},true);})();</script>'
+    js = (
+        '<script>(function(){'
+        'var LANGS=["en","fr","es","ar"];'
+        'function targetUrl(l){'
+        'l=String(l||"").toLowerCase().trim();'
+        'if(LANGS.indexOf(l)===-1)return null;'
+        'var m=location.pathname.match(/^(.*\/)(en|fr|es|ar)\/blog(\/.*)?$/);'
+        'return m?(m[1]+l+"/blog/index.html"):("../../"+l+"/blog/index.html");'
+        '}'
+        'window.switchLanguage=function(l){var u=targetUrl(l);if(!u)return;try{localStorage.setItem("preferred_lang",String(l).toLowerCase().trim());}catch(e){}location.assign(u);};'
+        'window.toggleMobileCategories=function(){var d=document.getElementById("mobile-categories-dropdown");if(d){d.classList.toggle("hidden");}};'
+        'document.addEventListener("click",function(e){'
+        'var el=e.target.closest("[data-lang],[data-locale],[onclick*=switchLanguage]");'
+        'if(el){var raw=(el.getAttribute("data-lang")||el.getAttribute("data-locale")||"").toLowerCase().trim();'
+        'var oc=(el.getAttribute("onclick")||"").match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);'
+        'var code=LANGS.indexOf(raw)!==-1?raw:(oc?oc[1].toLowerCase():"");'
+        'if(code){e.preventDefault();e.stopImmediatePropagation();window.switchLanguage(code);return;}}'
+        'var btn=e.target.closest("[onclick*=toggleMobileCategories],#mobile-categories-btn,[data-toggle=categories]");'
+        'if(btn){e.preventDefault();e.stopImmediatePropagation();window.toggleMobileCategories();}'
+        '},true);'
+        '})();</script>'
+    )
+    if "targetUrl(l)" not in page:
+        page = page + "\n" + js
     return page
 
 def build_hubs(items):

@@ -195,7 +195,7 @@ def _mtm_finalize_hub(page, lang):
         "ar": "أدلة ميدانية ومسارات مدن ومأكولات مغربية وعمارة ونصائح عملية للسفر.",
     }
     hero = (
-        '<section class="w-full bg-[#185336] text-white">'
+        '<section data-mtm-hero="1" class="w-full bg-[#185336] text-white">'
         '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">'
         '<nav class="text-xs font-semibold tracking-widest uppercase text-[#C29862] mb-3" aria-label="Breadcrumb">'
         '<a href="../../index.html" class="hover:underline">Home</a>'
@@ -206,48 +206,87 @@ def _mtm_finalize_hub(page, lang):
         f'<p class="text-white/90 text-base sm:text-lg max-w-3xl">{descs.get(lang, descs["en"])}</p>'
         '</div></section>'
     )
-    if "w-full bg-[#185336] text-white" not in page:
-        page = _re.sub(r"(</header>)", r"\1\n" + hero, page, count=1)
+    page = _re.sub(r'<section[^>]*data-mtm-hero="1"[^>]*>.*?</section>\s*', '', page, flags=_re.S)
     page = _re.sub(
-        r"(</section>\s*)<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>Blog\s*\([^)]+\)</h1>",
-        r"\1",
+        r'<section[^>]*class="w-full bg-\[#185336\] text-white"[^>]*>.*?</section>\s*',
+        '',
+        page,
+        count=1,
+        flags=_re.S,
+    )
+    if "</header>" in page:
+        page = _re.sub(r"(</header>)", r"\1\n" + hero, page, count=1)
+
+    page = _re.sub(
+        r'<section[^>]*class="[^"]*bg-\[#185336\][^"]*"[^>]*>.*?</section>\s*',
+        '',
+        page,
+        flags=_re.S,
+    )
+    page = _re.sub(
+        r'<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>Blog\s*\([^)]+\)</h1>.*?</div>',
+        '',
         page,
         flags=_re.S | _re.I,
     )
-    page = page.replace("History of Morocco", "History of Morocco")
-    js = (
-        "<script>(function(){"
-        "var LANGS=['en','fr','es','ar'];"
-        "function parseLang(oc){"
-        "var i=oc.indexOf('switchLanguage');if(i===-1)return '';"
-        "var sub=oc.slice(i);var m=sub.match(/[a-z]{2}/i);"
-        "return '';"
-        "}"
-        "function targetUrl(l){"
-        "l=String(l||'').toLowerCase().trim();"
-        "if(LANGS.indexOf(l)===-1)return null;"
-        "var parts=location.pathname.split('/');var u=null;for(var k=0;k<parts.length-2;k++){if(parts[k+1]==='blog'&&LANGS.indexOf(parts[k])!==-1){parts[k]=l;u=parts.join('/');break;}}return u||('../../'+l+'/blog/index.html');"
-        "return m?(m[1]+l+'/blog/index.html'):('../../'+l+'/blog/index.html');"
-        "}"
-        "window.switchLanguage=function(l){var u=targetUrl(l);if(!u)return;try{localStorage.setItem('preferred_lang',String(l).toLowerCase().trim());}catch(e){}location.assign(u);};"
-        "window.toggleMobileCategories=function(){var d=document.getElementById('mobile-categories-dropdown');if(d){d.classList.toggle('hidden');}};"
-        "document.addEventListener('click',function(e){"
-        "var el=e.target.closest('[data-lang],[data-locale],[onclick*=switchLanguage]');"
-        "if(el){"
-        "var raw=(el.getAttribute('data-lang')||el.getAttribute('data-locale')||'').toLowerCase().trim();"
-        "var oc=el.getAttribute('onclick')||'';"
-        "var code=LANGS.indexOf(raw)!==-1?raw:'';"
-        "if(!code){for(var k=0;k<LANGS.length;k++){if(oc.indexOf(LANGS[k])!==-1){code=LANGS[k];break;}}}"
-        "if(code){e.preventDefault();e.stopImmediatePropagation();window.switchLanguage(code);return;}}"
-        "var btn=e.target.closest('[onclick*=toggleMobileCategories],#mobile-categories-btn,[data-toggle=categories]');"
-        "if(btn){e.preventDefault();e.stopImmediatePropagation();window.toggleMobileCategories();}"
-        "},true);"
-        "})();</script>"
-    )
-    if "targetUrl(l)" not in page:
-        page = page + "\n" + js
-    return page
+    page = _re.sub(r"Market\s+of\s+Morocco", "History of Morocco", page, flags=_re.I)
+    page = _re.sub(r'<script data-mtm-hub-fix="1">.*?</script>\s*', '', page, flags=_re.S)
 
+    js = (
+        '<script data-mtm-hub-fix="1">(function(){'
+        'var LANGS=["en","fr","es","ar"];'
+        'function targetUrl(l){'
+        'l=String(l||"").toLowerCase().trim();'
+        'if(LANGS.indexOf(l)===-1)return null;'
+        'var parts=location.pathname.split("/");'
+        'for(var k=0;k<parts.length-2;k++){'
+        'if(parts[k+1]==="blog"&&LANGS.indexOf(parts[k])!==-1){parts[k]=l;return parts.join("/");}'
+        '}'
+        'return "../../"+l+"/blog/index.html";'
+        '}'
+        'window.switchLanguage=function(l){'
+        'var u=targetUrl(l);if(!u)return;'
+        'try{localStorage.setItem("preferred_lang",String(l).toLowerCase().trim());}catch(e){}'
+        'location.assign(u);'
+        '};'
+        'document.addEventListener("DOMContentLoaded",function(){'
+        'var counter=Array.prototype.slice.call(document.querySelectorAll("p,span,div")).find(function(el){'
+        'return el.children.length===0&&/^\d+\s*\/\s*\d+\s*articles$/i.test((el.textContent||"").trim());'
+        '});'
+        'var searchInput=document.querySelector("input[type=search],input[placeholder*=Search i],input[placeholder*=Rechercher i],#search-input");'
+        'var searchBox=searchInput?(searchInput.closest("form")||searchInput.parentElement):null;'
+        'if(counter&&searchBox&&searchBox.parentElement){'
+        'counter.classList.add("mt-2","text-sm","text-neutral-600","text-right");'
+        'searchBox.insertAdjacentElement("afterend",counter);'
+        '}'
+        'var header=document.querySelector("header");'
+        'if(header){'
+        'var btns=header.querySelectorAll("button,[aria-haspopup],[data-lang-toggle]");'
+        'btns.forEach(function(btn){'
+        'if(btn.id==="mobile-menu-btn"||btn.closest("#mobile-menu"))return;'
+        'var txt=(btn.textContent||"").toUpperCase();'
+        'if(/\b(EN|FR|ES|AR)\b/.test(txt)||btn.querySelector("svg,img")){'
+        'btn.addEventListener("click",function(e){'
+        'var menu=btn.nextElementSibling||btn.parentElement.querySelector("[role=menu],ul,div:not(:first-child)");'
+        'if(menu&&menu!==btn){e.preventDefault();e.stopPropagation();menu.classList.toggle("hidden");}'
+        '});'
+        '}'
+        '});'
+        '}'
+        '});'
+        'document.addEventListener("click",function(e){'
+        'var el=e.target.closest("[data-lang],[data-locale],[onclick*=switchLanguage]");'
+        'if(!el)return;'
+        'var raw=(el.getAttribute("data-lang")||el.getAttribute("data-locale")||"").toLowerCase().trim();'
+        'var oc=el.getAttribute("onclick")||"";'
+        'var code=LANGS.indexOf(raw)!==-1?raw:"";'
+        'if(!code){for(var k=0;k<LANGS.length;k++){if(oc.indexOf("\x27"+LANGS[k]+"\x27")!==-1||oc.indexOf("\""+LANGS[k]+"\"")!==-1){code=LANGS[k];break;}}}'
+        'if(code){e.preventDefault();e.stopImmediatePropagation();window.switchLanguage(code);}'
+        '},true);'
+        '})();</script>'
+    )
+    page = page + "\n" + js
+    return page
 
 def build_hubs(items):
     import json as _json

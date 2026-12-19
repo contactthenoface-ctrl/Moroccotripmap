@@ -1086,3 +1086,68 @@ def _mtm_normalize_article_images():
             if h2 != h:
                 fp.write_text(h2, encoding='utf-8')
 _mtm_normalize_article_images()
+
+# --- MTM article months & bilingual dup cleanup ---
+def _mtm_fix_months_and_dup_text():
+    from pathlib import Path as _P
+    import json as _json
+    import re as _re
+    months = {
+        'fr': {
+            'january': 'Janvier', 'february': 'F\u00e9vrier', 'march': 'Mars',
+            'april': 'Avril', 'may': 'Mai', 'june': 'Juin',
+            'july': 'Juillet', 'august': 'Ao\u00fbt', 'september': 'Septembre',
+            'october': 'Octobre', 'november': 'Novembre', 'december': 'D\u00e9cembre',
+        },
+        'es': {
+            'january': 'Enero', 'february': 'Febrero', 'march': 'Marzo',
+            'april': 'Abril', 'may': 'Mayo', 'june': 'Junio',
+            'july': 'Julio', 'august': 'Agosto', 'september': 'Septiembre',
+            'october': 'Octubre', 'november': 'Noviembre', 'december': 'Diciembre',
+        },
+        'ar': {
+            'january': '\u064a\u0646\u0627\u064a\u0631', 'february': '\u0641\u0628\u0631\u0627\u064a\u0631', 'march': '\u0645\u0627\u0631\u0633',
+            'april': '\u0623\u0628\u0631\u064a\u0644', 'may': '\u0645\u0627\u064a\u0648', 'june': '\u064a\u0648\u0646\u064a\u0648',
+            'july': '\u064a\u0648\u0644\u064a\u0648', 'august': '\u0623\u063a\u0633\u0637\u0633', 'september': '\u0633\u0628\u062a\u0645\u0628\u0631',
+            'october': '\u0623\u0643\u062a\u0648\u0628\u0631', 'november': '\u0646\u0648\u0641\u0645\u0628\u0631', 'december': '\u062f\u064a\u0633\u0645\u0628\u0631',
+        },
+    }
+    for loc, mmap in months.items():
+        bdir = _P(loc) / 'blog'
+        if not bdir.exists():
+            continue
+        for fp in bdir.glob('*.html'):
+            if fp.name == 'index.html':
+                continue
+            h = fp.read_text(encoding='utf-8', errors='ignore')
+            # 1. Traduire les <option> de mois en HTML statique
+            def _opt(m):
+                txt = m.group(2).strip()
+                key = _re.sub(r'\s*\(\d+\)\s*$', '', txt).strip().lower()
+                if key in mmap:
+                    suffix = txt[len(_re.sub(r'\s*\(\d+\)\s*$', '', txt)):]
+                    return f'{m.group(1)}{mmap[key]}{suffix}{m.group(3)}'
+                return m.group(0)
+            h = _re.sub(r'(<option\b[^>]*>)(.*?)(</option>)', _opt, h, flags=_re.S | _re.I)
+            # 2. Retirer les doublons anglais collés après du texte arabe dans les blocs
+            if loc == 'ar':
+                h = _re.sub(r'([\u0600-\u06FF]\.?\s*)[A-Z][a-z]+(?:\s+[a-zA-Z\-\.]+){4,}', r'\1', h)
+                h = _re.sub(r'\.\.+', '.', h)
+            # 3. Hook JS léger pour traduire les <option> injectées dynamiquement
+            m_json = _json.dumps(mmap, ensure_ascii=False)
+            js = (
+                '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
+                f'var M={m_json};'
+                'function fix(){var opts=document.querySelectorAll("option");'
+                'for(var i=0;i<opts.length;i++){var t=opts[i].textContent||"";'
+                'var k=t.replace(/\s*\(\d+\)\s*$/,"").trim().toLowerCase();'
+                'if(M[k]){var suf=t.slice(t.replace(/\s*\(\d+\)\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
+                'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
+                'setTimeout(fix,250);setTimeout(fix,900);'
+                '})();</script>'
+            )
+            h = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmMonthsTr\).*?</script>', '', h, flags=_re.S)
+            h = h.replace('</body>', js + '</body>', 1) if '</body>' in h else h + js
+            fp.write_text(h, encoding='utf-8')
+
+_mtm_fix_months_and_dup_text()

@@ -1033,3 +1033,32 @@ def _mtm_fix_article_hero_and_faq():
             fp.write_text(h, encoding='utf-8')
 if __name__ == '__main__':
     _mtm_fix_article_hero_and_faq()
+
+# --- MTM final hero sync ---
+def _mtm_final_hero_sync():
+    from pathlib import Path as _P
+    import re as _re
+    for loc in ('en', 'fr', 'es', 'ar'):
+        bdir = _P(loc) / 'blog'
+        if not bdir.exists():
+            continue
+        for fp in bdir.glob('*.html'):
+            if fp.name == 'index.html':
+                continue
+            h = fp.read_text(encoding='utf-8', errors='ignore')
+            def _sync(m):
+                tag = m.group(0)
+                tm = _re.search(r'data-topic-hero=["\']([^"\']+)["\']', tag)
+                if not tm:
+                    return tag
+                cand = tm.group(1)
+                if not _P(cand.replace('../../', '')).exists():
+                    return tag
+                tag = _re.sub(r'data-city-hero=["\'][^"\']*["\']', f'data-city-hero="{cand}"', tag)
+                tag = _re.sub(r'(\s)src=["\'][^"\']*["\']', rf'\1src="{cand}"', tag, count=1)
+                return tag
+            h2 = _re.sub(r'<img\b[^>]*id=["\']article-hero-img["\'][^>]*/?>', _sync, h)
+            if h2 != h:
+                fp.write_text(h2, encoding='utf-8')
+if __name__ == '__main__':
+    _mtm_final_hero_sync()

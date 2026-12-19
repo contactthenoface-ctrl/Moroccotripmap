@@ -187,7 +187,7 @@ MTM_NAV_FIX = """<script data-mtm-nav-fix="1">
 (function(){
   var LANGS = ["en","fr","es","ar"];
   function targetBlogUrl(lang){
-    var m = location.pathname.match(/^(.*\/)(en|fr|es|ar)(\/blog(?:\/.*)?)$/);
+    var m = location.pathname.match(/^(.*\\/)(en|fr|es|ar)(\\/blog(?:\\/.*)?)$/);
     if (m) return m[1] + lang + m[3];
     return "/Moroccotripmap/" + lang + "/blog/";
   }

@@ -285,6 +285,7 @@ def _mtm_finalize_hub(page, lang):
         '},true);'
         '})();</script>'
     )
+    if isinstance(page, tuple): page = page[0]
     page = page + "\n" + js
     return page
 

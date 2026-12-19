@@ -563,23 +563,55 @@ if __name__ == "__main__":
 def _mtm_sync_native_lang_menu():
     from pathlib import Path as _P
     import re as _re
+    codes = ('en', 'fr', 'es', 'ar')
+    sync_js = (
+        '<script>(function(){if(window.__mtmHubBadgeSync)return;window.__mtmHubBadgeSync=1;'
+        'var hubRe=new RegExp("/(en|fr|es|ar)/blog(/|$)");'
+        'var frRe=new RegExp("fran|\\bfr\\b","i");'
+        'var esRe=new RegExp("espa|\\bes\\b","i");'
+        'var arRe=new RegExp("arab|عرع|العرب|\\bar\\b","i");'
+        'var enRe=new RegExp("engl|\\ben\\b","i");'
+        'function detectCode(){'
+        'var m=location.pathname.match(hubRe);if(m)return m[1];'
+        'var d=(document.documentElement.getAttribute("lang")||"").toLowerCase();'
+        'return (d==="en"||d==="fr"||d==="es"||d==="ar")?d:"en";}'
+        'function applyBadge(){'
+        'var code=detectCode();'
+        'var btn=document.getElementById("lang-menu-button");'
+        'var dd=document.getElementById("lang-menu-dropdown");'
+        'if(!btn)return;'
+        'var lbl=document.getElementById("current-lang")||btn.querySelector("[data-mtm-code],span:nth-of-type(2)");'
+        'if(lbl)lbl.textContent=code.toUpperCase();'
+        'var targetSvg=null;'
+        'if(dd){var items=dd.querySelectorAll("a,button,[data-lang]");'
+        'for(var i=0;i<items.length;i++){var el=items[i];'
+        'var s=((el.getAttribute("data-lang")||"")+" "+(el.getAttribute("href")||"")+" "+(el.textContent||"")).toLowerCase();'
+        'var ok=(code==="fr"&&frRe.test(s))||(code==="es"&&esRe.test(s))||(code==="ar"&&arRe.test(s))||(code==="en"&&enRe.test(s));'
+        'if(ok){targetSvg=el.querySelector("svg");break;}}}'
+        'var curWrap=document.getElementById("current-flag")||btn.querySelector("span");'
+        'if(curWrap&&targetSvg){curWrap.innerHTML="";curWrap.appendChild(targetSvg.cloneNode(true));}'
+        'document.documentElement.setAttribute("lang",code);'
+        'document.documentElement.setAttribute("dir",code==="ar"?"rtl":"ltr");}'
+        'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",applyBadge);else applyBadge();'
+        'setTimeout(applyBadge,120);setTimeout(applyBadge,500);'
+        '})();</script>'
+    )
     nav_js = (
         '<script>(function(){if(window.__mtmHubLangGo)return;window.__mtmHubLangGo=1;'
+        'var hubRe=new RegExp("/(en|fr|es|ar)/blog(/|$)");'
+        'var frRe=new RegExp("fran|(^|\\b)fr(\\b|$)","i");'
+        'var esRe=new RegExp("espa|(^|\\b)es(\\b|$)","i");'
+        'var arRe=new RegExp("arab|عرع|العرب|(^|\\b)ar(\\b|$)","i");'
+        'var enRe=new RegExp("engl|(^|\\b)en(\\b|$)","i");'
         'function detectLang(el){'
         'var s=((el.getAttribute("data-lang")||el.getAttribute("lang")||"")+" "+'
         '(el.getAttribute("href")||"")+" "+(el.getAttribute("onclick")||"")+" "+'
         '(el.textContent||"")).toLowerCase();'
-        'if(/fran|(^|\b)fr(\b|$)/.test(s))return"fr";'
-        'if(/espa|(^|\b)es(\b|$)/.test(s))return"es";'
-        'if(/arab|عرع|العرب|(^|\b)ar(\b|$)/.test(s))return"ar";'
-        'if(/engl|(^|\b)en(\b|$)/.test(s))return"en";'
-        'return"";}'
-        'function hubTarget(code){'
-        'var p=location.pathname;'
-        'var re=new RegExp("/(en|fr|es|ar)/blog(/|$)");'
-        'if(re.test(p))return p.replace(re,"/"+code+"/blog/");'
-        'return"/Moroccotripmap/"+code+"/blog/";}'
-        'function onPick(e){'
+        'if(frRe.test(s))return"fr";if(esRe.test(s))return"es";'
+        'if(arRe.test(s))return"ar";if(enRe.test(s))return"en";return"";}'
+        'function hubTarget(code){var p=location.pathname;'
+        'return hubRe.test(p)?p.replace(hubRe,"/"+code+"/blog/"):"/Moroccotripmap/"+code+"/blog/";}'
+        'document.addEventListener("click",function(e){'
         'var dd=document.getElementById("lang-menu-dropdown");'
         'var btn=e.target.closest&&e.target.closest("#lang-menu-button");'
         'if(btn&&dd){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();'
@@ -591,17 +623,18 @@ def _mtm_sync_native_lang_menu():
         'e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();'
         'try{localStorage.setItem("preferred_lang",code);localStorage.setItem("mtm_lang",code);}catch(_){}'
         'location.assign(hubTarget(code));}'
-        'document.addEventListener("click",onPick,true);'
-        '})();</script>'
+        ',true);})();</script>'
     )
-    for _loc in ("en", "fr", "es", "ar"):
-        _fp = _P(_loc) / "blog" / "index.html"
+    for _loc in codes:
+        _fp = _P(_loc) / 'blog' / 'index.html'
         if not _fp.exists():
             continue
-        _h = _fp.read_text(encoding="utf-8")
+        _h = _fp.read_text(encoding='utf-8')
+        _h = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubBadgeSync\).*?</script>', '', _h, flags=_re.S)
         _h = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubLangGo\).*?</script>', '', _h, flags=_re.S)
-        _h = _re.sub(r'(<div[^>]*id="lang-menu-dropdown"[^>]*>)(.*?)(</div>)', lambda m: m.group(1) + _re.sub(r'\s*onclick="[^"]*"', '', m.group(2)) + m.group(3), _h, count=1, flags=_re.S)
-        _h = _h.replace('</body>', nav_js + '</body>', 1) if '</body>' in _h else _h + nav_js
-        _fp.write_text(_h, encoding="utf-8")
+        _h = _re.sub(r'(<span[^>]*id="current-lang"[^>]*>)[^<]*(</span>)', lambda m, c=_loc.upper(): m.group(1) + c + m.group(2), _h, count=1)
+        inject = sync_js + nav_js
+        _h = _h.replace('</body>', inject + '</body>', 1) if '</body>' in _h else _h + inject
+        _fp.write_text(_h, encoding='utf-8')
 if __name__ == '__main__':
     _mtm_sync_native_lang_menu()

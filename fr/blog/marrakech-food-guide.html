@@ -166,7 +166,7 @@
   <main class="flex-grow">
   <article>
     <div class="relative h-[380px] sm:h-[460px] flex items-end overflow-hidden">
-      <img id="article-hero-img" data-city-hero="/Moroccotripmap/images/home/city-marrakech.webp" data-topic-hero="/Moroccotripmap/images/marrakech/marrakech-food-guide.webp" src="/Moroccotripmap/images/home/city-marrakech.webp" alt="Marrakech food guide" data-i18n-attr="alt:marrakech_food_guide.hero.alt" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp';" />
+      <img id="article-hero-img" data-city-hero="/Moroccotripmap/images/home/city-marrakech.webp" data-topic-hero="/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp" src="/Moroccotripmap/images/home/city-marrakech.webp" alt="Marrakech food guide" data-i18n-attr="alt:marrakech_food_guide.hero.alt" class="absolute inset-0 w-full h-full object-cover" onerror="this.onerror=null;this.src='/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp';" />
       <div class="absolute inset-0 bg-gradient-to-t from-sombre via-sombre/45 to-transparent"></div>
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 w-full text-white">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -656,7 +656,7 @@
     var img = document.getElementById('article-hero-img');
     if (!img) return;
     var cityHero = img.getAttribute('data-city-hero') || '/Moroccotripmap/images/home/city-marrakech.webp';
-    var topicHero = img.getAttribute('data-topic-hero') || '/Moroccotripmap/images/marrakech/marrakech-food-guide.webp';
+    var topicHero = img.getAttribute('data-topic-hero') || '/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp';
     var list = [cityHero, topicHero];
     var idx = 0;
     try {

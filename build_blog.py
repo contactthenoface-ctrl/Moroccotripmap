@@ -140,6 +140,16 @@ def _mtm_normalize_img_paths(html: str) -> str:
     import re as _r
     html = _r.sub(r'(?i)(?:(?<=["\'= (]))(?:\.\./)+images/', '/Moroccotripmap/images/', html)
     html = _r.sub(r'(?i)/(?:en|fr|es|ar)/images/', '/Moroccotripmap/images/', html)
+    aliases = {
+        "/Moroccotripmap/images/marrakech/marrakech-food-guide.webp": "/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp",
+        "/Moroccotripmap/images/fes/best-time-to-visit-marrakech-hero.webp": "/Moroccotripmap/images/fes/hero.webp",
+        "/Moroccotripmap/images/fes/al-attarine-madrasa.webp": "/Moroccotripmap/images/fes/al-quaraouiyine.webp",
+        "/Moroccotripmap/images/fes/bou-inania-madrasa.webp": "/Moroccotripmap/images/fes/bab-bou-jeloud.webp",
+        "/Moroccotripmap/images/fes/fes-medina.webp": "/Moroccotripmap/images/fes/fes-el-bali.webp",
+    }
+    for bad, good in aliases.items():
+        if Path(good.replace("/Moroccotripmap/", "")).exists():
+            html = html.replace(bad, good)
     return html
 
 

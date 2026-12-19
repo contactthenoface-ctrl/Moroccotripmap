@@ -183,7 +183,93 @@ GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'e
 
 
 
-MTM_NAV_FIX = """"""
+
+MTM_NAV_FIX = r"""<script data-mtm-nav-fix="3">
+(function(){
+  var LANGS = ["en","fr","es","ar"];
+  function targetUrl(lang){
+    var m = location.pathname.match(/^(.*\/)(en|fr|es|ar)(\/blog(?:\/.*)?)$/);
+    if (m) return m[1] + lang + m[3];
+    return "/Moroccotripmap/" + lang + "/blog/";
+  }
+  function toggleClass(id, force){
+    var el = document.getElementById(id);
+    if (!el) return null;
+    var open = (typeof force === "boolean") ? force : el.classList.contains("hidden");
+    el.classList.toggle("hidden", !open);
+    return open;
+  }
+  window.toggleMobileCategories = function(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var open = toggleClass("mobile-categories-dropdown");
+    var ar = document.getElementById("categories-arrow");
+    if (ar && open !== null) ar.classList.toggle("rotate-180", open);
+  };
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var langBtn = t.closest("#lang-menu-button, [onclick*=\"lang-menu-dropdown\"]");
+    if (langBtn){
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      toggleClass("categories-menu-dropdown", false);
+      toggleClass("lang-menu-dropdown");
+      return;
+    }
+
+    var langChoice = t.closest("#lang-menu-dropdown [onclick*=\"switchLanguage\"], #mobile-menu [onclick*=\"switchLanguage\"], [data-lang]");
+    if (langChoice){
+      var code = langChoice.getAttribute("data-lang") || "";
+      if (!code){
+        var oc = langChoice.getAttribute("onclick") || "";
+        var m = oc.match(/switchLanguage\([\'"]([a-z]{2})[\'"]\)/i);
+        if (m) code = m[1];
+      }
+      code = code.toLowerCase().trim();
+      if (LANGS.indexOf(code) !== -1){
+        e.preventDefault(); e.stopPropagation();
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        try { localStorage.setItem("preferred_lang", code); } catch(_){}
+        location.assign(targetUrl(code));
+        return;
+      }
+    }
+
+    var mobBtn = t.closest("#mobile-menu-btn, [onclick*=\"mobile-menu\"]");
+    if (mobBtn){
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      toggleClass("mobile-menu");
+      return;
+    }
+
+    var mobCat = t.closest("[onclick*=\"toggleMobileCategories\"]");
+    if (mobCat){
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      window.toggleMobileCategories(e);
+      return;
+    }
+
+    var catBtn = t.closest("#categories-menu-container > button, [onclick*=\"categories-menu-dropdown\"]");
+    if (catBtn){
+      e.preventDefault(); e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      toggleClass("lang-menu-dropdown", false);
+      toggleClass("categories-menu-dropdown");
+      return;
+    }
+
+    ["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){
+      var dd = document.getElementById(id);
+      if (dd && !dd.classList.contains("hidden") && !dd.contains(t)){
+        dd.classList.add("hidden");
+      }
+    });
+  }, true);
+})();
+</script>"""
 
 def _mtm_finalize_hub(page, lang):
     import re as _re

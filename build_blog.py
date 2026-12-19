@@ -1038,6 +1038,7 @@ if __name__ == '__main__':
 def _mtm_final_hero_sync():
     from pathlib import Path as _P
     import re as _re
+    img_re = _re.compile(r'<img\b[^>]*>', _re.I)
     for loc in ('en', 'fr', 'es', 'ar'):
         bdir = _P(loc) / 'blog'
         if not bdir.exists():
@@ -1046,23 +1047,21 @@ def _mtm_final_hero_sync():
             if fp.name == 'index.html':
                 continue
             h = fp.read_text(encoding='utf-8', errors='ignore')
-            # Chercher la balise article-hero-img même multiligne
             def _sync(m):
                 tag = m.group(0)
+                if 'id="article-hero-img"' not in tag and "id='article-hero-img'" not in tag:
+                    return tag
                 tm = _re.search(r'data-topic-hero=["\']([^"\']+)["\']', tag)
                 if not tm:
                     return tag
                 cand = tm.group(1)
                 if not _P(cand.replace('../../', '')).exists():
                     return tag
-                # Remplacer data-city-hero et src (le premier src= de la balise)
                 tag = _re.sub(r'data-city-hero=["\'][^"\']*["\']', f'data-city-hero="{cand}"', tag)
                 tag = _re.sub(r'(\s)src=["\'][^"\']*["\']', lambda x: x.group(1) + f'src="{cand}"', tag, count=1)
                 return tag
-            h2 = _re.sub(r'<img\b[\s\S]*?id=["\']article-hero-img["\'][\s\S]*?/?>', _sync, h, flags=_re.I)
+            h2 = img_re.sub(_sync, h)
             if h2 != h:
                 fp.write_text(h2, encoding='utf-8')
 
-if __name__ == '__main__':
-    _mtm_final_hero_sync()
 _mtm_final_hero_sync()

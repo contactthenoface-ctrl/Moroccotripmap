@@ -223,7 +223,7 @@ MTM_NAV_FIX = r"""<script data-mtm-nav-fix="3">
       var code = langChoice.getAttribute("data-lang") || "";
       if (!code){
         var oc = langChoice.getAttribute("onclick") || "";
-        var m = oc.match(/switchLanguage\([\'"]([a-z]{2})[\'"]\)/i);
+                  var m = oc.match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);
         if (m) code = m[1];
       }
       code = code.toLowerCase().trim();

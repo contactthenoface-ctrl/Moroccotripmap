@@ -537,3 +537,24 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# --- MTM static hub i18n/drawer hook ---
+def _mtm_attach_hub_script():
+    from pathlib import Path as _P
+    import re as _re
+    tag = '<script defer src="../../js/mtm-hub-i18n.js"></script>'
+    for _loc in ("en", "fr", "es", "ar"):
+        _fp = _P(_loc) / "blog" / "index.html"
+        if not _fp.exists():
+            continue
+        _h = _fp.read_text(encoding="utf-8")
+        _h = _re.sub(r'<script data-mtm-i18n-sync="1">.*?</script>', '', _h, flags=_re.S)
+        if 'mtm-hub-i18n.js' not in _h:
+            if "</body>" in _h:
+                _h = _h.replace("</body>", tag + "</body>", 1)
+            else:
+                _h = _h + tag
+            _fp.write_text(_h, encoding="utf-8")
+
+if __name__ == "__main__":
+    _mtm_attach_hub_script()

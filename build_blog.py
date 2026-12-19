@@ -1099,6 +1099,10 @@ def _mtm_fix_months_and_dup_text():
             'april': 'Avril', 'may': 'Mai', 'june': 'Juin',
             'july': 'Juillet', 'august': 'Août', 'september': 'Septembre',
             'october': 'Octobre', 'november': 'Novembre', 'december': 'Décembre',
+            'spring (mar - may)': 'Printemps (Mars - Mai)',
+            'summer (jun - aug)': 'Été (Juin - Août)',
+            'autumn (sep - nov)': 'Automne (Sept. - Nov.)',
+            'winter (dec - feb)': 'Hiver (Déc. - Fév.)',
         },
         'es': {
             'all 12 months': 'Todos los meses (12)',
@@ -1106,6 +1110,10 @@ def _mtm_fix_months_and_dup_text():
             'april': 'Abril', 'may': 'Mayo', 'june': 'Junio',
             'july': 'Julio', 'august': 'Agosto', 'september': 'Septiembre',
             'october': 'Octubre', 'november': 'Noviembre', 'december': 'Diciembre',
+            'spring (mar - may)': 'Primavera (Mar - May)',
+            'summer (jun - aug)': 'Verano (Jun - Ago)',
+            'autumn (sep - nov)': 'Otoño (Sep - Nov)',
+            'winter (dec - feb)': 'Invierno (Dic - Feb)',
         },
         'ar': {
             'all 12 months': 'جميع الأشهر (12)',
@@ -1113,6 +1121,10 @@ def _mtm_fix_months_and_dup_text():
             'april': 'أبريل', 'may': 'مايو', 'june': 'يونيو',
             'july': 'يوليو', 'august': 'أغسطس', 'september': 'سبتمبر',
             'october': 'أكتوبر', 'november': 'نوفمبر', 'december': 'ديسمبر',
+            'spring (mar - may)': 'الربيع (مارس - مايو)',
+            'summer (jun - aug)': 'الصيف (يونيو - أغسطس)',
+            'autumn (sep - nov)': 'الخريف (سبتمبر - نوفمبر)',
+            'winter (dec - feb)': 'الشتاء (ديسمبر - فبراير)',
         },
     }
     opt_re = _re.compile(r'(<option\b[^>]*>)([\s\S]*?)(</option>)', _re.I)

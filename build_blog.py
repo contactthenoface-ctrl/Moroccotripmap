@@ -184,92 +184,7 @@ GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'e
 
 
 
-MTM_NAV_FIX = r"""<script data-mtm-nav-fix="3">
-(function(){
-  var LANGS = ["en","fr","es","ar"];
-  function targetUrl(lang){
-    var m = location.pathname.match(/^(.*\/)(en|fr|es|ar)(\/blog(?:\/.*)?)$/);
-    if (m) return m[1] + lang + m[3];
-    return "/Moroccotripmap/" + lang + "/blog/";
-  }
-  function toggleClass(id, force){
-    var el = document.getElementById(id);
-    if (!el) return null;
-    var open = (typeof force === "boolean") ? force : el.classList.contains("hidden");
-    el.classList.toggle("hidden", !open);
-    return open;
-  }
-  window.toggleMobileCategories = function(e){
-    if (e && e.preventDefault) e.preventDefault();
-    var open = toggleClass("mobile-categories-dropdown");
-    var ar = document.getElementById("categories-arrow");
-    if (ar && open !== null) ar.classList.toggle("rotate-180", open);
-  };
-  document.addEventListener("click", function(e){
-    var t = e.target;
-    if (!t || !t.closest) return;
-
-    var langBtn = t.closest("#lang-menu-button, [onclick*=\"lang-menu-dropdown\"]");
-    if (langBtn){
-      e.preventDefault(); e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      toggleClass("categories-menu-dropdown", false);
-      toggleClass("lang-menu-dropdown");
-      return;
-    }
-
-    var langChoice = t.closest("#lang-menu-dropdown [onclick*=\"switchLanguage\"], #mobile-menu [onclick*=\"switchLanguage\"], [data-lang]");
-    if (langChoice){
-      var code = langChoice.getAttribute("data-lang") || "";
-      if (!code){
-        var oc = langChoice.getAttribute("onclick") || "";
-                  var m = oc.match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);
-        if (m) code = m[1];
-      }
-      code = code.toLowerCase().trim();
-      if (LANGS.indexOf(code) !== -1){
-        e.preventDefault(); e.stopPropagation();
-        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-        try { localStorage.setItem("preferred_lang", code); } catch(_){}
-        location.assign(targetUrl(code));
-        return;
-      }
-    }
-
-    var mobBtn = t.closest("#mobile-menu-btn, [onclick*=\"mobile-menu\"]");
-    if (mobBtn){
-      e.preventDefault(); e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      toggleClass("mobile-menu");
-      return;
-    }
-
-    var mobCat = t.closest("[onclick*=\"toggleMobileCategories\"]");
-    if (mobCat){
-      e.preventDefault(); e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      window.toggleMobileCategories(e);
-      return;
-    }
-
-    var catBtn = t.closest("#categories-menu-container > button, [onclick*=\"categories-menu-dropdown\"]");
-    if (catBtn){
-      e.preventDefault(); e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      toggleClass("lang-menu-dropdown", false);
-      toggleClass("categories-menu-dropdown");
-      return;
-    }
-
-    ["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){
-      var dd = document.getElementById(id);
-      if (dd && !dd.classList.contains("hidden") && !dd.contains(t)){
-        dd.classList.add("hidden");
-      }
-    });
-  }, true);
-})();
-</script>"""
+MTM_NAV_FIX = '<script data-mtm-nav-fix="4">(function(){\nif(window.__mtmNavFix4)return;window.__mtmNavFix4=true;\nvar LANGS=["en","fr","es","ar"];\nfunction targetUrl(lang){\n  var m=location.pathname.match(/^(.*\\/)(en|fr|es|ar)(\\/blog(?:\\/.*)?)$/);\n  return m?m[1]+lang+m[3]:"/Moroccotripmap/"+lang+"/blog/";\n}\nfunction setHidden(id,hidden){\n  var el=document.getElementById(id);if(!el)return null;\n  el.classList.toggle("hidden",hidden);return !hidden;\n}\nfunction toggleHidden(id){\n  var el=document.getElementById(id);if(!el)return null;\n  var nextHidden=!el.classList.contains("hidden");\n  el.classList.toggle("hidden",nextHidden);return !nextHidden;\n}\nwindow.toggleMobileCategories=function(e){\n  if(e&&e.preventDefault)e.preventDefault();\n  var open=toggleHidden("mobile-categories-dropdown");\n  var ar=document.getElementById("categories-arrow");\n  if(ar&&open!==null)ar.classList.toggle("rotate-180",open);\n};\nwindow.switchLanguage=function(lang){\n  var code=String(lang||"").toLowerCase().trim();\n  if(LANGS.indexOf(code)===-1)return;\n  try{localStorage.setItem("preferred_lang",code);}catch(_){}\n  location.assign(targetUrl(code));\n};\ndocument.addEventListener("click",function(e){\n  var t=e.target;if(!t||!t.closest)return;\n  if(t.closest("#lang-menu-button")){\n    e.preventDefault();setHidden("categories-menu-dropdown",true);toggleHidden("lang-menu-dropdown");return;\n  }\n  var langChoice=t.closest(\'#lang-menu-dropdown [onclick*="switchLanguage"], #mobile-menu [onclick*="switchLanguage"], [data-lang], [data-locale]\');\n  if(langChoice){\n    var code=langChoice.getAttribute("data-lang")||langChoice.getAttribute("data-locale")||"";\n    if(!code){\n      var oc=langChoice.getAttribute("onclick")||"";\n      var m=oc.match(/switchLanguage\\([\'"]([a-z]{2})[\'"]\\)/i);\n      if(m)code=m[1];\n    }\n    code=code.toLowerCase().trim();\n    if(LANGS.indexOf(code)!==-1){e.preventDefault();window.switchLanguage(code);}\n    return;\n  }\n  if(t.closest("#mobile-menu-btn")){e.preventDefault();toggleHidden("mobile-menu");return;}\n  if(t.closest(\'[onclick*="toggleMobileCategories"]\')){e.preventDefault();window.toggleMobileCategories(e);return;}\n  if(t.closest("#categories-menu-container > button")){\n    e.preventDefault();setHidden("lang-menu-dropdown",true);toggleHidden("categories-menu-dropdown");return;\n  }\n  ["lang-menu-dropdown","categories-menu-dropdown"].forEach(function(id){\n    var dd=document.getElementById(id);\n    if(dd&&!dd.classList.contains("hidden")&&!dd.contains(t))dd.classList.add("hidden");\n  });\n},true);\n})();</script>'
 
 def _mtm_finalize_hub(page, lang):
     import re as _re
@@ -367,9 +282,7 @@ def _mtm_finalize_hub(page, lang):
     page = page[0] if isinstance(page, tuple) else page
     page = str(page) + "\n" + (str(js[0]) if isinstance(js, tuple) else str(js))
     if "data-mtm-nav-fix" not in page:
-        page = page + MTM_NAV_FIX
-    if "data-mtm-nav-fix" not in page:
-        page = page + MTM_NAV_FIX
+        page = page + "\n" + MTM_NAV_FIX + "\n"
 
     return page
 

@@ -662,58 +662,88 @@ def _mtm_translate_hub_footers():
     import re as _re
     maps = {
         'fr': {
-            'Discover. Plan. Experience Morocco.': 'Découvrir. Planifier. Vivre le Maroc.',
-            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'Le guide touristique et culturel de référence pour explorer le Maroc.',
-            'RECOMMENDED PAGES': 'PAGES RECOMMANDÉES',
-            'TRAVEL CATEGORIES': 'CATÉGORIES DE VOYAGE',
+            'Discover. Plan. Experience Morocco.': 'D\u00e9couvrir. Planifier. Vivre le Maroc.',
+            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'Le guide touristique et culturel de r\u00e9f\u00e9rence pour explorer le Maroc.',
+            'Recommended Pages': 'Pages recommand\u00e9es',
+            'RECOMMENDED PAGES': 'PAGES RECOMMAND\u00c9ES',
+            'Travel Categories': 'Cat\u00e9gories de voyage',
+            'TRAVEL CATEGORIES': 'CAT\u00c9GORIES DE VOYAGE',
+            'Connect': 'Suivez-nous',
             'CONNECT': 'SUIVEZ-NOUS',
-            'Follow our YouTube channel for video travel guides:': 'Suivez notre chaîne YouTube pour nos guides vidéo :', 'All Destinations ->': 'Toutes les destinations ->',
+            'Follow our YouTube channel for video travel guides:': 'Suivez notre cha\u00eene YouTube pour nos guides vid\u00e9o :', 'All Destinations ->': 'Toutes les destinations ->',
             'Travel Blog & Tips': 'Blog Voyage & Conseils',
-            'Authentic Riads & Hotels': 'Riads & Hôtels Authentiques',
+            'Travel Blog &amp; Tips': 'Blog Voyage &amp; Conseils',
+            'Authentic Riads & Hotels': 'Riads & H\u00f4tels Authentiques',
+            'Authentic Riads &amp; Hotels': 'Riads &amp; H\u00f4tels Authentiques',
             'Moroccan Gastronomy & Food': 'Gastronomie & Cuisine Marocaine',
-            'Desert Tours & Activities': 'Désert & Activités',
+            'Moroccan Gastronomy &amp; Food': 'Gastronomie &amp; Cuisine Marocaine',
+            'Desert Tours & Activities': 'D\u00e9sert & Activit\u00e9s',
+            'Desert Tours &amp; Activities': 'D\u00e9sert &amp; Activit\u00e9s',
             'Transport & Rental Cars': 'Transport & Location de Voiture',
-            'Circuits & Itineraries': 'Circuits & Itinéraires',
+            'Transport &amp; Rental Cars': 'Transport &amp; Location de Voiture',
+            'Circuits & Itineraries': 'Circuits & Itin\u00e9raires',
+            'Circuits &amp; Itineraries': 'Circuits &amp; Itin\u00e9raires',
+            'MoroccoTripMap. All rights reserved.': 'MoroccoTripMap. Tous droits r\u00e9serv\u00e9s.',
         },
         'es': {
             'Discover. Plan. Experience Morocco.': 'Descubre. Planifica. Vive Marruecos.',
-            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'La guía turística y cultural de referencia para recorrer Marruecos.',
-            'RECOMMENDED PAGES': 'PÁGINAS RECOMENDADAS',
-            'TRAVEL CATEGORIES': 'CATEGORÍAS DE VIAJE',
+            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'La gu\u00eda tur\u00edstica y cultural de referencia para recorrer Marruecos.',
+            'Recommended Pages': 'P\u00e1ginas recomendadas',
+            'RECOMMENDED PAGES': 'P\u00c1GINAS RECOMENDADAS',
+            'Travel Categories': 'Categor\u00edas de viaje',
+            'TRAVEL CATEGORIES': 'CATEGOR\u00cdAS DE VIAJE',
+            'Connect': 'Conecta',
             'CONNECT': 'CONECTA',
-            'Follow our YouTube channel for video travel guides:': 'Sigue nuestro canal de YouTube para guías en vídeo:', 'All Destinations ->': 'Todos los destinos ->',
+            'Follow our YouTube channel for video travel guides:': 'Sigue nuestro canal de YouTube para gu\u00edas en v\u00eddeo:', 'All Destinations ->': 'Todos los destinos ->',
             'Travel Blog & Tips': 'Blog de Viajes y Consejos',
-            'Authentic Riads & Hotels': 'Riads y Hoteles Auténticos',
-            'Moroccan Gastronomy & Food': 'Gastronomía y Cocina Marroquí',
+            'Travel Blog &amp; Tips': 'Blog de Viajes y Consejos',
+            'Authentic Riads & Hotels': 'Riads y Hoteles Aut\u00e9nticos',
+            'Authentic Riads &amp; Hotels': 'Riads y Hoteles Aut\u00e9nticos',
+            'Moroccan Gastronomy & Food': 'Gastronom\u00eda y Cocina Marroqu\u00ed',
+            'Moroccan Gastronomy &amp; Food': 'Gastronom\u00eda y Cocina Marroqu\u00ed',
             'Desert Tours & Activities': 'Desierto y Actividades',
+            'Desert Tours &amp; Activities': 'Desierto y Actividades',
             'Transport & Rental Cars': 'Transporte y Alquiler de Coches',
+            'Transport &amp; Rental Cars': 'Transporte y Alquiler de Coches',
             'Circuits & Itineraries': 'Circuitos e Itinerarios',
+            'Circuits &amp; Itineraries': 'Circuitos e Itinerarios',
+            'MoroccoTripMap. All rights reserved.': 'MoroccoTripMap. Todos los derechos reservados.',
         },
         'ar': {
-            'Discover. Plan. Experience Morocco.': 'اكتشف. خطط. عش تجربة المغرب.',
-            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': 'الدليل السياحي والثقافي الشامل لاستكشاف المغرب.',
-            'RECOMMENDED PAGES': 'صفحات مقترحة',
-            'TRAVEL CATEGORIES': 'تصنيفات السفر',
-            'CONNECT': 'تواصل معنا',
-            'Follow our YouTube channel for video travel guides:': 'تابع قناتنا على يوتيوب لأدلة السفر المصورة:',
-            'All Destinations ->': 'جميع الوجهات ->',
-            'Travel Blog & Tips': 'مدونة السفر والنصائح',
-            'Authentic Riads & Hotels': 'رياض وفنادق أصيلة',
-            'Moroccan Gastronomy & Food': 'المطبخ المغربي وفن الطهي',
-            'Desert Tours & Activities': 'رحلات الصحراء والأنشطة',
-            'Transport & Rental Cars': 'النقل وكراء السيارات',
-            'Circuits & Itineraries': 'مسارات وجولات',
+            'Discover. Plan. Experience Morocco.': '\u0627\u0643\u062a\u0634\u0641. \u062e\u0637\u0637. \u0639\u0634 \u062a\u062c\u0631\u0628\u0629 \u0627\u0644\u0645\u063a\u0631\u0628.',
+            'The premier tourism directory and cultural travel guide for visitors exploring Morocco.': '\u0627\u0644\u062f\u0644\u064a\u0644 \u0627\u0644\u0633\u064a\u0627\u062d\u064a \u0648\u0627\u0644\u062b\u0642\u0627\u0641\u064a \u0627\u0644\u0634\u0627\u0645\u0644 \u0644\u0627\u0633\u062a\u0643\u0634\u0627\u0641 \u0627\u0644\u0645\u063a\u0631\u0628.',
+            'Recommended Pages': '\u0635\u0641\u062d\u0627\u062a \u0645\u0642\u062a\u0631\u062d\u0629',
+            'RECOMMENDED PAGES': '\u0635\u0641\u062d\u0627\u062a \u0645\u0642\u062a\u0631\u062d\u0629',
+            'Travel Categories': '\u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0627\u0644\u0633\u0641\u0631',
+            'TRAVEL CATEGORIES': '\u062a\u0635\u0646\u064a\u0641\u0627\u062a \u0627\u0644\u0633\u0641\u0631',
+            'Connect': '\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627',
+            'CONNECT': '\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627',
+            'Follow our YouTube channel for video travel guides:': '\u062a\u0627\u0628\u0639 \u0642\u0646\u0627\u062a\u0646\u0627 \u0639\u0644\u0649 \u064a\u0648\u062a\u064a\u0648\u0628 \u0644\u0623\u062f\u0644\u0629 \u0627\u0644\u0633\u0641\u0631 \u0627\u0644\u0645\u0635\u0648\u0631\u0629:',
+            'All Destinations ->': '\u062c\u0645\u064a\u0639 \u0627\u0644\u0648\u062c\u0647\u0627\u062a ->',
+            'Travel Blog & Tips': '\u0645\u062f\u0648\u0646\u0629 \u0627\u0644\u0633\u0641\u0631 \u0648\u0627\u0644\u0646\u0635\u0627\u0626\u062d',
+            'Travel Blog &amp; Tips': '\u0645\u062f\u0648\u0646\u0629 \u0627\u0644\u0633\u0641\u0631 \u0648\u0627\u0644\u0646\u0635\u0627\u0626\u062d',
+            'Authentic Riads & Hotels': '\u0631\u064a\u0627\u0636 \u0648\u0641\u0646\u0627\u062f\u0642 \u0623\u0635\u064a\u0644\u0629',
+            'Authentic Riads &amp; Hotels': '\u0631\u064a\u0627\u0636 \u0648\u0641\u0646\u0627\u062f\u0642 \u0623\u0635\u064a\u0644\u0629',
+            'Moroccan Gastronomy & Food': '\u0627\u0644\u0645\u0637\u0628\u062e \u0627\u0644\u0645\u063a\u0631\u0628\u064a \u0648\u0641\u0646 \u0627\u0644\u0637\u0647\u064a',
+            'Moroccan Gastronomy &amp; Food': '\u0627\u0644\u0645\u0637\u0628\u062e \u0627\u0644\u0645\u063a\u0631\u0628\u064a \u0648\u0641\u0646 \u0627\u0644\u0637\u0647\u064a',
+            'Desert Tours & Activities': '\u0631\u062d\u0644\u0627\u062a \u0627\u0644\u0635\u062d\u0631\u0627\u0621 \u0648\u0627\u0644\u0623\u0646\u0634\u0637\u0629',
+            'Desert Tours &amp; Activities': '\u0631\u062d\u0644\u0627\u062a \u0627\u0644\u0635\u062d\u0631\u0627\u0621 \u0648\u0627\u0644\u0623\u0646\u0634\u0637\u0629',
+            'Transport & Rental Cars': '\u0627\u0644\u0646\u0642\u0644 \u0648\u0643\u0631\u0627\u0621 \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a',
+            'Transport &amp; Rental Cars': '\u0627\u0644\u0646\u0642\u0644 \u0648\u0643\u0631\u0627\u0621 \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a',
+            'Circuits & Itineraries': '\u0645\u0633\u0627\u0631\u0627\u062a \u0648\u062c\u0648\u0644\u0627\u062a',
+            'Circuits &amp; Itineraries': '\u0645\u0633\u0627\u0631\u0627\u062a \u0648\u062c\u0648\u0644\u0627\u062a',
+            'MoroccoTripMap. All rights reserved.': 'MoroccoTripMap. \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629.',
         },
     }
     breadcrumb = {
-        'fr': ('ACCUEIL', 'BLOG'),
-        'es': ('INICIO', 'BLOG'),
-        'ar': ('الرئيسية', 'المدونة'),
+        'fr': ('Accueil', 'Blog'),
+        'es': ('Inicio', 'Blog'),
+        'ar': ('\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', '\u0627\u0644\u0645\u062f\u0648\u0646\u0629'),
     }
     city_words = {
-        'fr': {'Travel Guide': 'Guide de', 'Wild Coast': 'Côte Sauvage', 'Silver City': "Ville d'Argent", 'Sun & Beach': 'Soleil & Plage', 'Blue Pearl': 'Perle Bleue', 'Guide': 'Guide'},
-        'es': {'Travel Guide': 'Guía de', 'Wild Coast': 'Costa Salvaje', 'Silver City': 'Ciudad de la Plata', 'Sun & Beach': 'Sol y Playa', 'Blue Pearl': 'Perla Azul', 'Guide': 'Guía'},
-        'ar': {'Travel Guide': 'دليل', 'Wild Coast': 'ساحل', 'Silver City': 'مدينة الفضة', 'Sun & Beach': 'شاطئ و', 'Blue Pearl': 'الجوهرة الزرقاء', 'Guide': 'دليل'},
+        'fr': {'Travel Guide': 'Guide de', 'Wild Coast': 'C\u00f4te Sauvage', 'Silver City': "Ville d'Argent", 'Sun & Beach': 'Soleil & Plage', 'Blue Pearl': 'Perle Bleue', 'Guide': 'Guide'},
+        'es': {'Travel Guide': 'Gu\u00eda de', 'Wild Coast': 'Costa Salvaje', 'Silver City': 'Ciudad de la Plata', 'Sun & Beach': 'Sol y Playa', 'Blue Pearl': 'Perla Azul', 'Guide': 'Gu\u00eda'},
+        'ar': {'Travel Guide': '\u062f\u0644\u064a\u0644', 'Wild Coast': '\u0633\u0627\u062d\u0644', 'Silver City': '\u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0641\u0636\u0629', 'Sun & Beach': '\u0634\u0627\u0637\u0626 \u0648', 'Blue Pearl': '\u0627\u0644\u062c\u0648\u0647\u0631\u0629 \u0627\u0644\u0632\u0631\u0642\u0627\u0621', 'Guide': '\u062f\u0644\u064a\u0644'},
     }
     for loc, dic in maps.items():
         fp = _P(loc) / 'blog' / 'index.html'
@@ -721,16 +751,12 @@ def _mtm_translate_hub_footers():
             continue
         html = fp.read_text(encoding='utf-8')
         home_lbl, blog_lbl = breadcrumb[loc]
-        html = _re.sub(
-            r'(<a\b[^>]*>)\s*HOME\s*(</a>\s*/\s*<span\b[^>]*>)\s*BLOG\s*(</span>)',
-            lambda m, h=home_lbl, b=blog_lbl: m.group(1) + h + m.group(2) + b + m.group(3),
-            html, count=1, flags=_re.I,
-        )
-        html = _re.sub(
-            r'(>)\s*HOME\s*/\s*BLOG\s*(<)',
-            lambda m, h=home_lbl, b=blog_lbl: m.group(1) + h + ' / ' + b + m.group(2),
-            html, count=1, flags=_re.I,
-        )
+        def _tr_nav(m):
+            seg = m.group(0)
+            seg = _re.sub(r'(<a\b[^>]*>)\s*Home\s*(</a>)', lambda x: x.group(1) + home_lbl + x.group(2), seg, flags=_re.I)
+            seg = _re.sub(r'(>)\s*BLOG\s*(<)', lambda x: x.group(1) + blog_lbl + x.group(2), seg, flags=_re.I)
+            return seg
+        html = _re.sub(r'<nav\b[^>]*aria-label="Breadcrumb"[^>]*>.*?</nav>', _tr_nav, html, count=1, flags=_re.S | _re.I)
         def _tr_footer(m):
             seg = m.group(0)
             for k, v in dic.items():
@@ -742,7 +768,7 @@ def _mtm_translate_hub_footers():
                     return '>' + cw.get(suffix, suffix) + ' ' + city + '<'
                 if suffix == 'Travel Guide':
                     return '>' + cw[suffix] + ' ' + city + '<'
-                return '>' + city + ' — ' + cw.get(suffix, suffix) + '<'
+                return '>' + city + ' \u2014 ' + cw.get(suffix, suffix) + '<'
             seg = _re.sub(r'>([A-Za-zÀ-ÿ -]+?)\s+(Travel Guide|Wild Coast|Silver City|Sun & Beach|Blue Pearl|Guide)<', _city_sub, seg)
             return seg
         html = _re.sub(r'<footer\b[^>]*>.*?</footer>', _tr_footer, html, count=1, flags=_re.S)

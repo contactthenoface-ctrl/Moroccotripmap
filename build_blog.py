@@ -136,6 +136,13 @@ def fix_relative_paths(doc_html):
     doc_html = re.sub(r"(\.src=')\.\./", r"\1../../", doc_html)
     return doc_html
 
+def _mtm_normalize_img_paths(html: str) -> str:
+    import re as _r
+    html = _r.sub(r'(?i)(?:(?<=["\'= (]))(?:\.\./)+images/', '/Moroccotripmap/images/', html)
+    html = _r.sub(r'(?i)/(?:en|fr|es|ar)/images/', '/Moroccotripmap/images/', html)
+    return html
+
+
 def build_articles(items):
     generated = 0
     skipped = []
@@ -167,7 +174,7 @@ def build_articles(items):
             page = set_seo_tags(page, l, alternates[l], alternates)
             out_path = ROOT / l / "blog" / f"{raw_slug}.html"
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(page, encoding="utf-8")
+            out_path.write_text(_mtm_normalize_img_paths(page), encoding="utf-8")
             generated += 1
 
     print(f"Articles générés: {generated} | Ignorés (incomplets): {len(skipped)} -> {skipped}")
@@ -1086,3 +1093,5 @@ def _mtm_normalize_article_images():
             if h2 != h:
                 fp.write_text(h2, encoding='utf-8')
 _mtm_normalize_article_images()
+
+

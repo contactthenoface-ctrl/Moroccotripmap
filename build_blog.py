@@ -942,7 +942,7 @@ def _mtm_translate_hub_card_topics():
         hook_js = (
             '<script>(function(){if(window.__mtmHubCardTopicTr)return;window.__mtmHubCardTopicTr=1;'
             f'var M={map_json};'
-            'function norm(s){return(s||"").trim().toLowerCase().replace(/[\s_]+/g,"-");}'
+            'function norm(s){return(s||"").trim().toLowerCase().split(" ").join("-").split("_").join("-");}'
             'function fix(){var els=document.querySelectorAll("button,a,span,div,p");'
             'for(var i=0;i<els.length;i++){var el=els[i];'
             'if(el.children&&el.children.length)continue;'
@@ -962,3 +962,43 @@ def _mtm_translate_hub_card_topics():
 
 if __name__ == '__main__':
     _mtm_translate_hub_card_topics()
+
+# --- MTM article summary & hero fallback ---
+def _mtm_fix_article_summaries_and_hero():
+    from pathlib import Path as _P
+    import re as _re
+    for loc in ('en', 'fr', 'es', 'ar'):
+        bdir = _P(loc) / 'blog'
+        if not bdir.exists():
+            continue
+        for fp in bdir.glob('*.html'):
+            if fp.name == 'index.html':
+                continue
+            h = fp.read_text(encoding='utf-8', errors='ignore')
+            # Remplacer les summary cassés par le texte du premier paragraphe/titre ou un libellé propre
+            def _fix_sum(m):
+                inner = _re.sub(r'<[^>]+>', '', m.group(1)).strip()
+                if not inner or 'c.title' in inner or inner.startswith('+'):
+                    lbl = {'fr': 'Voir la réponse', 'es': 'Ver respuesta', 'ar': '\u0639\u0631\u0636 \u0627\u0644\u0625\u062c\u0627\u0628\u0629'}.get(loc, 'View answer')
+                    return f'<summary{m.group(0)[8:m.group(0).find(">")+1]}>{lbl}</summary>'
+                return m.group(0)
+            h = _re.sub(r'(<summary\b[^>]*>)(.*?)</summary>', _fix_sum, h, flags=_re.S | _re.I)
+            # Fallback si un img hero .webp n'existe pas sur disque
+            def _fix_img(im):
+                full, src_rel = im.group(0), im.group(1)
+                disk = _P(src_rel.replace('../../', ''))
+                if disk.exists():
+                    return full
+                city_dir = disk.parent
+                fallback = None
+                if city_dir.exists():
+                    cand = sorted(city_dir.glob('*-hero.webp')) or sorted(city_dir.glob('*.webp'))
+                    if cand:
+                        fallback = '../../' + cand[0].as_posix()
+                if not fallback:
+                    fallback = '../../images/hero.webp'
+                return full.replace(src_rel, fallback, 1)
+            h = _re.sub(r'<img\b[^>]*src="(\.\./\.\./images/[^"]+\.webp)"[^>]*>', _fix_img, h)
+            fp.write_text(h, encoding='utf-8')
+if __name__ == '__main__':
+    _mtm_fix_article_summaries_and_hero()

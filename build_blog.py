@@ -1140,13 +1140,12 @@ def _mtm_fix_months_and_dup_text():
             m_json = _json.dumps(mmap, ensure_ascii=False)
             js = (
                 '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
-                f'var M={m_json};'
+                f'var M={m_json};var rx=new RegExp("\\s*\\(\\d+\\)\\s*$");'
                 'function fix(){var opts=document.querySelectorAll("option");'
                 'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").trim();'
-                'var low=t.toLowerCase();'
-                'if(M[low]){opts[i].textContent=M[low];continue;}'
-                'var k=low.replace(/\\s*\\(\\d+\\)\\s*$/,"").trim();'
-                'if(M[k]){var suf=t.slice(t.replace(/\s*\(\d+\)\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
+                'var low=t.toLowerCase();if(M[low]){opts[i].textContent=M[low];continue;}'
+                'var m=rx.exec(low);var k=m?low.slice(0,m.index).trim():low;'
+                'if(M[k]){var suf=m?t.slice(m.index):"";opts[i].textContent=M[k]+suf;}}}'
                 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
                 'setTimeout(fix,250);setTimeout(fix,900);'
                 '})();</script>'

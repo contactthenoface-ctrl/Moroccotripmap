@@ -230,7 +230,7 @@ def _mtm_finalize_hub(page, lang):
     if '</header>' in page and 'data-mtm-hero="1"' not in page:
         page = _re.sub(r'(</header>)', r'\1\n' + hero, page, count=1)
     page = _re.sub(r"Market\s+of\s+Morocco", "History of Morocco", page, flags=_re.I)
-    page = _re.sub(r'\s*', '', page, flags=_re.S)
+    page = _re.sub(r'<script data-mtm-hub-fix="1">.*?</script>\s*', '', page, flags=_re.S)
     page = page[0] if isinstance(page, tuple) else page
     page = str(page)
     page = _mtm_inject_nav_fix(page)
@@ -537,76 +537,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# --- MTM i18n/RTL/drawer post-sync ---
-def _mtm_post_sync_hubs():
-    import base64
-    from pathlib import Path as _P
-    js = r"""(function(){
-  var m = location.pathname.match(/\/(en|fr|es|ar)\/blog(\/|$)/);
-  if (!m) return;
-  var lang = m[1];
-  try {
-    localStorage.setItem("preferred_lang", lang);
-    localStorage.setItem("mtm_lang", lang);
-  } catch (e) {}
-  document.documentElement.setAttribute("lang", lang);
-  document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-  var LABELS = {
-    en: { badge: "EN", home: "Home", cities: "Cities & Destinations", cats: "Categories", history: "History of Morocco", blog: "Blog", contact: "Contact" },
-    fr: { badge: "FR", home: "Accueil", cities: "Villes & Destinations", cats: "Catégories", history: "Histoire du Maroc", blog: "Blog", contact: "Contact" },
-    es: { badge: "ES", home: "Inicio", cities: "Ciudades y Destinos", cats: "Categorías", history: "Historia de Marruecos", blog: "Blog", contact: "Contacto" },
-    ar: { badge: "AR", home: "الرئيسية", cities: "المدن والوجهات", cats: "التصنيفات", history: "تاريخ المغرب", blog: "المدونة", contact: "اتصل بنا" }
-  };
-  var t = LABELS[lang] || LABELS.en;
-  function sync() {
-    var btn = document.getElementById("lang-menu-button");
-    if (btn) {
-      var sp = btn.querySelector("span");
-      if (sp) sp.textContent = t.badge;
-    }
-    var dr = document.getElementById("mobile-menu");
-    if (dr) {
-      dr.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-      dr.classList.remove("bg-white/80", "bg-white/90", "backdrop-blur");
-      dr.classList.add("bg-[#f6f3ec]");
-      dr.querySelectorAll("a, button").forEach(function(el) {
-        var txt = (el.textContent || "").trim();
-        if (/^Home$/i.test(txt)) el.textContent = t.home;
-        else if (/Cities & Destinations/i.test(txt)) el.textContent = t.cities;
-        else if (/^Categories$/i.test(txt)) el.textContent = t.cats;
-        else if (/History of Morocco/i.test(txt)) el.textContent = t.history;
-        else if (/^Blog$/i.test(txt)) el.textContent = t.blog;
-        else if (/^Contact$/i.test(txt)) el.textContent = t.contact;
-      });
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", sync);
-  } else {
-    sync();
-  }
-  setTimeout(sync, 300);
-})();"""
-    b64 = base64.b64encode(js.encode("utf-8")).decode("ascii")
-    tag = (
-        '<script data-mtm-i18n-sync="1">(function(){try{var s=atob("' + b64 + '");'
-        'var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);'
-        '(0,eval)(new TextDecoder().decode(u));}catch(e){}})();</script>'
-    )
-    for _loc in ("en", "fr", "es", "ar"):
-        _fp = _P(_loc) / "blog" / "index.html"
-        if not _fp.exists():
-            continue
-        _h = _fp.read_text(encoding="utf-8")
-        _h = re.sub(r'<script data-mtm-i18n-sync="1">.*?</script>', '', _h, flags=re.S)
-        if "</body>" in _h:
-            _h = _h.replace("</body>", tag + "</body>", 1)
-        elif "</html>" in _h:
-            _h = _h.replace("</html>", tag + "</html>", 1)
-        else:
-            _h = _h + tag
-        _fp.write_text(_h, encoding="utf-8")
-
-if __name__ == "__main__":
-    _mtm_post_sync_hubs()

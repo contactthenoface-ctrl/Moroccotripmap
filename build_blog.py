@@ -563,18 +563,42 @@ if __name__ == "__main__":
 def _mtm_sync_native_lang_menu():
     from pathlib import Path as _P
     import re as _re
-    tpl = '<div class="relative inline-block text-left" id="lang-menu-container">\n                    <button class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition" id="lang-menu-button">\n                        <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>\n                        <span id="current-lang-label">EN</span>\n                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>\n                    </button>\n                    \n                    <div class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden" id="lang-menu-dropdown">\n                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage(\'en\')">\n                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 60 30" width="20" xmlns="http://www.w3.org/2000/svg"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"></path></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path clip-path="url(#t2)" d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg>\n                            English\n                        </button>\n                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage(\'fr\')">\n                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 3 2" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#ED2939" height="2" width="3"></rect><rect fill="#fff" height="2" width="2"></rect><rect fill="#002395" height="2" width="1"></rect></svg>\n                            Français\n                        </button>\n                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage(\'es\')">\n                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 750 500" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c60b1e" height="500" width="750"></rect><rect fill="#ffc400" height="250" width="750" y="125"></rect></svg>\n                            Español\n                        </button>\n                        <button class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left" onclick="switchLanguage(\'ar\')">\n                            <svg class="rounded-sm shadow-sm" height="15" viewBox="0 0 900 600" width="20" xmlns="http://www.w3.org/2000/svg"><rect fill="#c1272d" height="600" width="900"></rect><polygon fill="none" points="450,170 361,441 593,273 307,273 639,441" stroke="#006233" stroke-width="15"></polygon></svg>\n                            العربية\n                        </button>\n                    </div>\n                </div>'
-    for _loc in ('en', 'fr', 'es', 'ar'):
-        _fp = _P(_loc) / 'blog' / 'index.html'
+    items = [
+        ("en", "EN", "English", "🇬🇧"),
+        ("fr", "FR", "Français", "🇫🇷"),
+        ("es", "ES", "Español", "🇪🇸"),
+        ("ar", "AR", "العربية", "🇲🇦"),
+    ]
+    for _loc in ("en", "fr", "es", "ar"):
+        _fp = _P(_loc) / "blog" / "index.html"
         if not _fp.exists():
             continue
-        _h = _fp.read_text(encoding='utf-8')
-        _block = tpl.replace('href="../', 'href="../../').replace('src="../', 'src="../../')
-        if _re.search(r'<div[^>]*id="lang-menu-container"[^>]*>.*?</div>\s*</div>', _h, flags=_re.S):
-            _h = _re.sub(r'<div[^>]*id="lang-menu-container"[^>]*>.*?</div>\s*</div>', _block, _h, count=1, flags=_re.S)
-        elif 'id="lang-menu-button"' in _h and 'id="lang-menu-dropdown"' in _h:
-            _h = _re.sub(r'<button[^>]*id="lang-menu-button"[^>]*>.*?</button>\s*<div[^>]*id="lang-menu-dropdown"[^>]*>.*?</div>', _block, _h, count=1, flags=_re.S)
-        _fp.write_text(_h, encoding='utf-8')
+        _h = _fp.read_text(encoding="utf-8")
+        cur_flag, cur_code = next(((fl, cd) for cd, _, _, fl in items if cd == _loc), ("🇬🇧", "en"))
+        opts_html = "".join(
+            f'<a href="/Moroccotripmap/{cd}/blog/" class="flex items-center gap-2 px-4 py-2.5 text-sm text-sombre hover:bg-[#f6f3ec] transition">'
+            f'<span>{fl}</span><span>{lbl}</span></a>'
+            for cd, _, lbl, fl in items
+        )
+        clean_block = (
+            '<div class="relative inline-block text-left" id="lang-menu-container" data-mtm-native-lang="1">'
+            '<button type="button" id="lang-menu-button" '
+            'onclick="var d=document.getElementById(\'lang-menu-dropdown\');if(d)d.classList.toggle(\'hidden\')" '
+            'class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 text-sombre cursor-pointer hover:border-sable transition">'
+            f'<span data-mtm-flag="1">{cur_flag}</span>'
+            f'<span data-mtm-code="1">{cur_code.upper()}</span>'
+            '<svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>'
+            '</button>'
+            '<div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">'
+            f'{opts_html}'
+            '</div>'
+            '</div>'
+        )
+        pat = _re.compile(r'<div[^>]*id="lang-menu-container"[^>]*>.*?</div>\s*</div>', _re.S)
+        if pat.search(_h):
+            _h = pat.sub(lambda _m: clean_block, _h, count=1)
+        _fp.write_text(_h, encoding="utf-8")
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     _mtm_sync_native_lang_menu()

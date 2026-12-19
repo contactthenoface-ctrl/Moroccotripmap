@@ -177,3 +177,22 @@
   setTimeout(syncAll, 250);
   setTimeout(syncAll, 800);
 })();
+
+
+(function () {
+  var c = document.getElementById("lang-menu-container");
+  if (!c || !window.MutationObserver) return;
+  var busy = false;
+  var obs = new MutationObserver(function () {
+    if (busy) return;
+    var btn = document.getElementById("lang-menu-button");
+    if (!btn) return;
+    var imgs = btn.querySelectorAll("img, svg");
+    if (imgs.length > 2) {
+      busy = true;
+      for (var i = 1; i < imgs.length; i++) imgs[i].remove();
+      busy = false;
+    }
+  });
+  obs.observe(c, { childList: true, subtree: true });
+})();

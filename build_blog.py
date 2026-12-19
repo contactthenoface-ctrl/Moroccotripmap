@@ -1068,3 +1068,21 @@ def _mtm_final_hero_sync():
                 fp.write_text(h2, encoding='utf-8')
 
 _mtm_final_hero_sync()
+
+# --- MTM root images normalizer ---
+def _mtm_normalize_article_images():
+    from pathlib import Path as _P
+    import re as _re
+    bad_prefix = _re.compile(r'(?:\.\./)*(?:en|fr|es|ar)/images/')
+    for loc in ('en', 'fr', 'es', 'ar'):
+        bdir = _P(loc) / 'blog'
+        if not bdir.exists():
+            continue
+        for fp in bdir.glob('*.html'):
+            h = fp.read_text(encoding='utf-8', errors='ignore')
+            h2 = bad_prefix.sub('../../images/', h)
+            h2 = _re.sub(r'(src|data-city-hero|data-topic-hero)=(["\'])\./images/', r'\1=\2../../images/', h2)
+            h2 = _re.sub(r'(["\'])(?:/?(?:en|fr|es|ar)/)?images/([a-zA-Z0-9_/-]+\.webp)', lambda m: m.group(1) + '../../images/' + m.group(2) if _P('images/' + m.group(2)).exists() else m.group(0), h2)
+            if h2 != h:
+                fp.write_text(h2, encoding='utf-8')
+_mtm_normalize_article_images()

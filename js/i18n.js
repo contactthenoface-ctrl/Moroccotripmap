@@ -1,3 +1,4 @@
+if (window.__mtmHubSkipI18nLang) { /* géré nativement sur les hubs blog */ }
 /* =========================================================
    MOROCCO TRIP MAP — I18N ENGINE (COMPATIBILITÉ TOTAL DATA-LANG & ONCLICK)
    ========================================================= */

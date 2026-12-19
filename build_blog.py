@@ -996,7 +996,7 @@ def _mtm_fix_article_summaries_and_hero():
             def _fix_sum(m):
                 inner = _re.sub(r'<[^>]+>', '', m.group(1)).strip()
                 if not inner or 'c.title' in inner or inner.startswith('+'):
-                    lbl = {'fr': 'Voir la réponse', 'es': 'Ver respuesta', 'ar': '\u0639\u0631\u0636 \u0627\u0644\u0625\u062c\u0627\u0628\u0629'}.get(loc, 'View answer')
+                    lbl = {'fr': 'Voir les détails', 'es': 'Ver detalles', 'ar': '\u0639\u0631\u0636 \u0627\u0644\u0625\u062c\u0627\u0628\u0629'}.get(loc, 'View answer')
                     return f'<summary{m.group(0)[8:m.group(0).find(">")+1]}>{lbl}</summary>'
                 return m.group(0)
             h = _re.sub(r'(<summary\b[^>]*>)(.*?)</summary>', _fix_sum, h, flags=_re.S | _re.I)

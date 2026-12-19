@@ -285,10 +285,8 @@ def _mtm_finalize_hub(page, lang):
         '},true);'
         '})();</script>'
     )
-    if isinstance(page, tuple): page = page[0]
-    if isinstance(page, tuple): page = page[0]
-    page = str(page)
-    page = page + "\n" + js
+    page = page[0] if isinstance(page, tuple) else page
+    page = str(page) + "\n" + (str(js[0]) if isinstance(js, tuple) else str(js))
     return page
 
 def build_hubs(items):

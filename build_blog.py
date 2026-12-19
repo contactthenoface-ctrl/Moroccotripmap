@@ -1099,10 +1099,6 @@ def _mtm_fix_months_and_dup_text():
             'april': 'Avril', 'may': 'Mai', 'june': 'Juin',
             'july': 'Juillet', 'august': 'Août', 'september': 'Septembre',
             'october': 'Octobre', 'november': 'Novembre', 'december': 'Décembre',
-            'spring (mar - may)': 'Printemps (Mars - Mai)',
-            'summer (jun - aug)': 'Été (Juin - Août)',
-            'autumn (sep - nov)': 'Automne (Sept. - Nov.)',
-            'winter (dec - feb)': 'Hiver (Déc. - Fév.)',
         },
         'es': {
             'all 12 months': 'Todos los meses (12)',
@@ -1110,10 +1106,6 @@ def _mtm_fix_months_and_dup_text():
             'april': 'Abril', 'may': 'Mayo', 'june': 'Junio',
             'july': 'Julio', 'august': 'Agosto', 'september': 'Septiembre',
             'october': 'Octubre', 'november': 'Noviembre', 'december': 'Diciembre',
-            'spring (mar - may)': 'Primavera (Mar - May)',
-            'summer (jun - aug)': 'Verano (Jun - Ago)',
-            'autumn (sep - nov)': 'Otoño (Sep - Nov)',
-            'winter (dec - feb)': 'Invierno (Dic - Feb)',
         },
         'ar': {
             'all 12 months': 'جميع الأشهر (12)',
@@ -1121,13 +1113,8 @@ def _mtm_fix_months_and_dup_text():
             'april': 'أبريل', 'may': 'مايو', 'june': 'يونيو',
             'july': 'يوليو', 'august': 'أغسطس', 'september': 'سبتمبر',
             'october': 'أكتوبر', 'november': 'نوفمبر', 'december': 'ديسمبر',
-            'spring (mar - may)': 'الربيع (مارس - مايو)',
-            'summer (jun - aug)': 'الصيف (يونيو - أغسطس)',
-            'autumn (sep - nov)': 'الخريف (سبتمبر - نوفمبر)',
-            'winter (dec - feb)': 'الشتاء (ديسمبر - فبراير)',
         },
     }
-    opt_re = _re.compile(r'(<option\b[^>]*>)([\s\S]*?)(</option>)', _re.I)
     for loc, mmap in months.items():
         bdir = _P(loc) / 'blog'
         if not bdir.exists():
@@ -1137,29 +1124,29 @@ def _mtm_fix_months_and_dup_text():
                 continue
             h = fp.read_text(encoding='utf-8', errors='ignore')
             def _opt(m):
-                inner = _re.sub(r'<[^>]+>', '', m.group(2))
-                txt = ' '.join(inner.split()).strip()
+                txt = _re.sub(r'<[^>]+>', '', m.group(2)).strip()
                 low = txt.lower()
                 if low in mmap:
                     return f'{m.group(1)}{mmap[low]}{m.group(3)}'
                 key = _re.sub(r'\s*\(\d+\)\s*$', '', low).strip()
                 if key in mmap:
-                    suf = txt[len(_re.sub(r'\s*\(\d+\)\s*$', '', txt)):]
-                    return f'{m.group(1)}{mmap[key]}{suf}{m.group(3)}'
+                    suffix = txt[len(_re.sub(r'\s*\(\d+\)\s*$', '', txt)):]
+                    return f'{m.group(1)}{mmap[key]}{suffix}{m.group(3)}'
                 return m.group(0)
-            h = opt_re.sub(_opt, h)
+            h = _re.sub(r'(<option\b[^>]*>)(.*?)(</option>)', _opt, h, flags=_re.S | _re.I)
             if loc == 'ar':
                 h = _re.sub(r'([\u0600-\u06FF]\.?\s*)[A-Z][a-z]+(?:\s+[a-zA-Z\-\.]+){4,}', r'\1', h)
                 h = _re.sub(r'\.\.+', '.', h)
             m_json = _json.dumps(mmap, ensure_ascii=False)
             js = (
                 '<script>(function(){if(window.__mtmMonthsTr)return;window.__mtmMonthsTr=1;'
-                f'var M={m_json};var rx=new RegExp("\\s*\\(\\d+\\)\\s*$");var sp=new RegExp("\\s+","g");'
+                f'var M={m_json};'
                 'function fix(){var opts=document.querySelectorAll("option");'
-                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").replace(sp," ").trim();'
-                'var low=t.toLowerCase();if(M[low]){opts[i].textContent=M[low];continue;}'
-                'var m=rx.exec(low);var k=m?low.slice(0,m.index).trim():low;'
-                'if(M[k]){var suf=m?t.slice(m.index):"";opts[i].textContent=M[k]+suf;}}}'
+                'for(var i=0;i<opts.length;i++){var t=(opts[i].textContent||"").trim();'
+                'var low=t.toLowerCase();'
+                'if(M[low]){opts[i].textContent=M[low];continue;}'
+                'var k=low.replace(/\\s*\\(\\d+\\)\\s*$/,"").trim();'
+                'if(M[k]){var suf=t.slice(t.replace(/\s*\(\d+\)\s*$/,"").length);opts[i].textContent=M[k]+suf;}}}'
                 'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
                 'setTimeout(fix,250);setTimeout(fix,900);'
                 '})();</script>'

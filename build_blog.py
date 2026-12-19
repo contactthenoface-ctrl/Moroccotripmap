@@ -291,4 +291,316 @@ def _mtm_finalize_hub(page, lang):
     page = page + "\n" + js
     return page
 
-def 
+def build_hubs(items):
+    import json as _json
+
+    labels_ui = {
+        "en": {
+            "search_ph": "Search city, dish, guide or keyword...",
+            "all_cities": "All cities",
+            "all_tags": "All topics",
+            "reset": "Reset",
+            "showing": "articles",
+            "empty": "No articles match this filter.",
+            "home": "Home",
+            "blog": "Blog",
+            "kicker": "MOROCCOTRIPMAP",
+            "title": "Blog",
+        },
+        "fr": {
+            "search_ph": "Rechercher une ville, un plat, un guide...",
+            "all_cities": "Toutes les villes",
+            "all_tags": "Tous les thèmes",
+            "reset": "Réinitialiser",
+            "showing": "articles",
+            "empty": "Aucun article ne correspond à ce filtre.",
+            "home": "Accueil",
+            "blog": "Blog",
+            "kicker": "MOROCCOTRIPMAP",
+            "title": "Blog",
+        },
+        "es": {
+            "search_ph": "Buscar ciudad, plato, guía o palabra clave...",
+            "all_cities": "Todas las ciudades",
+            "all_tags": "Todos los temas",
+            "reset": "Restablecer",
+            "showing": "artículos",
+            "empty": "Ningún artículo coincide con este filtro.",
+            "home": "Inicio",
+            "blog": "Blog",
+            "kicker": "MOROCCOTRIPMAP",
+            "title": "Blog",
+        },
+        "ar": {
+            "search_ph": "ابحث عن مدينة أو طبق أو دليل...",
+            "all_cities": "كل المدن",
+            "all_tags": "كل المواضيع",
+            "reset": "إعادة ضبط",
+            "showing": "مقالات",
+            "empty": "لا توجد مقالات مطابقة لهذا الفلتر.",
+            "home": "الرئيسية",
+            "blog": "المدونة",
+            "kicker": "MOROCCOTRIPMAP",
+            "title": "المدونة",
+        },
+    }
+
+    for l in LANGS:
+        dir_val = "rtl" if l == "ar" else "ltr"
+        ui = labels_ui.get(l, labels_ui["en"])
+        records = []
+        cities_set = set()
+        tags_set = set()
+
+        for it in items:
+            raw_slug = (it.get("slug") or it.get("url") or "").removesuffix(".html").replace("_", "-")
+            title_obj = it.get("title")
+            title = title_obj.get(l) or title_obj.get("en") or raw_slug if isinstance(title_obj, dict) else str(title_obj or raw_slug)
+            excerpt_obj = it.get("excerpt")
+            excerpt = excerpt_obj.get(l) or excerpt_obj.get("en") or "" if isinstance(excerpt_obj, dict) else str(excerpt_obj or "")
+            city_obj = it.get("city_label") or it.get("city") or ""
+            city = city_obj.get(l) or city_obj.get("en") or "" if isinstance(city_obj, dict) else str(city_obj or "")
+
+            cat_obj = it.get("category_label") or it.get("category") or ""
+            cat = cat_obj.get(l) or cat_obj.get("en") or "" if isinstance(cat_obj, dict) else str(cat_obj or "")
+
+            raw_tags = it.get("tags") or []
+            tags = []
+            if isinstance(raw_tags, dict):
+                raw_tags = raw_tags.get(l) or raw_tags.get("en") or []
+            if isinstance(raw_tags, list):
+                for t in raw_tags:
+                    if isinstance(t, dict):
+                        tv = t.get(l) or t.get("en") or ""
+                    else:
+                        tv = str(t or "")
+                    if tv.strip():
+                        tags.append(tv.strip())
+            if cat.strip() and cat.strip() not in tags:
+                tags.insert(0, cat.strip())
+
+            stem = MAPPING.get(raw_slug)
+            has_4 = stem and all((ROOT / "js/translations" / x / f"{stem}.json").exists() for x in LANGS)
+            href = f"{raw_slug}.html" if (ROOT / l / "blog" / f"{raw_slug}.html").exists() else f"../../blog/{raw_slug}.html"
+
+            hero = it.get("hero_image") or ""
+            if not hero and isinstance(it.get("hero_images"), list) and it["hero_images"]:
+                h0 = it["hero_images"][0]
+                hero = (h0.get("url") or h0.get("src") or "") if isinstance(h0, dict) else str(h0)
+            if not hero:
+                hero = it.get("city_hero") or ""
+            if hero and not hero.startswith(("http://", "https://", "/")):
+                hero = "../../" + hero.lstrip("./")
+
+            rt_val = it.get("reading_time")
+            if isinstance(rt_val, dict):
+                rt_val = rt_val.get(l) or rt_val.get("en") or ""
+            date_val = str(it.get("date") or "")
+            meta = " · ".join(x for x in (date_val, str(rt_val or "")) if x)
+
+            if city.strip():
+                cities_set.add(city.strip())
+            for tg in tags:
+                tags_set.add(tg)
+
+            records.append({
+                "title": title,
+                "excerpt": excerpt,
+                "city": city.strip(),
+                "category": cat.strip(),
+                "tags": tags,
+                "href": href,
+                "hero": hero,
+                "meta": meta,
+            })
+
+        cities_sorted = sorted(cities_set, key=lambda s: s.lower())
+        tags_sorted = sorted(tags_set, key=lambda s: s.lower())
+
+        city_opts = "\n".join(
+            f'<option value="{html.escape(c)}">{html.escape(c)}</option>' for c in cities_sorted
+        )
+        tag_pills = "\n".join(
+            f'<button type="button" data-tag="{html.escape(t)}" class="mtm-tag-btn rounded-full border border-sable/40 bg-[#F6F3EB] px-3.5 py-1.5 text-xs font-semibold text-sombre hover:border-vert hover:text-vert transition">{html.escape(t)}</button>'
+            for t in tags_sorted
+        )
+
+        data_json = _json.dumps(records, ensure_ascii=False).replace("</", r"<\/")
+        ui_json = _json.dumps(ui, ensure_ascii=False).replace("</", r"<\/")
+
+        head_tpl = HUB_HEAD.format(lang=l, dir=dir_val, title=f"{ui['title']} ({l.upper()}) — MoroccoTripMap") if "HUB_HEAD" in globals() else f"""<!doctype html>
+<html lang="{l}" dir="{dir_val}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{ui['title']} ({l.upper()}) — MoroccoTripMap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  __MTM_TAILWIND_CONFIG__
+  <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/{l}/blog/" />
+  <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/" />
+  <link rel="alternate" hreflang="fr" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/fr/blog/" />
+  <link rel="alternate" hreflang="es" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/es/blog/" />
+  <link rel="alternate" hreflang="ar" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/ar/blog/" />
+  <link rel="alternate" hreflang="x-default" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/" />
+</head>"""
+
+        header_html = HUB_HEADER.format(lang=l) if "{lang" in HUB_HEADER else HUB_HEADER
+        footer_html = HUB_FOOTER.format(lang=l) if "{lang" in HUB_FOOTER else HUB_FOOTER
+
+        page = f"""{head_tpl}
+<body class="min-h-screen flex flex-col bg-[#F6F3EB] text-sombre">
+  {header_html}
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><section class="bg-[#185336] text-white"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14"><nav class="text-xs font-semibold tracking-widest uppercase text-[#C29862] mb-4" aria-label="Breadcrumb"><a href="../../index.html" class="hover:underline">HOME</a><span class="mx-2 text-white/60">/</span><span class="text-white">BLOG</span></nav><h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">Morocco Travel Blog</h1><p class="text-white/90 text-base sm:text-lg max-w-3xl">Guides, itineraries, gastronomy and city notes.</p></div></section>
+    <nav aria-label="Breadcrumb" class="text-xs text-sombre/70 mb-2">
+      <a href="../../{l}/" class="hover:text-vert">{ui['home']}</a>
+      <span class="mx-1">/</span>
+      <span>{ui['blog']}</span>
+    </nav>
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-vert font-semibold">{ui['kicker']}</p>
+        <h1 class="text-3xl sm:text-4xl font-bold mt-1">{ui['title']} ({l.upper()})</h1>
+      </div>
+      <p id="mtm-count" class="text-sm opacity-75">{len(records)} {ui['showing']}</p>
+    </div>
+
+    <section class="mb-8 rounded-2xl border border-sable/30 bg-white/70 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-6">
+          <input id="mtm-search" type="search" placeholder="{html.escape(ui['search_ph'])}"
+            class="w-full rounded-xl border border-sable/40 bg-[#F6F3EB] px-4 py-2.5 text-sm focus:outline-none focus:border-vert" />
+        </div>
+        <div class="md:col-span-4">
+          <select id="mtm-city" class="w-full rounded-xl border border-sable/40 bg-[#F6F3EB] px-3.5 py-2.5 text-sm focus:outline-none focus:border-vert">
+            <option value="">{html.escape(ui['all_cities'])}</option>
+            {city_opts}
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <button id="mtm-reset" type="button" class="w-full rounded-xl border border-vert/40 bg-vert/10 px-3.5 py-2.5 text-sm font-semibold text-vert hover:bg-vert hover:text-white transition">
+            {html.escape(ui['reset'])}
+          </button>
+        </div>
+      </div>
+      <div id="mtm-tags" class="flex flex-wrap gap-2">
+        <button type="button" data-tag="" class="mtm-tag-btn rounded-full bg-vert px-3.5 py-1.5 text-xs font-semibold text-white transition">
+          {html.escape(ui['all_tags'])}
+        </button>
+        {tag_pills}
+      </div>
+    </section>
+
+    <div id="mtm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+    <p id="mtm-empty" class="hidden text-center py-12 text-sm opacity-75">{html.escape(ui['empty'])}</p>
+  </main>
+  {footer_html}
+
+  <script>
+  (function () {{
+    const ARTICLES = {data_json};
+    const UI = {ui_json};
+    const grid = document.getElementById('mtm-grid');
+    const empty = document.getElementById('mtm-empty');
+    const count = document.getElementById('mtm-count');
+    const search = document.getElementById('mtm-search');
+    const citySel = document.getElementById('mtm-city');
+    const resetBtn = document.getElementById('mtm-reset');
+    const tagBtns = Array.from(document.querySelectorAll('.mtm-tag-btn'));
+    let activeTag = '';
+
+    const norm = (s) => (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    const esc = (s) => (s || '').toString().replace(/[&<>"']/g, (c) => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+
+    function paintTags() {{
+      tagBtns.forEach((btn) => {{
+        const isActive = (btn.dataset.tag || '') === activeTag;
+        btn.className = isActive
+          ? 'mtm-tag-btn rounded-full bg-vert px-3.5 py-1.5 text-xs font-semibold text-white transition'
+          : 'mtm-tag-btn rounded-full border border-sable/40 bg-[#F6F3EB] px-3.5 py-1.5 text-xs font-semibold text-sombre hover:border-vert hover:text-vert transition';
+      }});
+    }}
+
+    function render() {{
+      const q = norm(search && search.value);
+      const city = citySel ? citySel.value : '';
+      const filtered = ARTICLES.filter((a) => {{
+        if (city && a.city !== city) return false;
+        if (activeTag) {{
+          const tags = Array.isArray(a.tags) ? a.tags : [];
+          if (a.category !== activeTag && !tags.includes(activeTag)) return false;
+        }}
+        if (q) {{
+          const hay = norm([a.title, a.excerpt, a.city, a.category, ...(a.tags || [])].join(' '));
+          if (!hay.includes(q)) return false;
+        }}
+        return true;
+      }});
+
+      if (count) count.textContent = `${{filtered.length}} / ${{ARTICLES.length}} ${{UI.showing}}`;
+      if (empty) empty.classList.toggle('hidden', filtered.length > 0);
+      if (!grid) return;
+
+      grid.innerHTML = filtered.map((a) => {{
+        const badgeTxt = [a.city, a.category].filter(Boolean).join(' · ');
+        const badge = badgeTxt ? `<span class="text-xs uppercase tracking-wide text-vert font-medium">${{esc(badgeTxt)}}</span>` : '';
+        const img = a.hero
+          ? `<a href="${{esc(a.href)}}" class="block aspect-[16/10] w-full overflow-hidden bg-sable/20"><img src="${{esc(a.hero)}}" alt="${{esc(a.title)}}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.closest('a').style.display='none'" /></a>`
+          : '';
+        const meta = a.meta ? `<p class="text-xs opacity-65 mt-auto pt-2">${{esc(a.meta)}}</p>` : '';
+        return `<article class="group rounded-2xl border border-sable/25 bg-[#F6F3EB] overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">${{img}}<div class="p-5 sm:p-6 flex flex-col gap-2.5 flex-1">${{badge}}<h2 class="text-lg font-semibold leading-snug"><a href="${{esc(a.href)}}" class="hover:text-vert transition-colors">${{esc(a.title)}}</a></h2><p class="text-sm opacity-85 line-clamp-3">${{esc(a.excerpt)}}</p>${{meta}}</div></article>`;
+      }}).join('');
+    }}
+
+    if (search) search.addEventListener('input', render);
+    if (citySel) citySel.addEventListener('change', render);
+    tagBtns.forEach((btn) => btn.addEventListener('click', () => {{
+      activeTag = btn.dataset.tag || '';
+      paintTags();
+      render();
+    }}));
+    if (resetBtn) resetBtn.addEventListener('click', () => {{
+      if (search) search.value = '';
+      if (citySel) citySel.value = '';
+      activeTag = '';
+      paintTags();
+      render();
+    }});
+
+    paintTags();
+    render();
+  }})();
+  </script>
+
+  __MTM_LANG_GUARD__
+</html>
+"""
+        out = ROOT / l / "blog" / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tw_block = (
+            '<script>\n'
+            'tailwind.config = {\n'
+            '  theme: {\n'
+            '    extend: {\n'
+            '      colors: { creme: "#F6F3EB", vert: "#185336", sable: "#C29862", sombre: "#1A1A1A" },\n'
+            '      borderRadius: { xl: "1rem", "2xl": "1.5rem", "3xl": "2rem" }\n'
+            '    }\n'
+            '  }\n'
+            '};\n'
+            '</script>'
+        )
+        page = page.replace("__MTM_TAILWIND_CONFIG__", tw_block)
+        page = page.replace("  __MTM_LANG_GUARD__", "  <script>\n  (function () {\n    const langs = ['en', 'fr', 'es', 'ar'];\n    const cur = langs.find((x) => location.pathname.includes('/' + x + '/blog/')) || 'en';\n    document.addEventListener('click', function (e) {\n      const el = e.target.closest('[data-lang], [data-locale]');\n      if (!el) return;\n      const raw = (el.getAttribute('data-lang') || el.getAttribute('data-locale') || '').toLowerCase().trim();\n      if (langs.includes(raw)) {\n        e.preventDefault();\n        e.stopImmediatePropagation();\n        localStorage.setItem('preferred_lang', raw);\n        location.href = location.pathname.replace('/' + cur + '/blog/', '/' + raw + '/blog/');\n      }\n    }, true);\n  })();\n  </script>")
+        page = _mtm_finalize_hub(page, l)
+        out.write_text(page, encoding="utf-8")
+    print("Hubs générés pour:", ", ".join(LANGS))
+def main():
+    items = json.loads((ROOT / "blog/articles.json").read_text(encoding="utf-8"))
+    build_hubs(items)
+    build_articles(items)
+
+if __name__ == "__main__":
+    main()

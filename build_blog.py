@@ -1017,16 +1017,16 @@ def _mtm_fix_article_hero_and_faq():
             h = fp.read_text(encoding='utf-8', errors='ignore')
             def _fix_hero(m):
                 tag = m.group(0)
-                tm = _re.search(r'data-topic-hero="([^"]+)"', tag)
+                tm = _re.search(r'data-topic-hero=["\']([^"\']+)["\']', tag)
                 if tm:
                     cand = tm.group(1)
                     disk = _P(cand.replace('../../', ''))
                     if disk.exists():
-                        tag = _re.sub(r'src="[^"]+"', f'src="{cand}"', tag, count=1)
-                        tag = _re.sub(r'data-city-hero="[^"]+"', f'data-city-hero="{cand}"', tag, count=1)
+                        tag = _re.sub(r'(\s)src=["\'][^"\']+["\']', rf'\1src="{cand}"', tag, count=1)
+                        tag = _re.sub(r'(\s)data-city-hero=["\'][^"\']+["\']', rf'\1data-city-hero="{cand}"', tag, count=1)
                         return tag
                 return tag
-            h = _re.sub(r'<img\b[^>]*id="article-hero-img"[^>]*>', _fix_hero, h)
+            h = _re.sub(r'<img\b[^>]*id=["\']article-hero-img["\'][^>]*>', _fix_hero, h)
             h = _re.sub(r'(jemaa[^<]*</a>)\s*(<a[^>]*riads[^>]*>)', r'\1 &middot; \2', h, flags=_re.I)
             h = h.replace('Jemaa-El-fnaariads', 'Jemaa el-Fnaa &middot; Riads')
             h = h.replace("fetch('../js/translations/'", "fetch('../../js/translations/'")

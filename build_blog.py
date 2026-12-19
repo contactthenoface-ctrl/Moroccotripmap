@@ -563,30 +563,53 @@ if __name__ == "__main__":
 def _mtm_sync_native_lang_menu():
     from pathlib import Path as _P
     import re as _re
-    tpl = '<div class="relative inline-block text-left" id="lang-menu-container">\n        <button id="lang-menu-button" aria-expanded="false" aria-haspopup="true" aria-label="Select Language" class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 outline-none text-sombre cursor-pointer hover:border-sable transition">\n            <span id="current-flag" class="flex items-center">\n                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm" class="w-5 h-3.5 rounded-[2px] object-cover shrink-0"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>\n            </span>\n            <span id="current-lang-label">EN</span>\n            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>\n        </button>\n        \n        <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">\n            <button onclick="switchLanguage(\'en\')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">\n                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm" class="w-5 h-3.5 rounded-[2px] object-cover shrink-0"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>\n                English\n            </button>\n            <button onclick="switchLanguage(\'fr\')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">\n                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>\n                Français\n            </button>\n            <button onclick="switchLanguage(\'es\')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">\n                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>\n                Español\n            </button>\n            <button onclick="switchLanguage(\'ar\')" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">\n                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>\n                العربية\n            </button>\n        </div>\n      </div>'
-    toggle_js = (
-        '<script>(function(){if(window.__mtmHubLangBound)return;window.__mtmHubLangBound=1;'
-        'function closeAll(){document.querySelectorAll("#lang-menu-dropdown,[id$=-dropdown]").forEach(function(d){d.classList.add("hidden");});}'
+    nav_js = (
+        '<script>(function(){if(window.__mtmHubLangNav)return;window.__mtmHubLangNav=1;'
+        'function targetUrl(code){'
+        'var p=location.pathname;'
+        'var re=new RegExp("/(en|fr|es|ar)/blog(/|$)");'
+        'if(re.test(p))return p.replace(re,"/"+code+"/blog/");'
+        'return "/Moroccotripmap/"+code+"/blog/";}'
+        'var swRe=new RegExp("switchLanguage\\([\\x27\"]?(en|fr|es|ar)[\\x27\"]?\\)","i");'
+        'var hrRe=new RegExp("/(en|fr|es|ar)(?:/|\\.html|$)","i");'
         'document.addEventListener("click",function(e){'
-        'var btn=e.target.closest&&e.target.closest("#lang-menu-button");'
-        'var dd=document.getElementById("lang-menu-dropdown");'
-        'if(btn){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();'
-        'if(!dd)return;var wasOpen=!dd.classList.contains("hidden");closeAll();if(!wasOpen)dd.classList.remove("hidden");return;}'
-        'if(e.target.closest&&e.target.closest("#lang-menu-dropdown"))return;'
-        'closeAll();},true);})();</script>'
+        'var item=e.target.closest&&e.target.closest("#lang-menu-dropdown [data-lang], #lang-menu-dropdown button[onclick*=switchLanguage], #lang-menu-dropdown a");'
+        'if(!item)return;'
+        'var code=(item.getAttribute("data-lang")||"").toLowerCase();'
+        'if(!code){var oc=item.getAttribute("onclick")||"";var m=oc.match(swRe);if(m)code=m[1].toLowerCase();}'
+        'if(!code){var hr=item.getAttribute("href")||"";var m2=hr.match(hrRe);if(m2)code=m2[1].toLowerCase();}'
+        'if(!/^(en|fr|es|ar)$/.test(code))return;'
+        'e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();'
+        'try{localStorage.setItem("preferred_lang",code);localStorage.setItem("mtm_lang",code);}catch(_){}'
+        'location.href=targetUrl(code);'
+        '},true);})();</script>'
     )
     for _loc in ("en", "fr", "es", "ar"):
         _fp = _P(_loc) / "blog" / "index.html"
         if not _fp.exists():
             continue
         _h = _fp.read_text(encoding="utf-8")
-        block = _re.sub(r'href="[^"]*/(en|fr|es|ar)(?:/index\.html|/)?"', lambda mo: f'href="/Moroccotripmap/{mo.group(1)}/blog/"', tpl)
-        block = _re.sub(r'\s*onclick="[^"]*"', '', block)
-        block = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmLangDocBound\).*?</script>', '', block, flags=_re.S)
-        pat = _re.compile(r'<div[^>]*id="lang-menu-container"[^>]*>.*?</div>\s*</div>', _re.S)
-        if pat.search(_h):
-            _h = pat.sub(lambda _m: block + toggle_js, _h, count=1)
-        _fp.write_text(_h, encoding="utf-8")
+        _h = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubLangNav\).*?</script>', '', _h, flags=_re.S)
+        def _add_meta(mo):
+            tag_name, attrs, body = mo.group(1), mo.group(2), mo.group(3)
+            full = f'<{tag_name}{attrs}>{body}</{tag_name}>'
+            blob = (attrs + " " + body).lower()
+            code = next((c for c in ("en","fr","es","ar") if _re.search(r'\b' + c + r'\b', blob)), "")
+            if code and 'data-lang=' not in full:
+                return f'<{tag_name} data-lang="{code}"{attrs}>{body}</{tag_name}>'
+            return full
+        _h = _re.sub(
+            r'(<div[^>]*id="lang-menu-dropdown"[^>]*>)(.*?)(</div>)',
+            lambda m: m.group(1) + _re.sub(r'<(a|button)\b([^>]*)>(.*?)</\1>', _add_meta, m.group(2), flags=_re.S) + m.group(3),
+            _h,
+            count=1,
+            flags=_re.S,
+        )
+        if '</body>' in _h:
+            _h = _h.replace('</body>', nav_js + '</body>', 1)
+        else:
+            _h = _h + nav_js
+        _fp.write_text(_h, encoding='utf-8')
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     _mtm_sync_native_lang_menu()

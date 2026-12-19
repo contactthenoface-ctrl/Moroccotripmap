@@ -195,12 +195,12 @@ def _mtm_finalize_hub(page, lang):
     "ar": "مدونة سفر شاملة إلى المغرب: أدلة المدن، مسارات الرحلات، المأكولات المحلية، العمارة ونصائح عملية لتخطيط رحلتك.",
 }
 
-descs = {
-        "en": "Field guides, city itineraries, Moroccan gastronomy, architecture, and practical travel notes.",
-        "fr": "Guides terrain, itinéraires, gastronomie marocaine, architecture et conseils pratiques.",
-        "es": "Guías prácticas, itinerarios, gastronomía marroquí, arquitectura y consejos de viaje.",
-        "ar": "أدلة ميدانية ومسارات مدن ومأكولات مغربية وعمارة ونصائح عملية للسفر.",
-    }
+    descs = {
+            "en": "Field guides, city itineraries, Moroccan gastronomy, architecture, and practical travel notes.",
+            "fr": "Guides terrain, itinéraires, gastronomie marocaine, architecture et conseils pratiques.",
+            "es": "Guías prácticas, itinerarios, gastronomía marroquí, arquitectura y consejos de viaje.",
+            "ar": "أدلة ميدانية ومسارات مدن ومأكولات مغربية وعمارة ونصائح عملية للسفر.",
+        }
     hero = (
         '<section data-mtm-hero="1" class="w-full bg-[#185336] text-white">'
         '<div class="max-w-[90rem] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16">'

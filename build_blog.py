@@ -1002,3 +1002,36 @@ def _mtm_fix_article_summaries_and_hero():
             fp.write_text(h, encoding='utf-8')
 if __name__ == '__main__':
     _mtm_fix_article_summaries_and_hero()
+
+# --- MTM article hero & faq.a6 fix ---
+def _mtm_fix_article_hero_and_faq():
+    from pathlib import Path as _P
+    import re as _re
+    for loc in ('en', 'fr', 'es', 'ar'):
+        bdir = _P(loc) / 'blog'
+        if not bdir.exists():
+            continue
+        for fp in bdir.glob('*.html'):
+            if fp.name == 'index.html':
+                continue
+            h = fp.read_text(encoding='utf-8', errors='ignore')
+            # 1. Garantir un src hero valide (fallback local si ../../images/home/... manque)
+            def _fix_hero(m):
+                tag = m.group(0)
+                tm = _re.search(r'data-topic-hero="([^"]+)"', tag)
+                if tm:
+                    cand = tm.group(1)
+                    disk = _P(cand.replace('../../', ''))
+                    if disk.exists():
+                        tag = _re.sub(r'src="[^"]+"', f'src="{cand}"', tag, count=1)
+                        return tag
+                return tag
+            h = _re.sub(r'<img\b[^>]*id="article-hero-img"[^>]*>', _fix_hero, h)
+            # 2. Espacer proprement Jemaa-El-fnaa et Riads dans faq.a6
+            h = _re.sub(r'(jemaa[^<]*</a>)\s*(<a[^>]*riads[^>]*>)', r'\1 &middot; \2', h, flags=_re.I)
+            h = h.replace('Jemaa-El-fnaariads', 'Jemaa el-Fnaa &middot; Riads')
+            # 3. Garder le chemin relatif ../../js/translations/ dans le script de l'article
+            h = h.replace("fetch('../js/translations/'", "fetch('../../js/translations/'")
+            fp.write_text(h, encoding='utf-8')
+if __name__ == '__main__':
+    _mtm_fix_article_hero_and_faq()

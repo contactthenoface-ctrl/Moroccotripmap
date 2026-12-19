@@ -207,30 +207,9 @@ def _mtm_finalize_hub(page, lang):
         '</div></section>'
     )
     page = _re.sub(r'<section[^>]*data-mtm-hero="1"[^>]*>.*?</section>\s*', '', page, flags=_re.S)
-    page = _re.sub(
-        r'<section[^>]*class="w-full bg-\[#185336\] text-white"[^>]*>.*?</section>\s*',
-        '',
-        page,
-        count=1,
-        flags=_re.S,
-    )
-    page = _re.sub(r'<section[^>]*class="[^"]*bg-(?:vert|\[#185336\])[^"]*"[^>]*>.*?</section>\s*', '', page, flags=_re.S)
-    page = _re.sub(r'<div[^>]*>\s*<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>.*?</h1>.*?</div>', '', page, flags=_re.S | _re.I)
-    if "</header>" in page:
-        page = _re.sub(r"(</header>)", r"\1\n" + hero, page, count=1)
-
-    page = _re.sub(
-        r'<section[^>]*class="[^"]*bg-\[#185336\][^"]*"[^>]*>.*?</section>\s*',
-        '',
-        page,
-        flags=_re.S,
-    )
-    page = _re.sub(
-        r'<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>Blog\s*\([^)]+\)</h1>.*?</div>',
-        '',
-        page,
-        flags=_re.S | _re.I,
-    )
+    page = _re.sub(r'<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>.*?</h1>.*?</div>', '', page, flags=_re.S | _re.I)
+    if '</header>' in page and 'data-mtm-hero="1"' not in page:
+        page = _re.sub(r'(</header>)', r'\1\n' + hero, page, count=1)
     page = _re.sub(r"Market\s+of\s+Morocco", "History of Morocco", page, flags=_re.I)
     page = _re.sub(r'<script data-mtm-hub-fix="1">.*?</script>\s*', '', page, flags=_re.S)
 

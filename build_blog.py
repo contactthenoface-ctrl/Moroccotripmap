@@ -563,53 +563,42 @@ if __name__ == "__main__":
 def _mtm_sync_native_lang_menu():
     from pathlib import Path as _P
     import re as _re
+    items = [
+        ('en', 'EN', 'English', '🇬🇧'),
+        ('fr', 'FR', 'Français', '🇫🇷'),
+        ('es', 'ES', 'Español', '🇪🇸'),
+        ('ar', 'AR', 'العربية', '🇲🇦'),
+    ]
     nav_js = (
         '<script>(function(){if(window.__mtmHubLangNav)return;window.__mtmHubLangNav=1;'
-        'function targetUrl(code){'
-        'var p=location.pathname;'
-        'var re=new RegExp("/(en|fr|es|ar)/blog(/|$)");'
-        'if(re.test(p))return p.replace(re,"/"+code+"/blog/");'
-        'return "/Moroccotripmap/"+code+"/blog/";}'
-        'var swRe=new RegExp("switchLanguage\\([\\x27\"]?(en|fr|es|ar)[\\x27\"]?\\)","i");'
-        'var hrRe=new RegExp("/(en|fr|es|ar)(?:/|\\.html|$)","i");'
         'document.addEventListener("click",function(e){'
-        'var item=e.target.closest&&e.target.closest("#lang-menu-dropdown [data-lang], #lang-menu-dropdown button[onclick*=switchLanguage], #lang-menu-dropdown a");'
-        'if(!item)return;'
-        'var code=(item.getAttribute("data-lang")||"").toLowerCase();'
-        'if(!code){var oc=item.getAttribute("onclick")||"";var m=oc.match(swRe);if(m)code=m[1].toLowerCase();}'
-        'if(!code){var hr=item.getAttribute("href")||"";var m2=hr.match(hrRe);if(m2)code=m2[1].toLowerCase();}'
+        'var a=e.target.closest&&e.target.closest("#lang-menu-dropdown [data-lang]");'
+        'if(!a)return;'
+        'var code=(a.getAttribute("data-lang")||"").toLowerCase();'
         'if(!/^(en|fr|es|ar)$/.test(code))return;'
         'e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();'
         'try{localStorage.setItem("preferred_lang",code);localStorage.setItem("mtm_lang",code);}catch(_){}'
-        'location.href=targetUrl(code);'
+        'var p=location.pathname;var re=new RegExp("/(en|fr|es|ar)/blog(/|$)");'
+        'location.href=re.test(p)?p.replace(re,"/"+code+"/blog/"):"/Moroccotripmap/"+code+"/blog/";'
         '},true);})();</script>'
     )
-    for _loc in ("en", "fr", "es", "ar"):
-        _fp = _P(_loc) / "blog" / "index.html"
+    for _loc in ('en', 'fr', 'es', 'ar'):
+        _fp = _P(_loc) / 'blog' / 'index.html'
         if not _fp.exists():
             continue
-        _h = _fp.read_text(encoding="utf-8")
+        _h = _fp.read_text(encoding='utf-8')
         _h = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubLangNav\).*?</script>', '', _h, flags=_re.S)
-        def _add_meta(mo):
-            tag_name, attrs, body = mo.group(1), mo.group(2), mo.group(3)
-            full = f'<{tag_name}{attrs}>{body}</{tag_name}>'
-            blob = (attrs + " " + body).lower()
-            code = next((c for c in ("en","fr","es","ar") if _re.search(r'\b' + c + r'\b', blob)), "")
-            if code and 'data-lang=' not in full:
-                return f'<{tag_name} data-lang="{code}"{attrs}>{body}</{tag_name}>'
-            return full
+        opts = ''.join(
+            f'<a data-lang="{c}" href="/Moroccotripmap/{c}/blog/" '
+            f'class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sombre hover:bg-creme whitespace-nowrap">{f}<span>{lbl}</span></a>'
+            for c, _, lbl, f in items
+        )
         _h = _re.sub(
             r'(<div[^>]*id="lang-menu-dropdown"[^>]*>)(.*?)(</div>)',
-            lambda m: m.group(1) + _re.sub(r'<(a|button)\b([^>]*)>(.*?)</\1>', _add_meta, m.group(2), flags=_re.S) + m.group(3),
-            _h,
-            count=1,
-            flags=_re.S,
+            lambda m: m.group(1) + opts + m.group(3),
+            _h, count=1, flags=_re.S
         )
-        if '</body>' in _h:
-            _h = _h.replace('</body>', nav_js + '</body>', 1)
-        else:
-            _h = _h + nav_js
+        _h = _h.replace('</body>', nav_js + '</body>', 1) if '</body>' in _h else _h + nav_js
         _fp.write_text(_h, encoding='utf-8')
-
 if __name__ == '__main__':
     _mtm_sync_native_lang_menu()

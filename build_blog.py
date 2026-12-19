@@ -576,24 +576,25 @@ def _mtm_sync_native_lang_menu():
         _h = _fp.read_text(encoding="utf-8")
         cur_flag, cur_code = next(((fl, cd) for cd, _, _, fl in items if cd == _loc), ("🇬🇧", "en"))
         opts_html = "".join(
-            f'<a href="/Moroccotripmap/{cd}/blog/" class="flex items-center gap-2 px-4 py-2.5 text-sm text-sombre hover:bg-[#f6f3ec] transition">'
-            f'<span>{fl}</span><span>{lbl}</span></a>'
+            f'<a href="/Moroccotripmap/{cd}/blog/" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-sombre whitespace-nowrap hover:bg-[#f6f3ec] transition">'
+            f'<span class="shrink-0">{fl}</span><span>{lbl}</span></a>'
             for cd, _, lbl, fl in items
         )
         clean_block = (
             '<div class="relative inline-block text-left" id="lang-menu-container" data-mtm-native-lang="1">'
             '<button type="button" id="lang-menu-button" '
-            'onclick="var d=document.getElementById(\'lang-menu-dropdown\');if(d)d.classList.toggle(\'hidden\')" '
-            'class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 text-sombre cursor-pointer hover:border-sable transition">'
+            'onclick="event.stopPropagation();var d=document.getElementById(\'lang-menu-dropdown\');if(d){var open=!d.classList.contains(\'hidden\');document.querySelectorAll(\'[id$=-dropdown]\').forEach(function(x){x.classList.add(\'hidden\')});if(!open)d.classList.remove(\'hidden\');}" '
+            'class="flex items-center gap-2 bg-white border border-sable/20 text-sm font-semibold rounded-xl px-3 py-2 text-sombre cursor-pointer hover:border-sable transition whitespace-nowrap">'
             f'<span data-mtm-flag="1">{cur_flag}</span>'
             f'<span data-mtm-code="1">{cur_code.upper()}</span>'
-            '<svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
+            '<svg class="w-4 h-4 opacity-70 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">'
             '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>'
             '</button>'
-            '<div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-40 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">'
+            '<div id="lang-menu-dropdown" onclick="event.stopPropagation()" style="min-width:11rem;flex-direction:column;" class="hidden absolute end-0 mt-2 w-44 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">'
             f'{opts_html}'
             '</div>'
             '</div>'
+            '<script>(function(){if(window.__mtmLangDocBound)return;window.__mtmLangDocBound=1;document.addEventListener("click",function(){var d=document.getElementById("lang-menu-dropdown");if(d)d.classList.add("hidden");});})();</script>'
         )
         pat = _re.compile(r'<div[^>]*id="lang-menu-container"[^>]*>.*?</div>\s*</div>', _re.S)
         if pat.search(_h):

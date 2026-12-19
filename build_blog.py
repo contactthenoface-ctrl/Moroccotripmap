@@ -837,3 +837,49 @@ def _mtm_translate_hub_footer_cities():
 
 if __name__ == '__main__':
     _mtm_translate_hub_footer_cities()
+
+# --- MTM hub filter topic i18n ---
+def _mtm_translate_hub_filter_topics():
+    from pathlib import Path as _P
+    import re as _re
+    labels = {
+        'fr': 'Guides de voyage',
+        'es': 'Gu\u00edas de viaje',
+        'ar': '\u0623\u062f\u0644\u0629 \u0627\u0644\u0633\u0641\u0631',
+    }
+    for loc, lbl in labels.items():
+        fp = _P(loc) / 'blog' / 'index.html'
+        if not fp.exists():
+            continue
+        html = fp.read_text(encoding='utf-8')
+        html = _re.sub(
+            r'(<(?:button|a|span)\b[^>]*data-topic=["\']travel-guides["\'][^>]*>)\s*travel-guides\s*(</(?:button|a|span)>)',
+            lambda m, v=lbl: m.group(1) + v + m.group(2),
+            html,
+            flags=_re.I,
+        )
+        html = _re.sub(
+            r'(>)\s*travel-guides\s*(<)',
+            lambda m, v=lbl: m.group(1) + v + m.group(2),
+            html,
+            flags=_re.I,
+        )
+        hook_js = (
+            '<script>(function(){if(window.__mtmHubTopicTr)return;window.__mtmHubTopicTr=1;'
+            f'var lbl={lbl!r};'
+            'function fix(){var els=document.querySelectorAll("button,a,span,option");'
+            'for(var i=0;i<els.length;i++){var el=els[i];'
+            'if(el.children&&el.children.length)continue;'
+            'var t=(el.textContent||"").trim().toLowerCase();'
+            'if(t==="travel-guides"||t==="travel guides")el.textContent=lbl;}}'
+            'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
+            'setTimeout(fix,150);setTimeout(fix,600);'
+            'if(window.MutationObserver){new MutationObserver(fix).observe(document.body||{},{childList:true,subtree:true});}'
+            '})();</script>'
+        )
+        html = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubTopicTr\).*?</script>', '', html, flags=_re.S)
+        html = html.replace('</body>', hook_js + '</body>', 1) if '</body>' in html else html + hook_js
+        fp.write_text(html, encoding='utf-8')
+
+if __name__ == '__main__':
+    _mtm_translate_hub_filter_topics()

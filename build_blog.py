@@ -251,7 +251,7 @@ def _mtm_finalize_hub(page, lang):
         '};'
         'document.addEventListener("DOMContentLoaded",function(){'
         'var counter=Array.prototype.slice.call(document.querySelectorAll("p,span,div")).find(function(el){'
-        'return el.children.length===0&&/[0-9]+\s*\/\s*[0-9]+\s*articles/i.test((el.textContent||"").trim());'
+        'return el.children.length===0&&/[0-9]+ *\\/ *[0-9]+ *articles/i.test((el.textContent||"").trim());',
         '});'
         'var searchInput=document.querySelector("input[type=search],input[placeholder*=Search i],input[placeholder*=Rechercher i],#search-input");'
         'var searchBox=searchInput?(searchInput.closest("form")||searchInput.parentElement):null;'

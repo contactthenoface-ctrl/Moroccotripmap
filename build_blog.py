@@ -182,6 +182,10 @@ GUARD_JS = '  <script>\n  (function () {\n    const langs = [\'en\', \'fr\', \'e
 
 def _mtm_finalize_hub(page, lang):
     import re as _re
+    if isinstance(page, tuple):
+        page = page[0]
+    page = str(page)
+
     titles = {
         "en": "Morocco Travel Blog",
         "fr": "Blog Voyage Maroc",
@@ -206,34 +210,28 @@ def _mtm_finalize_hub(page, lang):
         f'<p class="text-white/90 text-base sm:text-lg max-w-3xl">{descs.get(lang, descs["en"])}</p>'
         '</div></section>'
     )
+
     page = _re.sub(r'<section[^>]*data-mtm-hero="1"[^>]*>.*?</section>\s*', '', page, flags=_re.S)
     page = _re.sub(
-        r'<section[^>]*class="w-full bg-\[#185336\] text-white"[^>]*>.*?</section>\s*',
-        '',
-        page,
-        count=1,
-        flags=_re.S,
-    )
-    page = _re.sub(r'<section[^>]*class="[^"]*bg-(?:vert|\[#185336\])[^"]*"[^>]*>.*?</section>\s*', '', page, flags=_re.S)
-    page = _re.sub(r'<div[^>]*>\s*<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>.*?</h1>.*?</div>', '', page, flags=_re.S | _re.I)
-    if "</header>" in page:
-        page = _re.sub(r"(</header>)", r"\1\n" + hero, page, count=1)
-
-    page = _re.sub(
-        r'<section[^>]*class="[^"]*bg-\[#185336\][^"]*"[^>]*>.*?</section>\s*',
+        r'<section[^>]*class="[^"]*bg-(?:vert|\[#185336\])[^"]*"[^>]*>.*?</section>\s*',
         '',
         page,
         flags=_re.S,
     )
     page = _re.sub(
-        r'<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>Blog\s*\([^)]+\)</h1>.*?</div>',
+        r'<div[^>]*>\s*(?:<p[^>]*>\s*Home\s*/\s*Blog.*?</p>\s*)?<p[^>]*>\s*MOROCCOTRIPMAP.*?</p>\s*<h1[^>]*>.*?</h1>.*?</div>',
         '',
         page,
         flags=_re.S | _re.I,
     )
     page = _re.sub(r"Market\s+of\s+Morocco", "History of Morocco", page, flags=_re.I)
-    page = _re.sub(r'<script data-mtm-hub-fix="1">.*?</script>\s*', '', page, flags=_re.S)
 
+    if "</header>" in page:
+        page = _re.sub(r"(?i)(</header>)", r"\1\n" + hero, page, count=1)
+    elif _re.search(r"(?i)<body[^>]*>", page):
+        page = _re.sub(r"(?i)(<body[^>]*>)", r"\1\n" + hero, page, count=1)
+
+    page = _re.sub(r'<script data-mtm-hub-fix="1">.*?</script>\s*', '', page, flags=_re.S)
     js = (
         '<script data-mtm-hub-fix="1">(function(){'
         'var LANGS=["en","fr","es","ar"];'
@@ -253,7 +251,7 @@ def _mtm_finalize_hub(page, lang):
         '};'
         'document.addEventListener("DOMContentLoaded",function(){'
         'var counter=Array.prototype.slice.call(document.querySelectorAll("p,span,div")).find(function(el){'
-        'return el.children.length===0&&/[0-9]+ *\\/ *[0-9]+ *articles/i.test((el.textContent||"").trim());',
+        'return el.children.length===0&&/[0-9]+ *\\/ *[0-9]+ *articles/i.test((el.textContent||"").trim());'
         '});'
         'var searchInput=document.querySelector("input[type=search],input[placeholder*=Search i],input[placeholder*=Rechercher i],#search-input");'
         'var searchBox=searchInput?(searchInput.closest("form")||searchInput.parentElement):null;'
@@ -267,7 +265,7 @@ def _mtm_finalize_hub(page, lang):
         'btns.forEach(function(btn){'
         'if(btn.id==="mobile-menu-btn"||btn.closest("#mobile-menu"))return;'
         'var txt=(btn.textContent||"").toUpperCase();'
-        'if(/\b(EN|FR|ES|AR)\b/.test(txt)||btn.querySelector("svg,img")){'
+        'if(/\\b(EN|FR|ES|AR)\\b/.test(txt)||btn.querySelector("svg,img")){'
         'btn.addEventListener("click",function(e){'
         'var menu=btn.nextElementSibling||btn.parentElement.querySelector("[role=menu],ul,div:not(:first-child)");'
         'if(menu&&menu!==btn){e.preventDefault();e.stopPropagation();menu.classList.toggle("hidden");}'
@@ -287,16 +285,7 @@ def _mtm_finalize_hub(page, lang):
         '},true);'
         '})();</script>'
     )
-    page = page[0] if isinstance(page, tuple) else page
-    page = str(page) + "\n" + (str(js[0]) if isinstance(js, tuple) else str(js))
-    if 'data-mtm-hero="1"' not in page:
-        hero_fb = '<section data-mtm-hero="1" class="w-full bg-[#185336] text-white"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14"><h1 class="text-3xl sm:text-5xl font-bold">Morocco Travel Blog</h1></div></section>'
-        if "</header>" in page:
-            page = _re.sub(r"(?i)(</header>)", r"    
-" + hero_fb, page, count=1)
-        else:
-            page = _re.sub(r"(?i)(<body[^>]*>)", r"    
-" + hero_fb, page, count=1)
-    return page
+    return page + "\n" + js
+
 
 def 

@@ -883,3 +883,82 @@ def _mtm_translate_hub_filter_topics():
 
 if __name__ == '__main__':
     _mtm_translate_hub_filter_topics()
+
+# --- MTM hub card topic i18n ---
+def _mtm_translate_hub_card_topics():
+    from pathlib import Path as _P
+    import json as _json
+    import re as _re
+    topic_maps = {
+        'fr': {
+            'travel-guides': 'Guides de voyage',
+            'city-guides': 'Guides villes',
+            'city-comparison': 'Comparatif villes',
+            '3-day-itinerary': 'Itin\u00e9raire 3 jours',
+            'first-timer-guide': 'Premi\u00e8re visite',
+            'food-gastronomy': 'Gastronomie',
+            'gardens-walks': 'Jardins & balades',
+            'palaces-museums': 'Palais & mus\u00e9es',
+            'nature-hiking': 'Nature & randonn\u00e9e',
+            'markets-shopping': 'Souks & shopping',
+            'seasonal-guide': 'Guide saisonnier',
+        },
+        'es': {
+            'travel-guides': 'Gu\u00edas de viaje',
+            'city-guides': 'Gu\u00edas de ciudades',
+            'city-comparison': 'Comparativa de ciudades',
+            '3-day-itinerary': 'Itinerario de 3 d\u00edas',
+            'first-timer-guide': 'Primera visita',
+            'food-gastronomy': 'Gastronom\u00eda',
+            'gardens-walks': 'Jardines y paseos',
+            'palaces-museums': 'Palacios y museos',
+            'nature-hiking': 'Naturaleza y senderismo',
+            'markets-shopping': 'Zocos y compras',
+            'seasonal-guide': 'Gu\u00eda de temporada',
+        },
+        'ar': {
+            'travel-guides': '\u0623\u062f\u0644\u0629 \u0627\u0644\u0633\u0641\u0631',
+            'city-guides': '\u0623\u062f\u0644\u0629 \u0627\u0644\u0645\u062f\u0646',
+            'city-comparison': '\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0645\u062f\u0646',
+            '3-day-itinerary': '\u0628\u0631\u0646\u0627\u0645\u062c 3 \u0623\u064a\u0627\u0645',
+            'first-timer-guide': '\u0627\u0644\u0632\u064a\u0627\u0631\u0629 \u0627\u0644\u0623\u0648\u0644\u0649',
+            'food-gastronomy': '\u0627\u0644\u0645\u0637\u0628\u062e \u0627\u0644\u0645\u063a\u0631\u0628\u064a',
+            'gardens-walks': '\u0627\u0644\u062d\u062f\u0627\u0626\u0642 \u0648\u0627\u0644\u062a\u0646\u0632\u0647',
+            'palaces-museums': '\u0627\u0644\u0642\u0635\u0648\u0631 \u0648\u0627\u0644\u0645\u062a\u0627\u062d\u0641',
+            'nature-hiking': '\u0627\u0644\u0637\u0628\u064a\u0639\u0629 \u0648\u0627\u0644\u0645\u0634\u064a \u0627\u0644\u062c\u0628\u0644\u064a',
+            'markets-shopping': '\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0648\u0627\u0644\u062a\u0633\u0648\u0642',
+            'seasonal-guide': '\u062f\u0644\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u0633\u0645',
+        },
+    }
+    for loc, tmap in topic_maps.items():
+        fp = _P(loc) / 'blog' / 'index.html'
+        if not fp.exists():
+            continue
+        html = fp.read_text(encoding='utf-8')
+        for slug, lbl in tmap.items():
+            pat = _re.compile(r'(>)(\s*)' + _re.escape(slug) + r'(\s*(?:&middot;|\u00b7|<))', _re.I)
+            html = pat.sub(lambda m, v=lbl: m.group(1) + m.group(2) + v + m.group(3), html)
+        map_json = _json.dumps(tmap, ensure_ascii=False)
+        hook_js = (
+            '<script>(function(){if(window.__mtmHubCardTopicTr)return;window.__mtmHubCardTopicTr=1;'
+            f'var M={map_json};'
+            'function norm(s){return(s||"").trim().toLowerCase().replace(/[\s_]+/g,"-");}'
+            'function fix(){var els=document.querySelectorAll("button,a,span,div,p");'
+            'for(var i=0;i<els.length;i++){var el=els[i];'
+            'if(el.children&&el.children.length)continue;'
+            'var raw=el.textContent||"";var k=norm(raw);'
+            'if(M[k]&&raw.trim()!==M[k]){el.textContent=M[k];continue;}'
+            'var parts=raw.split(/(\u00b7|&middot;)/);'
+            'if(parts.length>1){var ch=false;for(var j=0;j<parts.length;j++){var pk=norm(parts[j]);if(M[pk]){parts[j]=" "+M[pk]+" ";ch=true;}}'
+            'if(ch)el.textContent=parts.join("").trim();}}}'
+            'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fix);else fix();'
+            'setTimeout(fix,150);setTimeout(fix,600);setTimeout(fix,1500);'
+            'if(window.MutationObserver){new MutationObserver(fix).observe(document.body||{},{childList:true,subtree:true});}'
+            '})();</script>'
+        )
+        html = _re.sub(r'<script>\(function\(\)\{if\(window\.__mtmHubCardTopicTr\).*?</script>', '', html, flags=_re.S)
+        html = html.replace('</body>', hook_js + '</body>', 1) if '</body>' in html else html + hook_js
+        fp.write_text(html, encoding='utf-8')
+
+if __name__ == '__main__':
+    _mtm_translate_hub_card_topics()

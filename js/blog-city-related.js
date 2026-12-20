@@ -87,8 +87,8 @@
       slug: "marrakech-food-guide.html",
       url: "marrakech-food-guide.html",
       city: "marrakech",
-      hero_images: ["../images/gastronomy/tanjia-marrakchia-maroc.webp"],
-      topic_hero: "../images/gastronomy/tanjia-marrakchia-maroc.webp",
+      hero_images: ["/Moroccotripmap/images/gastronomy/tanjia-marrakchia-maroc.webp"],
+      topic_hero: "/Moroccotripmap/images/gastronomy/tanjia-marrakchia-maroc.webp",
       title: {
         fr: "Guide Gastronomique de Marrakech : Tanjia, Méchoui, Riads & Street Food",
         en: "Marrakech Food Guide: Tanjia, Mechoui, Riads, Street Food & Dining Tips",
@@ -100,8 +100,8 @@
       slug: "marrakech-gardens-guide.html",
       url: "marrakech-gardens-guide.html",
       city: "marrakech",
-      hero_images: ["../images/marrakech/place-jardin-majorelle.webp"],
-      topic_hero: "../images/marrakech/place-jardin-majorelle.webp",
+      hero_images: ["/Moroccotripmap/images/marrakech/place-jardin-majorelle.webp"],
+      topic_hero: "/Moroccotripmap/images/marrakech/place-jardin-majorelle.webp",
       title: {
         fr: "Guide des Jardins de Marrakech : Majorelle, Jardin Secret, ANIMA & Parcs",
         en: "Marrakech Gardens Guide: Jardin Majorelle, Le Jardin Secret, ANIMA & Royal Parks",
@@ -113,8 +113,8 @@
       slug: "marrakech-in-3-days.html",
       url: "marrakech-in-3-days.html",
       city: "marrakech",
-      hero_images: ["../images/marrakech/marrakech-3-days-day1.webp"],
-      topic_hero: "../images/marrakech/marrakech-3-days-day1.webp",
+      hero_images: ["/Moroccotripmap/images/marrakech/marrakech-3-days-day1.webp"],
+      topic_hero: "/Moroccotripmap/images/marrakech/marrakech-3-days-day1.webp",
       title: {
         fr: "Marrakech en 3 Jours : Médina, Souks, Jardin Majorelle & Budget",
         en: "Marrakech in 3 Days: Medina, Souks, Jardin Majorelle & Dining Budget",
@@ -158,7 +158,7 @@
       (Array.isArray(art.hero_images) && art.hero_images[0]) ||
       art.topic_hero ||
       art.city_hero ||
-      ("../images/home/city-" + city + ".webp");
+      ("/Moroccotripmap/images/home/city-" + city + ".webp");
 
     var inBlogDir = window.location.pathname.indexOf("/blog/") !== -1;
     if (inBlogDir && raw.indexOf("images/") === 0) {
@@ -253,7 +253,7 @@
       return (
         '<a href="' + href + '" class="group rounded-2xl overflow-hidden border border-sable/15 bg-creme/30 flex flex-col">' +
         '<div class="h-44 overflow-hidden bg-creme relative">' +
-        '<img src="' + img + '" alt="' + String(title).replace(/"/g, "&quot;") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src=\'../images/home/city-' + city + '.webp\';" />' +
+        '<img src="' + img + '" alt="' + String(title).replace(/"/g, "&quot;") + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.onerror=null;this.src=\'/Moroccotripmap/images/home/city-' + city + '.webp\';" />' +
         (cat ? '<span class="absolute top-3 start-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-vert text-white shadow">' + cat + '</span>' : '') +
         '</div>' +
         '<div class="p-4 flex-grow"><h3 class="text-base font-bold text-vert group-hover:text-sable transition leading-snug">' + title + '</h3></div>' +

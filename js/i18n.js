@@ -1,3 +1,25 @@
+
+function _mtmSafeGet(key) {
+  try { return window.localStorage.getItem(key); } catch (e) { return null; }
+}
+function _mtmSafeSet(key, val) {
+  try { window.localStorage.setItem(key, val); } catch (e) {}
+}
+function _mtmCanRedirect(targetUrl) {
+  try {
+    const u = new URL(targetUrl, window.location.href);
+    if (u.pathname === window.location.pathname && u.search === window.location.search) return false;
+    const key = 'mtm_i18n_bounce';
+    const prev = window.sessionStorage.getItem(key);
+    const pair = window.location.pathname + '->' + u.pathname;
+    if (prev === pair) return false;
+    window.sessionStorage.setItem(key, pair);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 if (window.__mtmHubSkipI18nLang) { /* géré nativement sur les hubs blog */ }
 /* =========================================================
    MOROCCO TRIP MAP — I18N ENGINE (COMPATIBILITÉ TOTAL DATA-LANG & ONCLICK)
@@ -195,7 +217,7 @@ window.switchLanguage = window.changeLanguage = async function(lang) {
     const targetUrl = buildTargetLangUrl(lang);
     const currentFull = window.location.pathname + window.location.search + window.location.hash;
     if (targetUrl && targetUrl !== currentFull) {
-        window.location.href = targetUrl;
+        if (_mtmCanRedirect(targetUrl)) { window.location.href = targetUrl; }
         return;
     }
 

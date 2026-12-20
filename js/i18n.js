@@ -1,10 +1,20 @@
 
 function _mtmSafeGet(key) {
-  try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  try { return window._mtmSafeGet(key); } catch (e) { return null; }
 }
 function _mtmSafeSet(key, val) {
-  try { window.localStorage.setItem(key, val); } catch (e) {}
+  try { window._mtmSafeSet(key, val); } catch (e) {}
 }
+
+let _mtmSwitchingLang = false;
+let _mtmUserInitiatedLang = false;
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.closest('[data-lang], [onclick*="switchLanguage"], [onclick*="changeLanguage"], #lang-menu-dropdown, .lang-option')) {
+    _mtmUserInitiatedLang = true;
+    setTimeout(() => { _mtmUserInitiatedLang = false; }, 1500);
+  }
+}, true);
+
 function _mtmCanRedirect(targetUrl) {
   try {
     const u = new URL(targetUrl, window.location.href);
@@ -203,7 +213,7 @@ window.switchLanguage = window.changeLanguage = async function(lang) {
     if (!SUPPORTED_LANGS.includes(lang)) return;
 
     currentLang = lang;
-    localStorage.setItem('preferred_lang', lang);
+    _mtmSafeSet('preferred_lang', lang);
     syncLanguageSwitcherUI(lang);
 
     const dropdown = document.getElementById('lang-menu-dropdown');
@@ -217,7 +227,7 @@ window.switchLanguage = window.changeLanguage = async function(lang) {
     const targetUrl = buildTargetLangUrl(lang);
     const currentFull = window.location.pathname + window.location.search + window.location.hash;
     if (targetUrl && targetUrl !== currentFull) {
-        if (_mtmCanRedirect(targetUrl)) { window.location.href = targetUrl; }
+        if (_mtmUserInitiatedLang && !_mtmSwitchingLang && _mtmCanRedirect(targetUrl)) { _mtmSwitchingLang = true; window.location.href = targetUrl; }
         return;
     }
 
@@ -296,7 +306,7 @@ function detectUrlLang() {
 
 function initI18n() {
     const urlLang = detectUrlLang();
-    const savedLang = localStorage.getItem('preferred_lang');
+    const savedLang = _mtmSafeGet('preferred_lang');
     const initialLang = urlLang || (SUPPORTED_LANGS.includes(savedLang) ? savedLang : DEFAULT_LANG);
 
     // Charger la langue active

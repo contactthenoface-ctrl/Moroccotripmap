@@ -176,19 +176,7 @@ def _apply_ar_venue_transliterations(html: str, lang: str) -> str:
         return html
     for old, new in AR_MARRAKECH_VENUES.items():
         html = html.replace(old, new)
-
-    old_lbl = "عرض الإجابة"
-    new_lbl = "عرض المعلومات"
-    arrow_closed = "◀"
-
-    prefixes = (">>", ">", "<", "▸", "▹", "›", "‹", arrow_closed)
-    for pfx in prefixes:
-        html = html.replace(f"{pfx}{old_lbl}", f"{arrow_closed} {new_lbl}")
-        html = html.replace(f"{pfx} {old_lbl}", f"{arrow_closed} {new_lbl}")
-        html = html.replace(f"{pfx}{new_lbl}", f"{arrow_closed} {new_lbl}")
-        html = html.replace(f"{pfx} {new_lbl}", f"{arrow_closed} {new_lbl}")
-
-    html = html.replace(old_lbl, new_lbl)
+    html = re.sub(r'(?:>>|>|<|▸|▹|›|‹|◀)?\s*(?:عرض\ الإجابة|عرض\ المعلومات)', '◀ عرض المعلومات', html)
     return html
 
 

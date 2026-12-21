@@ -580,86 +580,6 @@ def main():
     build_hubs(items)
     build_articles(items)
 
-
-# --- POST_BUILD_AR_FAQ_NORMALIZE ---
-def _populate_empty_faq_answers() -> None:
-    import json, re
-    def _get(obj, path):
-        cur = obj
-        for part in path.split("."):
-            if isinstance(cur, dict) and part in cur:
-                cur = cur[part]
-            else:
-                return None
-        return cur if isinstance(cur, str) else None
-
-    pm_html = ROOT / "ar" / "blog" / "marrakech-palaces-museums.html"
-    pm_json = ROOT / "js" / "translations" / "ar" / "marrakech_palaces_museums.json"
-    if pm_html.exists() and pm_json.exists():
-        import re
-        faq = json.loads(pm_json.read_text(encoding="utf-8")).get("marrakech_palaces_museums", {}).get("faq", {})
-        t = pm_html.read_text(encoding="utf-8")
-        changed = False
-        for idx in (1, 2, 3):
-            val = faq.get(f"a{idx}_html", "")
-            if val:
-                t2, n = re.subn(rf'(<p\b[^>]*id="pm-faq-a{idx}"[^>]*>)\s*</p>', rf'\1{val}</p>', t, count=1)
-                if n:
-                    t = t2
-                    changed = True
-        if changed:
-            pm_html.write_text(t, encoding="utf-8")
-
-    for lang in ("ar", "en", "fr", "es"):
-        blog_dir = ROOT / lang / "blog"
-        if not blog_dir.exists():
-            continue
-        for html_path in sorted(blog_dir.glob("*.html")):
-            txt = html_path.read_text(encoding="utf-8", errors="ignore")
-            stems = sorted(set(re.findall(r'data-i18n="([a-z0-9_]+)\.faq\.[^"]+"', txt)))
-            if not stems:
-                continue
-            changed = False
-            for stem in stems:
-                json_path = ROOT / "js" / "translations" / lang / f"{stem}.json"
-                if not json_path.exists():
-                    continue
-                data = json.loads(json_path.read_text(encoding="utf-8"))
-                def _repl(m, d=data):
-                    nonlocal changed
-                    full_tag, key, inner = m.group(1), m.group(2), m.group(3)
-                    if inner.strip():
-                        return m.group(0)
-                    val = _get(d, key)
-                    if not val:
-                        return m.group(0)
-                    changed = True
-                    return f"{full_tag}>{val}</p>"
-                pat = r'(<p[^>]*data-i18n="(' + re.escape(stem) + r'\.faq\.[^"]+)"[^>]*>)(.*?)</p>'
-                txt = re.sub(pat, _repl, txt, flags=re.S)
-            if changed:
-                html_path.write_text(txt, encoding="utf-8")
-
-def _normalize_ar_faq_outputs() -> None:
-    ar_root = Path('ar')
-    if not ar_root.exists():
-        return
-    old_lbl = 'عرض الإجابة'
-    new_lbl = 'عرض المعلومات'
-    pat = re.compile(r'(?:>>|>|<|▸|▹|›|‹|◀)?\s*' + re.escape(old_lbl))
-    for html_file in ar_root.rglob('*.html'):
-        txt = html_file.read_text(encoding='utf-8', errors='ignore')
-        new_txt, n = pat.subn(f'◀ {new_lbl}', txt)
-        if n:
-            style_tag = '<style>details[open]>p,details[open]>div{display:block;visibility:visible;opacity:1}</style>'
-            if '</head>' in new_txt and style_tag not in new_txt:
-                new_txt = new_txt.replace('</head>', style_tag + '</head>', 1)
-            html_file.write_text(new_txt, encoding='utf-8')
-        style_tag = '<style>details[open]>p,details[open]>div{display:block;visibility:visible;opacity:1}</style>'
-        if '</head>' in new_txt and style_tag not in new_txt:
-            new_txt = new_txt.replace('</head>', style_tag + '</head>', 1)
-        html_file.write_text(new_txt, encoding='utf-8')
-
 if __name__ == "__main__":
     main()
 
@@ -1213,6 +1133,3 @@ def _mtm_normalize_article_images():
 _mtm_normalize_article_images()
 
 
-
-_normalize_ar_faq_outputs()
-_populate_empty_faq_answers()

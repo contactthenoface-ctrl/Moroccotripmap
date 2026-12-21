@@ -1200,5 +1200,36 @@
   });
 })();
 </script>
+<script>
+/* MTM_AR_SUMMARY_LOCK */
+(function () {
+  var AR_LABEL = 'عرض المعلومات';
+  function lockArSummaries() {
+    var box = document.getElementById('deployable-days-container');
+    var root = box || document;
+    root.querySelectorAll('details > summary').forEach(function (s) {
+      if (/d[ée]tails/i.test(s.textContent || '')) {
+        s.textContent = AR_LABEL;
+      }
+    });
+  }
+  var origRender = window.renderDayByDayPlan;
+  if (typeof origRender === 'function' && !origRender._mtmArLocked) {
+    window.renderDayByDayPlan = function () {
+      var r = origRender.apply(this, arguments);
+      lockArSummaries();
+      return r;
+    };
+    window.renderDayByDayPlan._mtmArLocked = true;
+  }
+  lockArSummaries();
+  document.addEventListener('DOMContentLoaded', lockArSummaries);
+  window.addEventListener('languageChanged', function () { setTimeout(lockArSummaries, 80); });
+  var target = document.getElementById('deployable-days-container');
+  if (target && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(lockArSummaries).observe(target, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>

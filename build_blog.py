@@ -651,6 +651,10 @@ def _normalize_ar_faq_outputs() -> None:
         txt = html_file.read_text(encoding='utf-8', errors='ignore')
         new_txt, n = pat.subn(f'◀ {new_lbl}', txt)
         if n:
+            style_tag = '<style>details[open]>p,details[open]>div{display:block;visibility:visible;opacity:1}</style>'
+            if '</head>' in new_txt and style_tag not in new_txt:
+                new_txt = new_txt.replace('</head>', style_tag + '</head>', 1)
+            html_file.write_text(new_txt, encoding='utf-8')
         style_tag = '<style>details[open]>p,details[open]>div{display:block;visibility:visible;opacity:1}</style>'
         if '</head>' in new_txt and style_tag not in new_txt:
             new_txt = new_txt.replace('</head>', style_tag + '</head>', 1)

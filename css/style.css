@@ -12,3 +12,13 @@ details:not([data-faq]) > summary.list-none::marker {
   display: none;
   content: "";
 }
+
+/* Hide native disclosure marker on non-FAQ summaries */
+details:not([data-faq]) > summary:not([data-i18n]) {
+  list-style: none !important;
+}
+details:not([data-faq]) > summary:not([data-i18n])::-webkit-details-marker,
+details:not([data-faq]) > summary:not([data-i18n])::marker {
+  display: none !important;
+  content: "" !important;
+}

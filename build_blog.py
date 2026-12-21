@@ -580,6 +580,21 @@ def main():
     build_hubs(items)
     build_articles(items)
 
+
+# --- POST_BUILD_AR_FAQ_NORMALIZE ---
+def _normalize_ar_faq_outputs() -> None:
+    ar_root = Path('ar')
+    if not ar_root.exists():
+        return
+    old_lbl = 'عرض الإجابة'
+    new_lbl = 'عرض المعلومات'
+    pat = re.compile(r'(?:>>|>|<|▸|▹|›|‹|◀)?\s*' + re.escape(old_lbl))
+    for html_file in ar_root.rglob('*.html'):
+        txt = html_file.read_text(encoding='utf-8', errors='ignore')
+        new_txt, n = pat.subn(f'◀ {new_lbl}', txt)
+        if n:
+            html_file.write_text(new_txt, encoding='utf-8')
+
 if __name__ == "__main__":
     main()
 
@@ -1133,3 +1148,5 @@ def _mtm_normalize_article_images():
 _mtm_normalize_article_images()
 
 
+
+_normalize_ar_faq_outputs()

@@ -593,6 +593,23 @@ def _populate_empty_faq_answers() -> None:
                 return None
         return cur if isinstance(cur, str) else None
 
+    pm_html = ROOT / "ar" / "blog" / "marrakech-palaces-museums.html"
+    pm_json = ROOT / "js" / "translations" / "ar" / "marrakech_palaces_museums.json"
+    if pm_html.exists() and pm_json.exists():
+        import re
+        faq = json.loads(pm_json.read_text(encoding="utf-8")).get("marrakech_palaces_museums", {}).get("faq", {})
+        t = pm_html.read_text(encoding="utf-8")
+        changed = False
+        for idx in (1, 2, 3):
+            val = faq.get(f"a{idx}_html", "")
+            if val:
+                t2, n = re.subn(rf'(<p\b[^>]*id="pm-faq-a{idx}"[^>]*>)\s*</p>', rf'\1{val}</p>', t, count=1)
+                if n:
+                    t = t2
+                    changed = True
+        if changed:
+            pm_html.write_text(t, encoding="utf-8")
+
     for lang in ("ar", "en", "fr", "es"):
         blog_dir = ROOT / lang / "blog"
         if not blog_dir.exists():

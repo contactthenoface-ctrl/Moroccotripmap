@@ -851,8 +851,9 @@
       Array.from(box.querySelectorAll('details')).forEach(function(d, idx) {
         if (idx === 0) d.setAttribute('open', '');
         var sum = d.querySelector('summary[data-planner-summary="1"]');
-        if (sum && sum.textContent.trim() !== '◀ عرض المعلومات') {
-          sum.textContent = '◀ عرض المعلومات';
+        if (sum) {
+          sum.classList.add('font-bold', 'text-vert');
+          sum.innerHTML = '◀ عرض المعلومات';
         }
       });
 };

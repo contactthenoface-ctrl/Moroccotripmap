@@ -3,25 +3,33 @@
   if (!container) return;
 
   const res = await fetch("/Moroccotripmap/js/blog-manifest.json", { cache: "no-store" });
+  if (!res.ok) return;
   const items = await res.json();
 
-  const params = new URLSearchParams(location.search);
-  let currentLang = params.get("lang") || document.documentElement.lang || "fr";
-  if (!["ar", "fr", "es"].includes(currentLang)) currentLang = "fr";
+  function getLang() {
+    const p = new URLSearchParams(location.search).get("lang");
+    const l = (p || document.documentElement.lang || "fr").toLowerCase().slice(0, 2);
+    return ["ar", "fr", "es"].includes(l) ? l : "fr";
+  }
 
-  function render(lang) {
+  function render() {
+    const lang = getLang();
     const filtered = items.filter((x) => x.lang === lang);
     container.innerHTML = filtered
-      .map((x) => `<a href="/Moroccotripmap/${x.file}">${x.title || x.file}</a>`)
+      .map((x) => `<a class="px-3 py-1.5 rounded-lg bg-white border border-sable/30 hover:border-vert text-sombre" href="/Moroccotripmap/${x.file}">${x.title || x.file}</a>`)
       .join("");
   }
 
+  window.addEventListener("languageChanged", render);
   document.querySelectorAll("[data-blog-lang]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const lang = btn.getAttribute("data-blog-lang");
-      if (["ar", "fr", "es"].includes(lang)) render(lang);
+      if (["ar", "fr", "es"].includes(lang)) {
+        document.documentElement.lang = lang;
+        render();
+      }
     });
   });
 
-  render(currentLang);
+  render();
 })();

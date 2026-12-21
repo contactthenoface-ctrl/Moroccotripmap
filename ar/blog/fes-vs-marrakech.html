@@ -702,26 +702,26 @@
     var fc = (document.getElementById('gard-focus') && document.getElementById('gard-focus').value) || 'photo';
 
     var focusText = {
-      photo: lang === 'ar' ? 'التصوير: الضوء الصباحي الباكر يمنح أفضل لقطات في حديقة ماجوريل والحديقة السرية.' : (lang === 'fr' ? 'Photographie : la lumière du matin met en valeur le bleu de Majorelle et les patios du Jardin Secret.' : (lang === 'es' ? 'Fotografía: la luz de primera hora favorece Majorelle y Le Jardin Secret.' : 'Photography: early morning light shines at Jardin Majorelle and Le Jardin Secret.')),
-      history: lang === 'ar' ? 'التاريخ: ركّز على حدائق المنارة وأكدال من القرن الثاني عشر والحديقة السرية وقنوات الخطارة.' : (lang === 'fr' ? 'Histoire : privilégiez les jardins de la Ménara et de l'Agdal (XIIe siècle) ainsi que Le Jardin Secret.' : (lang === 'es' ? 'Historia: prioriza los jardines de la Menara y del Agdal (siglo XII) y Le Jardin Secret.' : 'History: focus on 12th-century Menara and Agdal gardens plus Le Jardin Secret and khettara channels.')),
+      photo: lang === 'ar' ? 'التصوير: الضوء الصباحي الباكر يمنح أفضل لقطات في حديقة ماجوريل والحديقة السرية.' : (lang === 'fr' ? 'Photographie : la lumière du matin met en valeur le bleu de Majorelle et les patios du Jardin Secret.' : (lang === 'es' ? 'Fotografía: la luz de primera hora favorece Majorelle y لو جاردان Secret.' : 'Photography: early morning light shines at Jardin Majorelle and لو جاردان Secret.')),
+      history: lang === 'ar' ? 'التاريخ: ركّز على حدائق المنارة وأكدال من القرن الثاني عشر والحديقة السرية وقنوات الخطارة.' : (lang === 'fr' ? 'Histoire : privilégiez les jardins de la Ménara et de l'Agdal (XIIe siècle) ainsi que لو جاردان Secret.' : (lang === 'es' ? 'Historia: prioriza los jardines de la Menara y del Agdal (siglo XII) y لو جاردان Secret.' : 'History: focus on 12th-century Menara and Agdal gardens plus لو جاردان Secret and khettara channels.')),
       shade: lang === 'ar' ? 'الظلال الهادئة: اختر سايبر بارك عرصة مولاي عبد السلام أو جنان الحارثي لنزهة ظليلة ومريحة.' : (lang === 'fr' ? 'Ombre calme : Cyber Parc Arsat Moulay Abdeslam et Jnane El Harti offrent une pause ombragée paisible.' : (lang === 'es' ? 'Sombra tranquila: Cyber Parc Arsat Moulay Abdeslam y Jnane El Harti ofrecen sombra cómoda.' : 'Quiet shade: Cyber Parc Arsat Moulay Abdeslam and Jnane El Harti give easy shaded walks.')),
       art: lang === 'ar' ? 'الفن: اجمع بين حديقة ماجوريل وحديقة أنيما (نحو 45 دقيقة نحو الأطلس).' : (lang === 'fr' ? 'Art : combinez Jardin Majorelle et ANIMA Garden (environ 45 minutes vers l'Atlas).' : (lang === 'es' ? 'Arte: combina Jardin Majorelle y ANIMA Garden (unos 45 minutos hacia el Atlas).' : 'Art: pair Jardin Majorelle with ANIMA Garden (about 45 minutes toward the Atlas).'))
     }[fc] || '';
 
     var stayText = {
-      medina: lang === 'ar' ? 'انطلاقاً من المدينة العتيقة: ابدأ بالحديقة السرية ثم تنقل لباقي المحطات.' : (lang === 'fr' ? 'Depuis la médina : commencez par Le Jardin Secret puis enchaînez selon vos horaires.' : (lang === 'es' ? 'Desde la medina: empieza en Le Jardin Secret y continúa según el horario.' : 'From the medina: start at Le Jardin Secret and connect smoothly to your next stop.')),
+      medina: lang === 'ar' ? 'انطلاقاً من المدينة العتيقة: ابدأ بالحديقة السرية ثم تنقل لباقي المحطات.' : (lang === 'fr' ? 'Depuis la médina : commencez par لو جاردان Secret puis enchaînez selon vos horaires.' : (lang === 'es' ? 'Desde la medina: empieza en لو جاردان Secret y continúa según el horario.' : 'From the medina: start at لو جاردان Secret and connect smoothly to your next stop.')),
       gueliz: lang === 'ar' ? 'انطلاقاً من جليز: قريب من جنان الحارثي وسايبر بارك مع تنقل سريع نحو ماجوريل أو المنارة.' : (lang === 'fr' ? 'Depuis Guéliz : proche de Jnane El Harti et Cyber Parc, avec accès rapide vers Majorelle ou la Ménara.' : (lang === 'es' ? 'Desde Guéliz: cerca de Jnane El Harti y Cyber Parc, con acceso fácil a Majorelle o Menara.' : 'From Guéliz: close to Jnane El Harti and Cyber Parc with easy trips to Majorelle or Menara.')),
       elsewhere: lang === 'ar' ? 'انطلاقاً من منطقة أخرى في مراكش: نظّم التنقلات لتقليل أوقات الذروة والازدحام.' : (lang === 'fr' ? 'Depuis un autre quartier : regroupez les visites pour éviter les heures de pointe.' : (lang === 'es' ? 'Desde otra zona: agrupa las paradas para evitar horas punta.' : 'From elsewhere in Marrakech: group stops to avoid peak heat and traffic.'))
     }[st] || '';
 
     var blocks = tm === 'full'
       ? [
-          [lang === 'ar' ? 'الصباح — حديقة ماجوريل والحديقة السرية' : (lang === 'fr' ? 'Matin — Jardin Majorelle & Le Jardin Secret' : (lang === 'es' ? 'Mañana — Jardin Majorelle y Le Jardin Secret' : 'Morning — Jardin Majorelle & Le Jardin Secret')), lang === 'ar' ? 'بداية مبكرة بتذكرة محجوزة في ماجوريل ثم جولة في الحديقة السرية بالمدينة العتيقة.' : (lang === 'fr' ? 'Départ matinal avec billet réservé à Majorelle puis découverte du Jardin Secret dans la médina.' : (lang === 'es' ? 'Inicio temprano con reserva en Majorelle y visita a Le Jardin Secret en la medina.' : 'Early start with a timed ticket at Jardin Majorelle, followed by Le Jardin Secret in the medina.'))],
+          [lang === 'ar' ? 'الصباح — حديقة ماجوريل والحديقة السرية' : (lang === 'fr' ? 'Matin — Jardin Majorelle & لو جاردان Secret' : (lang === 'es' ? 'Mañana — Jardin Majorelle y لو جاردان Secret' : 'Morning — Jardin Majorelle & لو جاردان Secret')), lang === 'ar' ? 'بداية مبكرة بتذكرة محجوزة في ماجوريل ثم جولة في الحديقة السرية بالمدينة العتيقة.' : (lang === 'fr' ? 'Départ matinal avec billet réservé à Majorelle puis découverte du Jardin Secret dans la médina.' : (lang === 'es' ? 'Inicio temprano con reserva en Majorelle y visita a لو جاردان Secret en la medina.' : 'Early start with a timed ticket at Jardin Majorelle, followed by لو جاردان Secret in the medina.'))],
           [lang === 'ar' ? 'بعد الظهر — حدائق المنارة أو أكدال ونزهة ظليلة' : (lang === 'fr' ? 'Après-midi — Ménara ou Agdal & pause ombragée' : (lang === 'es' ? 'Tarde — Menara o Agdal y paseo a la sombra' : 'Afternoon — Menara or Agdal & shaded park walk')), lang === 'ar' ? 'زيارة حدائق المنارة أو أكدال أو نزهة مريحة في جنان الحارثي وسايبر بارك.' : (lang === 'fr' ? 'Passage par les jardins de la Ménara ou de l'Agdal, ou balade ombragée à Jnane El Harti / Cyber Parc.' : (lang === 'es' ? 'Visita a los jardines de la Menara o del Agdal, o paseo a la sombra en Jnane El Harti / Cyber Parc.' : 'Visit Menara or Agdal gardens, or take a shaded stroll at Jnane El Harti or Cyber Parc.'))],
           [lang === 'ar' ? 'امتداد فني — حديقة أنيما نحو الأطلس' : (lang === 'fr' ? 'Extension — ANIMA Garden vers l'Atlas' : (lang === 'es' ? 'Extensión — ANIMA Garden hacia el Atlas' : 'Extension — ANIMA Garden toward the Atlas')), lang === 'ar' ? 'رحلة نحو حديقة أنيما (حوالي 45 دقيقة) للاستمتاع بالمساحات النباتية والمنحوتات الفنية.' : (lang === 'fr' ? 'Escapade à ANIMA Garden (environ 45 min) pour allier botanique et sculptures en plein air.' : (lang === 'es' ? 'Escapada a ANIMA Garden (unos 45 min) entre flora y esculturas al aire libre.' : 'Trip to ANIMA Garden (about 45 min) combining botanical spaces with outdoor sculptures.'))]
         ]
       : [
-          [lang === 'ar' ? 'المرحلة 1 — بداية هادئة في حديقة مختارة' : (lang === 'fr' ? 'Étape 1 — Départ calme dans un jardin clé' : (lang === 'es' ? 'Etapa 1 — Inicio tranquilo en un jardín clave' : 'Stop 1 — Calm start at a signature garden')), lang === 'ar' ? 'اختر حديقة ماجوريل (صباحاً) أو الحديقة السرية في المدينة العتيقة.' : (lang === 'fr' ? 'Choisissez Jardin Majorelle le matin ou Le Jardin Secret au cœur de la médina.' : (lang === 'es' ? 'Elige Jardin Majorelle por la mañana o Le Jardin Secret en la medina.' : 'Pick Jardin Majorelle in the morning or Le Jardin Secret inside the medina.'))],
+          [lang === 'ar' ? 'المرحلة 1 — بداية هادئة في حديقة مختارة' : (lang === 'fr' ? 'Étape 1 — Départ calme dans un jardin clé' : (lang === 'es' ? 'Etapa 1 — Inicio tranquilo en un jardín clave' : 'Stop 1 — Calm start at a signature garden')), lang === 'ar' ? 'اختر حديقة ماجوريل (صباحاً) أو الحديقة السرية في المدينة العتيقة.' : (lang === 'fr' ? 'Choisissez Jardin Majorelle le matin ou لو جاردان Secret au cœur de la médina.' : (lang === 'es' ? 'Elige Jardin Majorelle por la mañana o لو جاردان Secret en la medina.' : 'Pick Jardin Majorelle in the morning or لو جاردان Secret inside the medina.'))],
           [lang === 'ar' ? 'المرحلة 2 — استراحة خضراء وظلال' : (lang === 'fr' ? 'Étape 2 — Pause verte & ombre' : (lang === 'es' ? 'Etapa 2 — Pausa verde y sombra' : 'Etapa 2 — Green break & shade')), lang === 'ar' ? 'أكمل الجولة في حدائق المنارة أو أكدال أو جنان الحارثي / سايبر بارك.' : (lang === 'fr' ? 'Poursuivez aux jardins de la Ménara, de l'Agdal, ou à Jnane El Harti / Cyber Parc.' : (lang === 'es' ? 'Continúa en los jardines de la Menara, Agdal, o en Jnane El Harti / Cyber Parc.' : 'Continue to Menara Gardens, Agdal Gardens, or Jnane El Harti / Cyber Parc.'))]
         ];
 
@@ -800,24 +800,24 @@
     var s=(document.getElementById('gard-stay')&&document.getElementById('gard-stay').value)||'medina';
     var f=(document.getElementById('gard-focus')&&document.getElementById('gard-focus').value)||'photo';
     var focusMap={
-      photo:'Early morning light at Jardin Majorelle & Le Jardin Secret; timed tickets recommended.',
-      history:'12th-century Menara & Agdal gardens plus Le Jardin Secret and khettara water channels.',
+      photo:'Early morning light at Jardin Majorelle & لو جاردان Secret; timed tickets recommended.',
+      history:'12th-century Menara & Agdal gardens plus لو جاردان Secret and khettara water channels.',
       shade:'Shaded walks at Cyber Parc Arsat Moulay Abdeslam & Jnane El Harti.',
       art:'Pair Jardin Majorelle with ANIMA Garden (~45 min toward the Atlas Mountains).'
     };
     var stayMap={
-      medina:'Starting from the Medina: Le Jardin Secret is right in Mouassine.',
+      medina:'Starting from the Medina: لو جاردان Secret is right in Mouassine.',
       gueliz:'Starting from Guéliz: close to Jnane El Harti & Cyber Parc with easy access to Majorelle or Menara.',
       elsewhere:'Starting elsewhere in Marrakech: group stops to beat midday heat.'
     };
     var steps=t==='full'
       ? [
-          ['Day / Stop 1 — Jardin Majorelle & Le Jardin Secret','Morning botanical & medina garden walk (book Majorelle online in advance).'],
+          ['Day / Stop 1 — Jardin Majorelle & لو جاردان Secret','Morning botanical & medina garden walk (book Majorelle online in advance).'],
           ['Day / Stop 2 — Menara Gardens, Agdal & Shaded Parks','Historic royal estates & olive groves (Menara grounds free; ~20 MAD for pavilion) or Cyber Parc / Jnane El Harti.'],
           ['Day / Stop 3 — ANIMA Garden toward the Atlas','Two-hectare botanical and sculpture garden about 45 minutes outside Marrakech.']
         ]
       : [
-          ['Stop 1 — Iconic or Medina Garden','Jardin Majorelle (early morning) or Le Jardin Secret in the Mouassine medina.'],
+          ['Stop 1 — Iconic or Medina Garden','Jardin Majorelle (early morning) or لو جاردان Secret in the Mouassine medina.'],
           ['Stop 2 — Royal Estate or Shaded Park','Menara Gardens, Agdal Gardens, or a relaxed shaded walk at Jnane El Harti / Cyber Parc.']
         ];
 

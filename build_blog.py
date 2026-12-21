@@ -161,6 +161,14 @@ AR_MARRAKECH_VENUES = {
     "Royal Mansour": "رويال منصور",
     "La Mamounia": "المأمونية",
     "Stoked to Travel": "ستوكد تو ترافل",
+    "L'Mida": "لميدا",
+    "Nomad": "نوماد",
+    "Terrasse des Épices": "تيراس دي إيبيس",
+    "Atay Café": "أتاي كافيه",
+    "Dar Moha": "دار موحا",
+    "Le Jardin": "لو جاردان",
+    "Sahbi Sahbi": "صاحبي صاحبي",
+    "The Midnight Blue Elephant": "ذا ميدنايت بلو إليفانت",
 }
 
 def _apply_ar_venue_transliterations(html: str, lang: str) -> str:

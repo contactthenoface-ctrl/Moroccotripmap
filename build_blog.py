@@ -176,6 +176,10 @@ def _apply_ar_venue_transliterations(html: str, lang: str) -> str:
         return html
     for old, new in AR_MARRAKECH_VENUES.items():
         html = html.replace(old, new)
+    html = html.replace("عرض الإجابة", "عرض المعلومات")
+    for sym in ("▸", "▹", "›", "‹", ">", "<"):
+        html = html.replace(f"{sym}عرض الإجابة", "◀ عرض المعلومات")
+        html = html.replace(f"{sym} عرض المعلومات", "◀ عرض المعلومات")
     return html
 
 def build_articles(items):

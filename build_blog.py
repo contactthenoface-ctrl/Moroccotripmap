@@ -153,6 +153,23 @@ def _mtm_normalize_img_paths(html: str) -> str:
     return html
 
 
+AR_MARRAKECH_VENUES = {
+    "Le Trou Au Mur": "لو ترو أو مور",
+    "Cafe Kessabine": "مقهى القصابين",
+    "Chez Lamine": "عند لمين",
+    "Plus 61": "61 بلوس",
+    "Royal Mansour": "رويال منصور",
+    "La Mamounia": "المأمونية",
+    "Stoked to Travel": "ستوكد تو ترافل",
+}
+
+def _apply_ar_venue_transliterations(html: str, lang: str) -> str:
+    if lang != "ar":
+        return html
+    for old, new in AR_MARRAKECH_VENUES.items():
+        html = html.replace(old, new)
+    return html
+
 def build_articles(items):
     generated = 0
     skipped = []
@@ -184,6 +201,7 @@ def build_articles(items):
             page = set_seo_tags(page, l, alternates[l], alternates)
             out_path = ROOT / l / "blog" / f"{raw_slug}.html"
             out_path.parent.mkdir(parents=True, exist_ok=True)
+            page = _apply_ar_venue_transliterations(page, "ar" if "/ar/" in str(out_path).replace("\\", "/") or str(out_path).startswith("ar/") else "")
             out_path.write_text(_mtm_normalize_img_paths(page), encoding="utf-8")
             generated += 1
 

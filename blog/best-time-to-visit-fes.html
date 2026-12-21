@@ -1105,8 +1105,7 @@
     box.innerHTML = list.map(function (item, idx) {
       var openAttr = idx === 0 ? " open" : "";
       return (
-        '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + openAttr + '>' +
-          '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+        '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + openAttr + '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + item.title + '</span>' +
             arrowSvg +
           '</summary>' +

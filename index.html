@@ -91,14 +91,15 @@
 /* MTM_ROOT_LANG_REDIRECT */
 (function () {
   try {
-    var lang = (localStorage.getItem('preferred_lang') || '').toLowerCase();
-    if (['fr', 'ar', 'es'].indexOf(lang) === -1) return;
     var path = window.location.pathname || '/';
     var base = path.indexOf('/Moroccotripmap/') === 0 ? '/Moroccotripmap/' : '/';
     var isRoot = (path === '/' || path === '/index.html' || path === '/Moroccotripmap/' || path === '/Moroccotripmap/index.html');
     if (!isRoot) return;
+    var saved = (localStorage.getItem('preferred_lang') || '').toLowerCase();
+    var lang = (['en', 'fr', 'ar', 'es'].indexOf(saved) !== -1) ? saved : 'en';
     var target = base + lang + '/index.html';
-    if (path !== target) {
+    if (path !== target && sessionStorage.getItem('mtm_root_redir') !== target) {
+      sessionStorage.setItem('mtm_root_redir', target);
       window.location.replace(target + window.location.search + window.location.hash);
     }
   } catch (e) {}

@@ -87,6 +87,23 @@
   "inLanguage": ["en", "fr", "es", "ar"]
 }
 </script>
+<script>
+/* MTM_ROOT_LANG_REDIRECT */
+(function () {
+  try {
+    var lang = (localStorage.getItem('preferred_lang') || '').toLowerCase();
+    if (['fr', 'ar', 'es'].indexOf(lang) === -1) return;
+    var path = window.location.pathname || '/';
+    var base = path.indexOf('/Moroccotripmap/') === 0 ? '/Moroccotripmap/' : '/';
+    var isRoot = (path === '/' || path === '/index.html' || path === '/Moroccotripmap/' || path === '/Moroccotripmap/index.html');
+    if (!isRoot) return;
+    var target = base + lang + '/index.html';
+    if (path !== target) {
+      window.location.replace(target + window.location.search + window.location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 
 <body class="bg-creme text-sombre antialiased flex flex-col min-h-screen">

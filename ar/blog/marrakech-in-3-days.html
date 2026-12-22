@@ -1422,5 +1422,24 @@ details[data-focus-card] > summary::after { content: none !important; display: n
   }
 })();
 </script>
+<script id="mtm-3days-accordion-click">
+(function () {
+  if (window.__mtmAccordionBound) return;
+  window.__mtmAccordionBound = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("#deployable-3days-container [data-focus-toggle]");
+    if (!btn) return;
+    var cardEl = btn.closest("[data-focus-card]");
+    if (!cardEl) return;
+    var panel = cardEl.querySelector("[data-focus-panel]");
+    var arrow = btn.querySelector("[data-focus-arrow]");
+    var isOpen = cardEl.getAttribute("data-open") === "1";
+    cardEl.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
+    if (arrow) arrow.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+  });
+})();
+</script>
 </body>
 </html>

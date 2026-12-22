@@ -769,10 +769,7 @@
 
     box.innerHTML = blocks.map(function (b, idx) {
       return (
-        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? ' open' : '') + '><summary class="list-none flex items-center justify-between gap-4 cursor-pointer px-5 py-4 font-bold text-vert select-none hover:bg-creme transition">' +
-            '<span>' + b[0] + '</span>' +
-            '<span class="text-xs font-medium text-sombre/60 shrink-0">' + hint + '</span>' +
-          '</summary>' +
+        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? ' open' : '') + '><summary class="list-none flex items-center justify-between gap-4 cursor-pointer px-5 py-4 font-bold text-vert select-none hover:bg-creme transition">' + '<span class="flex items-center gap-2">' + '<span class="mtm-arrow text-xs opacity-75" aria-hidden="true">◀</span>' + '<span>' + b[0] + '</span>' + '</span>' + '<span class="text-xs font-medium text-sombre/60 shrink-0">' + hint + '</span>' +'</summary>' +
           '<div class="px-5 pb-5 pt-3 bg-white border-t border-sable/10 space-y-2 text-sm text-sombre/85 leading-relaxed">' +
             '<p>' + b[1] + '</p>' +
             '<p class="text-xs text-sombre/80">' + focusText + '</p>' +

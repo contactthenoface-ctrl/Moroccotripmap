@@ -310,27 +310,27 @@
       </div>
       <div class="space-y-3">
         <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q1">>View answer</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q1"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_gardens_guide.faq.a1"></p>
         </details>
         <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q2">>View answer</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q2"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_gardens_guide.faq.a2"></p>
         </details>
         <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q3">>View answer</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q3"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_gardens_guide.faq.a3"></p>
         </details>
         <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q4">>View answer</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q4"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_gardens_guide.faq.a4"></p>
         </details>
         <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q5">>View answer</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q5"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="marrakech_gardens_guide.faq.a5"></p>
         </details>
         <details class="rounded-2xl border border-sable/20 bg-creme/40">
-          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q6">>View answer</summary>
+          <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert" data-i18n="marrakech_gardens_guide.faq.q6"></summary>
           <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
             <span data-i18n="marrakech_gardens_guide.faq.a6_pre"></span><a href="../../marrakech.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_gardens_guide.faq.a6_marrakech"></a><span data-i18n="marrakech_gardens_guide.faq.a6_mid1"></span><a href="../../experiences/index.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_gardens_guide.faq.a6_experiences"></a><span data-i18n="marrakech_gardens_guide.faq.a6_mid2"></span><a href="../../destinations.html" class="text-vert font-semibold underline decoration-sable/60 hover:text-sable transition" data-i18n="marrakech_gardens_guide.faq.a6_all"></a><span data-i18n="marrakech_gardens_guide.faq.a6_end"></span>
           </p>
@@ -752,7 +752,10 @@
 
     box.innerHTML = blocks.map(function (b, idx) {
       return (
-        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? ' open' : '') + '<summary class="flex items-center justify-between gap-4 cursor-pointer px-5 py-4 font-bold text-vert select-none hover:bg-creme transition">>View answer</summary>' +
+        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? ' open' : '') + '<summary class="flex items-center justify-between gap-4 cursor-pointer px-5 py-4 font-bold text-vert select-none hover:bg-creme transition">' +
+            '<span>' + b[0] + '</span>' +
+            '<span class="text-xs font-medium text-sombre/60 shrink-0">' + hint + '</span>' +
+          '</summary>' +
           '<div class="px-5 pb-5 pt-3 bg-white border-t border-sable/10 space-y-2 text-sm text-sombre/85 leading-relaxed">' +
             '<p>' + b[1] + '</p>' +
             '<p class="text-xs text-sombre/80">' + focusText + '</p>' +
@@ -846,7 +849,7 @@
     var arrowSvg='<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
 
     box.innerHTML=steps.map(function(st,idx){
-      return '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"'+(idx===0?' open':'')+'><summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition">>View answer</summary><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 space-y-1.5"><p>'+st[1]+'</p><p class="text-xs text-sombre/80"><strong>Focus:</strong> '+(focusMap[f]||focusMap.photo)+'</p><p class="text-xs font-semibold text-vert">'+(stayMap[s]||stayMap.medina)+'</p></div></details>';
+      return '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"'+(idx===0?' open':'')+'><summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition"><span>'+st[0]+'</span>'+arrowSvg+'</summary><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 space-y-1.5"><p>'+st[1]+'</p><p class="text-xs text-sombre/80"><strong>Focus:</strong> '+(focusMap[f]||focusMap.photo)+'</p><p class="text-xs font-semibold text-vert">'+(stayMap[s]||stayMap.medina)+'</p></div></details>';
     }).join('');
   };
 

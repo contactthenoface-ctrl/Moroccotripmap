@@ -1021,6 +1021,7 @@ if __name__ == '__main__':
 
 # --- MTM article summary & hero fallback ---
 def _mtm_fix_article_summaries_and_hero():
+    return
     from pathlib import Path as _P
     import re as _re
     for loc in ('en', 'fr', 'es', 'ar'):

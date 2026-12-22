@@ -204,6 +204,17 @@ def build_articles(items):
         for l in LANGS:
             t_data = json.loads((ROOT / "js/translations" / l / f"{stem}.json").read_text(encoding="utf-8"))
             page = inject_i18n_html(base_html, t_data)
+            seo_title = get_by_path(t_data, f"{stem}.seo.title")
+            if isinstance(seo_title, str) and seo_title.strip():
+                import re as _re_title, html as _html_title
+                _safe_title = _html_title.escape(seo_title.strip())
+                page = _re_title.sub(
+                    r'(<title\b[^>]*>)[^<]*(</title>)',
+                    rf'\1{_safe_title}\2',
+                    page,
+                    count=1,
+                    flags=_re_title.I,
+                )
             seo_desc = get_by_path(t_data, f"{stem}.seo.description")
             if isinstance(seo_desc, str) and seo_desc.strip():
                 import re as _re_seo, html as _html_seo

@@ -449,6 +449,8 @@ def _apply_guides_page_seo(html: str, rel_path: str, lang: str) -> str:
             html = re.sub(r'(<head\b[^>]*>)', rf'\1\n  <title>{safe}</title>', html, count=1, flags=re.I)
     return html
 def build_one(src_html: Path, lang: str):
+    if "/blog/" in src_html.as_posix() and src_html.name != "index.html":
+        return set()
     page_stem = src_html.stem
     page_name = src_html.name
     data = load_page_data(lang, page_stem)

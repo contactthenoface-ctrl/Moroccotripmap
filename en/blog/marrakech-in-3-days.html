@@ -1362,5 +1362,43 @@ details[data-focus-card] > summary::after { content: none !important; display: n
   });
 })();
 </script>
+<script id="mtm-3days-details-killer">
+(function () {
+  var RE_DETAILS = /^\s*[▾▶▼◄▸◆•·\-–—]*\s*(d[ée]tails?|details?|detalles?)\s*[▾▶▼◄▸◆•·\-–—]*\s*$/i;
+  function cleanBox() {
+    var box = document.getElementById("deployable-3days-container");
+    if (!box) return;
+    box.querySelectorAll("details > summary").forEach(function (sum) {
+      Array.prototype.slice.call(sum.childNodes).forEach(function (node) {
+        if (node.nodeType === 3 && RE_DETAILS.test(node.nodeValue || "")) {
+          node.remove();
+        } else if (node.nodeType === 1 && !node.hasAttribute("data-focus-arrow")) {
+          var txt = (node.textContent || "").trim();
+          if (RE_DETAILS.test(txt) && !node.closest("[data-focus-card] .card-title")) {
+            // Ne supprime pas le span titre principal s'il contient le vrai titre
+            if (node.tagName !== "SPAN" || RE_DETAILS.test(txt)) {
+              node.remove();
+            }
+          }
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", cleanBox);
+  } else {
+    cleanBox();
+  }
+  setTimeout(cleanBox, 200);
+  setTimeout(cleanBox, 1000);
+  var target = document.getElementById("deployable-3days-container") || document.body;
+  if (window.MutationObserver && target && !window.__mtmDetailsKillerObs) {
+    window.__mtmDetailsKillerObs = new MutationObserver(function () {
+      cleanBox();
+    });
+    window.__mtmDetailsKillerObs.observe(target, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>
 </body>
 </html>

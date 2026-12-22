@@ -40,9 +40,13 @@
   </style>
 <style id="mtm-3days-summary-fix">
 #deployable-3days-container details > summary::-webkit-details-marker,
-#deployable-3days-container details > summary::marker { display: none; content: ""; }
+#deployable-3days-container details > summary::marker,
+details[data-focus-card] > summary::-webkit-details-marker,
+details[data-focus-card] > summary::marker { display: none !important; content: "" !important; font-size: 0 !important; }
 #deployable-3days-container details > summary::before,
-#deployable-3days-container details > summary::after { content: none !important; }
+#deployable-3days-container details > summary::after,
+details[data-focus-card] > summary::before,
+details[data-focus-card] > summary::after { content: none !important; display: none !important; }
 </style>
 
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/es/blog/marrakech-in-3-days.html" />
@@ -1116,6 +1120,13 @@
     Array.prototype.forEach.call(box.querySelectorAll("details"), function (det, idx) {
       var sum = det.querySelector("summary");
       var card = filtered[idx];
+      if (sum) {
+        Array.prototype.slice.call(sum.childNodes).forEach(function (n) {
+          if (n.nodeType === 3 && /^\s*(d[ée]tails?|detalles?)\s*$/i.test(n.nodeValue || "")) {
+            n.nodeValue = "";
+          }
+        });
+      }
       if (sum && card) {
         var firstSpan = sum.querySelector("span");
         if (firstSpan && (!firstSpan.textContent || /d[ée]tails/i.test(firstSpan.textContent.trim()))) {

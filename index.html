@@ -99,7 +99,7 @@
     var lang = (['en', 'fr', 'ar', 'es'].indexOf(saved) !== -1) ? saved : 'en';
     var target = base + lang + '/index.html';
     if (path !== target && sessionStorage.getItem('mtm_root_redir') !== target) {
-      sessionStorage.setItem('mtm_root_redir', target);
+      try { localStorage.setItem('preferred_lang', target); sessionStorage.setItem('mtm_root_redir', target); } catch(e) {}
       window.location.replace(target + window.location.search + window.location.hash);
     }
   } catch (e) {}

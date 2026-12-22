@@ -210,6 +210,7 @@ async function ensureLangData(lang, sections) {
    ========================================================= */
 
 window.switchLanguage = window.changeLanguage = async function(lang) {
+  try { localStorage.setItem('preferred_lang', String(lang).toLowerCase()); } catch(e) {}
     if (!SUPPORTED_LANGS.includes(lang)) return;
 
     currentLang = lang;

@@ -1890,6 +1890,7 @@
             var origSwitch = window.switchLanguage;
             if (typeof origSwitch === 'function') {
                 window.switchLanguage = function (lang) {
+    try { localStorage.setItem('preferred_lang', String(lang).toLowerCase()); } catch(e) {}
                     var res = origSwitch.apply(this, arguments);
                     setTimeout(applyGastronomyRTL, 60);
                     setTimeout(applyGastronomyRTL, 250);

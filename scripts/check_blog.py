@@ -45,3 +45,21 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+# Garde-fou <title> blog (anti-placeholder et anti-double-échappement)
+import re as _re_g
+_bad_titles = []
+for _l in ("ar", "fr", "es", "en"):
+    _b = ROOT / _l / "blog"
+    if not _b.exists():
+        continue
+    for _fp in sorted(_b.glob("*.html")):
+        if _fp.name == "index.html":
+            continue
+        _m = _re_g.search(r"<title\b[^>]*>(.*?)</title>", _fp.read_text(encoding="utf-8", errors="ignore"), flags=_re_g.S | _re_g.I)
+        _raw = _m.group(1) if _m else ""
+        if not _raw.strip() or "Morocco Travel Blog: Guides, Tips" in _raw or "&amp;amp;" in _raw:
+            _bad_titles.append(f"{_l}/blog/{_fp.name}: {_raw[:80]}")
+if _bad_titles:
+    print("ERREUR SEO (<title> blog):", _bad_titles[:10], file=sys.stderr)
+    raise SystemExit(1)

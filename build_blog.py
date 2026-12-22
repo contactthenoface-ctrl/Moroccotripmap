@@ -207,7 +207,7 @@ def build_articles(items):
             seo_title = get_by_path(t_data, f"{stem}.seo.title")
             if isinstance(seo_title, str) and seo_title.strip():
                 import re as _re_title, html as _html_title
-                _safe_title = _html_title.escape(seo_title.strip())
+                _safe_title = _html_title.escape(_html_title.unescape(seo_title.strip()))
                 page = _re_title.sub(
                     r'(<title\b[^>]*>)[^<]*(</title>)',
                     rf'\1{_safe_title}\2',

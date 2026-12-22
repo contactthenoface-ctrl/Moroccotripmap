@@ -1367,7 +1367,8 @@ details[data-focus-card] > summary::after { content: none !important; display: n
 </script>
 <script id="mtm-3days-details-killer">
 (function () {
-  var RE_ONLY = /^\s*[▾▶▼◄▸◆•·\-–—]*\s*(d[ée]tails?|details?|detalles?)\s*[▾▶▼◄▸◆•·\-–—]*\s*$/i;
+  var RE_WORD = /d[ée]tails?|details?|detalles?/i;
+  var RE_KEEP = /\b(day|jour|journ[ée]e|marrakech|medina|palais|jemaa)\b/i;
   var busy = false;
   function cleanBox() {
     if (busy) return;
@@ -1375,22 +1376,14 @@ details[data-focus-card] > summary::after { content: none !important; display: n
     try {
       var box = document.getElementById("deployable-3days-container");
       if (!box) return;
-      box.querySelectorAll("details").forEach(function (det) {
-        var sum = det.querySelector("summary");
-        Array.prototype.slice.call(det.childNodes).forEach(function (node) {
-          if (node === sum) return;
-          if (node.nodeType === 3 && RE_ONLY.test(node.nodeValue || "")) {
-            node.remove();
-          } else if (node.nodeType === 1 && !node.matches('[class*="px-5"]') && RE_ONLY.test((node.textContent || "").trim())) {
-            node.remove();
-          }
-        });
-        if (!sum) return;
+      box.querySelectorAll("details > summary").forEach(function (sum) {
         Array.prototype.slice.call(sum.childNodes).forEach(function (node) {
-          if (node.nodeType === 3 && RE_ONLY.test(node.nodeValue || "")) {
-            node.remove();
-          } else if (node.nodeType === 1 && !node.hasAttribute("data-focus-arrow") && RE_ONLY.test((node.textContent || "").trim())) {
-            node.remove();
+          if (node.nodeType === 3) {
+            var v = (node.nodeValue || "").trim();
+            if (!v || (RE_WORD.test(v) && !RE_KEEP.test(v))) node.remove();
+          } else if (node.nodeType === 1 && !node.hasAttribute("data-focus-arrow")) {
+            var t = (node.textContent || "").trim();
+            if (RE_WORD.test(t) && !RE_KEEP.test(t)) node.remove();
           }
         });
       });
@@ -1398,12 +1391,11 @@ details[data-focus-card] > summary::after { content: none !important; display: n
       busy = false;
     }
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", cleanBox);
-  } else {
-    cleanBox();
-  }
-  [150, 500, 1500].forEach(function (ms) { setTimeout(cleanBox, ms); });
+  ["DOMContentLoaded", "load", "pageshow"].forEach(function (ev) {
+    window.addEventListener(ev, cleanBox);
+  });
+  cleanBox();
+  [100, 400, 1200, 2500].forEach(function (ms) { setTimeout(cleanBox, ms); });
   var target = document.getElementById("deployable-3days-container") || document.body;
   if (window.MutationObserver && target && !window.__mtmDetailsKillerObs) {
     window.__mtmDetailsKillerObs = new MutationObserver(cleanBox);

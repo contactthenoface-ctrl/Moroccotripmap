@@ -48,6 +48,9 @@ details[data-focus-card] > summary::marker { display: none !important; content: 
 details[data-focus-card] > summary::before,
 details[data-focus-card] > summary::after { content: none !important; display: none !important; }
 </style>
+<style id="mtm-hero-anti-fouc">
+  img[src*="marrakech-in-3-days-hero.webp"] { opacity: 1; transition: opacity 120ms ease; }
+</style>
 
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/es/blog/marrakech-in-3-days.html" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/marrakech-in-3-days.html" />
@@ -1372,13 +1375,22 @@ details[data-focus-card] > summary::after { content: none !important; display: n
     try {
       var box = document.getElementById("deployable-3days-container");
       if (!box) return;
-      box.querySelectorAll("details > summary").forEach(function (sum) {
+      box.querySelectorAll("details").forEach(function (det) {
+        var sum = det.querySelector("summary");
+        Array.prototype.slice.call(det.childNodes).forEach(function (node) {
+          if (node === sum) return;
+          if (node.nodeType === 3 && RE_ONLY.test(node.nodeValue || "")) {
+            node.remove();
+          } else if (node.nodeType === 1 && !node.matches('[class*="px-5"]') && RE_ONLY.test((node.textContent || "").trim())) {
+            node.remove();
+          }
+        });
+        if (!sum) return;
         Array.prototype.slice.call(sum.childNodes).forEach(function (node) {
-          if (node.nodeType === 3) {
-            if (RE_ONLY.test(node.nodeValue || "")) node.remove();
-          } else if (node.nodeType === 1 && !node.hasAttribute("data-focus-arrow")) {
-            var txt = (node.textContent || "").trim();
-            if (RE_ONLY.test(txt)) node.remove();
+          if (node.nodeType === 3 && RE_ONLY.test(node.nodeValue || "")) {
+            node.remove();
+          } else if (node.nodeType === 1 && !node.hasAttribute("data-focus-arrow") && RE_ONLY.test((node.textContent || "").trim())) {
+            node.remove();
           }
         });
       });
@@ -1391,13 +1403,10 @@ details[data-focus-card] > summary::after { content: none !important; display: n
   } else {
     cleanBox();
   }
-  setTimeout(cleanBox, 300);
-  setTimeout(cleanBox, 1200);
+  [150, 500, 1500].forEach(function (ms) { setTimeout(cleanBox, ms); });
   var target = document.getElementById("deployable-3days-container") || document.body;
   if (window.MutationObserver && target && !window.__mtmDetailsKillerObs) {
-    window.__mtmDetailsKillerObs = new MutationObserver(function () {
-      cleanBox();
-    });
+    window.__mtmDetailsKillerObs = new MutationObserver(cleanBox);
     window.__mtmDetailsKillerObs.observe(target, { childList: true, subtree: true });
   }
 })();

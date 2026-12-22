@@ -40,6 +40,12 @@
     body { font-family: 'Outfit', sans-serif; }
   </style>
 
+<style id="mtm-accordion-no-marker">
+  [data-focus-card] summary::-webkit-details-marker,
+  [data-focus-card] summary::marker,
+  [data-month-card] summary::-webkit-details-marker,
+  [data-month-card] summary::marker { display: none !important; content: "" !important; }
+</style>
 
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/ar/blog/agadir-food-guide.html" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/agadir-food-guide.html" />
@@ -279,18 +285,9 @@
         <h2 id="agf-faq-h" class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="agadir_food_guide.body.b30">Frequently Asked Questions About Food in Agadir</h2>
         <p id="agf-faq-sub" class="text-sm text-sombre/75" data-i18n="agadir_food_guide.body.b31">Practical answers on local specialties, street food hygiene, and meal budgets in Agadir.</p>
         <div id="ft-ch-faq-list" class="space-y-3">
-          <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">What is Agadir most famous for eating?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="agadir_food_guide.body.b32">Agadir is most famous for its fresh Atlantic seafood—especially charcoal-grilled sardines—as well as amlou, a traditional almond, honey, and argan oil spread native to the Souss region.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">Is street food safe to eat in Agadir?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="agadir_food_guide.body.b33">Yes, street food in Agadir is generally very safe. Stick to busy stalls with high turnover (such as the grills at the fishing port or popular lunch spots in Talborjt) where food is cooked fresh to order right in front of you.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">How much does a meal cost in Agadir?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="agadir_food_guide.body.b34">Street food and local meals in Talborjt or Souk El Had typically cost between 30 and 70 MAD ($3–$7 USD). A fresh seafood feast at the port runs around 80 to 150 MAD ($8–$15 USD) per person, while upscale dining at the Marina ranges from 200 to 400+ MAD ($20–$40+ USD).</p>
-          </details>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">What is Agadir most famous for eating?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="agadir_food_guide.body.b32">Agadir is most famous for its fresh Atlantic seafood—especially charcoal-grilled sardines—as well as amlou, a traditional almond, honey, and argan oil spread native to the Souss region.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">Is street food safe to eat in Agadir?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="agadir_food_guide.body.b33">Yes, street food in Agadir is generally very safe. Stick to busy stalls with high turnover (such as the grills at the fishing port or popular lunch spots in Talborjt) where food is cooked fresh to order right in front of you.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">How much does a meal cost in Agadir?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="agadir_food_guide.body.b34">Street food and local meals in Talborjt or Souk El Had typically cost between 30 and 70 MAD ($3–$7 USD). A fresh seafood feast at the port runs around 80 to 150 MAD ($8–$15 USD) per person, while upscale dining at the Marina ranges from 200 to 400+ MAD ($20–$40+ USD).</p></div></div>
         </div>
       </section>
     </article>
@@ -573,6 +570,23 @@
   window.addEventListener('languageChanged', function() {
     setTimeout(lockHero, 100);
     setTimeout(lockHero, 400);
+  });
+})();
+</script>
+<script id="mtm-accordion-delegate">
+(function () {
+  if (window.__mtmAccordionDelegate) return;
+  window.__mtmAccordionDelegate = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-focus-toggle]");
+    if (!btn) return;
+    var card = btn.closest("[data-focus-card]");
+    if (!card) return;
+    var panel = card.querySelector("[data-focus-panel]");
+    var isOpen = card.getAttribute("data-open") === "1";
+    card.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
   });
 })();
 </script>

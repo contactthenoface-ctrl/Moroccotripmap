@@ -38,6 +38,12 @@
   <style>
     body { font-family: 'Outfit', sans-serif; }
   </style>
+<style id="mtm-accordion-no-marker">
+  [data-focus-card] summary::-webkit-details-marker,
+  [data-focus-card] summary::marker,
+  [data-month-card] summary::-webkit-details-marker,
+  [data-month-card] summary::marker { display: none !important; content: "" !important; }
+</style>
 </head>
 <body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
 
@@ -333,113 +339,53 @@
             </select>
           </div>
           <div class="space-y-4">
-            <details open data-month="jan" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.jan_t">January — Cool Days &amp; Quiet Medina (15°C / 4°C)</span>
-              </summary>
-              <p data-i18n-html="best_time_fes.months_guide.jan_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.jan_t">January — Cool Days &amp; Quiet Medina (15°C / 4°C)</span></button><div data-focus-panel style="display:none"><p data-i18n-html="best_time_fes.months_guide.jan_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Crisp winter air and calm lanes across <a href="../places/fes-places/fes-el-bali.html" class="text-vert underline">Fes el-Bali</a>. Ideal for unhurried visits to <a href="../places/fes-places/bou-inania-madrasa.html" class="text-vert underline">Bou Inania Madrasa</a> and <a href="../places/fes-places/nejjarine.html" class="text-vert underline">Nejjarine</a>, plus cozy evenings inside heated riads.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="feb" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.feb_t">February — Fresh Breezes &amp; Middle Atlas Views (17°C / 5°C)</span>
-              </summary>
-              <p data-i18n-html="best_time_fes.months_guide.feb_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.feb_t">February — Fresh Breezes &amp; Middle Atlas Views (17°C / 5°C)</span></button><div data-focus-panel style="display:none"><p data-i18n-html="best_time_fes.months_guide.feb_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Mild midday sunshine pairs nicely with day trips to Ifrane, Azrou, or Meknes while keeping <a href="../places/fes-places/bab-bou-jeloud.html" class="text-vert underline">Bab Bou Jeloud</a> and the old souks comfortably uncrowded.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="mar" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.mar_t">March — Early Spring &amp; Blossom Hills (20°C / 8°C)</span>
-              </summary>
-              <p data-i18n-html="best_time_fes.months_guide.mar_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.mar_t">March — Early Spring &amp; Blossom Hills (20°C / 8°C)</span></button><div data-focus-panel style="display:none"><p data-i18n-html="best_time_fes.months_guide.mar_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 One of the finest months for long walks from the historic <a href="../places/fes-places/mellah.html" class="text-vert underline">Mellah</a> to <a href="../places/fes-places/al-quaraouiyine.html" class="text-vert underline">Al-Quaraouiyine</a> and sunset panoramas at the <a href="../places/fes-places/marinid-tombs.html" class="text-vert underline">Marinid Tombs</a>.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="apr" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.apr_t">April — Peak Spring Comfort (22°C / 10°C)</span>
-              </summary>
-              <p data-i18n-html="best_time_fes.months_guide.apr_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.apr_t">April — Peak Spring Comfort (22°C / 10°C)</span></button><div data-focus-panel style="display:none"><p data-i18n-html="best_time_fes.months_guide.apr_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Balanced temperatures and clear skies across the medina. Book top riads early and head to <a href="../places/fes-places/chaouwara-tannery.html" class="text-vert underline">Chaouwara Tannery</a> in the morning for soft photography light.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="may" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.may_t">May — Warm Sunny Days Before Summer (26°C / 13°C)</span>
-              </summary>
-              <p data-i18n-html="best_time_fes.months_guide.may_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.may_t">May — Warm Sunny Days Before Summer (26°C / 13°C)</span></button><div data-focus-panel style="display:none"><p data-i18n-html="best_time_fes.months_guide.may_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Long bright days without peak summer heat—ideal for combining cultural landmarks in Fes el-Bali with rooftop <a href="../gastronomy/" class="text-vert underline">Fassi dining</a> and evening strolls.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="jun" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.jun_t">June — Early Summer Heat &amp; Golden Evenings (31°C / 17°C)</span>
-              </summary>
-              <p data-i18n-html="best_time_fes.months_guide.jun_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.jun_t">June — Early Summer Heat &amp; Golden Evenings (31°C / 17°C)</span></button><div data-focus-panel style="display:none"><p data-i18n-html="best_time_fes.months_guide.jun_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Dry warmth builds at midday, but mornings and evenings stay pleasant for walking the artisan quarters and enjoying <a href="../experiences/" class="text-vert underline">cultural experiences</a> after sunset.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="jul" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.jul_t">July — Peak Heat &amp; Early-Morning Touring (36°C / 20°C)</span>
-              </summary>
-              <p data-i18n="best_time_fes.months_guide.jul_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.jul_t">July — Peak Heat &amp; Early-Morning Touring (36°C / 20°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.jul_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Explore early (08:00–11:30), rest in shaded riad courtyards during the afternoon, or escape to the cooler cedar forests of the Middle Atlas around Ifrane.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="aug" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.aug_t">August — Hot Days &amp; Late-Month Value (36°C / 20°C)</span>
-              </summary>
-              <p data-i18n="best_time_fes.months_guide.aug_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.aug_t">August — Hot Days &amp; Late-Month Value (36°C / 20°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.aug_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Similar to July, with quieter afternoons inside historic madrasas and appealing late-month riad rates ahead of the busy autumn season.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="sep" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.sep_t">September — Returning Comfort &amp; Warm Nights (31°C / 17°C)</span>
-              </summary>
-              <p data-i18n="best_time_fes.months_guide.sep_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.sep_t">September — Returning Comfort &amp; Warm Nights (31°C / 17°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.sep_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Temperatures ease steadily throughout September, bringing back prime conditions for rooftop mint tea and guided food walks in the medina.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="oct" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.oct_t">October — Golden Autumn Sweet Spot (25°C / 13°C)</span>
-              </summary>
-              <p data-i18n="best_time_fes.months_guide.oct_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.oct_t">October — Golden Autumn Sweet Spot (25°C / 13°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.oct_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Alongside April, October offers ideal walking temperatures, crisp light over the terracotta rooftops, and lively local markets.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="nov" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.nov_t">November — Mild Sun &amp; Shoulder-Season Calm (20°C / 9°C)</span>
-              </summary>
-              <p data-i18n="best_time_fes.months_guide.nov_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.nov_t">November — Mild Sun &amp; Shoulder-Season Calm (20°C / 9°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.nov_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Pleasant daytime weather with fewer crowds than October and cool, clear evenings—great for slow architectural sightseeing across Fes.
-              </p>
-            </details>
+              </p></div></div>
 
-            <details data-month="dec" class="group rounded-2xl border border-sable/20 bg-creme/20 overflow-hidden">
-              <summary class="cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between">
-                <span data-i18n="best_time_fes.months_guide.dec_t">December — Crisp Sunshine &amp; Cozy Riad Evenings (16°C / 5°C)</span>
-              </summary>
-              <p data-i18n="best_time_fes.months_guide.dec_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
+            <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.dec_t">December — Crisp Sunshine &amp; Cozy Riad Evenings (16°C / 5°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.dec_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">
                 Sunny winter afternoons for exploring the medina followed by chilly nights—pack a warm coat and enjoy traditional slow-cooked Fassi dishes.
-              </p>
-            </details>
+              </p></div></div>
           </div>
         </div>
         <script>
@@ -1105,14 +1051,14 @@
     box.innerHTML = list.map(function (item, idx) {
       var openAttr = idx === 0 ? " open" : "";
       return (
-        '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + openAttr + '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+        '<div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + item.title + '</span>' +
             arrowSvg +
-          '</summary>' +
+          '</button><div data-focus-panel style="display:none">' +
           '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
             '<p>' + item.body + '</p>' +
           '</div>' +
-        '</details>'
+        '</div></div>'
       );
     }).join("");
 
@@ -1599,6 +1545,23 @@
       observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     });
   }
+})();
+</script>
+<script id="mtm-accordion-delegate">
+(function () {
+  if (window.__mtmAccordionDelegate) return;
+  window.__mtmAccordionDelegate = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-focus-toggle]");
+    if (!btn) return;
+    var card = btn.closest("[data-focus-card]");
+    if (!card) return;
+    var panel = card.querySelector("[data-focus-panel]");
+    var isOpen = card.getAttribute("data-open") === "1";
+    card.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
+  });
 })();
 </script>
 </body>

@@ -42,6 +42,12 @@
     body { font-family: 'Outfit', sans-serif; }
   </style>
 
+<style id="mtm-accordion-no-marker">
+  [data-focus-card] summary::-webkit-details-marker,
+  [data-focus-card] summary::marker,
+  [data-month-card] summary::-webkit-details-marker,
+  [data-month-card] summary::marker { display: none !important; content: "" !important; }
+</style>
 </head>
 <body class="bg-creme text-sombre antialiased">
 <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
@@ -233,22 +239,10 @@
         <h2 id="cpg-faq-h" class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="chefchaouen_photography.body.b22">Frequently Asked Questions · Chefchaouen Photography Guide</h2>
         <p id="cpg-faq-sub" class="text-sm text-sombre/75" data-i18n="chefchaouen_photography.body.b23">Practical answers for photographing Chefchaouen thoughtfully.</p>
         <div id="ft-ch-faq-list" class="space-y-3">
-          <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">What is the best time of day to photograph Chefchaouen?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b24">Early morning gives you quiet alleys and gentle light, while late afternoon is ideal for viewpoints like Spanish Mosque.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">Do I need an expensive camera for great photos in Chefchaouen?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b25">No—a smartphone or compact camera with good dynamic range and a steady hand works great in the medina.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">Is it polite to photograph locals in the blue alleys?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b26">Always ask politely first, especially for close-ups, and respect anyone who prefers not to be photographed.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">How do I avoid every photo looking the same?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b27">Mix wide architectural scenes, subtle color and shadow details, human moments with permission, and trips toward Spanish Mosque or Akchour.</p>
-          </details>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">What is the best time of day to photograph Chefchaouen?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b24">Early morning gives you quiet alleys and gentle light, while late afternoon is ideal for viewpoints like Spanish Mosque.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">Do I need an expensive camera for great photos in Chefchaouen?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b25">No—a smartphone or compact camera with good dynamic range and a steady hand works great in the medina.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">Is it polite to photograph locals in the blue alleys?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b26">Always ask politely first, especially for close-ups, and respect anyone who prefers not to be photographed.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">How do I avoid every photo looking the same?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_photography.body.b27">Mix wide architectural scenes, subtle color and shadow details, human moments with permission, and trips toward Spanish Mosque or Akchour.</p></div></div>
         </div>
       </section>
     </article>
@@ -979,6 +973,23 @@
   window.addEventListener('languageChanged', function() {
     setTimeout(lockHero, 100);
     setTimeout(lockHero, 400);
+  });
+})();
+</script>
+<script id="mtm-accordion-delegate">
+(function () {
+  if (window.__mtmAccordionDelegate) return;
+  window.__mtmAccordionDelegate = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-focus-toggle]");
+    if (!btn) return;
+    var card = btn.closest("[data-focus-card]");
+    if (!card) return;
+    var panel = card.querySelector("[data-focus-panel]");
+    var isOpen = card.getAttribute("data-open") === "1";
+    card.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
   });
 })();
 </script>

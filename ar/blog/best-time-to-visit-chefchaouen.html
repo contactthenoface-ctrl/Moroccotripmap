@@ -38,6 +38,12 @@
   <style>
     body { font-family: 'Outfit', sans-serif; }
   </style>
+<style id="mtm-accordion-no-marker">
+  [data-focus-card] summary::-webkit-details-marker,
+  [data-focus-card] summary::marker,
+  [data-month-card] summary::-webkit-details-marker,
+  [data-month-card] summary::marker { display: none !important; content: "" !important; }
+</style>
 
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/ar/blog/best-time-to-visit-chefchaouen.html" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/best-time-to-visit-chefchaouen.html" />
@@ -318,18 +324,9 @@
       <section id="ch-faq-sec" class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/20 shadow-sm space-y-5">
         <h2 class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="chefchaouen_best_time.body.b14">Frequently Asked Questions</h2>
         <div class="space-y-3">
-          <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">What is the best month to visit Chefchaouen?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_best_time.body.b15">May and October are widely considered the two single best months to visit Chefchaouen, combining reliable sunshine, comfortable walking temperatures, and manageable crowd levels.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">Does it snow in Chefchaouen?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_best_time.body.b16">Snow is rare inside the town itself, though higher peaks in the surrounding Rif Mountains occasionally see light dustings during January and February.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">How many days do you need in Chefchaouen?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_best_time.body.b17">Two full days (one to two nights) is enough to explore the medina, watch sunset from the Spanish Mosque, and take a half-day excursion to Akchour.</p>
-          </details>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">What is the best month to visit Chefchaouen?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_best_time.body.b15">May and October are widely considered the two single best months to visit Chefchaouen, combining reliable sunshine, comfortable walking temperatures, and manageable crowd levels.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">Does it snow in Chefchaouen?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_best_time.body.b16">Snow is rare inside the town itself, though higher peaks in the surrounding Rif Mountains occasionally see light dustings during January and February.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">How many days do you need in Chefchaouen?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="chefchaouen_best_time.body.b17">Two full days (one to two nights) is enough to explore the medina, watch sunset from the Spanish Mosque, and take a half-day excursion to Akchour.</p></div></div>
         </div>
       </section>
     </article>
@@ -916,6 +913,23 @@
   window.addEventListener('languageChanged', function() {
     setTimeout(lockHero, 100);
     setTimeout(lockHero, 400);
+  });
+})();
+</script>
+<script id="mtm-accordion-delegate">
+(function () {
+  if (window.__mtmAccordionDelegate) return;
+  window.__mtmAccordionDelegate = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-focus-toggle]");
+    if (!btn) return;
+    var card = btn.closest("[data-focus-card]");
+    if (!card) return;
+    var panel = card.querySelector("[data-focus-panel]");
+    var isOpen = card.getAttribute("data-open") === "1";
+    card.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
   });
 })();
 </script>

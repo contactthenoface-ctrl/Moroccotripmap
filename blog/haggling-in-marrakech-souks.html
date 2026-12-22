@@ -38,6 +38,12 @@
   <style>
     body { font-family: 'Outfit', sans-serif; }
   </style>
+<style id="mtm-accordion-no-marker">
+  [data-focus-card] summary::-webkit-details-marker,
+  [data-focus-card] summary::marker,
+  [data-month-card] summary::-webkit-details-marker,
+  [data-month-card] summary::marker { display: none !important; content: "" !important; }
+</style>
 </head>
 <body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
 
@@ -720,16 +726,16 @@
 
     box.innerHTML = blocks.map(function (b, idx) {
       return (
-        '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + (idx === 0 ? ' open' : '') + '<summary class="flex items-center justify-between gap-4 cursor-pointer px-5 py-4 font-bold text-vert select-none hover:bg-creme transition">' +
+        '<div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + b[0] + '</span>' +
             '<span class="text-xs font-medium text-sombre/60 shrink-0">' + hint + '</span>' +
-          '</summary>' +
+          '</button><div data-focus-panel style="display:none">' +
           '<div class="px-5 pb-5 pt-3 bg-white border-t border-sable/10 space-y-2 text-sm text-sombre/85 leading-relaxed">' +
             '<p>' + b[1] + '</p>' +
             '<p class="text-xs text-sombre/80">' + focusText + '</p>' +
             '<p class="text-xs font-semibold text-vert">' + stayText + '</p>' +
           '</div>' +
-        '</details>'
+        '</div></div>'
       );
     }).join('');
   };
@@ -817,7 +823,7 @@
     var arrowSvg='<svg class="w-5 h-5 text-vert shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
 
     box.innerHTML=steps.map(function(st,idx){
-      return '<details class="group rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"'+(idx===0?' open':'')+'><summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition"><span>'+st[0]+'</span>'+arrowSvg+'</summary><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 space-y-1.5"><p>'+st[1]+'</p><p class="text-xs text-sombre/80"><strong>Focus:</strong> '+(focusMap[f]||focusMap.photo)+'</p><p class="text-xs font-semibold text-vert">'+(stayMap[s]||stayMap.medina)+'</p></div></details>';
+      return '<div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span>'+st[0]+'</span>'+arrowSvg+'</button><div data-focus-panel style="display:none"><div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 space-y-1.5"><p>'+st[1]+'</p><p class="text-xs text-sombre/80"><strong>Focus:</strong> '+(focusMap[f]||focusMap.photo)+'</p><p class="text-xs font-semibold text-vert">'+(stayMap[s]||stayMap.medina)+'</p></div></div></div>';
     }).join('');
   };
 
@@ -1007,14 +1013,14 @@
     box.innerHTML = list.map(function (item, idx) {
       var openAttr = filterVal !== "all" || idx === 0 ? " open" : "";
       return (
-        '<details class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"' + openAttr + '<summary class="list-none cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+        '<div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + item.title + '</span>' +
             arrowSvg +
-          '</summary>' +
+          '</button><div data-focus-panel style="display:none">' +
           '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
             '<p>' + item.body + '</p>' +
           '</div>' +
-        '</details>'
+        '</div></div>'
       );
     }).join("");
 
@@ -1170,6 +1176,23 @@
   window.addEventListener("languageChanged", function() {
     setTimeout(fixCitySelects, 100);
     setTimeout(fixCitySelects, 350);
+  });
+})();
+</script>
+<script id="mtm-accordion-delegate">
+(function () {
+  if (window.__mtmAccordionDelegate) return;
+  window.__mtmAccordionDelegate = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-focus-toggle]");
+    if (!btn) return;
+    var card = btn.closest("[data-focus-card]");
+    if (!card) return;
+    var panel = card.querySelector("[data-focus-panel]");
+    var isOpen = card.getAttribute("data-open") === "1";
+    card.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
   });
 })();
 </script>

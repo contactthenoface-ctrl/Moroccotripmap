@@ -42,6 +42,12 @@
   </style>
 
 
+<style id="mtm-accordion-no-marker">
+  [data-focus-card] summary::-webkit-details-marker,
+  [data-focus-card] summary::marker,
+  [data-month-card] summary::-webkit-details-marker,
+  [data-month-card] summary::marker { display: none !important; content: "" !important; }
+</style>
 
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/es/blog/al-hoceima-food-guide.html" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/al-hoceima-food-guide.html" />
@@ -281,18 +287,9 @@
         <h2 id="alhf-faq-h" class="text-2xl sm:text-3xl font-bold text-vert" data-i18n="al_hoceima_food_guide.body.b30">Frequently Asked Questions About Food in Al Hoceima</h2>
         <p id="alhf-faq-sub" class="text-sm text-sombre/75" data-i18n="al_hoceima_food_guide.body.b31">Practical answers on signature dishes, dining budgets, and eating out in Al Hoceima.</p>
         <div id="ft-ch-faq-list" class="space-y-3">
-          <details class="rounded-2xl border border-sable/20 bg-creme/40" open>
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">What is Al Hoceima most famous for eating?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="al_hoceima_food_guide.body.b32">Al Hoceima is best known for fresh Mediterranean fish and seafood—grilled over charcoal or cooked in tagines—as well as warm flatbreads, local olive oil, and classic Moroccan dishes like couscous, harira, and bissara.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">How much does a meal cost in Al Hoceima?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="al_hoceima_food_guide.body.b33">Casual local meals, soups, sandwiches, or cafe breakfasts often cost around 25 to 70 MAD ($3–$7 USD), while fresh fish and full sit-down seafood plates generally run from 80 to 180+ MAD ($8–$18+ USD) per person depending on the catch and venue.</p>
-          </details>
-          <details class="rounded-2xl border border-sable/20 bg-creme/40">
-            <summary class="cursor-pointer px-5 py-3.5 font-bold text-vert">When is the best time of day to eat seafood in Al Hoceima?</summary>
-            <p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="al_hoceima_food_guide.body.b34">Midday through evening is great for grilled fish and seafood plates, especially when paired with coastal walks along the Corniche or beaches during spring, summer, and early autumn.</p>
-          </details>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">What is Al Hoceima most famous for eating?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="al_hoceima_food_guide.body.b32">Al Hoceima is best known for fresh Mediterranean fish and seafood—grilled over charcoal or cooked in tagines—as well as warm flatbreads, local olive oil, and classic Moroccan dishes like couscous, harira, and bissara.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">How much does a meal cost in Al Hoceima?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="al_hoceima_food_guide.body.b33">Casual local meals, soups, sandwiches, or cafe breakfasts often cost around 25 to 70 MAD ($3–$7 USD), while fresh fish and full sit-down seafood plates generally run from 80 to 180+ MAD ($8–$18+ USD) per person depending on the catch and venue.</p></div></div>
+          <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">When is the best time of day to eat seafood in Al Hoceima?</button><div data-focus-panel style="display:none"><p class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed" data-i18n="al_hoceima_food_guide.body.b34">Midday through evening is great for grilled fish and seafood plates, especially when paired with coastal walks along the Corniche or beaches during spring, summer, and early autumn.</p></div></div>
         </div>
       </section>
     </article>
@@ -588,6 +585,23 @@
   window.addEventListener('languageChanged', function() {
     setTimeout(lockHero, 100);
     setTimeout(lockHero, 400);
+  });
+})();
+</script>
+<script id="mtm-accordion-delegate">
+(function () {
+  if (window.__mtmAccordionDelegate) return;
+  window.__mtmAccordionDelegate = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-focus-toggle]");
+    if (!btn) return;
+    var card = btn.closest("[data-focus-card]");
+    if (!card) return;
+    var panel = card.querySelector("[data-focus-panel]");
+    var isOpen = card.getAttribute("data-open") === "1";
+    card.setAttribute("data-open", isOpen ? "0" : "1");
+    btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    if (panel) panel.style.display = isOpen ? "none" : "";
   });
 })();
 </script>

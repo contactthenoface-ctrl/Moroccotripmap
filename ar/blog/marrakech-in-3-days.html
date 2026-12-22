@@ -38,6 +38,12 @@
   <style>
     body { font-family: 'Outfit', sans-serif; }
   </style>
+<style id="mtm-3days-summary-fix">
+#deployable-3days-container details > summary::-webkit-details-marker,
+#deployable-3days-container details > summary::marker { display: none; content: ""; }
+#deployable-3days-container details > summary::before,
+#deployable-3days-container details > summary::after { content: none !important; }
+</style>
 
   <link rel="canonical" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/ar/blog/marrakech-in-3-days.html" />
   <link rel="alternate" hreflang="en" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/marrakech-in-3-days.html" />
@@ -1107,6 +1113,16 @@
     Array.prototype.forEach.call(box.querySelectorAll("details"), function (det) {
       det.addEventListener("toggle", function () {
         syncArrows(box);
+    Array.prototype.forEach.call(box.querySelectorAll("details"), function (det, idx) {
+      var sum = det.querySelector("summary");
+      var card = filtered[idx];
+      if (sum && card) {
+        var firstSpan = sum.querySelector("span");
+        if (firstSpan && (!firstSpan.textContent || /d[ée]tails/i.test(firstSpan.textContent.trim()))) {
+          firstSpan.textContent = card.title || card.id || ("Jour " + (idx + 1));
+        }
+      }
+    });
       });
     });
     syncArrows(box);

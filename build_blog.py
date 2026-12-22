@@ -1039,12 +1039,7 @@ def _mtm_fix_article_summaries_and_hero():
                     lbl = {'fr': 'Voir les détails', 'es': 'Ver detalles', 'ar': '\u0639\u0631\u0636 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a'}.get(loc, 'View answer')
                     return f'<summary{m.group(0)[8:m.group(0).find(">")+1]}>{lbl}</summary>'
                 return m.group(0)
-            def _safe_fix_sum(m):
-            tag = m.group(1)
-            if "data-focus-arrow" in m.group(0) or "c.title" in m.group(0) or "b[0]" in m.group(0):
-                return m.group(0)
-            return _fix_sum(m)
-        h = _re.sub(r'(<summary\b[^>]*>)(.*?)</summary>', _safe_fix_sum, h, flags=_re.S | _re.I)
+            h = _re.sub(r'(<summary\b[^>]*>)(.*?)</summary>', _fix_sum, h, flags=_re.S | _re.I)
             # Fallback si un img hero .webp n'existe pas sur disque
             def _fix_img(im):
                 full, src_rel = im.group(0), im.group(1)

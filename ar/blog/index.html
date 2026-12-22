@@ -33,26 +33,27 @@ tailwind.config = {
         <img alt="MoroccoTripMap Logo" class="h-12 sm:h-14 w-auto object-contain" onerror="this.onerror=null; this.src='/Moroccotripmap/images/logo.webp';" src="/Moroccotripmap/images/logo.webp" />
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80">
-        <a class="hover:text-vert transition" href="../../destinations.html" data-i18n="nav.destinations">Destinations</a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium text-sombre/80 flex-row-reverse">
+        <a class="hover:text-vert transition" href="../../index.html" data-i18n="nav.home">الرئيسية</a>
+        <a class="hover:text-vert transition" href="../../destinations.html" data-i18n="nav.destinations">المدن والوجهات</a>
         <div class="relative inline-block text-left" id="categories-menu-container">
           <button onclick="document.getElementById('categories-menu-dropdown').classList.toggle('hidden')" class="flex items-center gap-1.5 hover:text-vert transition" type="button">
-            <span data-i18n="nav.categories">Categories</span>
+            <span data-i18n="nav.categories">الفئات</span>
             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
           <div id="categories-menu-dropdown" class="hidden absolute left-0 mt-3 w-56 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden py-1">
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../riads/index.html" data-i18n="nav.cat_stays">Stays &amp; Riads</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../gastronomy/" data-i18n="nav.cat_gastronomy">Gastronomy</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../experiences/index.html" data-i18n="nav.cat_experiences">Experiences</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../destinations.html" data-i18n="nav.cat_museums">Monuments &amp; Museums</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../transport/index.html" data-i18n="nav.cat_transport">Transport &amp; Rental</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../programmes/index.html" data-i18n="nav.cat_itineraries">Itineraries</a>
-            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../guides/index.html" data-i18n="nav.cat_guides">Travel Guides</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../riads/index.html" data-i18n="nav.cat_stays">الإقامة والرياض</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../gastronomy/" data-i18n="nav.cat_gastronomy">المطبخ المغربي</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../experiences/index.html" data-i18n="nav.cat_experiences">التجارب والأنشطة</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../destinations.html" data-i18n="nav.cat_museums">المآثر والمتاحف</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../transport/index.html" data-i18n="nav.cat_transport">النقل والكراء</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../programmes/index.html" data-i18n="nav.cat_itineraries">البرامج والمسارات</a>
+            <a class="block px-4 py-2.5 text-sm font-medium text-sombre hover:bg-[#F6F3EB] hover:text-vert transition" href="../../guides/index.html" data-i18n="nav.cat_guides">أدلة السفر</a>
           </div>
         </div>
-        <a class="hover:text-vert transition" href="../../guides/histoire.html" data-i18n="nav.history">Market</a>
-        <a class="text-vert font-bold transition" href="./" data-i18n="nav.blog">Blog</a>
-        <a class="hover:text-vert transition" href="../../contact.html" data-i18n="nav.contact">Contact</a>
+        <a class="hover:text-vert transition" href="../../guides/histoire.html" data-i18n="nav.history">تاريخ المغرب</a>
+        <a class="text-vert font-bold transition" href="./" data-i18n="nav.blog">المدونة</a>
+        <a class="hover:text-vert transition" href="../../contact.html" data-i18n="nav.contact">اتصل بنا</a>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-4">
@@ -92,7 +93,7 @@ tailwind.config = {
     <!-- Menu mobile -->
     <div class="hidden md:hidden absolute top-20 left-0 w-full bg-[#F6F3EB]/95 backdrop-blur-md border-b border-sable/15 shadow-xl px-6 py-6 transition-all max-h-[80vh] overflow-y-auto z-50" id="mobile-menu">
       <div class="flex items-center justify-between pb-4 mb-4 border-b border-sable/20">
-        <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="mobile_menu.language_title">Language / Langue</span>
+        <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="mobile_menu.language_title">اللغة</span>
         <div class="flex gap-2">
           <button onclick="switchLanguage('en')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" type="button">EN</button>
           <button onclick="switchLanguage('fr')" class="px-2.5 py-1 bg-white border border-sable/20 rounded-lg text-xs font-semibold hover:border-vert transition" type="button">FR</button>
@@ -103,7 +104,7 @@ tailwind.config = {
 
       <nav class="flex flex-col gap-3 text-base font-medium text-sombre/90">
         <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../index.html">
-          <span data-i18n="nav.home">Home</span>
+          <span data-i18n="nav.home">الرئيسية</span>
           <span class="text-xs text-gray-400">→</span>
         </a>
         <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../destinations.html">
@@ -112,29 +113,29 @@ tailwind.config = {
         </a>
         <div>
           <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" type="button">
-            <span data-i18n="nav.categories">Categories</span>
+            <span data-i18n="nav.categories">الفئات</span>
             <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
           <div id="mobile-categories-dropdown" class="hidden flex flex-col gap-2 pl-11 py-2 mt-1 border-l-2 border-sable/30 text-sm">
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../riads/index.html" data-i18n="nav.cat_stays">Stays &amp; Riads</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/" data-i18n="nav.cat_gastronomy">Gastronomy</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../experiences/index.html" data-i18n="nav.cat_experiences">Experiences</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../destinations.html" data-i18n="nav.cat_museums">Monuments &amp; Museums</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../transport/index.html" data-i18n="nav.cat_transport">Transport &amp; Rental</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../programmes/index.html" data-i18n="nav.cat_itineraries">Itineraries</a>
-            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../guides/index.html" data-i18n="nav.cat_guides">Travel Guides</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../riads/index.html" data-i18n="nav.cat_stays">الإقامة والرياض</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../gastronomy/" data-i18n="nav.cat_gastronomy">المطبخ المغربي</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../experiences/index.html" data-i18n="nav.cat_experiences">التجارب والأنشطة</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../destinations.html" data-i18n="nav.cat_museums">المآثر والمتاحف</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../transport/index.html" data-i18n="nav.cat_transport">النقل والكراء</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../programmes/index.html" data-i18n="nav.cat_itineraries">البرامج والمسارات</a>
+            <a class="py-1.5 hover:text-vert transition text-sombre/80" href="../../guides/index.html" data-i18n="nav.cat_guides">أدلة السفر</a>
           </div>
         </div>
         <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../guides/histoire.html">
-          <span data-i18n="nav.history">History of Morocco</span>
+          <span data-i18n="nav.history">تاريخ المغرب</span>
           <span class="text-xs text-gray-400">→</span>
         </a>
         <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="./">
-          <span data-i18n="nav.blog">Blog</span>
+          <span data-i18n="nav.blog">المدونة</span>
           <span class="text-xs text-gray-400">→</span>
         </a>
         <a class="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold" href="../../contact.html">
-          <span data-i18n="nav.contact">Contact</span>
+          <span data-i18n="nav.contact">اتصل بنا</span>
           <span class="text-xs text-gray-400">→</span>
         </a>
       </nav>

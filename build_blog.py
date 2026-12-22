@@ -1144,3 +1144,32 @@ def _mtm_normalize_article_images():
 _mtm_normalize_article_images()
 
 
+
+
+def _mtm_sync_hub_navs():
+    import re as _re
+    from pathlib import Path as _P
+    labels_map = {
+        "ar": {"nav.home": "الرئيسية", "nav.destinations": "المدن والوجهات", "nav.categories": "الفئات", "nav.cat_stays": "الإقامة والرياض", "nav.cat_gastronomy": "المطبخ المغربي", "nav.cat_experiences": "التجارب والأنشطة", "nav.cat_museums": "المآثر والمتاحف", "nav.cat_transport": "النقل والكراء", "nav.cat_itineraries": "البرامج والمسارات", "nav.cat_guides": "أدلة السفر", "nav.history": "تاريخ المغرب", "nav.blog": "المدونة", "nav.contact": "اتصل بنا", "lang": "اللغة"},
+        "fr": {"nav.home": "Accueil", "nav.destinations": "Destinations", "nav.categories": "Catégories", "nav.cat_stays": "Riads & Hébergements", "nav.cat_gastronomy": "Gastronomie", "nav.cat_experiences": "Expériences", "nav.cat_museums": "Monuments & Musées", "nav.cat_transport": "Transport & Location", "nav.cat_itineraries": "Itinéraires", "nav.cat_guides": "Guides de voyage", "nav.history": "Histoire du Maroc", "nav.blog": "Blog", "nav.contact": "Contact", "lang": "Langue"},
+        "es": {"nav.home": "Inicio", "nav.destinations": "Destinos", "nav.categories": "Categorías", "nav.cat_stays": "Riads y Alojamientos", "nav.cat_gastronomy": "Gastronomía", "nav.cat_experiences": "Experiencias", "nav.cat_museums": "Monumentos y Museos", "nav.cat_transport": "Transporte y Alquiler", "nav.cat_itineraries": "Itinerarios", "nav.cat_guides": "Guías de viaje", "nav.history": "Historia de Marruecos", "nav.blog": "Blog", "nav.contact": "Contacto", "lang": "Idioma"},
+        "en": {"nav.home": "Home", "nav.destinations": "Destinations", "nav.categories": "Categories", "nav.cat_stays": "Stays & Riads", "nav.cat_gastronomy": "Gastronomy", "nav.cat_experiences": "Experiences", "nav.cat_museums": "Monuments & Museums", "nav.cat_transport": "Transport & Rental", "nav.cat_itineraries": "Itineraries", "nav.cat_guides": "Travel Guides", "nav.history": "History of Morocco", "nav.blog": "Blog", "nav.contact": "Contact", "lang": "Language"},
+    }
+    for loc, labels in labels_map.items():
+        fp = _P(loc) / "blog" / "index.html"
+        if not fp.exists():
+            continue
+        html = fp.read_text(encoding="utf-8", errors="ignore")
+        for k, v in labels.items():
+            if k == "lang":
+                continue
+            html = _re.sub(rf'(<[^>]*data-i18n="{_re.escape(k)}"[^>]*>)[^<]*(</[^>]+>)', rf'\g<1>{v}\2', html)
+        html = _re.sub(r'(<span[^>]*data-i18n="mobile_menu\.language_title"[^>]*>)[^<]*(</span>)', rf'\g<1>{labels["lang"]}\2', html)
+        nav_m = _re.search(r'(<nav\b[^>]*hidden md:flex[^>]*>)(.*?)(</nav>)', html, flags=_re.S | _re.I)
+        if nav_m and 'data-i18n="nav.home"' not in nav_m.group(2):
+            home_link = f'\n        <a class="hover:text-vert transition" href="../../index.html" data-i18n="nav.home">{labels["nav.home"]}</a>'
+            nav_open = _re.sub(r'class="([^"]*)"', lambda m: f'class="{m.group(1)} flex-row-reverse"', nav_m.group(1), count=1) if loc == "ar" else nav_m.group(1)
+            html = html[:nav_m.start()] + nav_open + home_link + nav_m.group(2) + nav_m.group(3) + html[nav_m.end():]
+        fp.write_text(html, encoding="utf-8")
+
+_mtm_sync_hub_navs()

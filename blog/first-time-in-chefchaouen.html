@@ -987,12 +987,12 @@
 })();
 </script>
 <script>(function(){var lc=(document.documentElement.lang||"en").slice(0,2);if(typeof syncChefFaq==="function")syncChefFaq(lc);})();</script>
-<script id="mtm-chef-lang-menu-clean">
+<script id="mtm-sticky-lang-clean">
 (function () {
-  if (window.__mtmChefLangMenuClean) return;
-  window.__mtmChefLangMenuClean = true;
+  if (window.__mtmStickyLangClean) return;
+  window.__mtmStickyLangClean = true;
 
-  function setDropdownOpen(open) {
+  function setOpen(open) {
     var dd = document.getElementById("lang-menu-dropdown");
     var btn = document.getElementById("lang-menu-button");
     if (!dd) return;
@@ -1009,14 +1009,14 @@
       e.preventDefault();
       e.stopPropagation();
       var isOpen = dd && !dd.classList.contains("hidden") && dd.style.display !== "none";
-      setDropdownOpen(!isOpen);
+      setOpen(!isOpen);
       return;
     }
     if (dd && dd.contains(e.target)) {
-      setTimeout(function () { setDropdownOpen(false); }, 60);
+      setTimeout(function () { setOpen(false); }, 80);
       return;
     }
-    setDropdownOpen(false);
+    setOpen(false);
   }, true);
 })();
 </script>

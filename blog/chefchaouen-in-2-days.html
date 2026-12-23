@@ -485,12 +485,7 @@
     document.addEventListener("click", function (ev) {
       var btn = document.getElementById("lang-menu-button");
       var dd = document.getElementById("lang-menu-dropdown");
-      if (btn && btn.contains(ev.target)) {
-        ev.preventDefault();
-        ev.stopImmediatePropagation();
-        if (dd) dd.classList.toggle("hidden");
-        return;
-      }
+      if (false) { return;
       if (dd && dd.contains(ev.target)) {
         var item = ev.target.closest("button, a, li, [data-lang]") || ev.target;
         var chosen = pickClickedLang(item);
@@ -795,5 +790,76 @@
 </script>
 <script src="../js/blog-i18n-guard.js" defer></script>
 <script src="../js/blog-header-fix.js" defer></script>
+<script id="mtm-lang-toggle-only">
+(function () {
+  if (window.__mtmLangToggleOnly) return;
+  window.__mtmLangToggleOnly = true;
+
+  var lastToggleTs = 0;
+
+  function isOpen(dd) {
+    if (!dd) return false;
+    if (dd.classList.contains("hidden")) return false;
+    var disp = dd.style.display || getComputedStyle(dd).display;
+    return disp !== "none";
+  }
+
+  function setMenu(open) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd) return;
+    if (open) {
+      dd.classList.remove("hidden");
+      dd.style.setProperty("display", "block", "important");
+      dd.style.setProperty("position", "absolute", "important");
+      dd.style.setProperty("right", "0px", "important");
+      dd.style.setProperty("top", "100%", "important");
+      dd.style.setProperty("z-index", "99999", "important");
+      dd.style.setProperty("visibility", "visible", "important");
+      dd.style.setProperty("opacity", "1", "important");
+    } else {
+      dd.classList.add("hidden");
+      dd.style.setProperty("display", "none", "important");
+    }
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function onTrigger(e) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!btn || !dd) return;
+    if (!btn.contains(e.target)) return;
+
+    var now = Date.now();
+    if (now - lastToggleTs < 260) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      return;
+    }
+    lastToggleTs = now;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    setMenu(!isOpen(dd));
+  }
+
+  document.addEventListener("pointerup", onTrigger, true);
+  document.addEventListener("click", onTrigger, true);
+
+  document.addEventListener("click", function (e) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd) return;
+    if (btn && btn.contains(e.target)) return;
+    if (dd.contains(e.target)) {
+      setTimeout(function () { setMenu(false); }, 140);
+      return;
+    }
+    setMenu(false);
+  }, false);
+})();
+</script>
 </body>
 </html>

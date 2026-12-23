@@ -1452,6 +1452,13 @@
 
       var relSub = document.getElementById("mtm-rel-sub");
       var root = (relSub && relSub.closest("section")) || null;
+
+      var relSub = document.getElementById("mtm-rel-sub");
+      var relHeading = relSub && relSub.previousElementSibling;
+      if (relHeading && lang === "ar" && relHeading.textContent.indexOf("Chefchaouen") !== -1) {
+        setIfChanged(relHeading, relHeading.textContent.replace(/Chefchaouen/g, "شفشاون"));
+      }
+
       if (!root) return;
 
       root.querySelectorAll("a[href]").forEach(function (a) {

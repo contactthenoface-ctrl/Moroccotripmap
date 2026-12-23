@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -136,7 +137,7 @@
           <span class="text-xs text-gray-400">→</span>
         </a>
         <div>
-          <button onclick="var d=document.getElementById('mobile-categories-dropdown');if(d)d.classList.toggle('hidden');var a=document.getElementById('categories-arrow');if(a)a.classList.toggle('rotate-180');" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" type="button">
+          <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" type="button">
             <span data-i18n="nav.categories">Categories</span>
             <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
@@ -406,6 +407,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="../../js/i18n.js"></script>
   <script src="../../js/blog-inline-linker.js" defer></script>
 
@@ -426,7 +428,8 @@
     if (!d) return;
     var fh = document.getElementById("ft-ch-faq-heading");
     if (fh && d.faq_heading) fh.textContent = d.faq_heading;
-      var list = document.getElementById("ft-ch-faq-list");
+      syncChefFaq(lc);
+    var list = document.getElementById("ft-ch-faq-list");
     if (!list || !Array.isArray(d.faqs)) return;
     var cards = list.querySelectorAll("[data-focus-card]");
     d.faqs.forEach(function (item, i) {
@@ -678,7 +681,7 @@
     if (btn && btn.contains(ev.target)) {
       ev.preventDefault();
       ev.stopImmediatePropagation();
-      if (dd) { var h = dd.classList.toggle("hidden"); dd.style.display = h ? "none" : "block"; dd.style.zIndex = "9999"; }
+      if (dd) dd.classList.toggle("hidden");
       return;
     }
 
@@ -992,36 +995,71 @@
 })();
 </script>
 <script>(function(){var lc=(document.documentElement.lang||"en").slice(0,2);if(typeof syncChefFaq==="function")syncChefFaq(lc);})();</script>
-<script id="mtm-sticky-lang-clean">
+<script src="../../js/blog-i18n-guard.js" defer></script>
+<script src="../../js/blog-header-fix.js" defer></script>
+<script id="mtm-sticky-lang-fix">
 (function () {
-  if (window.__mtmStickyLangClean) return;
-  window.__mtmStickyLangClean = true;
+  if (window.__mtmStickyLangFix) return;
+  window.__mtmStickyLangFix = true;
+  var LANGS = ["ar", "fr", "en", "es"];
 
-  function setOpen(open) {
-    var dd = document.getElementById("lang-menu-dropdown");
-    var btn = document.getElementById("lang-menu-button");
-    if (!dd) return;
-    dd.classList.toggle("hidden", !open);
-    dd.style.display = open ? "block" : "none";
-    dd.style.zIndex = "9999";
-    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  function targetUrl(lang) {
+    var p = location.pathname;
+    if (/\/(ar|fr|en|es)\/blog\//.test(p)) {
+      return p.replace(/\/(ar|fr|en|es)\/blog\//, "/" + lang + "/blog/");
+    }
+    var m = p.match(/^(.*)\/blog\/([^/]+)$/);
+    if (!m) return null;
+    return (m[1] || "") + (lang === "en" ? "/blog/" : "/" + lang + "/blog/") + m[2];
+  }
+
+  function findDropdown(btn) {
+    var wrap = btn.closest('[data-lang-menu], .lang-menu, #lang-menu-container, header, nav, [class*="sticky"]');
+    if (wrap) {
+      var localDd = wrap.querySelector('[id*="lang-menu-dropdown"], [data-lang-dropdown], .lang-dropdown');
+      if (localDd && localDd !== btn) return localDd;
+    }
+    var all = document.querySelectorAll('#lang-menu-dropdown, [id*="lang-menu-dropdown"]');
+    for (var i = 0; i < all.length; i++) {
+      if (btn.compareDocumentPosition(all[i]) & Node.DOCUMENT_POSITION_FOLLOWING) return all[i];
+    }
+    return document.getElementById("lang-menu-dropdown");
   }
 
   document.addEventListener("click", function (e) {
-    var btn = e.target.closest("#lang-menu-button");
-    var dd = document.getElementById("lang-menu-dropdown");
+    var btn = e.target.closest('#lang-menu-button, [id*="lang-menu-button"], [data-lang-toggle]');
     if (btn) {
-      e.preventDefault();
-      e.stopPropagation();
-      var isOpen = dd && !dd.classList.contains("hidden") && dd.style.display !== "none";
-      setOpen(!isOpen);
+      var dd = findDropdown(btn);
+      if (dd) {
+        e.preventDefault();
+        e.stopPropagation();
+        dd.classList.toggle("hidden");
+      }
       return;
     }
-    if (dd && dd.contains(e.target)) {
-      setTimeout(function () { setOpen(false); }, 80);
-      return;
+
+    var opt = e.target.closest(
+      '[id*="lang-menu-dropdown"] [data-lang], [id*="lang-menu-dropdown"] [onclick*="switchLanguage"], [id*="lang-menu-dropdown"] button, [id*="lang-menu-dropdown"] a'
+    );
+    if (opt) {
+      var lang = (opt.getAttribute("data-lang") || "").toLowerCase();
+      if (!lang) {
+        var oc = opt.getAttribute("onclick") || "";
+        var mm = oc.match(/switchLanguage\(['"]([a-z]{2})['"]\)/i);
+        if (mm) lang = mm[1].toLowerCase();
+      }
+      if (!lang) {
+        var t = (opt.textContent || "").trim().toLowerCase().slice(0, 2);
+        if (LANGS.indexOf(t) !== -1) lang = t;
+      }
+      if (LANGS.indexOf(lang) === -1) return;
+      var next = targetUrl(lang);
+      if (next && next !== location.pathname) {
+        e.preventDefault();
+        e.stopPropagation();
+        location.href = next + location.search + location.hash;
+      }
     }
-    setOpen(false);
   }, true);
 })();
 </script>

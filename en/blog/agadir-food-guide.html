@@ -594,17 +594,11 @@
 
   var lastToggleTs = 0;
 
-  function isOpen(dd) {
-    if (!dd) return false;
-    if (dd.classList.contains("hidden")) return false;
-    var disp = dd.style.display || getComputedStyle(dd).display;
-    return disp !== "none";
-  }
-
   function setMenu(open) {
     var btn = document.getElementById("lang-menu-button");
     var dd = document.getElementById("lang-menu-dropdown");
     if (!dd) return;
+    dd.dataset.mtmOpen = open ? "1" : "0";
     if (open) {
       dd.classList.remove("hidden");
       dd.style.setProperty("display", "block", "important");
@@ -616,7 +610,9 @@
       dd.style.setProperty("opacity", "1", "important");
     } else {
       dd.classList.add("hidden");
-      dd.style.setProperty("display", "none", "important");
+      dd.style.removeProperty("display");
+      dd.style.removeProperty("visibility");
+      dd.style.removeProperty("opacity");
     }
     if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
   }
@@ -639,7 +635,8 @@
     e.preventDefault();
     e.stopPropagation();
     if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
-    setMenu(!isOpen(dd));
+    var currentlyOpen = dd.dataset.mtmOpen === "1" || (!dd.classList.contains("hidden") && getComputedStyle(dd).display !== "none");
+    setMenu(!currentlyOpen);
   }
 
   document.addEventListener("pointerup", onTrigger, true);
@@ -651,11 +648,90 @@
     if (!dd) return;
     if (btn && btn.contains(e.target)) return;
     if (dd.contains(e.target)) {
-      setTimeout(function () { setMenu(false); }, 140);
+      // Laisser switchLanguage(...) s'executer avant de refermer
+      setTimeout(function () { setMenu(false); }, 250);
       return;
     }
     setMenu(false);
   }, false);
+})();
+</script>
+<script id="mtm-mobile-cats-toggle">
+(function () {
+  if (window.__mtmMobileCatsToggle) return;
+  window.__mtmMobileCatsToggle = true;
+
+  var lastTs = 0;
+
+  function findCatPanel(trigger) {
+    if (!trigger) return null;
+    var ctrl = trigger.getAttribute("aria-controls");
+    if (ctrl) {
+      var byId = document.getElementById(ctrl);
+      if (byId) return byId;
+    }
+    var parent = trigger.parentElement;
+    if (parent) {
+      var next = trigger.nextElementSibling;
+      if (next && next.matches("ul, div, nav")) return next;
+      var sub = parent.querySelector("[data-categories-panel], .categories-submenu, .mobile-categories-list, ul");
+      if (sub && sub !== trigger) return sub;
+    }
+    return null;
+  }
+
+  function isCatTrigger(el) {
+    if (!el) return false;
+    var txt = (el.textContent || "").trim().toLowerCase();
+    var id = (el.id || "").toLowerCase();
+    var ctrl = (el.getAttribute("aria-controls") || "").toLowerCase();
+    var inDrawer = !!el.closest("#mobile-menu, [data-mobile-menu], .mobile-menu, nav");
+    if (!inDrawer) return false;
+    return (
+      id.indexOf("cat") !== -1 ||
+      ctrl.indexOf("cat") !== -1 ||
+      el.hasAttribute("data-categories-toggle") ||
+      /^(categories|catégories|categorías|الفئات|explore|destinations|guides)(\s*[v▾▸+-])?$/i.test(txt)
+    );
+  }
+
+  function setPanelOpen(trigger, panel, open) {
+    panel.dataset.mtmOpen = open ? "1" : "0";
+    if (open) {
+      panel.classList.remove("hidden");
+      panel.style.setProperty("display", "block", "important");
+    } else {
+      panel.classList.add("hidden");
+      panel.style.removeProperty("display");
+    }
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function onCatEvent(e) {
+    var trigger = e.target.closest("button, a, [role='button']");
+    if (!isCatTrigger(trigger)) return;
+    var panel = findCatPanel(trigger);
+    if (!panel) return;
+
+    var now = Date.now();
+    if (now - lastTs < 280) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      return;
+    }
+    lastTs = now;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+
+    var currentlyOpen = panel.dataset.mtmOpen === "1" || (!panel.classList.contains("hidden") && getComputedStyle(panel).display !== "none");
+    setPanelOpen(trigger, panel, !currentlyOpen);
+  }
+
+  document.addEventListener("pointerup", onCatEvent, true);
+  document.addEventListener("click", onCatEvent, true);
 })();
 </script>
 </body>

@@ -1427,7 +1427,7 @@
   if (window.__mtmFirstChefBadges) return;
   window.__mtmFirstChefBadges = true;
 
-  var MAP = {
+  var BADGE_MAP = {
     ar: {
       "nature & hiking": "الطبيعة والمشي",
       "nature &amp; hiking": "الطبيعة والمشي",
@@ -1455,6 +1455,31 @@
     }
   };
 
+  var CARD_MAP = {
+    ar: {
+      "akchour-waterfalls-hike": {
+        badge: "الطبيعة والمشي",
+        title: "مسار شلالات أقشور من شفشاون: دليل متكامل للوادي وقنطرة الله",
+        desc: "دليل المشي إلى شلالات أقشور وقنطرة الله انطلاقاً من شفشاون داخل منتزه تلاسمطان: النقل والمسارات والتجهيز."
+      },
+      "chefchaouen-in-2-days": {
+        badge: "أدلة المدن",
+        title: "شفشاون في يومين: برنامج عملي لـ 48 ساعة",
+        desc: "كيف تقضي يومين هادئين في شفشاون بين الأزقة الزرقاء وإطلالات الغروب والرحلات القريبة."
+      },
+      "photography": {
+        badge: "أدلة المدن",
+        title: "دليل تصوير شفشاون: الضوء والأزقة الزرقاء والذوق المحلي",
+        desc: "كيف تصور شفشاون بعين طبيعية مع ضوء الجبل والأزقة الزرقاء الضيقة والزوايا الهادئة."
+      },
+      "why-is-chefchaouen-blue": {
+        badge: "أدلة المدن",
+        title: "لماذا شفشاون زرقاء؟ الروايات والفرضيات وروح المكان",
+        desc: "تعرّف على الروايات والخلفيات العملية والحياة اليومية التي تمنح جدران شفشاون الزرقاء طابعها الخاص."
+      }
+    }
+  };
+
   function detectLang() {
     var m = (window.location.pathname || "").match(/\/(en|fr|es|ar)\//);
     if (m) return m[1];
@@ -1466,30 +1491,61 @@
     return /^(en|fr|es|ar)$/.test(hl) ? hl : "en";
   }
 
-  function translateBadges(forcedLang) {
+  function applyCards(forcedLang) {
     var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
-    var dict = MAP[lang];
-    if (!dict) return;
+    var isRtl = lang === "ar";
+    var bDict = BADGE_MAP[lang];
+    var cDict = CARD_MAP[lang];
 
-    document.querySelectorAll(".mtm-rel-badge, [data-rel-badge]").forEach(function (el) {
-      var key = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-      if (dict[key] && el.textContent !== dict[key]) {
-        el.textContent = dict[key];
+    var relSub = document.getElementById("mtm-rel-sub");
+    var root = (relSub && relSub.closest("section")) || document.body;
+    if (!root) return;
+
+    root.querySelectorAll("a[href]").forEach(function (a) {
+      var titleEl = a.querySelector(".mtm-rel-title, h3");
+      if (!titleEl) return;
+      var href = (a.getAttribute("href") || "").toLowerCase();
+
+      if (cDict) {
+        var matchedKey = null;
+        Object.keys(cDict).forEach(function (k) {
+          if (href.indexOf(k) !== -1) matchedKey = k;
+        });
+        if (matchedKey) {
+          var info = cDict[matchedKey];
+          titleEl.textContent = info.title;
+          var p = a.querySelector("p");
+          if (p) p.textContent = info.desc;
+          var badge = a.querySelector(".mtm-rel-badge, [data-rel-badge]");
+          if (badge) badge.textContent = info.badge;
+        }
       }
+
+      if (bDict) {
+        a.querySelectorAll(".mtm-rel-badge, [data-rel-badge]").forEach(function (badge) {
+          var key = (badge.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+          if (bDict[key] && badge.textContent !== bDict[key]) {
+            badge.textContent = bDict[key];
+          }
+        });
+      }
+
+      a.setAttribute("dir", isRtl ? "rtl" : "ltr");
+      a.style.textAlign = isRtl ? "right" : "left";
     });
   }
 
   function schedule() {
-    translateBadges();
-    setTimeout(translateBadges, 120);
-    setTimeout(translateBadges, 500);
-    setTimeout(translateBadges, 1500);
+    applyCards();
+    setTimeout(applyCards, 150);
+    setTimeout(applyCards, 650);
+    setTimeout(applyCards, 1600);
   }
 
   window.addEventListener("languageChanged", function (e) {
     var l = e && e.detail && e.detail.lang;
-    translateBadges(l);
-    setTimeout(function () { translateBadges(l); }, 250);
+    applyCards(l);
+    setTimeout(function () { applyCards(l); }, 250);
   });
 
   if (document.readyState === "loading") {
@@ -1500,7 +1556,7 @@
 
   if (typeof MutationObserver !== "undefined" && document.body) {
     var obs = new MutationObserver(function () {
-      translateBadges();
+      applyCards();
     });
     obs.observe(document.body, { childList: true, subtree: true });
   }

@@ -793,5 +793,43 @@
   });
 })();
 </script>
+<script id="mtm-cities-nav-fix">
+(function () {
+  if (window.__mtmCitiesNavFix) return;
+  window.__mtmCitiesNavFix = true;
+
+  function toggleLang(e) {
+    var btn = e.target.closest("#lang-menu-button");
+    if (!btn) return;
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd) return;
+    e.preventDefault();
+    dd.classList.toggle("hidden");
+  }
+
+  function toggleCats(e) {
+    var btn = e.target.closest('[onclick*="toggleMobileCategories"], [data-mobile-categories-toggle]');
+    if (!btn) return;
+    var dd = document.getElementById("mobile-categories-dropdown");
+    if (!dd) return;
+    e.preventDefault();
+    dd.classList.toggle("hidden");
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#lang-menu-button")) {
+      toggleLang(e);
+      return;
+    }
+    if (!e.target.closest("#lang-menu-container")) {
+      var dd = document.getElementById("lang-menu-dropdown");
+      if (dd) dd.classList.add("hidden");
+    }
+    if (e.target.closest('[onclick*="toggleMobileCategories"], [data-mobile-categories-toggle]')) {
+      toggleCats(e);
+    }
+  });
+})();
+</script>
 </body>
 </html>

@@ -995,36 +995,42 @@
 })();
 </script>
 <script>(function(){var lc=(document.documentElement.lang||"en").slice(0,2);if(typeof syncChefFaq==="function")syncChefFaq(lc);})();</script>
-<script id="mtm-chef-nav-guard">
+<script id="mtm-cities-nav-fix">
 (function () {
-  if (window.__mtmChefNavGuard) return;
-  window.__mtmChefNavGuard = true;
+  if (window.__mtmCitiesNavFix) return;
+  window.__mtmCitiesNavFix = true;
+
+  function toggleLang(e) {
+    var btn = e.target.closest("#lang-menu-button");
+    if (!btn) return;
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd) return;
+    e.preventDefault();
+    dd.classList.toggle("hidden");
+  }
+
+  function toggleCats(e) {
+    var btn = e.target.closest('[onclick*="toggleMobileCategories"], [data-mobile-categories-toggle]');
+    if (!btn) return;
+    var dd = document.getElementById("mobile-categories-dropdown");
+    if (!dd) return;
+    e.preventDefault();
+    dd.classList.toggle("hidden");
+  }
+
   document.addEventListener("click", function (e) {
-    var langBtn = e.target.closest("#lang-menu-button");
-    if (langBtn) {
-      var dd = document.getElementById("lang-menu-dropdown");
-      if (dd) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        dd.classList.toggle("hidden");
-      }
-      return;
-    }
-    var catBtn = e.target.closest('[onclick*="toggleMobileCategories"]');
-    if (catBtn) {
-      var cdd = document.getElementById("mobile-categories-dropdown");
-      if (cdd) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        cdd.classList.toggle("hidden");
-      }
+    if (e.target.closest("#lang-menu-button")) {
+      toggleLang(e);
       return;
     }
     if (!e.target.closest("#lang-menu-container")) {
-      var dd2 = document.getElementById("lang-menu-dropdown");
-      if (dd2) dd2.classList.add("hidden");
+      var dd = document.getElementById("lang-menu-dropdown");
+      if (dd) dd.classList.add("hidden");
     }
-  }, true);
+    if (e.target.closest('[onclick*="toggleMobileCategories"], [data-mobile-categories-toggle]')) {
+      toggleCats(e);
+    }
+  });
 })();
 </script>
 </body>

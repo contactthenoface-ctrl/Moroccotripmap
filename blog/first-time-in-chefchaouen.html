@@ -1053,24 +1053,36 @@
   }, true);
 })();
 </script>
+<style id="mtm-mobile-cats-layout">
+#mobile-categories-dropdown:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+}
+#mobile-categories-dropdown > a {
+  display: block !important;
+  width: 100% !important;
+  white-space: normal !important;
+}
+</style>
 <script id="mtm-lang-toggle-only">
 (function () {
   if (window.__mtmLangToggleOnly) return;
   window.__mtmLangToggleOnly = true;
-
   var lastToggleTs = 0;
 
-  function isOpen(dd) {
+  function isMenuOpen(dd) {
     if (!dd) return false;
+    if (dd.dataset.mtmOpen === "1") return true;
     if (dd.classList.contains("hidden")) return false;
-    var disp = dd.style.display || getComputedStyle(dd).display;
-    return disp !== "none";
+    return getComputedStyle(dd).display !== "none";
   }
 
   function setMenu(open) {
     var btn = document.getElementById("lang-menu-button");
     var dd = document.getElementById("lang-menu-dropdown");
     if (!dd) return;
+    dd.dataset.mtmOpen = open ? "1" : "0";
     if (open) {
       dd.classList.remove("hidden");
       dd.style.setProperty("display", "block", "important");
@@ -1083,45 +1095,233 @@
     } else {
       dd.classList.add("hidden");
       dd.style.setProperty("display", "none", "important");
+      dd.style.removeProperty("visibility");
+      dd.style.removeProperty("opacity");
     }
     if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function onTrigger(e) {
+  function onBtnTrigger(e) {
     var btn = document.getElementById("lang-menu-button");
     var dd = document.getElementById("lang-menu-dropdown");
-    if (!btn || !dd) return;
-    if (!btn.contains(e.target)) return;
-
+    if (!btn || !dd || !btn.contains(e.target)) return;
     var now = Date.now();
-    if (now - lastToggleTs < 260) {
-      e.preventDefault();
-      e.stopPropagation();
+    if (now - lastToggleTs < 280) {
+      e.preventDefault(); e.stopPropagation();
       if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
       return;
     }
     lastToggleTs = now;
-
-    e.preventDefault();
-    e.stopPropagation();
+    e.preventDefault(); e.stopPropagation();
     if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
-    setMenu(!isOpen(dd));
+    setMenu(!isMenuOpen(dd));
   }
 
-  document.addEventListener("pointerup", onTrigger, true);
-  document.addEventListener("click", onTrigger, true);
-
-  document.addEventListener("click", function (e) {
+  function onOutside(e) {
     var btn = document.getElementById("lang-menu-button");
     var dd = document.getElementById("lang-menu-dropdown");
-    if (!dd) return;
+    if (!dd || !isMenuOpen(dd)) return;
     if (btn && btn.contains(e.target)) return;
-    if (dd.contains(e.target)) {
-      setTimeout(function () { setMenu(false); }, 140);
+    if (dd.contains(e.target)) { setTimeout(function () { setMenu(false); }, 260); return; }
+    setMenu(false);
+  }
+
+  document.addEventListener("pointerup", onBtnTrigger, true);
+  document.addEventListener("click", onBtnTrigger, true);
+  document.addEventListener("pointerdown", onOutside, true);
+  document.addEventListener("click", onOutside, false);
+})();
+</script>
+<script id="mtm-mobile-cats-toggle">
+(function () {
+  if (window.__mtmMobileCatsToggle) return;
+  window.__mtmMobileCatsToggle = true;
+  var lastTs = 0;
+
+  function setPanelOpen(trigger, panel, open) {
+    panel.dataset.mtmOpen = open ? "1" : "0";
+    var arrow = document.getElementById("categories-arrow");
+    if (open) {
+      panel.classList.remove("hidden");
+      panel.style.setProperty("display", "flex", "important");
+      panel.style.setProperty("flex-direction", "column", "important");
+      if (arrow) arrow.classList.add("rotate-180");
+    } else {
+      panel.classList.add("hidden");
+      panel.style.removeProperty("display");
+      panel.style.removeProperty("flex-direction");
+      if (arrow) arrow.classList.remove("rotate-180");
+    }
+    if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function onCatEvent(e) {
+    var trigger = e.target.closest('button[onclick*="toggleMobileCategories"]');
+    if (!trigger) return;
+    var panel = document.getElementById("mobile-categories-dropdown");
+    if (!panel) return;
+    var now = Date.now();
+    if (now - lastTs < 280) {
+      e.preventDefault(); e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
       return;
     }
-    setMenu(false);
-  }, false);
+    lastTs = now;
+    e.preventDefault(); e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    var isHidden = panel.classList.contains("hidden") || getComputedStyle(panel).display === "none";
+    setPanelOpen(trigger, panel, isHidden);
+  }
+
+  document.addEventListener("pointerup", onCatEvent, true);
+  document.addEventListener("click", onCatEvent, true);
+})();
+</script>
+<script id="mtm-chefchaouen-first-sync">
+(function () {
+  if (window.__mtmFirstChefSync) return;
+  window.__mtmFirstChefSync = true;
+
+  var GREEN_FALLBACK = {
+    ar: {
+      badge: "نصائح ميدانية",
+      title: "أربع عادات تجعل زيارتك الأولى أسهل",
+      items: [
+        "ابدأ زيارة المواقع الشهيرة باكراً (08:30–10:30) لتجنب حرارة الظهيرة والازدحام.",
+        "احتفظ بخرائط دون إنترنت وباب أو معلم مألوف لتسهيل العودة إلى رياضك.",
+        "ارتدِ أحذية مريحة للمشي تناسب الأزقة الحجرية والدرجات غير المستوية.",
+        "اترك مساحة في برنامجك لوجبات هادئة وشاي بالنعناع واكتشافات عفوية."
+      ]
+    },
+    fr: {
+      badge: "CONSEILS SUR LE TERRAIN",
+      title: "Quatre Réflexes pour Faciliter une Première Visite",
+      items: [
+        "Visitez les lieux populaires tôt (08:30–10:30) pour éviter la chaleur et la foule.",
+        "Gardez des cartes hors ligne et une porte repère pour retrouver facilement votre riad.",
+        "Portez des chaussures confortables adaptées aux ruelles pavées et marches irrégulières.",
+        "Gardez du temps pour des repas tranquilles, le thé à la menthe et l'imprévu."
+      ]
+    },
+    es: {
+      badge: "CONSEJOS PRÁCTICOS",
+      title: "Cuatro Hábitos para Facilitar tu Primera Visita",
+      items: [
+        "Empieza por los lugares populares temprano (08:30–10:30) para evitar calor y aglomeraciones.",
+        "Lleva mapas sin conexión y una puerta de referencia para volver fácil a tu riad.",
+        "Usa calzado cómodo apto para calles empedradas y escalones irregulares.",
+        "Deja margen para comidas tranquilas, té a la menta y descubrimientos espontáneos."
+      ]
+    }
+  };
+
+  function detectLang() {
+    var m = (window.location.pathname || "").match(/\/(en|fr|es|ar)\//);
+    if (m) return m[1];
+    try {
+      var saved = localStorage.getItem("preferred_lang") || localStorage.getItem("lang");
+      if (saved && /^(en|fr|es|ar)$/i.test(saved)) return saved.toLowerCase();
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase().slice(0, 2);
+    return /^(en|fr|es|ar)$/.test(hl) ? hl : "en";
+  }
+
+  function syncPage(forcedLang) {
+    var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
+    var isRtl = lang === "ar";
+    var D = window.D;
+    var REL = window.REL;
+    var pack = D && (D[lang] || D.en);
+
+    // 1. Encadre vert (badge, titre, puces)
+    var gPack = GREEN_FALLBACK[lang];
+    if (gPack) {
+      document.querySelectorAll("section, div").forEach(function (box) {
+        var cls = box.className || "";
+        if (cls.indexOf("bg-vert") !== -1 && box.querySelector("ul")) {
+          box.setAttribute("dir", isRtl ? "rtl" : "ltr");
+          box.style.textAlign = isRtl ? "right" : "left";
+          var h2 = box.querySelector("h2, h3");
+          if (h2 && (!pack || !pack.green_title)) h2.textContent = gPack.title;
+          var lis = box.querySelectorAll("ul li");
+          lis.forEach(function (li, i) {
+            if (gPack.items[i]) li.textContent = gPack.items[i];
+          });
+        }
+      });
+    }
+
+    // 2. FAQ depuis D[lang].faq_items
+    if (pack && Array.isArray(pack.faq_items)) {
+      document.querySelectorAll("[data-focus-card]").forEach(function (card, idx) {
+        var item = pack.faq_items[idx];
+        if (!item) return;
+        var btn = card.querySelector("[data-focus-toggle]");
+        if (btn) btn.textContent = item[0];
+        var p = card.querySelector("[data-focus-panel] p");
+        if (p) p.textContent = item[1];
+      });
+    }
+
+    // 3. Guides meme ville + RTL
+    var relSub = document.getElementById("mtm-rel-sub");
+    if (pack && relSub && pack.rel_sub) relSub.textContent = pack.rel_sub;
+    if (pack && pack.rel_cta) {
+      document.querySelectorAll(".mtm-rel-cta").forEach(function (cta) {
+        cta.textContent = pack.rel_cta;
+      });
+    }
+
+    if (Array.isArray(REL)) {
+      var rawCards = [];
+      document.querySelectorAll("a, article, div").forEach(function (el) {
+        if (el.querySelector && el.querySelector(".mtm-rel-cta") && (el.querySelector(".mtm-rel-title") || el.querySelector("h3"))) {
+          rawCards.push(el);
+        }
+      });
+      var cards = rawCards.filter(function (el, i) {
+        return !rawCards.some(function (other, j) { return i !== j && el.contains(other); }) && rawCards.indexOf(el) === i;
+      });
+      cards.forEach(function (card, idx) {
+        var link = card.matches && card.matches("a[href]") ? card : (card.querySelector && card.querySelector("a[href]"));
+        var href = (link && link.getAttribute("href")) || "";
+        var entry = null;
+        for (var i = 0; i < REL.length; i++) {
+          var r = REL[i];
+          if ((r.slug && href.indexOf(r.slug) !== -1) || (r.href && href.indexOf(r.href) !== -1)) { entry = r; break; }
+        }
+        if (!entry) entry = REL[idx] || null;
+        if (entry) {
+          var t = card.querySelector(".mtm-rel-title, h3");
+          if (t && entry.title) t.textContent = entry.title[lang] || entry.title.en || t.textContent;
+          var b = card.querySelector("[data-rel-badge], .mtm-rel-badge, span.rounded-full, span.uppercase");
+          if (b && entry.badge) b.textContent = entry.badge[lang] || entry.badge.en || b.textContent;
+          var d = card.querySelector("p");
+          if (d && entry.desc) d.textContent = entry.desc[lang] || entry.desc.en || d.textContent;
+        }
+        card.setAttribute("dir", isRtl ? "rtl" : "ltr");
+        card.style.textAlign = isRtl ? "right" : "left";
+      });
+    }
+  }
+
+  function run() {
+    syncPage();
+    setTimeout(syncPage, 160);
+    setTimeout(syncPage, 600);
+  }
+
+  window.addEventListener("languageChanged", function (ev) {
+    var l = ev && ev.detail && ev.detail.lang;
+    syncPage(l);
+    setTimeout(function () { syncPage(l); }, 250);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run, { once: true });
+  } else {
+    run();
+  }
 })();
 </script>
 </body>

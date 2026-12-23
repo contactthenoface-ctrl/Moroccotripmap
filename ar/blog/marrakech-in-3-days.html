@@ -58,6 +58,22 @@ details[data-focus-card] > summary::after { content: none !important; display: n
   <link rel="alternate" hreflang="es" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/es/blog/marrakech-in-3-days.html" />
   <link rel="alternate" hreflang="ar" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/ar/blog/marrakech-in-3-days.html" />
   <link rel="alternate" hreflang="x-default" href="https://contactthenoface-ctrl.github.io/Moroccotripmap/en/blog/marrakech-in-3-days.html" />
+<style id="mtm-rtl-focus-fix">
+html[dir="rtl"] #deployable-3days-container,
+html[dir="rtl"] #deployable-3days-container select,
+html[dir="rtl"] [data-focus-card],
+html[dir="rtl"] [data-focus-toggle] {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] [data-focus-toggle] {
+  text-align: start;
+  justify-content: space-between;
+}
+html[dir="rtl"] #deployable-3days-container select {
+  text-align: start;
+}
+</style>
 </head>
 <body class="bg-creme text-sombre antialiased flex flex-col min-h-screen relative">
 
@@ -1079,7 +1095,7 @@ details[data-focus-card] > summary::after { content: none !important; display: n
     if (!data || !Array.isArray(data.cards)) {
       box.innerHTML =
         '<div data-focus-card data-open="' + (shouldOpen ? "1" : "0") + '" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden">' +
-          '<button type="button" data-focus-toggle aria-expanded="' + (shouldOpen ? "true" : "false") + '" class="w-full text-left cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+          '<button type="button" data-focus-toggle aria-expanded="' + (shouldOpen ? "true" : "false") + '" class="w-full  text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + (c.title || c.id || 'Jour') + '</span>' +
             arrowSvg +
           '</button>' +
@@ -1110,7 +1126,7 @@ details[data-focus-card] > summary::after { content: none !important; display: n
       var shouldOpen = activeFilter !== "all" || i === 0;
       return (
         '<div data-focus-card data-open="' + (shouldOpen ? "1" : "0") + '" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden">' +
-          '<button type="button" data-focus-toggle aria-expanded="' + (shouldOpen ? "true" : "false") + '" class="w-full text-left cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+          '<button type="button" data-focus-toggle aria-expanded="' + (shouldOpen ? "true" : "false") + '" class="w-full  text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
             '<span>' + (c.title || c.id || 'Jour') + '</span>' +
             arrowSvg +
           '</button>' +
@@ -1438,6 +1454,25 @@ details[data-focus-card] > summary::after { content: none !important; display: n
     btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
     if (panel) panel.style.display = isOpen ? "none" : "";
     if (arrow) arrow.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+  });
+})();
+</script>
+<script id="mtm-rtl-guard">
+(function () {
+  function applyDir(lang) {
+    var l = (lang || document.documentElement.getAttribute("lang") || "").toLowerCase();
+    var isAr = l.indexOf("ar") === 0 || /(?:^|\/)ar\//.test(window.location.pathname || "");
+    if (!isAr) return;
+    document.documentElement.setAttribute("lang", "ar");
+    document.documentElement.setAttribute("dir", "rtl");
+    var main = document.querySelector("main");
+    if (main) main.setAttribute("dir", "rtl");
+    var box = document.getElementById("deployable-3days-container");
+    if (box) box.setAttribute("dir", "rtl");
+  }
+  applyDir();
+  window.addEventListener("languageChanged", function (e) {
+    applyDir(e && e.detail && e.detail.lang);
   });
 })();
 </script>

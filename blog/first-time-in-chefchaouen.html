@@ -1376,6 +1376,28 @@
         }
       }
 
+      
+    // 4. Badges des cartes REL (elargi + fallback texte)
+    var bMap = {
+      ar: { "nature & hiking": "الطبيعة والمشي", "city guides": "أدلة المدن", "guides villes": "أدلة المدن", "guías de ciudad": "أدلة المدن" },
+      fr: { "nature & hiking": "Nature & Randonnée", "city guides": "Guides Villes", "أدلة المدن": "Guides Villes", "الطبيعة والمشي": "Nature & Randonnée" },
+      es: { "nature & hiking": "Naturaleza y Senderismo", "city guides": "Guías de Ciudad", "أدلة المدن": "Guías de Ciudad", "الطبيعة والمشي": "Naturaleza y Senderismo" }
+    };
+    if (bMap[lang]) {
+      cards.forEach(function (card) {
+        var candidates = card.querySelectorAll("[data-rel-badge], .mtm-rel-badge, span, div");
+        candidates.forEach(function (el) {
+          if (el.children.length > 0) return;
+          if (el.classList && el.classList.contains("mtm-rel-cta")) return;
+          if (el.tagName === "H3" || el.tagName === "P") return;
+          var raw = (el.textContent || "").trim().toLowerCase();
+          if (bMap[lang][raw]) {
+            el.textContent = bMap[lang][raw];
+          }
+        });
+      });
+    }
+
       card.setAttribute("dir", isRtl ? "rtl" : "ltr");
       card.style.textAlign = isRtl ? "right" : "left";
     });

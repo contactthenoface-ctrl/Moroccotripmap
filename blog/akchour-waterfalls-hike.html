@@ -956,11 +956,12 @@
 
   function syncAkchourSections(forcedLang) {
     var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
+    var isRtl = lang === "ar";
     var D = window.D;
     var REL = window.REL;
     var pack = D && (D[lang] || D.en);
 
-    // 1. Legendes photos (figcaption / p sous figure)
+    // 1. Legendes photos
     var figs = document.querySelectorAll("main figure, article figure, figure");
     var figIdx = 0;
     figs.forEach(function (fig) {
@@ -975,11 +976,13 @@
       } else if (CAPTIONS[key]) {
         cap.textContent = CAPTIONS[key][lang] || CAPTIONS[key].en;
       }
+      cap.setAttribute("dir", isRtl ? "rtl" : "ltr");
+      cap.style.textAlign = isRtl ? "right" : "left";
     });
 
     if (!pack) return;
 
-    // 2. FAQ questions & answers
+    // 2. FAQ
     var faqItems = pack.faq_items || [];
     document.querySelectorAll("[data-focus-card]").forEach(function (card, idx) {
       var item = faqItems[idx];
@@ -990,7 +993,7 @@
       if (p) p.textContent = item[1];
     });
 
-    // 3. Same city guides header & CTA
+    // 3. En-tete & CTA guides meme ville
     var relSub = document.getElementById("mtm-rel-sub");
     if (relSub && pack.rel_sub) relSub.textContent = pack.rel_sub;
 
@@ -1004,23 +1007,24 @@
       if (pack.rel_cta) cta.textContent = pack.rel_cta;
     });
 
-    // 4. Related cards (badge, title, desc)
+    // 4. Toutes les cartes REL + RTL
+    var cards = [];
+    document.querySelectorAll("a, article, div").forEach(function (el) {
+      if (el.querySelector && el.querySelector(".mtm-rel-cta") && (el.querySelector(".mtm-rel-title") || el.querySelector("h3"))) {
+        if (el.tagName === "A" || (el.parentElement && !el.parentElement.querySelector(".mtm-rel-cta"))) {
+          cards.push(el);
+        }
+      }
+    });
+    // Dedupliquer en gardant l'element le plus proche de la carte
+    var uniqueCards = [];
+    cards.forEach(function (el) {
+      var hasChildCard = cards.some(function (other) { return other !== el && el.contains(other); });
+      if (!hasChildCard && uniqueCards.indexOf(el) === -1) uniqueCards.push(el);
+    });
+
     if (Array.isArray(REL)) {
-      var container = relSub && relSub.closest("section, div") ? relSub.closest("section, div").parentElement : null;
-      var cards = [];
-      if (container) {
-        container.querySelectorAll("a").forEach(function (a) {
-          if (a.querySelector("h3") || a.querySelector(".mtm-rel-title")) cards.push(a);
-        });
-      }
-      if (!cards.length) {
-        document.querySelectorAll("a").forEach(function (a) {
-          if (a.querySelector(".mtm-rel-title") || (a.querySelector(".mtm-rel-cta") && a.querySelector("h3"))) {
-            cards.push(a);
-          }
-        });
-      }
-      cards.forEach(function (card, idx) {
+      uniqueCards.forEach(function (card, idx) {
         var entry = REL[idx];
         if (!entry) return;
         var titleEl = card.querySelector(".mtm-rel-title, h3");
@@ -1029,20 +1033,31 @@
         if (badgeEl && entry.badge) badgeEl.textContent = entry.badge[lang] || entry.badge.en || badgeEl.textContent;
         var descEl = card.querySelector("p");
         if (descEl && entry.desc) descEl.textContent = entry.desc[lang] || entry.desc.en || descEl.textContent;
+
+        card.setAttribute("dir", isRtl ? "rtl" : "ltr");
+        card.style.textAlign = isRtl ? "right" : "left";
       });
+    }
+
+    if (relSub) {
+      var grid = relSub.closest("section, div");
+      grid = grid && grid.nextElementSibling;
+      if (grid) {
+        grid.setAttribute("dir", isRtl ? "rtl" : "ltr");
+      }
     }
   }
 
   function runDelayed() {
     syncAkchourSections();
     setTimeout(syncAkchourSections, 140);
-    setTimeout(syncAkchourSections, 500);
+    setTimeout(syncAkchourSections, 550);
   }
 
   window.addEventListener("languageChanged", function (ev) {
     var nextLang = ev && ev.detail && ev.detail.lang;
     syncAkchourSections(nextLang);
-    setTimeout(function () { syncAkchourSections(nextLang); }, 200);
+    setTimeout(function () { syncAkchourSections(nextLang); }, 220);
   });
 
   if (document.readyState === "loading") {

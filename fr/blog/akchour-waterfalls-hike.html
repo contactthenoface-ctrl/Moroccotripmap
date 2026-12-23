@@ -789,99 +789,6 @@
 })();
 </script>
 <script src="../../js/blog-i18n-guard.js" defer></script>
-<script id="mtm-lang-toggle-only">
-(function () {
-  if (window.__mtmLangToggleOnly) return;
-  window.__mtmLangToggleOnly = true;
-
-  var lastToggleTs = 0;
-
-  function isOpen(dd) {
-    if (!dd) return false;
-    if (dd.classList.contains("hidden")) return false;
-    var disp = dd.style.display || getComputedStyle(dd).display;
-    return disp !== "none";
-  }
-
-  function setMenu(open) {
-    var btn = document.getElementById("lang-menu-button");
-    var dd = document.getElementById("lang-menu-dropdown");
-    if (!dd) return;
-    dd.dataset.mtmOpen = open ? "1" : "0";
-    if (open) {
-      dd.classList.remove("hidden");
-      dd.style.setProperty("display", "block", "important");
-      dd.style.setProperty("position", "absolute", "important");
-      dd.style.setProperty("right", "0px", "important");
-      dd.style.setProperty("top", "100%", "important");
-      dd.style.setProperty("z-index", "99999", "important");
-      dd.style.setProperty("visibility", "visible", "important");
-      dd.style.setProperty("opacity", "1", "important");
-    } else {
-      dd.classList.add("hidden");
-      dd.style.setProperty("display", "none", "important");
-    }
-    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  function onTrigger(e) {
-    var btn = document.getElementById("lang-menu-button");
-    var dd = document.getElementById("lang-menu-dropdown");
-    if (!btn || !dd) return;
-    if (!btn.contains(e.target)) return;
-
-    var now = Date.now();
-    if (now - lastToggleTs < 260) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
-      return;
-    }
-    lastToggleTs = now;
-
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
-    setMenu(!isOpen(dd));
-  }
-
-  document.addEventListener("pointerup", onTrigger, true);
-  document.addEventListener("click", onTrigger, true);
-
-  document.addEventListener("click", function (e) {
-    var btn = document.getElementById("lang-menu-button");
-    var dd = document.getElementById("lang-menu-dropdown");
-    if (!dd) return;
-    if (btn && btn.contains(e.target)) return;
-    if (dd.contains(e.target)) {
-      setTimeout(function () { setMenu(false); }, 250);
-      return;
-    }
-    setMenu(false);
-  }, false);
-
-  if (typeof window.switchLanguage !== "function") {
-    window.switchLanguage = function (lang) {
-      try {
-        localStorage.setItem("preferred_lang", lang);
-        localStorage.setItem("lang", lang);
-      } catch (err) {}
-      var path = window.location.pathname;
-      var target = path.replace(/^\/(en|fr|es|ar)\//, "/");
-      if (lang && lang !== "default") {
-        var prefix = (lang === "en") ? "/en" : "/" + lang;
-        if (!target.startsWith("/")) target = "/" + target;
-        var nextUrl = prefix + target + window.location.search + window.location.hash;
-        if (nextUrl !== path + window.location.search + window.location.hash) {
-          window.location.href = nextUrl;
-          return;
-        }
-      }
-      window.dispatchEvent(new CustomEvent("languageChanged", { detail: { lang: lang } }));
-    };
-  }
-})();
-</script>
 <style id="mtm-mobile-cats-layout">
 #mobile-categories-dropdown:not(.hidden) {
   display: flex !important;
@@ -943,6 +850,82 @@
 
   document.addEventListener("pointerup", onCatEvent, true);
   document.addEventListener("click", onCatEvent, true);
+})();
+</script>
+<script id="mtm-lang-toggle-only">
+(function () {
+  if (window.__mtmLangToggleOnly) return;
+  window.__mtmLangToggleOnly = true;
+
+  var lastToggleTs = 0;
+
+  function isMenuOpen(dd) {
+    if (!dd) return false;
+    if (dd.dataset.mtmOpen === "1") return true;
+    if (dd.classList.contains("hidden")) return false;
+    return getComputedStyle(dd).display !== "none";
+  }
+
+  function setMenu(open) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd) return;
+    dd.dataset.mtmOpen = open ? "1" : "0";
+    if (open) {
+      dd.classList.remove("hidden");
+      dd.style.setProperty("display", "block", "important");
+      dd.style.setProperty("position", "absolute", "important");
+      dd.style.setProperty("right", "0px", "important");
+      dd.style.setProperty("top", "100%", "important");
+      dd.style.setProperty("z-index", "99999", "important");
+      dd.style.setProperty("visibility", "visible", "important");
+      dd.style.setProperty("opacity", "1", "important");
+    } else {
+      dd.classList.add("hidden");
+      dd.style.setProperty("display", "none", "important");
+      dd.style.removeProperty("visibility");
+      dd.style.removeProperty("opacity");
+    }
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function onBtnTrigger(e) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!btn || !dd) return;
+    if (!btn.contains(e.target)) return;
+
+    var now = Date.now();
+    if (now - lastToggleTs < 280) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      return;
+    }
+    lastToggleTs = now;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    setMenu(!isMenuOpen(dd));
+  }
+
+  function onOutside(e) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd || !isMenuOpen(dd)) return;
+    if (btn && btn.contains(e.target)) return;
+    if (dd.contains(e.target)) {
+      setTimeout(function () { setMenu(false); }, 260);
+      return;
+    }
+    setMenu(false);
+  }
+
+  document.addEventListener("pointerup", onBtnTrigger, true);
+  document.addEventListener("click", onBtnTrigger, true);
+  document.addEventListener("pointerdown", onOutside, true);
+  document.addEventListener("click", onOutside, false);
 })();
 </script>
 </body>

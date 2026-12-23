@@ -995,23 +995,41 @@
 })();
 </script>
 <script>(function(){var lc=(document.documentElement.lang||"en").slice(0,2);if(typeof syncChefFaq==="function")syncChefFaq(lc);})();</script>
-
-<script id="mtm-lang-dd-guard">
+<script id="mtm-lang-toggle-only">
 (function () {
-  if (window.__mtmLangDdGuard) return;
-  window.__mtmLangDdGuard = true;
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest("#lang-menu-button");
+  if (window.__mtmLangToggleOnly) return;
+  window.__mtmLangToggleOnly = true;
+
+  function setMenu(open) {
+    var btn = document.getElementById("lang-menu-button");
     var dd = document.getElementById("lang-menu-dropdown");
-    if (!btn || !dd) return;
-    setTimeout(function () {
-      if (dd.classList.contains("hidden")) {
-        dd.classList.remove("hidden");
-        dd.style.display = "block";
-        dd.style.zIndex = "9999";
-      }
-    }, 0);
-  }, false);
+    if (!dd) return;
+    dd.classList.toggle("hidden", !open);
+    dd.style.setProperty("display", open ? "block" : "none", "important");
+    dd.style.setProperty("z-index", "99999", "important");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = document.getElementById("lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!dd) return;
+
+    if (btn && btn.contains(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+      var isOpen = !dd.classList.contains("hidden") && dd.style.display !== "none";
+      setMenu(!isOpen);
+      return;
+    }
+
+    if (dd.contains(e.target)) {
+      setTimeout(function () { setMenu(false); }, 120);
+      return;
+    }
+
+    setMenu(false);
+  }, true);
 })();
 </script>
 </body>

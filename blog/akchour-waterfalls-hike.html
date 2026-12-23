@@ -928,6 +928,21 @@
   if (window.__mtmAkchourSync) return;
   window.__mtmAkchourSync = true;
 
+  var CAPTIONS = {
+    cap_1: {
+      ar: "طريق جبل الريف ومدخل الوادي بين شفشاون وأقشور.",
+      fr: "Route de montagne du Rif et accès à la vallée entre Chefchaouen et Akchour.",
+      es: "Carretera de montaña del Rif y acceso al valle entre Chefchaouen y Akchour.",
+      en: "Rif mountain road and valley approach between Chefchaouen and Akchour."
+    },
+    cap_2: {
+      ar: "مياه فيروزية ومسار الخانق والشلالات على طول طريق أقشور.",
+      fr: "Eau turquoise, sentier du canyon et cascades le long de l'itinéraire d'Akchour.",
+      es: "Agua turquesa, sendero del cañón y cascadas a lo largo de la ruta de Akchour.",
+      en: "Turquoise water, canyon trail, and waterfalls along the Akchour route."
+    }
+  };
+
   function detectLang() {
     var m = (window.location.pathname || "").match(/\/(en|fr|es|ar)\//);
     if (m) return m[1];
@@ -944,12 +959,29 @@
     var D = window.D;
     var REL = window.REL;
     var pack = D && (D[lang] || D.en);
+
+    // 1. Legendes photos (figcaption / p sous figure)
+    var figs = document.querySelectorAll("main figure, article figure, figure");
+    var figIdx = 0;
+    figs.forEach(function (fig) {
+      var cap = fig.querySelector("figcaption");
+      if (!cap) return;
+      var key = figIdx === 0 ? "cap_1" : (figIdx === 1 ? "cap_2" : null);
+      figIdx++;
+      if (!key) return;
+      var txt = (pack && pack[key]) || (CAPTIONS[key] && (CAPTIONS[key][lang] || CAPTIONS[key].en));
+      if (txt && !/Rif mountain road|Turquoise water/i.test(txt)) {
+        cap.textContent = txt;
+      } else if (CAPTIONS[key]) {
+        cap.textContent = CAPTIONS[key][lang] || CAPTIONS[key].en;
+      }
+    });
+
     if (!pack) return;
 
-    // 1. FAQ questions & answers
+    // 2. FAQ questions & answers
     var faqItems = pack.faq_items || [];
-    var cards = document.querySelectorAll("[data-focus-card]");
-    cards.forEach(function (card, idx) {
+    document.querySelectorAll("[data-focus-card]").forEach(function (card, idx) {
       var item = faqItems[idx];
       if (!item) return;
       var btn = card.querySelector("[data-focus-toggle]");
@@ -958,11 +990,11 @@
       if (p) p.textContent = item[1];
     });
 
-    // 2. Same city guides header & CTA
+    // 3. Same city guides header & CTA
     var relSub = document.getElementById("mtm-rel-sub");
     if (relSub && pack.rel_sub) relSub.textContent = pack.rel_sub;
 
-    var relTitle = document.querySelector("#mtm-rel-sub") && document.querySelector("#mtm-rel-sub").previousElementSibling;
+    var relTitle = relSub && relSub.previousElementSibling;
     if (relTitle && pack.rel_title) relTitle.textContent = pack.rel_title;
 
     var relKicker = relTitle && relTitle.previousElementSibling;
@@ -972,17 +1004,23 @@
       if (pack.rel_cta) cta.textContent = pack.rel_cta;
     });
 
-    // 3. Related cards content
+    // 4. Related cards (badge, title, desc)
     if (Array.isArray(REL)) {
-      var relCards = document.querySelectorAll("#mtm-rel-sub ~ * a, [data-rel-card]");
-      if (!relCards.length && relSub && relSub.parentElement && relSub.parentElement.nextElementSibling) {
-        relCards = relSub.parentElement.nextElementSibling.querySelectorAll("a");
+      var container = relSub && relSub.closest("section, div") ? relSub.closest("section, div").parentElement : null;
+      var cards = [];
+      if (container) {
+        container.querySelectorAll("a").forEach(function (a) {
+          if (a.querySelector("h3") || a.querySelector(".mtm-rel-title")) cards.push(a);
+        });
       }
-      var seen = [];
-      Array.prototype.forEach.call(relCards || [], function (a) {
-        if (a.querySelector("h3") || a.querySelector(".mtm-rel-title")) seen.push(a);
-      });
-      seen.forEach(function (card, idx) {
+      if (!cards.length) {
+        document.querySelectorAll("a").forEach(function (a) {
+          if (a.querySelector(".mtm-rel-title") || (a.querySelector(".mtm-rel-cta") && a.querySelector("h3"))) {
+            cards.push(a);
+          }
+        });
+      }
+      cards.forEach(function (card, idx) {
         var entry = REL[idx];
         if (!entry) return;
         var titleEl = card.querySelector(".mtm-rel-title, h3");
@@ -997,14 +1035,14 @@
 
   function runDelayed() {
     syncAkchourSections();
-    setTimeout(syncAkchourSections, 120);
-    setTimeout(syncAkchourSections, 450);
+    setTimeout(syncAkchourSections, 140);
+    setTimeout(syncAkchourSections, 500);
   }
 
   window.addEventListener("languageChanged", function (ev) {
     var nextLang = ev && ev.detail && ev.detail.lang;
     syncAkchourSections(nextLang);
-    setTimeout(function () { syncAkchourSections(nextLang); }, 180);
+    setTimeout(function () { syncAkchourSections(nextLang); }, 200);
   });
 
   if (document.readyState === "loading") {

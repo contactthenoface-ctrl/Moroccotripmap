@@ -137,7 +137,7 @@
           <span class="text-xs text-gray-400">→</span>
         </a>
         <div>
-          <button onclick="toggleMobileCategories()" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" type="button">
+          <button onclick="var d=document.getElementById('mobile-categories-dropdown');if(d)d.classList.toggle('hidden');var a=document.getElementById('categories-arrow');if(a)a.classList.toggle('rotate-180');" class="w-full flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-white/60 hover:text-vert transition font-semibold text-left" type="button">
             <span data-i18n="nav.categories">Categories</span>
             <svg id="categories-arrow" class="w-4 h-4 transform transition-transform duration-200 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>

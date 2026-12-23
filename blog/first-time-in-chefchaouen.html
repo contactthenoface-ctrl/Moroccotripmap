@@ -1422,5 +1422,89 @@
   }
 })();
 </script>
+<script id="mtm-first-chef-badges">
+(function () {
+  if (window.__mtmFirstChefBadges) return;
+  window.__mtmFirstChefBadges = true;
+
+  var MAP = {
+    ar: {
+      "nature & hiking": "الطبيعة والمشي",
+      "nature &amp; hiking": "الطبيعة والمشي",
+      "nature & randonnée": "الطبيعة والمشي",
+      "naturaleza y senderismo": "الطبيعة والمشي",
+      "city guides": "أدلة المدن",
+      "guides villes": "أدلة المدن",
+      "guías de ciudad": "أدلة المدن"
+    },
+    fr: {
+      "nature & hiking": "Nature & Randonnée",
+      "city guides": "Guides Villes",
+      "الطبيعة والمشي": "Nature & Randonnée",
+      "أدلة المدن": "Guides Villes"
+    },
+    es: {
+      "nature & hiking": "Naturaleza y Senderismo",
+      "city guides": "Guías de Ciudad",
+      "الطبيعة والمشي": "Naturaleza y Senderismo",
+      "أدلة المدن": "Guías de Ciudad"
+    },
+    en: {
+      "الطبيعة والمشي": "Nature & Hiking",
+      "أدلة المدن": "City Guides"
+    }
+  };
+
+  function detectLang() {
+    var m = (window.location.pathname || "").match(/\/(en|fr|es|ar)\//);
+    if (m) return m[1];
+    try {
+      var s = localStorage.getItem("preferred_lang") || localStorage.getItem("lang");
+      if (s && /^(en|fr|es|ar)$/i.test(s)) return s.toLowerCase();
+    } catch (e) {}
+    var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase().slice(0, 2);
+    return /^(en|fr|es|ar)$/.test(hl) ? hl : "en";
+  }
+
+  function translateBadges(forcedLang) {
+    var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
+    var dict = MAP[lang];
+    if (!dict) return;
+
+    document.querySelectorAll(".mtm-rel-badge, [data-rel-badge]").forEach(function (el) {
+      var key = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (dict[key] && el.textContent !== dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+  }
+
+  function schedule() {
+    translateBadges();
+    setTimeout(translateBadges, 120);
+    setTimeout(translateBadges, 500);
+    setTimeout(translateBadges, 1500);
+  }
+
+  window.addEventListener("languageChanged", function (e) {
+    var l = e && e.detail && e.detail.lang;
+    translateBadges(l);
+    setTimeout(function () { translateBadges(l); }, 250);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", schedule, { once: true });
+  } else {
+    schedule();
+  }
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var obs = new MutationObserver(function () {
+      translateBadges();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>

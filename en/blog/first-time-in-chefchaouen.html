@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -406,6 +407,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="../../js/i18n.js"></script>
   <script src="../../js/blog-inline-linker.js" defer></script>
 
@@ -426,7 +428,8 @@
     if (!d) return;
     var fh = document.getElementById("ft-ch-faq-heading");
     if (fh && d.faq_heading) fh.textContent = d.faq_heading;
-      var list = document.getElementById("ft-ch-faq-list");
+      syncChefFaq(lc);
+    var list = document.getElementById("ft-ch-faq-list");
     if (!list || !Array.isArray(d.faqs)) return;
     var cards = list.querySelectorAll("[data-focus-card]");
     d.faqs.forEach(function (item, i) {
@@ -992,37 +995,23 @@
 })();
 </script>
 <script>(function(){var lc=(document.documentElement.lang||"en").slice(0,2);if(typeof syncChefFaq==="function")syncChefFaq(lc);})();</script>
-<script id="mtm-sticky-lang-clean">
+
+<script id="mtm-lang-dd-guard">
 (function () {
-  if (window.__mtmStickyLangClean) return;
-  window.__mtmStickyLangClean = true;
-
-  function setOpen(open) {
-    var dd = document.getElementById("lang-menu-dropdown");
-    var btn = document.getElementById("lang-menu-button");
-    if (!dd) return;
-    dd.classList.toggle("hidden", !open);
-    dd.style.display = open ? "block" : "none";
-    dd.style.zIndex = "9999";
-    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
+  if (window.__mtmLangDdGuard) return;
+  window.__mtmLangDdGuard = true;
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("#lang-menu-button");
     var dd = document.getElementById("lang-menu-dropdown");
-    if (btn) {
-      e.preventDefault();
-      e.stopPropagation();
-      var isOpen = dd && !dd.classList.contains("hidden") && dd.style.display !== "none";
-      setOpen(!isOpen);
-      return;
-    }
-    if (dd && dd.contains(e.target)) {
-      setTimeout(function () { setOpen(false); }, 80);
-      return;
-    }
-    setOpen(false);
-  }, true);
+    if (!btn || !dd) return;
+    setTimeout(function () {
+      if (dd.classList.contains("hidden")) {
+        dd.classList.remove("hidden");
+        dd.style.display = "block";
+        dd.style.zIndex = "9999";
+      }
+    }, 0);
+  }, false);
 })();
 </script>
 </body>

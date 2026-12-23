@@ -1424,8 +1424,8 @@
 </script>
 <script id="mtm-first-chef-badges">
 (function () {
-  if (window.__mtmFirstChefBadges) return;
-  window.__mtmFirstChefBadges = true;
+  if (window.__mtmFirstChefBadgesSafe) return;
+  window.__mtmFirstChefBadgesSafe = true;
 
   var BADGE_MAP = {
     ar: {
@@ -1480,6 +1480,11 @@
     }
   };
 
+  var running = false;
+  var observer = null;
+  var obsTarget = null;
+  var runsCount = 0;
+
   function detectLang() {
     var m = (window.location.pathname || "").match(/\/(en|fr|es|ar)\//);
     if (m) return m[1];
@@ -1491,74 +1496,94 @@
     return /^(en|fr|es|ar)$/.test(hl) ? hl : "en";
   }
 
-  function applyCards(forcedLang) {
-    var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
-    var isRtl = lang === "ar";
-    var bDict = BADGE_MAP[lang];
-    var cDict = CARD_MAP[lang];
-
-    var relSub = document.getElementById("mtm-rel-sub");
-    var root = (relSub && relSub.closest("section")) || document.body;
-    if (!root) return;
-
-    root.querySelectorAll("a[href]").forEach(function (a) {
-      var titleEl = a.querySelector(".mtm-rel-title, h3");
-      if (!titleEl) return;
-      var href = (a.getAttribute("href") || "").toLowerCase();
-
-      if (cDict) {
-        var matchedKey = null;
-        Object.keys(cDict).forEach(function (k) {
-          if (href.indexOf(k) !== -1) matchedKey = k;
-        });
-        if (matchedKey) {
-          var info = cDict[matchedKey];
-          titleEl.textContent = info.title;
-          var p = a.querySelector("p");
-          if (p) p.textContent = info.desc;
-          var badge = a.querySelector(".mtm-rel-badge, [data-rel-badge]");
-          if (badge) badge.textContent = info.badge;
-        }
-      }
-
-      if (bDict) {
-        a.querySelectorAll(".mtm-rel-badge, [data-rel-badge]").forEach(function (badge) {
-          var key = (badge.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-          if (bDict[key] && badge.textContent !== bDict[key]) {
-            badge.textContent = bDict[key];
-          }
-        });
-      }
-
-      a.setAttribute("dir", isRtl ? "rtl" : "ltr");
-      a.style.textAlign = isRtl ? "right" : "left";
-    });
+  function setIfChanged(el, nextText) {
+    if (!el || !nextText) return;
+    if (el.textContent !== nextText) el.textContent = nextText;
   }
 
-  function schedule() {
+  function applyCards(forcedLang) {
+    if (running || runsCount > 12) return;
+    running = true;
+    runsCount++;
+    if (observer) observer.disconnect();
+
+    try {
+      var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
+      var isRtl = lang === "ar";
+      var bDict = BADGE_MAP[lang];
+      var cDict = CARD_MAP[lang];
+
+      var relSub = document.getElementById("mtm-rel-sub");
+      var root = (relSub && relSub.closest("section")) || null;
+      if (!root) return;
+
+      root.querySelectorAll("a[href]").forEach(function (a) {
+        var titleEl = a.querySelector(".mtm-rel-title, h3");
+        if (!titleEl) return;
+        var href = (a.getAttribute("href") || "").toLowerCase();
+
+        if (cDict) {
+          var matchedKey = null;
+          Object.keys(cDict).forEach(function (k) {
+            if (href.indexOf(k) !== -1) matchedKey = k;
+          });
+          if (matchedKey) {
+            var info = cDict[matchedKey];
+            setIfChanged(titleEl, info.title);
+            setIfChanged(a.querySelector("p"), info.desc);
+            setIfChanged(a.querySelector(".mtm-rel-badge, [data-rel-badge]"), info.badge);
+          }
+        }
+
+        if (bDict) {
+          a.querySelectorAll(".mtm-rel-badge, [data-rel-badge]").forEach(function (badge) {
+            var key = (badge.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+            if (bDict[key]) setIfChanged(badge, bDict[key]);
+          });
+        }
+
+        var nextDir = isRtl ? "rtl" : "ltr";
+        if (a.getAttribute("dir") !== nextDir) a.setAttribute("dir", nextDir);
+        var nextAlign = isRtl ? "right" : "left";
+        if (a.style.textAlign !== nextAlign) a.style.textAlign = nextAlign;
+      });
+    } finally {
+      running = false;
+      if (observer && obsTarget) {
+        observer.observe(obsTarget, { childList: true, subtree: true });
+      }
+    }
+  }
+
+  function init() {
     applyCards();
-    setTimeout(applyCards, 150);
-    setTimeout(applyCards, 650);
-    setTimeout(applyCards, 1600);
+    setTimeout(applyCards, 300);
+    setTimeout(applyCards, 1000);
+
+    var relSub = document.getElementById("mtm-rel-sub");
+    obsTarget = relSub && relSub.closest("section");
+    if (typeof MutationObserver !== "undefined" && obsTarget) {
+      var timer = null;
+      observer = new MutationObserver(function () {
+        if (running) return;
+        clearTimeout(timer);
+        timer = setTimeout(applyCards, 150);
+      });
+      observer.observe(obsTarget, { childList: true, subtree: true });
+      setTimeout(function () { if (observer) observer.disconnect(); }, 5000);
+    }
   }
 
   window.addEventListener("languageChanged", function (e) {
+    runsCount = 0;
     var l = e && e.detail && e.detail.lang;
     applyCards(l);
-    setTimeout(function () { applyCards(l); }, 250);
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", schedule, { once: true });
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
-    schedule();
-  }
-
-  if (typeof MutationObserver !== "undefined" && document.body) {
-    var obs = new MutationObserver(function () {
-      applyCards();
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
+    init();
   }
 })();
 </script>

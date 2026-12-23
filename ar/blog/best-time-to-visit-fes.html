@@ -217,7 +217,7 @@
 
         <a href="../../gastronomy/" class="bg-white hover:bg-creme/60 rounded-2xl overflow-hidden border border-sable/15 shadow-sm hover:shadow-md transition flex flex-col">
           <div class="h-48 overflow-hidden bg-creme">
-            <img src="/Moroccotripmap/images/fes/marinid-tombs.webp" alt="Autumn in Fes and Agafay" class="w-full h-full object-cover" loading="lazy" />
+            <img src="/Moroccotripmap/images/fes/marinid-tombs.webp" alt="الخريف في فاس وإطلالة قبور المرينيين" class="w-full h-full object-cover" loading="lazy" />
           </div>
           <div class="p-6 flex-grow space-y-2">
             <span class="text-xs font-bold text-sable uppercase tracking-wider" data-i18n="best_time_fes.seasons.s2_tag"></span>
@@ -876,103 +876,295 @@
 <script>
 (function () {
   var MONTHS_I18N = {
-    en: {
-      heading: "Month-by-Month Fes Guide",
-      opts: {
-        all: "All 12 Months",
-        spring: "Spring (Mar – May)",
-        summer: "Summer (Jun – Aug)",
-        autumn: "Autumn (Sep – Nov)",
-        winter: "Winter (Dec – Feb)"
-      },
-      rows: [
-        { s: "winter", title: "January — Crisp Sun & Low-Season Riad Deals (18°C / 6°C)", body: "Bright daytime sunshine with cool nights. Ideal for quiet museum visits, Atlas snow views, and 25%–35% softer riad prices after New Year." },
-        { s: "winter", title: "February — Almond Blossoms & Mild Afternoons (20°C / 8°C)", body: "Warmer afternoons begin by mid-month, making Ourika Valley and Atlas foothills picturesque while Medina crowds remain moderate." },
-        { s: "spring", title: "March — Early Spring Warmth & Garden Blooms (23°C / 10°C)", body: "One of the finest months for walking the Medina, Jardin Majorelle, and لو جاردان Secret with comfortable daytime warmth." },
-        { s: "spring", title: "April — Peak Spring Weather & Orange Blossom (25°C / 12°C)", body: "Prime sightseeing conditions across palaces, souks, and rooftop terraces. Book riads and timed garden tickets well ahead." },
-        { s: "spring", title: "May — Long Sunny Days Before Summer Heat (28°C / 14°C)", body: "Warm, dry, and lively without July–August extremes; great for combining Medina culture with Agafay desert evenings." },
-        { s: "summer", title: "June — Early Summer Value & Long Evenings (34°C / 18°C)", body: "Dry heat arrives midday, but mornings and late evenings stay pleasant and riad rates drop noticeably compared to spring." },
-        { s: "summer", title: "July — Peak Heat & Poolside Riad Rhythm (39°C / 21°C)", body: "Tour early (08:30–11:30), relax by shaded courtyard pools afternoon, or take a day trip to breezy Essaouira on the Atlantic coast." },
-        { s: "summer", title: "August — Hot Days & Late-Month Deals (39°C / 21°C)", body: "Similar to July; late August brings strong accommodation discounts ahead of the autumn travel rush." },
-        { s: "autumn", title: "September — Returning Comfort & Warm Evenings (33°C / 18°C)", body: "Temperatures ease steadily through the month, reopening prime conditions for rooftop dining and outdoor souk walks." },
-        { s: "autumn", title: "October — Golden Autumn Sweet Spot (27°C / 14°C)", body: "Alongside April, October offers ideal 27°C afternoons, clear mountain horizons, and vibrant cultural life." },
-        { s: "autumn", title: "November — Mild Sun & Shoulder-Season Calm (22°C / 10°C)", body: "Pleasant daytime walking weather with fewer crowds than October and crisp, clear evenings." },
-        { s: "winter", title: "December — Festive Sun & High Atlas Backdrop (19°C / 7°C)", body: "Sunny winter days ideal for sightseeing, followed by lively year-end celebrations; pack a warm coat for evening walks." }
-      ]
+  "en": {
+    "heading": "Month-by-Month Fes Guide",
+    "opts": {
+      "all": "All 12 Months",
+      "spring": "Spring (Mar – May)",
+      "summer": "Summer (Jun – Aug)",
+      "autumn": "Autumn (Sep – Nov)",
+      "winter": "Winter (Dec – Feb)"
     },
-    fr: {
-      heading: "Guide Mois par Mois à Fes",
-      opts: {
-        all: "Les 12 mois",
-        spring: "Printemps (Mars – Mai)",
-        summer: "Été (Juin – Août)",
-        autumn: "Automne (Sept – Nov)",
-        winter: "Hiver (Déc – Fév)"
+    "rows": [
+      {
+        "s": "winter",
+        "title": "January — Cool Days & Quiet Medina (15°C / 4°C)",
+        "body": "Crisp winter air and quiet lanes across Fes el-Bali. Ideal for unhurried visits to Bou Inania Madrasa and Nejjarine, plus cozy evenings inside heated riads."
       },
-      rows: [
-        { s: "winter", title: "Janvier — Soleil Franc & Tarifs Doux (18 °C / 6 °C)", body: "Journées lumineuses et nuits fraîches. Idéal pour visiter musées et palais au calme avec des tarifs de riads réduits de 25 % à 35 % après le Nouvel An." },
-        { s: "winter", title: "Février — Amandiers en Fleurs & Après-midis Doux (20 °C / 8 °C)", body: "La douceur revient dès la mi-février, sublimant la vallée de l'Ourika et les contreforts de l'Atlas avec une affluence encore modérée." },
-        { s: "spring", title: "Mars — Premières Douceurs du Printemps (23 °C / 10 °C)", body: "L'un des meilleurs mois pour parcourir la médina, le Jardin Majorelle et لو جاردان Secret sous un soleil agréable." },
-        { s: "spring", title: "Avril — Climat Idéal & Fleur d'Oranger (25 °C / 12 °C)", body: "Conditions parfaites pour les palais, les souks et les rooftops. Pensez à réserver riads et billets horodatés à l'avance." },
-        { s: "spring", title: "Mai — Longues Journées Ensoleillées (28 °C / 14 °C)", body: "Chaleur sèche et maîtrisée avant l'été ; parfait pour combiner visites culturelles et soirée dans le désert d'Agafay." },
-        { s: "summer", title: "Juin — Début d'Été & Tarifs Avantageux (34 °C / 18 °C)", body: "Les après-midis chauffent, mais les matinées et soirées restent agréables avec des prix de riads plus accessibles qu'au printemps." },
-        { s: "summer", title: "Juillet — Chaleur Estivale & Rythme Piscine (39 °C / 21 °C)", body: "Visitez tôt (08h30–11h30), profitez du bassin du riad l'après-midi ou offrez-vous une escapade vers la brise océanique d'Essaouira." },
-        { s: "summer", title: "Août — Journées Chaudes & Bons Plans Fin d'Été (39 °C / 21 °C)", body: "Ambiance proche de juillet ; la fin août offre de très belles remises sur les hébergements avant la reprise d'automne." },
-        { s: "autumn", title: "Septembre — Retour de la Douceur (33 °C / 18 °C)", body: "Les températures baissent progressivement, rendant les dîners en terrasse et balades dans les souks de nouveau très confortables." },
-        { s: "autumn", title: "Octobre — L'Équilibre Parfait d'Automne (27 °C / 14 °C)", body: "Avec avril, octobre offre des après-midis autour de 27 °C, une lumière dorée et une atmosphère culturelle animée." },
-        { s: "autumn", title: "Novembre — Soleil Doux & Calme de Mi-Saison (22 °C / 10 °C)", body: "Temps très agréable pour marcher toute la journée avec moins de foule qu'en octobre et des soirées fraîches." },
-        { s: "winter", title: "Décembre — Soleil d'Hiver & Sommets Enneigés (19 °C / 7 °C)", body: "Journées ensoleillées idéales pour explorer la ville et ambiance festive en fin d'année ; prévoyez un manteau le soir." }
-      ]
+      {
+        "s": "winter",
+        "title": "February — Fresh Breezes & Middle Atlas Views (17°C / 5°C)",
+        "body": "Mild midday sunshine pairs nicely with day trips to Ifrane, Azrou, or Meknes while keeping Bab Bou Jeloud and the old souks comfortably uncrowded."
+      },
+      {
+        "s": "spring",
+        "title": "March — Early Spring & Blossom Hills (20°C / 8°C)",
+        "body": "One of the finest months for long walks from the historic Mellah to Al-Quaraouiyine and sunset panoramas at the Marinid Tombs."
+      },
+      {
+        "s": "spring",
+        "title": "April — Peak Spring Comfort (22°C / 10°C)",
+        "body": "Balanced temperatures and clear skies. Book riads early and visit Chouara Tannery in the morning for soft photography light."
+      },
+      {
+        "s": "spring",
+        "title": "May — Warm Sunny Days Before Summer (26°C / 13°C)",
+        "body": "Long bright days without peak summer heat—ideal for combining cultural landmarks in Fes el-Bali with Fassi cuisine and evening strolls."
+      },
+      {
+        "s": "summer",
+        "title": "June — Early Summer Heat & Golden Evenings (31°C / 17°C)",
+        "body": "Dry warmth builds at midday, but mornings and evenings stay pleasant for walking the artisan quarters and enjoying local experiences after sunset."
+      },
+      {
+        "s": "summer",
+        "title": "July — Peak Heat & Early-Morning Touring (36°C / 20°C)",
+        "body": "Start early (08:00–11:30), rest inside shaded riads at midday, or head to cooler cedar forests near Ifrane."
+      },
+      {
+        "s": "summer",
+        "title": "August — Hot Days & Late-Month Value (36°C / 20°C)",
+        "body": "Peak heat in the valley; prioritize early mornings, courtyard pools, and mountain day trips."
+      },
+      {
+        "s": "autumn",
+        "title": "September — Returning Comfort & Warm Nights (31°C / 17°C)",
+        "body": "Summer heat eases while golden light returns—great for souks, ceramics workshops, and rooftop dining."
+      },
+      {
+        "s": "autumn",
+        "title": "October — Golden Autumn Sweet Spot (25°C / 13°C)",
+        "body": "Prime season for walking Fes el-Bali, tanneries, and nearby day trips with comfortable temperatures."
+      },
+      {
+        "s": "autumn",
+        "title": "November — Mild Sun & Shoulder-Season Calm (20°C / 9°C)",
+        "body": "Calm atmosphere, fewer crowds, and crisp light across historic medina lanes."
+      },
+      {
+        "s": "winter",
+        "title": "December — Crisp Sunshine & Cozy Riad Evenings (16°C / 5°C)",
+        "body": "Cooler days and festive energy; pack layers for chilly mornings and evenings."
+      }
+    ]
+  },
+  "fr": {
+    "heading": "Guide de Fès mois par mois",
+    "opts": {
+      "all": "Les 12 mois",
+      "spring": "Printemps (Mars – Mai)",
+      "summer": "Été (Juin – Août)",
+      "autumn": "Automne (Sept – Nov)",
+      "winter": "Hiver (Déc – Fév)"
     },
-    es: {
-      heading: "Guía Mes a Mes en Fes",
-      opts: {
-        all: "Los 12 meses",
-        spring: "Primavera (Mar – May)",
-        summer: "Verano (Jun – Ago)",
-        autumn: "Otoño (Sep – Nov)",
-        winter: "Invierno (Dic – Feb)"
+    "rows": [
+      {
+        "s": "winter",
+        "title": "Janvier — Journées fraîches et médina paisible (15 °C / 4 °C)",
+        "body": "Air vif d'hiver et ruelles calmes à Fès el-Bali. Idéal pour visiter la médersa Bou Inania et Nejjarine sans presse, avec des soirées chaleureuses en riad."
       },
-      rows: [
-        { s: "winter", title: "Enero — Sol Nítido y Buenos Precios (18 °C / 6 °C)", body: "Días soleados y noches frescas. Perfecto para museos tranquilos y descuentos del 25 %–35 % en riads tras Año Nuevo." },
-        { s: "winter", title: "Febrero — Almendros en Flor y Tardes Templadas (20 °C / 8 °C)", body: "A mediados de mes suben las máximas y el valle de Ourika luce espectacular con afluencia moderada." },
-        { s: "spring", title: "Marzo — Inicio de Primavera y Jardines (23 °C / 10 °C)", body: "Uno de los mejores meses para caminar por la medina, Jardin Majorelle y لو جاردان Secret." },
-        { s: "spring", title: "Abril — Clima Óptimo y Azahar (25 °C / 12 °C)", body: "Condiciones ideales para palacios, zocos y azoteas. Reserva riad y entradas con antelación." },
-        { s: "spring", title: "Mayo — Días Largos Antes del Calor (28 °C / 14 °C)", body: "Calor seco agradable sin extremos; ideal para combinar medina y atardecer en Agafay." },
-        { s: "summer", title: "Junio — Principio de Verano y Mejores Tarifas (34 °C / 18 °C)", body: "Mediodías calurosos, pero mañanas y noches agradables con precios de alojamiento más bajos." },
-        { s: "summer", title: "Julio — Calor Intenso y Ritmo de Piscina (39 °C / 21 °C)", body: "Visita temprano (08:30–11:30), descansa en el patio con piscina o escapa a la brisa de Essaouira." },
-        { s: "summer", title: "Agosto — Días Calurosos y Ofertas a Final de Mes (39 °C / 21 °C)", body: "Similar a julio; la última semana trae muy buenas tarifas antes de otoño." },
-        { s: "autumn", title: "Septiembre — Vuelta del Confort (33 °C / 18 °C)", body: "El calor disminuye gradualmente y vuelven las cenas agradables en azoteas." },
-        { s: "autumn", title: "Octubre — El Punto Dulce del Otoño (27 °C / 14 °C)", body: "Junto con abril, ofrece tardes de 27 °C, cielos limpios y gran ambiente." },
-        { s: "autumn", title: "Noviembre — Sol Suave y Tranquilidad (22 °C / 10 °C)", body: "Muy buen tiempo para caminar todo el día con menos visitantes que en octubre." },
-        { s: "winter", title: "Diciembre — Sol Invernal y Atlas Nevado (19 °C / 7 °C)", body: "Días luminosos para visitas y ambiente festivo; lleva abrigo para la noche." }
-      ]
+      {
+        "s": "winter",
+        "title": "Février — Brises fraîches et Moyen Atlas (17 °C / 5 °C)",
+        "body": "Soleil doux à la mi-journée pour des excursions vers Ifrane, Azrou ou Meknès, et de vieux souks agréablement calmes."
+      },
+      {
+        "s": "spring",
+        "title": "Mars — Début du printemps et collines fleuries (20 °C / 8 °C)",
+        "body": "L'un des meilleurs mois pour marcher du Mellah jusqu'à Al-Quaraouiyine et admirer le coucher du soleil depuis les tombeaux mérinides."
+      },
+      {
+        "s": "spring",
+        "title": "Avril — Confort printanier idéal (22 °C / 10 °C)",
+        "body": "Températures équilibrées et ciel dégagé. Réservez tôt votre riad et visitez la tannerie Chouara le matin pour une lumière douce."
+      },
+      {
+        "s": "spring",
+        "title": "Mai — Journées ensoleillées avant l'été (26 °C / 13 °C)",
+        "body": "Journées longues et lumineuses avant la forte chaleur, idéales pour combiner monuments de Fès el-Bali, cuisine fassie et balades du soir."
+      },
+      {
+        "s": "summer",
+        "title": "Juin — Chaleur estivale naissante et soirées dorées (31 °C / 17 °C)",
+        "body": "Chaud à midi, mais matins et soirées restent agréables pour les quartiers artisans et les sorties après le coucher du soleil."
+      },
+      {
+        "s": "summer",
+        "title": "Juillet — Forte chaleur et visites matinales (36 °C / 20 °C)",
+        "body": "Partez tôt (08:00–11:30), reposez-vous à l'ombre des riads à midi ou cap sur les cèdres plus frais près d'Ifrane."
+      },
+      {
+        "s": "summer",
+        "title": "Août — Journées chaudes et bons tarifs en fin de mois (36 °C / 20 °C)",
+        "body": "Pic de chaleur dans la vallée ; privilégiez les débuts de matinée, les patios ombragés et les escapades en altitude."
+      },
+      {
+        "s": "autumn",
+        "title": "Septembre — Retour de la douceur et nuits tièdes (31 °C / 17 °C)",
+        "body": "La chaleur recule et la lumière dorée revient : parfait pour les souks, la poterie et les dîners sur les toits."
+      },
+      {
+        "s": "autumn",
+        "title": "Octobre — L'automne doré par excellence (25 °C / 13 °C)",
+        "body": "Haute saison idéale pour arpenter Fès el-Bali, les tanneries et les excursions voisines avec une météo confortable."
+      },
+      {
+        "s": "autumn",
+        "title": "Novembre — Soleil doux et calme de mi-saison (20 °C / 9 °C)",
+        "body": "Ambiance paisible, moins de foule et belle lumière sur les ruelles historiques de la médina."
+      },
+      {
+        "s": "winter",
+        "title": "Décembre — Soleil d'hiver et soirées au riad (16 °C / 5 °C)",
+        "body": "Journées plus fraîches et ambiance animée ; prévoyez des couches pour les matins et soirées."
+      }
+    ]
+  },
+  "es": {
+    "heading": "Guía de Fez mes a mes",
+    "opts": {
+      "all": "Los 12 meses",
+      "spring": "Primavera (Mar – May)",
+      "summer": "Verano (Jun – Ago)",
+      "autumn": "Otoño (Sep – Nov)",
+      "winter": "Invierno (Dic – Feb)"
     },
-    ar: {
-      heading: "دليل مراكش شهراً بشهر",
-      opts: {
-        all: "جميع الأشهر الـ 12",
-        spring: "الربيع (مارس – مايو)",
-        summer: "الصيف (يونيو – أغسطس)",
-        autumn: "الخريف (سبتمبر – نوفمبر)",
-        winter: "الشتاء (ديسمبر – فبراير)"
+    "rows": [
+      {
+        "s": "winter",
+        "title": "Enero — Días frescos y medina tranquila (15 °C / 4 °C)",
+        "body": "Aire fresco de invierno y callejones tranquilos en Fez el-Bali. Ideal para visitar sin prisas la madrasa Bu Inania y Nejjarine, con tardes cálidas en riad."
       },
-      rows: [
-        { s: "winter", title: "يناير — شمس مشرقة وأسعار رياض مخفضة (18 م° / 6 م°)", body: "نهار مشمس وليالٍ باردة؛ مثالي لزيارة المتاحف بهدوء والاستفادة من خصومات 25%–35% على الرياض بعد رأس السنة." },
-        { s: "winter", title: "فبراير — أزهار اللوز ودفء تدريجي (20 م° / 8 م°)", body: "تعتدل الحرارة منتصف الشهر وتبدو وديان الأطلس في أبهى حلة مع ازدحام متوسط." },
-        { s: "spring", title: "مارس — بدايات الربيع وتألق الحدائق (23 م° / 10 م°)", body: "من أفضل الأشهر للتجول في المدينة العتيقة وحديقة ماجوريل والحديقة السرية." },
-        { s: "spring", title: "أبريل — ذروة الاعتدال وعبق الزهر (25 م° / 12 م°)", body: "أجواء مثالية للقصور والأسواق وجلسات الأسطح؛ احجز الرياض والتذاكر مسبقاً." },
-        { s: "spring", title: "مايو — أيام طويلة مشمسة قبل الحر (28 م° / 14 م°)", body: "دفء جاف ومريح يجمع بين استكشاف المدينة وأمسيات صحراء أكفاي." },
-        { s: "summer", title: "يونيو — بداية الصيف وأسعار مناسبة (34 م° / 18 م°)", body: "ترتفع الحرارة ظهراً بينما تبقى الصباحات والأمسيات لطيفة مع أسعار إقامة أقل." },
-        { s: "summer", title: "يوليو — حرارة الصيف وأجواء المسابح (39 م° / 21 م°)", body: "ابدأ الجولات باكراً (08:30–11:30)، واستمتع بمسبح الرياض ظهراً أو برحلة إلى نسيم الصويرة." },
-        { s: "summer", title: "أغسطس — نهار حار وعروض نهاية الصيف (39 م° / 21 م°)", body: "مشابه ليوليو، وتقدم أواخر أغسطس تخفيضات ممتازة قبل موسم الخريف." },
-        { s: "autumn", title: "سبتمبر — عودة الاعتدال تدريجياً (33 م° / 18 م°)", body: "تهدأ الحرارة خلال الشهر وتعود الأجواء المثالية للعشاء في الأسطح." },
-        { s: "autumn", title: "أكتوبر — التوازن الذهبي للخريف (27 م° / 14 م°)", body: "إلى جانب أبريل، يوفر أكتوبر نهاراً معتدلاً حول 27 م° وسماءً صافية وحركة ثقافية نشطة." },
-        { s: "autumn", title: "نوفمبر — شمس لطيفة وهدوء نسبي (22 م° / 10 م°)", body: "طقس مريح للمشي طوال اليوم مع زحام أقل من أكتوبر وليالٍ منعشة." },
-        { s: "winter", title: "ديسمبر — شمس شتوية وإطلالة الأطلس (19 م° / 7 م°)", body: "أيام مشمسة للاستكشاف وأجواء احتفالية نهاية العام؛ احمل معطفاً للمساء." }
-      ]
-    }
-  };
+      {
+        "s": "winter",
+        "title": "Febrero — Brisas frescas y vistas al Atlas Medio (17 °C / 5 °C)",
+        "body": "Sol suave al mediodía para excursiones a Ifrane, Azru o Mequinez, y zocos históricos con poca afluencia."
+      },
+      {
+        "s": "spring",
+        "title": "Marzo — Inicio de primavera y laderas floridas (20 °C / 8 °C)",
+        "body": "Uno de los mejores meses para caminar desde la Mellah hasta Al-Quaraouiyine y ver el atardecer en las tumbas meriníes."
+      },
+      {
+        "s": "spring",
+        "title": "Abril — Confort primaveral óptimo (22 °C / 10 °C)",
+        "body": "Temperaturas equilibradas y cielos despejados. Reserva el riad con antelación y visita la curtiduría Chouara por la mañana con luz suave."
+      },
+      {
+        "s": "spring",
+        "title": "Mayo — Días soleados antes del verano (26 °C / 13 °C)",
+        "body": "Días largos y luminosos antes del calor intenso, ideales para combinar monumentos de Fez el-Bali, cocina fasí y paseos al atardecer."
+      },
+      {
+        "s": "summer",
+        "title": "Junio — Calor inicial y atardeceres dorados (31 °C / 17 °C)",
+        "body": "Calor al mediodía, aunque mañanas y tardes siguen siendo agradables para talleres artesanales y planes tras el atardecer."
+      },
+      {
+        "s": "summer",
+        "title": "Julio — Calor intenso y madrugadas activas (36 °C / 20 °C)",
+        "body": "Empieza temprano (08:00–11:30), descansa a la sombra del riad al mediodía o sube a los cedros más frescos cerca de Ifrane."
+      },
+      {
+        "s": "summer",
+        "title": "Agosto — Días calurosos y ofertas a fin de mes (36 °C / 20 °C)",
+        "body": "Pico de calor en el valle; prioriza primeras horas, patios frescos y escapadas a la montaña."
+      },
+      {
+        "s": "autumn",
+        "title": "Septiembre — Vuelve el confort y noches templadas (31 °C / 17 °C)",
+        "body": "Baja el calor y vuelve la luz dorada: ideal para zocos, cerámica y cenas en azoteas."
+      },
+      {
+        "s": "autumn",
+        "title": "Octubre — Otoño dorado ideal (25 °C / 13 °C)",
+        "body": "Temporada excelente para recorrer Fez el-Bali, las curtidurías y excursiones cercanas con clima cómodo."
+      },
+      {
+        "s": "autumn",
+        "title": "Noviembre — Sol suave y calma de temporada media (20 °C / 9 °C)",
+        "body": "Ambiente sereno, menos multitudes y luz limpia en las calles históricas de la medina."
+      },
+      {
+        "s": "winter",
+        "title": "Diciembre — Sol nítido y tardes acogedoras en el riad (16 °C / 5 °C)",
+        "body": "Días más frescos y buen ambiente; lleva capas para mañanas y noches."
+      }
+    ]
+  },
+  "ar": {
+    "heading": "دليل فاس شهراً بشهر",
+    "opts": {
+      "all": "جميع الأشهر (12)",
+      "spring": "الربيع (مارس – مايو)",
+      "summer": "الصيف (يونيو – أغسطس)",
+      "autumn": "الخريف (سبتمبر – نوفمبر)",
+      "winter": "الشتاء (ديسمبر – فبراير)"
+    },
+    "rows": [
+      {
+        "s": "winter",
+        "title": "يناير — أيام باردة وهدوء في المدينة (15° / 4°)",
+        "body": "هواء شتوي منعش وأزقة هادئة في فاس البالي. مثالي لزيارات هادئة إلى مدرسة بو عنانية والنجارين، مع أمسيات دافئة داخل رياضات مُدفأة."
+      },
+      {
+        "s": "winter",
+        "title": "فبراير — نسائم لطيفة وإطلالات الأطلس المتوسط (17° / 5°)",
+        "body": "شمس الظهيرة اللطيفة تناسب رحلات اليوم الواحد إلى إفران أو أزرو أو مكناس، والأسواق القديمة أقل ازدحاماً بشكل مريح."
+      },
+      {
+        "s": "spring",
+        "title": "مارس — بداية الربيع ومرتفعات مزهرة (20° / 8°)",
+        "body": "من أفضل الأشهر للمشي من الملاح إلى جامعة القرويين ومشاهدة الغروب من قبور المرينيين."
+      },
+      {
+        "s": "spring",
+        "title": "أبريل — اعتدال ربيعي مثالي (22° / 10°)",
+        "body": "درجات حرارة متوازنة وسماء صافية. يُنصح بحجز الرياض مبكراً وزيارة دار الدباغة شوارة صباحاً لإضاءة ناعمة مناسبة للتصوير."
+      },
+      {
+        "s": "spring",
+        "title": "مايو — أيام مشمسة قبل حرارة الصيف (26° / 13°)",
+        "body": "أيام طويلة ومشرقة قبل ذروة الصيف، مثالية للجمع بين معالم فاس البالي والمطبخ الفاسي والنزهات المسائية."
+      },
+      {
+        "s": "summer",
+        "title": "يونيو — بداية دفء الصيف وأمسيات ذهبية (31° / 17°)",
+        "body": "حار ظهراً لكن الصباح والمساء يبقيان مناسبين للأحياء الحرفية والتجارب المحلية بعد الغروب."
+      },
+      {
+        "s": "summer",
+        "title": "يوليو — ذروة الحر وجولات الصباح الباكر (36° / 20°)",
+        "body": "ابدأ مبكراً (08:00–11:30)، واسترح في ظلال الرياض ظهراً أو توجّه إلى غابات الأرز المعتدلة قرب إفران."
+      },
+      {
+        "s": "summer",
+        "title": "أغسطس — أيام حارة وعروض نهاية الشهر (36° / 20°)",
+        "body": "ذروة الحر في الوادي؛ ركّز على الساعات الأولى من الصباح والأفنية الظليلة ورحلات المرتفعات."
+      },
+      {
+        "s": "autumn",
+        "title": "سبتمبر — عودة الاعتدال وليالٍ لطيفة (31° / 17°)",
+        "body": "تخف حرارة الصيف وتعود الإضاءة الذهبية؛ مناسب للأسواق والخزف وعشاء الأسطح."
+      },
+      {
+        "s": "autumn",
+        "title": "أكتوبر — خريف ذهبي مثالي (25° / 13°)",
+        "body": "موسم مثالي لاستكشاف فاس البالي والمدابغ والرحلات القريبة بأجواء مريحة."
+      },
+      {
+        "s": "autumn",
+        "title": "نوفمبر — شمس لطيفة وهدوء الموسم الانتقالي (20° / 9°)",
+        "body": "أجواء هادئة وزحام أقل وإضاءة صافية في أزقة المدينة العتيقة."
+      },
+      {
+        "s": "winter",
+        "title": "ديسمبر — شمس شتوية وأمسيات دافئة في الرياض (16° / 5°)",
+        "body": "أيام أكثر برودة وأجواء حيوية؛ يُستحسن ارتداء طبقات للصباح والمساء."
+      }
+    ]
+  }
+};
 
   function getLang() {
     var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();

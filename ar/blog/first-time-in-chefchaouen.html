@@ -1243,6 +1243,18 @@
         badge: "أدلة المدن",
         title: "شفشاون في يومين: برنامج عملي لـ 48 ساعة",
         desc: "كيف تقضي يومين هادئين في شفشاون بين الأزقة الزرقاء وإطلالات الغروب والرحلات القريبة."
+      },
+      {
+        slug: "photography",
+        badge: "أدلة المدن",
+        title: "دليل تصوير شفشاون: الضوء والأزقة الزرقاء والذوق المحلي",
+        desc: "كيف تصور شفشاون بعين طبيعية مع ضوء الجبل والأزقة الزرقاء الضيقة والزوايا الهادئة."
+      },
+      {
+        slug: "why-is-chefchaouen-blue",
+        badge: "أدلة المدن",
+        title: "لماذا شفشاون زرقاء؟ الروايات والفرضيات وروح المكان",
+        desc: "تعرّف على الروايات والخلفيات العملية والحياة اليومية التي تمنح جدران شفشاون الزرقاء طابعها الخاص."
       }
     ]
   };
@@ -1258,6 +1270,18 @@
     return /^(en|fr|es|ar)$/.test(hl) ? hl : "en";
   }
 
+  function matchFallbackCard(href, idx, cardsList) {
+    var h = (href || "").toLowerCase();
+    for (var i = 0; i < cardsList.length; i++) {
+      if (h.indexOf(cardsList[i].slug) !== -1) return cardsList[i];
+    }
+    if (h.indexOf("photo") !== -1) return cardsList[2] || null;
+    if (h.indexOf("blue") !== -1) return cardsList[3] || null;
+    if (h.indexOf("2-days") !== -1) return cardsList[1] || null;
+    if (h.indexOf("akchour") !== -1) return cardsList[0] || null;
+    return cardsList[idx] || null;
+  }
+
   function syncPage(forcedLang) {
     var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
     var isRtl = lang === "ar";
@@ -1265,7 +1289,7 @@
     var REL = window.REL;
     var pack = D && (D[lang] || D.en);
 
-    // 1. Encadre vert (badge, titre, puces)
+    // 1. Encadre vert
     var gPack = GREEN_FALLBACK[lang];
     if (gPack) {
       document.querySelectorAll("section, div").forEach(function (box) {
@@ -1336,22 +1360,17 @@
           var r = REL[i];
           if ((r.slug && href.indexOf(r.slug) !== -1) || (r.href && href.indexOf(r.href) !== -1)) { entry = r; break; }
         }
-        if (!entry) entry = REL[idx] || null;
       }
 
-      if (entry) {
+      if (entry && entry.title && (lang !== "ar" || !/Chefchaouen/i.test(entry.title.ar || ""))) {
         var t = card.querySelector(".mtm-rel-title, h3");
-        if (t && entry.title) t.textContent = entry.title[lang] || entry.title.en || t.textContent;
+        if (t) t.textContent = entry.title[lang] || entry.title.en || t.textContent;
         var b = card.querySelector("[data-rel-badge], .mtm-rel-badge, span.rounded-full, span.uppercase");
         if (b && entry.badge) b.textContent = entry.badge[lang] || entry.badge.en || b.textContent;
         var d = card.querySelector("p");
         if (d && entry.desc) d.textContent = entry.desc[lang] || entry.desc.en || d.textContent;
       } else if (lang === "ar") {
-        var fb = null;
-        for (var k = 0; k < REL_AR_FALLBACK.cards.length; k++) {
-          if (href.indexOf(REL_AR_FALLBACK.cards[k].slug) !== -1) { fb = REL_AR_FALLBACK.cards[k]; break; }
-        }
-        if (!fb) fb = REL_AR_FALLBACK.cards[idx] || null;
+        var fb = matchFallbackCard(href, idx, REL_AR_FALLBACK.cards);
         if (fb) {
           var t2 = card.querySelector(".mtm-rel-title, h3");
           if (t2) t2.textContent = fb.title;

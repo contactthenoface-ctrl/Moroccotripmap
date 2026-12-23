@@ -1220,6 +1220,33 @@
     }
   };
 
+  var FAQ_AR_FALLBACK = [
+    ["كم يوماً يجب أن أقضي في شفشاون في زيارتي الأولى؟", "يكفي غالباً يومان إلى ثلاثة أيام لاستكشاف المدينة الزرقاء بهدوء مع رحلة قصيرة إلى أقشور."],
+    ["هل شفشاون آمنة للمسافرين منفردين وللزوار الجدد؟", "نعم، تُعدّ عموماً آمنة ومريحة، مع الالتزام بالاحتياطات المعتادة في الأزقة ليلاً."],
+    ["هل أحجز رياضاً داخل المدينة العتيقة أم فندقاً خارجها؟", "الرياض يمنح تجربة محلية مميزة، بينما يسهل الفندق الخارجي الوصول بالسيارة وحمل الحقائب."],
+    ["هل أحتاج إلى نقود نقدية أم يمكن الدفع بالبطاقة في كل مكان؟", "يُفضّل الاحتفاظ بالدرهم المغربي نقداً للمقاهي الصغيرة والأسواق والنقل، رغم توفر البطاقات في بعض الأماكن."]
+  ];
+
+  var REL_AR_FALLBACK = {
+    sub: "تصفح أدلة أخرى مخصصة لهذه المدينة بصور مناسبة للموضوع.",
+    cta: "اقرأ الدليل ←",
+    badge: "أدلة المدن",
+    cards: [
+      {
+        slug: "akchour-waterfalls-hike",
+        badge: "الطبيعة والمشي",
+        title: "مسار شلالات أقشور من شفشاون: دليل متكامل للوادي وقنطرة الله",
+        desc: "دليل المشي إلى شلالات أقشور وقنطرة الله انطلاقاً من شفشاون داخل منتزه تلاسمطان: النقل والمسارات والتجهيز."
+      },
+      {
+        slug: "chefchaouen-in-2-days",
+        badge: "أدلة المدن",
+        title: "شفشاون في يومين: برنامج عملي لـ 48 ساعة",
+        desc: "كيف تقضي يومين هادئين في شفشاون بين الأزقة الزرقاء وإطلالات الغروب والرحلات القريبة."
+      }
+    ]
+  };
+
   function detectLang() {
     var m = (window.location.pathname || "").match(/\/(en|fr|es|ar)\//);
     if (m) return m[1];
@@ -1246,74 +1273,104 @@
         if (cls.indexOf("bg-vert") !== -1 && box.querySelector("ul")) {
           box.setAttribute("dir", isRtl ? "rtl" : "ltr");
           box.style.textAlign = isRtl ? "right" : "left";
+          box.querySelectorAll("span, p, div").forEach(function (el) {
+            if (el.children.length === 0 && /ON-THE-GROUND ADVICE|CONSEILS SUR LE TERRAIN|CONSEJOS PRÁCTICOS|نصائح ميدانية/i.test(el.textContent || "")) {
+              el.textContent = gPack.badge;
+            }
+          });
           var h2 = box.querySelector("h2, h3");
           if (h2 && (!pack || !pack.green_title)) h2.textContent = gPack.title;
-          var lis = box.querySelectorAll("ul li");
-          lis.forEach(function (li, i) {
+          box.querySelectorAll("ul li").forEach(function (li, i) {
             if (gPack.items[i]) li.textContent = gPack.items[i];
           });
         }
       });
     }
 
-    // 2. FAQ depuis D[lang].faq_items
-    if (pack && Array.isArray(pack.faq_items)) {
+    // 2. FAQ
+    var faqItems = (pack && Array.isArray(pack.faq_items) && pack.faq_items.length)
+      ? pack.faq_items
+      : (lang === "ar" ? FAQ_AR_FALLBACK : null);
+    if (faqItems) {
       document.querySelectorAll("[data-focus-card]").forEach(function (card, idx) {
-        var item = pack.faq_items[idx];
+        var item = faqItems[idx];
         if (!item) return;
         var btn = card.querySelector("[data-focus-toggle]");
         if (btn) btn.textContent = item[0];
         var p = card.querySelector("[data-focus-panel] p");
-        if (p) p.textContent = item[1];
+        if (p && item[1]) p.textContent = item[1];
       });
     }
 
     // 3. Guides meme ville + RTL
     var relSub = document.getElementById("mtm-rel-sub");
-    if (pack && relSub && pack.rel_sub) relSub.textContent = pack.rel_sub;
-    if (pack && pack.rel_cta) {
+    if (relSub) {
+      if (pack && pack.rel_sub) relSub.textContent = pack.rel_sub;
+      else if (lang === "ar") relSub.textContent = REL_AR_FALLBACK.sub;
+    }
+
+    var ctaText = (pack && pack.rel_cta) || (lang === "ar" ? REL_AR_FALLBACK.cta : null);
+    if (ctaText) {
       document.querySelectorAll(".mtm-rel-cta").forEach(function (cta) {
-        cta.textContent = pack.rel_cta;
+        cta.textContent = ctaText;
       });
     }
 
-    if (Array.isArray(REL)) {
-      var rawCards = [];
-      document.querySelectorAll("a, article, div").forEach(function (el) {
-        if (el.querySelector && el.querySelector(".mtm-rel-cta") && (el.querySelector(".mtm-rel-title") || el.querySelector("h3"))) {
-          rawCards.push(el);
-        }
-      });
-      var cards = rawCards.filter(function (el, i) {
-        return !rawCards.some(function (other, j) { return i !== j && el.contains(other); }) && rawCards.indexOf(el) === i;
-      });
-      cards.forEach(function (card, idx) {
-        var link = card.matches && card.matches("a[href]") ? card : (card.querySelector && card.querySelector("a[href]"));
-        var href = (link && link.getAttribute("href")) || "";
-        var entry = null;
+    var rawCards = [];
+    document.querySelectorAll("a, article, div").forEach(function (el) {
+      if (el.querySelector && el.querySelector(".mtm-rel-cta") && (el.querySelector(".mtm-rel-title") || el.querySelector("h3"))) {
+        rawCards.push(el);
+      }
+    });
+    var cards = rawCards.filter(function (el, i) {
+      return !rawCards.some(function (other, j) { return i !== j && el.contains(other); }) && rawCards.indexOf(el) === i;
+    });
+
+    cards.forEach(function (card, idx) {
+      var link = card.matches && card.matches("a[href]") ? card : (card.querySelector && card.querySelector("a[href]"));
+      var href = (link && link.getAttribute("href")) || "";
+      var entry = null;
+
+      if (Array.isArray(REL)) {
         for (var i = 0; i < REL.length; i++) {
           var r = REL[i];
           if ((r.slug && href.indexOf(r.slug) !== -1) || (r.href && href.indexOf(r.href) !== -1)) { entry = r; break; }
         }
         if (!entry) entry = REL[idx] || null;
-        if (entry) {
-          var t = card.querySelector(".mtm-rel-title, h3");
-          if (t && entry.title) t.textContent = entry.title[lang] || entry.title.en || t.textContent;
-          var b = card.querySelector("[data-rel-badge], .mtm-rel-badge, span.rounded-full, span.uppercase");
-          if (b && entry.badge) b.textContent = entry.badge[lang] || entry.badge.en || b.textContent;
-          var d = card.querySelector("p");
-          if (d && entry.desc) d.textContent = entry.desc[lang] || entry.desc.en || d.textContent;
+      }
+
+      if (entry) {
+        var t = card.querySelector(".mtm-rel-title, h3");
+        if (t && entry.title) t.textContent = entry.title[lang] || entry.title.en || t.textContent;
+        var b = card.querySelector("[data-rel-badge], .mtm-rel-badge, span.rounded-full, span.uppercase");
+        if (b && entry.badge) b.textContent = entry.badge[lang] || entry.badge.en || b.textContent;
+        var d = card.querySelector("p");
+        if (d && entry.desc) d.textContent = entry.desc[lang] || entry.desc.en || d.textContent;
+      } else if (lang === "ar") {
+        var fb = null;
+        for (var k = 0; k < REL_AR_FALLBACK.cards.length; k++) {
+          if (href.indexOf(REL_AR_FALLBACK.cards[k].slug) !== -1) { fb = REL_AR_FALLBACK.cards[k]; break; }
         }
-        card.setAttribute("dir", isRtl ? "rtl" : "ltr");
-        card.style.textAlign = isRtl ? "right" : "left";
-      });
-    }
+        if (!fb) fb = REL_AR_FALLBACK.cards[idx] || null;
+        if (fb) {
+          var t2 = card.querySelector(".mtm-rel-title, h3");
+          if (t2) t2.textContent = fb.title;
+          var b2 = card.querySelector("[data-rel-badge], .mtm-rel-badge, span.rounded-full, span.uppercase");
+          if (b2) b2.textContent = fb.badge;
+          var d2 = card.querySelector("p");
+          if (d2) d2.textContent = fb.desc;
+        }
+      }
+
+      card.setAttribute("dir", isRtl ? "rtl" : "ltr");
+      card.style.textAlign = isRtl ? "right" : "left";
+    });
   }
 
   function run() {
     syncPage();
     setTimeout(syncPage, 160);
-    setTimeout(syncPage, 600);
+    setTimeout(syncPage, 650);
   }
 
   window.addEventListener("languageChanged", function (ev) {

@@ -959,6 +959,21 @@
     return /^(en|fr|es|ar)$/.test(htmlLang) ? htmlLang : "en";
   }
 
+  function findRelEntry(card, idx, REL) {
+    if (!Array.isArray(REL) || !REL.length) return null;
+    var link = card.matches && card.matches("a[href]") ? card : (card.querySelector && card.querySelector("a[href]"));
+    var href = (link && link.getAttribute("href")) || "";
+    if (href) {
+      for (var i = 0; i < REL.length; i++) {
+        var r = REL[i];
+        if ((r.slug && href.indexOf(r.slug) !== -1) || (r.href && href.indexOf(r.href) !== -1)) {
+          return r;
+        }
+      }
+    }
+    return REL[idx] || REL[REL.length - 1] || null;
+  }
+
   function syncAkchourSections(forcedLang) {
     var lang = /^(en|fr|es|ar)$/.test(forcedLang || "") ? forcedLang : detectLang();
     var isRtl = lang === "ar";
@@ -1012,37 +1027,31 @@
       if (pack.rel_cta) cta.textContent = pack.rel_cta;
     });
 
-    // 4. Toutes les cartes REL + RTL
-    var cards = [];
+    // 4. Toutes les cartes REL (matching par slug/href + fallback) + RTL
+    var rawCards = [];
     document.querySelectorAll("a, article, div").forEach(function (el) {
       if (el.querySelector && el.querySelector(".mtm-rel-cta") && (el.querySelector(".mtm-rel-title") || el.querySelector("h3"))) {
-        if (el.tagName === "A" || (el.parentElement && !el.parentElement.querySelector(".mtm-rel-cta"))) {
-          cards.push(el);
-        }
+        rawCards.push(el);
       }
     });
-    // Dedupliquer en gardant l'element le plus proche de la carte
-    var uniqueCards = [];
-    cards.forEach(function (el) {
-      var hasChildCard = cards.some(function (other) { return other !== el && el.contains(other); });
-      if (!hasChildCard && uniqueCards.indexOf(el) === -1) uniqueCards.push(el);
+    var cards = rawCards.filter(function (el, i) {
+      var hasNested = rawCards.some(function (other, j) { return i !== j && el.contains(other); });
+      return !hasNested && rawCards.indexOf(el) === i;
     });
 
-    if (Array.isArray(REL)) {
-      uniqueCards.forEach(function (card, idx) {
-        var entry = REL[idx];
-        if (!entry) return;
+    cards.forEach(function (card, idx) {
+      var entry = findRelEntry(card, idx, REL);
+      if (entry) {
         var titleEl = card.querySelector(".mtm-rel-title, h3");
         if (titleEl && entry.title) titleEl.textContent = entry.title[lang] || entry.title.en || titleEl.textContent;
         var badgeEl = card.querySelector("[data-rel-badge], .mtm-rel-badge, span.rounded-full, span.uppercase");
         if (badgeEl && entry.badge) badgeEl.textContent = entry.badge[lang] || entry.badge.en || badgeEl.textContent;
         var descEl = card.querySelector("p");
         if (descEl && entry.desc) descEl.textContent = entry.desc[lang] || entry.desc.en || descEl.textContent;
-
-        card.setAttribute("dir", isRtl ? "rtl" : "ltr");
-        card.style.textAlign = isRtl ? "right" : "left";
-      });
-    }
+      }
+      card.setAttribute("dir", isRtl ? "rtl" : "ltr");
+      card.style.textAlign = isRtl ? "right" : "left";
+    });
 
     if (relSub) {
       var grid = relSub.closest("section, div");
@@ -1055,14 +1064,14 @@
 
   function runDelayed() {
     syncAkchourSections();
-    setTimeout(syncAkchourSections, 140);
-    setTimeout(syncAkchourSections, 550);
+    setTimeout(syncAkchourSections, 150);
+    setTimeout(syncAkchourSections, 600);
   }
 
   window.addEventListener("languageChanged", function (ev) {
     var nextLang = ev && ev.detail && ev.detail.lang;
     syncAkchourSections(nextLang);
-    setTimeout(function () { syncAkchourSections(nextLang); }, 220);
+    setTimeout(function () { syncAkchourSections(nextLang); }, 250);
   });
 
   if (document.readyState === "loading") {

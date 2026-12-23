@@ -955,5 +955,44 @@
   }
 })();
 </script>
+<style id="mtm-mobile-cats-layout">
+#mobile-menu [data-categories-panel],
+#mobile-menu .categories-submenu,
+#mobile-menu .mobile-categories-list,
+#mobile-menu [id*="cat"][id*="panel"],
+#mobile-menu [id*="cat"][id*="menu"],
+#mobile-menu [id*="cat"][id*="sub"],
+[data-mobile-menu] [data-categories-panel],
+.mobile-menu ul[class*="cat"],
+#mobile-menu ul {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.35rem !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+}
+#mobile-menu ul li,
+[data-mobile-menu] ul li,
+.mobile-menu ul li {
+  display: block !important;
+  width: 100% !important;
+}
+#mobile-menu ul li a,
+#mobile-menu ul li button,
+[data-mobile-menu] ul li a,
+[data-mobile-menu] ul li button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.6rem !important;
+  width: 100% !important;
+  padding: 0.55rem 0.75rem !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+}
+</style>
 </body>
 </html>

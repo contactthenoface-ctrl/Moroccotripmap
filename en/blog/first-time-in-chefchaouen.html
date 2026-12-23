@@ -996,5 +996,23 @@
 </script>
 <script>(function(){var lc=(document.documentElement.lang||"en").slice(0,2);if(typeof syncChefFaq==="function")syncChefFaq(lc);})();</script>
 
+<script id="mtm-lang-dd-guard">
+(function () {
+  if (window.__mtmLangDdGuard) return;
+  window.__mtmLangDdGuard = true;
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("#lang-menu-button");
+    var dd = document.getElementById("lang-menu-dropdown");
+    if (!btn || !dd) return;
+    setTimeout(function () {
+      if (dd.classList.contains("hidden")) {
+        dd.classList.remove("hidden");
+        dd.style.display = "block";
+        dd.style.zIndex = "9999";
+      }
+    }, 0);
+  }, false);
+})();
+</script>
 </body>
 </html>

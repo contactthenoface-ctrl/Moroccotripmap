@@ -8,7 +8,6 @@ LANGS = ["en", "fr", "es", "ar"]
 BASE_URL = "https://contactthenoface-ctrl.github.io/Moroccotripmap"
 
 MAPPING = {
-    "best-time-to-visit-fes": "best_time_fes",
     "agadir-food-guide": "agadir_food_guide",
     "al-hoceima-food-guide": "al_hoceima_food_guide",
     "asilah-food-guide": "asilah_food_guide",

@@ -330,20 +330,12 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-4" data-i18n="best_time_fes.months_guide.heading">Month-by-Month Fes Guide</h2>
           <div class="mb-6">
             <select id="fes-month-filter" class="w-full px-4 py-3 rounded-xl border border-sable/25 bg-creme/40 text-sombre font-medium focus:outline-none focus:border-vert">
-              <option value="all" data-i18n="best_time_fes.months_guide.all_months">All 12 Months</option>
-              <option value="jan">January</option>
-              <option value="feb">February</option>
-              <option value="mar">March</option>
-              <option value="apr">April</option>
-              <option value="may">May</option>
-              <option value="jun">June</option>
-              <option value="jul">July</option>
-              <option value="aug">August</option>
-              <option value="sep">September</option>
-              <option value="oct">October</option>
-              <option value="nov">November</option>
-              <option value="dec">December</option>
-            </select>
+              <option value="all">All 12 Months</option>
+              <option value="spring">Spring</option>
+              <option value="summer">Summer</option>
+              <option value="autumn">Autumn</option>
+              <option value="winter">Winter</option>
+            
           </div>
           <div class="space-y-4">
             <div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none"><span data-i18n="best_time_fes.months_guide.jan_t">January — Cool Days &amp; Quiet Medina (15°C / 4°C)</span></button><div data-focus-panel style="display:none"><p data-i18n="best_time_fes.months_guide.jan_d" class="px-5 pb-4 pt-3 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">Crisp winter air and quiet lanes across Fes el-Bali. Ideal for unhurried visits to Bou Inania Madrasa and Nejjarine, plus cozy evenings inside heated riads.</p>
@@ -1212,7 +1204,7 @@
 
   function renderMonths() {
     var box = document.getElementById("bt-months-container");
-    var sel = document.getElementById("bt-season-filter");
+    var sel = (document.getElementById("bt-season-filter") || document.getElementById("fes-month-filter"));
     var h2 = document.getElementById("bt-month-heading");
     if (!box) return;
 
@@ -1263,7 +1255,7 @@
   function boot() {
     rotateContentHero();
     renderMonths();
-    var sel = document.getElementById("bt-season-filter");
+    var sel = (document.getElementById("bt-season-filter") || document.getElementById("fes-month-filter"));
     if (sel && !sel.dataset.btBound) {
       sel.dataset.btBound = "1";
       sel.addEventListener("change", renderMonths);

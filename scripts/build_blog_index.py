@@ -236,7 +236,8 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
         if isinstance(a, dict) and "translations" in a:
             tr = a["translations"].get(lang) or a["translations"].get("en") or next(iter(a["translations"].values()), {})
             a = {**a, "title": tr.get("title", a.get("title", "")), "excerpt": tr.get("excerpt", a.get("excerpt", "")), "read_time": tr.get("read_time", a.get("read_time", ""))}
-        loc = a["i18n"].get(lang) or a["i18n"]["fr"]
+        i18n_map = a.get("i18n") or a.get("translations") or {}
+        loc = i18n_map.get(lang) or i18n_map.get("en") or i18n_map.get("fr") or next(iter(i18n_map.values()), {})
         cards_data.append({
             "slug": a["slug"],
             "href": f"{a['slug']}.html",
@@ -415,12 +416,15 @@ def main():
                         "date": it.get("date", ""),
                         "hero": it.get("hero", "/Moroccotripmap/images/logo.webp"),
                         "translations": {},
+                        "i18n": {},
                     })
-                    entry["translations"][lang_code] = {
+                    tr_item = {
                         "title": it.get("title", slug),
                         "excerpt": it.get("excerpt", ""),
                         "read_time": it.get("read_time", ""),
                     }
+                    entry["translations"][lang_code] = tr_item
+                    entry["i18n"][lang_code] = tr_item
             articles = []
             for slug, entry in by_slug.items():
                 tr = entry["translations"]
@@ -447,6 +451,7 @@ def main():
                     "excerpt": tr_en.get("excerpt", ""),
                     "read_time": tr_en.get("read_time", ""),
                     "translations": tr if isinstance(tr, dict) else {},
+                    "i18n": tr if isinstance(tr, dict) else {},
                 })
     else:
         articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))

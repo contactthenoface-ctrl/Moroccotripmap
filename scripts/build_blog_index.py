@@ -172,7 +172,7 @@ def extract_shell(ref_text: str):
 
 def fix_blog_links(html: str, prefix: str, lang: str) -> str:
     target = f"{prefix}/{lang}/blog/" if lang else f"{prefix}/blog/"
-    html = re.sub(r'href=["\'](?:\./|\.\./)*(?:fr|en|es|ar)?/?blog/?(?:index\.html)?["\']', f'href="{target}"', html)
+    html = re.sub(r'href=["\'](?:\.\./)*(?:fr|en|es|ar)?/?blog/?(?:index\.html)?["\']', f'href="{target}"', html)
     return html
 
 def strip_switch_language(block: str) -> str:
@@ -224,7 +224,7 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
     header_html = re.sub(r"""onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']""", r'data-lang="\1"', rewrite_rel_paths(ref_header, prefix), flags=re.I)
     drawer_html = fix_blog_links(strip_switch_language(rewrite_rel_paths(ref_drawer, prefix)), prefix, lang)
     drawer_html = fix_blog_links(strip_switch_language(rewrite_rel_paths(ref_drawer, prefix)), prefix, lang)
-    footer_html = rewrite_rel_paths(ref_footer, prefix)
+    footer_html = fix_blog_links(rewrite_rel_paths(ref_footer, prefix), prefix, lang)
 
     payload = json.dumps({
         "lang": lang,
@@ -329,6 +329,36 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
     document.querySelectorAll('a[href$="/blog/"], a[href$="/blog"], a[href="blog/"], a[href="blog"]').forEach((a) => {{
       a.setAttribute("href", `${{data.base}}/${{data.lang}}/blog/`);
     }});
+    if (!window.__mtmMenuBound) {{
+      window.__mtmMenuBound = true;
+      const langBtn = document.getElementById("lang-menu-button");
+      const langDrop = document.getElementById("lang-menu-dropdown");
+      const mobBtn = document.getElementById("mobile-menu-button");
+      const mobMenu = document.getElementById("mobile-menu");
+      if (langBtn && langDrop) {{
+        langBtn.addEventListener("click", (e) => {{
+          e.stopPropagation();
+          langDrop.classList.toggle("hidden");
+        }});
+      }}
+      if (mobBtn && mobMenu) {{
+        mobBtn.addEventListener("click", (e) => {{
+          e.stopPropagation();
+          mobMenu.classList.toggle("hidden");
+        }});
+      }}
+      document.addEventListener("click", () => {{
+        if (langDrop) langDrop.classList.add("hidden");
+      }});
+      document.querySelectorAll("[data-lang]").forEach((btn) => {{
+        btn.addEventListener("click", () => {{
+          const targetLang = btn.getAttribute("data-lang");
+          if (targetLang) {{
+            window.location.href = `${{data.base}}/${{targetLang}}/blog/`;
+          }}
+        }});
+      }});
+    }}
     document.querySelectorAll("[data-i18n]").forEach((el) => {{
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];

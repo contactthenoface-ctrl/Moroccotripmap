@@ -173,12 +173,11 @@ def extract_shell(ref_text: str):
 def fix_blog_links(html: str, prefix: str, lang: str) -> str:
     target = f"{prefix}/{lang}/blog/" if lang else f"{prefix}/blog/"
     html = re.sub(
-        r'href=["\'](?:\./|\.\./)*(?:fr|en|es|ar)?/?blog(?:/index\.html|/)?["\']',
+        r'href=["\'](?:https?://[^"\']+)?(?:/Moroccotripmap)?/?(?:\./|\.\./)*(?:fr|en|es|ar)?/?blog(?:/index\.html|/)?["\']',
         f'href="{target}"',
         html,
     )
     return html
-
 def strip_switch_language(block: str) -> str:
     return re.sub(r'onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']', r'data-lang="\1"', block, flags=re.I)
 
@@ -485,7 +484,47 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
       render();
     }});
 
-    searchEl.addEventListener("input", render);
+    
+      if (!window.__mtmBlogNavBound) {
+        window.__mtmBlogNavBound = true;
+        document.addEventListener("click", (e) => {
+          const langBtn = e.target.closest("#lang-menu-button, [data-lang-toggle]");
+          const langDrop = document.getElementById("lang-menu-dropdown");
+          const mobBtn = e.target.closest("#mobile-menu-button, [data-mobile-menu-toggle]");
+          const mobMenu = document.getElementById("mobile-menu");
+
+          const langChoice = e.target.closest("[data-lang]");
+          if (langChoice) {
+            e.preventDefault();
+            const code = langChoice.getAttribute("data-lang");
+            const base = (data && data.base) ? data.base : "/Moroccotripmap";
+            if (code) window.location.href = `${base}/${code}/blog/`;
+            return;
+          }
+
+          if (langBtn && langDrop) {
+            e.preventDefault();
+            e.stopPropagation();
+            langDrop.classList.toggle("hidden");
+            if (mobMenu) mobMenu.classList.add("hidden");
+            return;
+          }
+
+          if (mobBtn && mobMenu) {
+            e.preventDefault();
+            e.stopPropagation();
+            mobMenu.classList.toggle("hidden");
+            if (langDrop) langDrop.classList.add("hidden");
+            return;
+          }
+
+          if (langDrop && !e.target.closest("#lang-menu-dropdown")) {
+            langDrop.classList.add("hidden");
+          }
+        }, true);
+      }
+
+      searchEl.addEventListener("input", render);
     cityEl.addEventListener("change", render);
     render();
   }})();

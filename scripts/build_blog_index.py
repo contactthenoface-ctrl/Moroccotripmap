@@ -387,7 +387,8 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
         }});
       }}
   </script>
-  <script src="{prefix}/js/blog-nav.js"></script>
+  <script src="{prefix}/js/blog-index.js"></script>
+<script src="{prefix}/js/blog-nav.js"></script>
 </body>
 </html>
 """

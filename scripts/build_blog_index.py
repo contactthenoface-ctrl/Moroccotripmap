@@ -238,7 +238,6 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(cfg['title'])}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="{prefix}/css/style.css" />
   {extra_head}
 </head>

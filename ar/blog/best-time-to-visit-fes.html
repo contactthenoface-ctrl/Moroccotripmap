@@ -1205,33 +1205,17 @@
   }
 
   function renderMonths() {
-
-  (function scrubDuplicateEnPanels() {
-    var lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
-    if (lang.indexOf("ar") !== 0) return;
-    document.querySelectorAll("[data-focus-panel]").forEach(function (panel) {
-      var ps = panel.querySelectorAll("p");
-      if (ps.length > 1) {
-        for (var i = 1; i < ps.length; i++) ps[i].remove();
-      }
-      panel.querySelectorAll("a").forEach(function (a) {
-        var t = (a.textContent || "").trim();
-        if (/^[A-Za-z0-9\s\-'’.,]+$/.test(t) && panel.textContent.match(/[\u0600-\u06FF]/)) {
-          // garde uniquement si c'est le seul contenu du panneau
-        }
-      });
-    });
-  })();
-
     var box = document.getElementById("bt-months-container");
     var sel = document.getElementById("bt-season-filter");
     var h2 = document.getElementById("bt-month-heading");
     if (!box) return;
 
-    var lc = getLang();
-    var pack = MONTHS_I18N[lc] || MONTHS_I18N.en;
-    if (h2) h2.textContent = pack.heading;
-    if (sel) {
+    var lc = (typeof getLang === "function" ? getLang() : (document.documentElement.lang || "en")).toLowerCase().slice(0, 2);
+    var pack = (window.MONTHS_I18N && window.MONTHS_I18N[lc]) || (typeof MONTHS_I18N !== "undefined" && (MONTHS_I18N[lc] || MONTHS_I18N.en));
+    if (!pack) return;
+
+    if (h2 && pack.heading) h2.textContent = pack.heading;
+    if (sel && pack.opts) {
       sel.setAttribute("dir", lc === "ar" ? "rtl" : "ltr");
       Array.prototype.forEach.call(sel.options, function (opt) {
         if (pack.opts[opt.value]) opt.text = pack.opts[opt.value];
@@ -1239,35 +1223,35 @@
     }
 
     var filterVal = (sel && sel.value) || "all";
-    var list = pack.rows.filter(function (r) {
+    var list = (pack.rows || []).filter(function (r) {
       return filterVal === "all" || r.s === filterVal;
     });
 
     var arrowSvg = '<svg data-bt-arrow class="w-5 h-5 text-vert shrink-0" style="color:#1b4332;transition:transform 200ms ease;" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
+    var dirAttr = lc === "ar" ? ' dir="rtl"' : ' dir="ltr"';
 
-    box.innerHTML = list.map(function (item, idx) {
-      var openAttr = idx === 0 ? " open" : "";
-      var safeTitle = String(item.title || '').replace(
+    box.innerHTML = list.map(function (item) {
+      var title = String(item.title || "").replace(
         /\((\d+°?C?\s*\/\s*\d+°?C?)\)/g,
-        '(<span dir="ltr" class="inline-block whitespace-nowrap">$1</span>)'
+        '(<bdi dir="ltr" class="inline-block whitespace-nowrap">$1</bdi>)'
       );
-      var safeBody = String(item.body || '').replace(/°(\d+)/g, '$1°');
+      var body = String(item.body || "").replace(/°(\d+)/g, "$1°");
       return (
-        '<div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden"><button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
-            '<span dir="' + (lc === 'ar' ? 'rtl' : 'ltr') + '">' + safeTitle + '</span>' +
+        '<div data-focus-card data-open="0" class="group w-full rounded-2xl border border-sable/25 bg-creme/45 overflow-hidden">' +
+          '<button type="button" data-focus-toggle aria-expanded="false" class="w-full text-start cursor-pointer px-5 py-4 font-bold text-vert flex items-center justify-between gap-3 hover:bg-creme transition select-none">' +
+            '<span' + dirAttr + '>' + title + '</span>' +
             arrowSvg +
-          '</button><div data-focus-panel style="display:none">' +
-          '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
-            '<p dir="' + (lc === 'ar' ? 'rtl' : 'ltr') + '">' + safeBody + '</p>' +
+          '</button>' +
+          '<div data-focus-panel style="display:none">' +
+            '<div class="px-5 pb-4 pt-2 bg-white border-t border-sable/10 text-sm text-sombre/85 leading-relaxed">' +
+              '<p' + dirAttr + '>' + body + '</p>' +
+            '</div>' +
           '</div>' +
-        '</div></div>'
+        '</div>'
       );
     }).join("");
 
-    Array.prototype.forEach.call(box.querySelectorAll("details"), function (det) {
-      det.addEventListener("toggle", function () { syncArrows(box); });
-    });
-    syncArrows(box);
+    if (typeof syncArrows === "function") syncArrows(box);
   }
 
   function boot() {

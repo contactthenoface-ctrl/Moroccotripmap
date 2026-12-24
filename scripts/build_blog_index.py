@@ -169,6 +169,12 @@ def extract_shell(ref_text: str):
     footer_html = footer_m.group(0) if footer_m else ""
     return extra_head, header_html, drawer_html, footer_html
 
+
+def fix_blog_links(html: str, prefix: str, lang: str) -> str:
+    target = f"{prefix}/{lang}/blog/" if lang else f"{prefix}/blog/"
+    html = re.sub(r'href=["\'](?:\./|\.\./)*(?:fr|en|es|ar)?/?blog/?(?:index\.html)?["\']', f'href="{target}"', html)
+    return html
+
 def strip_switch_language(block: str) -> str:
     return re.sub(r'onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']', r'data-lang="\1"', block, flags=re.I)
 
@@ -216,8 +222,8 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
         )
 
     header_html = re.sub(r"""onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']""", r'data-lang="\1"', rewrite_rel_paths(ref_header, prefix), flags=re.I)
-    drawer_html = strip_switch_language(rewrite_rel_paths(ref_drawer, prefix))
-    drawer_html = strip_switch_language(rewrite_rel_paths(ref_drawer, prefix))
+    drawer_html = fix_blog_links(strip_switch_language(rewrite_rel_paths(ref_drawer, prefix)), prefix, lang)
+    drawer_html = fix_blog_links(strip_switch_language(rewrite_rel_paths(ref_drawer, prefix)), prefix, lang)
     footer_html = rewrite_rel_paths(ref_footer, prefix)
 
     payload = json.dumps({
@@ -309,6 +315,20 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
       ar: {{"nav.destinations":"\u0627\u0644\u0648\u062c\u0647\u0627\u062a","nav.cities":"\u0627\u0644\u0645\u062f\u0646 \u0648\u0627\u0644\u0648\u062c\u0647\u0627\u062a","nav.categories":"\u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a","nav.blog":"\u0627\u0644\u0645\u062f\u0648\u0646\u0629","nav.contact":"\u0627\u062a\u0635\u0644 \u0628\u0646\u0627","nav.cat_stays":"\u0627\u0644\u0625\u0642\u0627\u0645\u0629 \u0648\u0627\u0644\u0631\u064a\u0627\u0636","nav.cat_gastronomy":"\u0627\u0644\u0045\u0637\u0628\u062e","nav.cat_experiences":"\u0627\u0644\u062a\u062c\u0627\u0631\u0628","nav.cat_museums":"\u0627\u0644\u0645\u0639\u0627\u0644\u0645 \u0648\u0627\u0644\u0645\u062a\u0627\u062d\u0641","nav.cat_transport":"\u0627\u0644\u0646\u0642\u0644 \u0648\u0627\u0644\u0643\u0631\u0627\u0621","nav.cat_itineraries":"\u0627\u0644\u0628\u0631\u0627\u0645\u062c","nav.cat_guides":"\u0623\u062f\u0644\u0629 \u0627\u0644\u0633\u0641\u0631"}}
     }};
     const dict = NAV[data.lang] || NAV.fr;
+    const FOOTER = {{
+      fr: {{"footer.rights":"Tous droits r\u00e9serv\u00e9s","footer.legal":"Mentions l\u00e9gales","footer.privacy":"Confidentialit\u00e9","footer.contact":"Contact","footer.blog":"Blog"}},
+      en: {{"footer.rights":"All rights reserved","footer.legal":"Legal Notice","footer.privacy":"Privacy Policy","footer.contact":"Contact","footer.blog":"Blog"}},
+      es: {{"footer.rights":"Todos los derechos reservados","footer.legal":"Aviso legal","footer.privacy":"Privacidad","footer.contact":"Contacto","footer.blog":"Blog"}},
+      ar: {{"footer.rights":"\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629","footer.legal":"\u0627\u0644\u0625\u0634\u0639\u0627\u0631 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a","footer.privacy":"\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629","footer.contact":"\u0627\u062a\u0635\u0644 \u0628\u0646\u0627","footer.blog":"\u0627\u0644\u0645\u062f\u0648\u0646\u0629"}}
+    }};
+    const fdict = FOOTER[data.lang] || FOOTER.fr;
+    document.querySelectorAll("footer [data-i18n]").forEach((el) => {{
+      const k = el.getAttribute("data-i18n");
+      if (fdict[k]) el.textContent = fdict[k];
+    }});
+    document.querySelectorAll('a[href$="/blog/"], a[href$="/blog"], a[href="blog/"], a[href="blog"]').forEach((a) => {{
+      a.setAttribute("href", `${{data.base}}/${{data.lang}}/blog/`);
+    }});
     document.querySelectorAll("[data-i18n]").forEach((el) => {{
       const k = el.getAttribute("data-i18n");
       if (dict[k]) el.textContent = dict[k];

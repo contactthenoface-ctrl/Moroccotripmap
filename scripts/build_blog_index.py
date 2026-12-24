@@ -171,7 +171,8 @@ def extract_shell(ref_text: str):
 
 
 def fix_blog_links(html: str, prefix: str, lang: str) -> str:
-    target = f"{prefix}/{lang}/blog/" if lang else f"{prefix}/blog/"
+    effective_lang = lang if lang in ("fr", "en", "es", "ar") else "en"
+    target = f"{prefix}/{effective_lang}/blog/"
     html = re.sub(
         r'href=["\'](?:https?://[^"\']+)?(?:/Moroccotripmap)?/?(?:\./|\.\./)*(?:fr|en|es|ar)?/?blog(?:/index\.html|/)?["\']',
         f'href="{target}"',

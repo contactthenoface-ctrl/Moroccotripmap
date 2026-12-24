@@ -138,22 +138,22 @@ UI = {
 def extract_balanced_div(text: str, start_idx: int) -> str:
     tag_re = re.compile(r"<(/?)div\b[^>]*>", re.I)
     depth = 0
-    first_end = None
     for m in tag_re.finditer(text, start_idx):
-        if m.group(1) == "":
-            depth += 1
-        else:
-            depth -= 1
-            if depth == 0:
-                first_end = m.end()
-                break
-    return text[start_idx:first_end] if first_end else ""
+        depth += 1 if m.group(1) == "" else -1
+        if depth == 0:
+            return text[start_idx:m.end()]
+    return ""
 
 def extract_shell(ref_text: str):
-    tw_cfg = ""
-    m_cfg = re.search(r"<script[^>]*>\s*tailwind\.config\s*=.*?</script>", ref_text, flags=re.S | re.I)
-    if m_cfg:
-        tw_cfg = m_cfg.group(0)
+    head_m = re.search(r"<head\b[^>]*>(.*?)</head>", ref_text, flags=re.S | re.I)
+    head_inner = head_m.group(1) if head_m else ""
+
+    font_links = re.findall(r'<link\b[^>]*fonts[^>]*>', head_inner, flags=re.I)
+    style_blocks = re.findall(r'<style\b[^>]*>.*?</style>', head_inner, flags=re.S | re.I)
+    m_cfg = re.search(r"<script[^>]*>\s*tailwind\.config\s*=.*?</script>", head_inner, flags=re.S | re.I)
+    tw_cfg = m_cfg.group(0) if m_cfg else ""
+
+    extra_head = "\n  ".join(font_links + style_blocks + ([tw_cfg] if tw_cfg else []))
 
     header_m = re.search(r"<header\b[^>]*>.*?</header>", ref_text, flags=re.S | re.I)
     header_html = header_m.group(0) if header_m else ""
@@ -167,8 +167,7 @@ def extract_shell(ref_text: str):
 
     footer_m = re.search(r"<footer\b[^>]*>.*?</footer>", ref_text, flags=re.S | re.I)
     footer_html = footer_m.group(0) if footer_m else ""
-
-    return tw_cfg, header_html, drawer_html, footer_html
+    return extra_head, header_html, drawer_html, footer_html
 
 def rewrite_rel_paths(block: str, prefix: str) -> str:
     if not block:
@@ -181,7 +180,7 @@ def rewrite_rel_paths(block: str, prefix: str) -> str:
     return re.sub(r'\b(href|src)=["\']([^"\']+)["\']', repl, block)
 
 def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: tuple) -> None:
-    tw_cfg, ref_header, ref_drawer, ref_footer = shell
+    extra_head, ref_header, ref_drawer, ref_footer = shell
     cfg = UI[lang]
 
     cards_data = []
@@ -206,11 +205,11 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
         city_options.append(f'<option value="{html.escape(k)}">{html.escape(label)}</option>')
 
     tag_buttons = [
-        f'<button type="button" data-tag="" class="mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-[#185336] text-white border-[#185336]">{html.escape(cfg["all_tags"])}</button>'
+        f'<button type="button" data-tag="" class="mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-vert text-creme border-vert">{html.escape(cfg["all_tags"])}</button>'
     ]
     for k, label in cfg["tags"].items():
         tag_buttons.append(
-            f'<button type="button" data-tag="{html.escape(k)}" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">{html.escape(label)}</button>'
+            f'<button type="button" data-tag="{html.escape(k)}" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">{html.escape(label)}</button>'
         )
 
     header_html = rewrite_rel_paths(ref_header, prefix)
@@ -236,9 +235,9 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(cfg['title'])}</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  {tw_cfg}
+  {extra_head}
 </head>
-<body class="min-h-screen flex flex-col bg-creme text-sombre">
+<body class="min-h-screen flex flex-col bg-creme text-sombre font-sans antialiased">
   {header_html}
   {drawer_html}
 
@@ -293,38 +292,66 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
 
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({{ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }}[c]));
 
+    // 1. Menu langue (capture pour prendre le dessus sur d'anciens handlers si besoin)
     const langBtn = document.getElementById("lang-menu-button");
     const langDd = document.getElementById("lang-menu-dropdown");
     const curLang = document.getElementById("current-lang");
     if (curLang) curLang.textContent = data.label;
     if (langBtn && langDd) {{
       langBtn.addEventListener("click", (e) => {{
-        e.preventDefault(); e.stopPropagation();
-        const open = langDd.classList.toggle("hidden");
-        langBtn.setAttribute("aria-expanded", String(!open));
-      }});
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        const isHidden = langDd.classList.toggle("hidden");
+        langBtn.setAttribute("aria-expanded", String(!isHidden));
+      }}, true);
       document.addEventListener("click", (e) => {{
         if (!langDd.contains(e.target) && !langBtn.contains(e.target)) {{
           langDd.classList.add("hidden");
           langBtn.setAttribute("aria-expanded", "false");
         }}
       }});
-      langDd.querySelectorAll("a").forEach((a) => {{
-        const raw = (a.getAttribute("data-lang") || a.getAttribute("href") || a.textContent || "").toLowerCase();
+      langDd.querySelectorAll("a, button").forEach((el) => {{
+        const raw = (el.getAttribute("data-lang") || el.getAttribute("href") || el.textContent || "").toLowerCase();
         const code = ["fr","en","es","ar"].find((c) => new RegExp(`(^|[^a-z])${{c}}([^a-z]|$)`).test(raw));
-        if (code) a.setAttribute("href", `${{data.base}}/${{code}}/blog/`);
+        if (!code) return;
+        const target = `${{data.base}}/${{code}}/blog/`;
+        if (el.tagName === "A") el.setAttribute("href", target);
+        el.addEventListener("click", (e) => {{
+          e.preventDefault();
+          try {{ localStorage.setItem("mtm_lang", code); }} catch (_) {{}}
+          window.location.href = target;
+        }}, true);
       }});
     }}
 
+    // 2. Menu hamburger mobile
     const mobBtn = document.getElementById("mobile-menu-button");
     const mobMenu = document.getElementById("mobile-menu");
     if (mobBtn && mobMenu) {{
       mobBtn.addEventListener("click", (e) => {{
-        e.preventDefault(); e.stopPropagation();
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         const isHidden = mobMenu.classList.toggle("hidden");
         mobBtn.setAttribute("aria-expanded", String(!isHidden));
-      }});
+      }}, true);
     }}
+
+    // 3. Sous-menus catégories (header + mobile-menu)
+    const navScope = document.querySelector("header") || document.body;
+    navScope.querySelectorAll("button, [role='button']").forEach((btn) => {{
+      if (btn.id === "lang-menu-button" || btn.id === "mobile-menu-button") return;
+      const controls = btn.getAttribute("aria-controls");
+      let panel = controls ? document.getElementById(controls) : null;
+      if (!panel && btn.parentElement) {{
+        panel = btn.parentElement.querySelector("[data-dropdown-menu], .dropdown-menu, ul, div.hidden, div.absolute");
+      }}
+      if (!panel) return;
+      btn.addEventListener("click", (e) => {{
+        const href = btn.getAttribute("href");
+        if (!href || href === "#") e.preventDefault();
+        e.stopPropagation();
+        const isHidden = panel.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isHidden));
+      }});
+    }});
 
     function render() {{
       const q = (searchEl.value || "").trim().toLowerCase();
@@ -354,7 +381,7 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
         return `
           <article class="group rounded-2xl overflow-hidden border border-sable/20 bg-white shadow-sm flex flex-col">
             <a href="${{esc(a.href)}}" class="block aspect-[16/10] bg-creme overflow-hidden">
-              <img src="${{esc(a.hero)}}" alt="${{esc(a.title)}}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.closest('a').style.display='none'" />
+              <img src="${{esc(a.hero)}}" alt="${{esc(a.title)}}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.closest('a').style.display='none'" />
             </a>
             <div class="p-5 flex-grow flex flex-col space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-sable">
@@ -381,8 +408,8 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
       tagsWrap.querySelectorAll(".mtm-tag").forEach((b) => {{
         const on = (b.dataset.tag || "") === activeTag;
         b.className = on
-          ? "mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-[#185336] text-white border-[#185336]"
-          : "mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]";
+          ? "mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-vert text-creme border-vert"
+          : "mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert";
       }});
       render();
     }});

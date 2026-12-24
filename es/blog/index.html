@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Blog de Viajes a Marruecos | MoroccoTripMap</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
   <script>
     tailwind.config = {
         theme: {
@@ -25,7 +36,7 @@
     }
 </script>
 </head>
-<body class="min-h-screen flex flex-col bg-creme text-sombre">
+<body class="min-h-screen flex flex-col bg-creme text-sombre font-sans antialiased">
   <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
     <!-- Logo -->
@@ -217,7 +228,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div class="flex flex-wrap items-center gap-2" id="mtm-tags">
           <span class="text-xs font-bold uppercase tracking-wider text-sombre/70 me-1">Etiquetas:</span>
-          <button type="button" data-tag="" class="mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-[#185336] text-white border-[#185336]">Todos</button><button type="button" data-tag="gastronomie" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Gastronomía</button><button type="button" data-tag="guides" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Guías de viaje</button><button type="button" data-tag="itineraires" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Itinerarios</button><button type="button" data-tag="culture" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Cultura y patrimonio</button>
+          <button type="button" data-tag="" class="mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-vert text-creme border-vert">Todos</button><button type="button" data-tag="gastronomie" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">Gastronomía</button><button type="button" data-tag="guides" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">Guías de viaje</button><button type="button" data-tag="itineraires" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">Itinerarios</button><button type="button" data-tag="culture" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">Cultura y patrimonio</button>
         </div>
         <span id="mtm-count" class="text-xs font-semibold text-sombre/70"></span>
       </div>
@@ -289,38 +300,66 @@
 
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
+    // 1. Menu langue (capture pour prendre le dessus sur d'anciens handlers si besoin)
     const langBtn = document.getElementById("lang-menu-button");
     const langDd = document.getElementById("lang-menu-dropdown");
     const curLang = document.getElementById("current-lang");
     if (curLang) curLang.textContent = data.label;
     if (langBtn && langDd) {
       langBtn.addEventListener("click", (e) => {
-        e.preventDefault(); e.stopPropagation();
-        const open = langDd.classList.toggle("hidden");
-        langBtn.setAttribute("aria-expanded", String(!open));
-      });
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        const isHidden = langDd.classList.toggle("hidden");
+        langBtn.setAttribute("aria-expanded", String(!isHidden));
+      }, true);
       document.addEventListener("click", (e) => {
         if (!langDd.contains(e.target) && !langBtn.contains(e.target)) {
           langDd.classList.add("hidden");
           langBtn.setAttribute("aria-expanded", "false");
         }
       });
-      langDd.querySelectorAll("a").forEach((a) => {
-        const raw = (a.getAttribute("data-lang") || a.getAttribute("href") || a.textContent || "").toLowerCase();
+      langDd.querySelectorAll("a, button").forEach((el) => {
+        const raw = (el.getAttribute("data-lang") || el.getAttribute("href") || el.textContent || "").toLowerCase();
         const code = ["fr","en","es","ar"].find((c) => new RegExp(`(^|[^a-z])${c}([^a-z]|$)`).test(raw));
-        if (code) a.setAttribute("href", `${data.base}/${code}/blog/`);
+        if (!code) return;
+        const target = `${data.base}/${code}/blog/`;
+        if (el.tagName === "A") el.setAttribute("href", target);
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          try { localStorage.setItem("mtm_lang", code); } catch (_) {}
+          window.location.href = target;
+        }, true);
       });
     }
 
+    // 2. Menu hamburger mobile
     const mobBtn = document.getElementById("mobile-menu-button");
     const mobMenu = document.getElementById("mobile-menu");
     if (mobBtn && mobMenu) {
       mobBtn.addEventListener("click", (e) => {
-        e.preventDefault(); e.stopPropagation();
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         const isHidden = mobMenu.classList.toggle("hidden");
         mobBtn.setAttribute("aria-expanded", String(!isHidden));
-      });
+      }, true);
     }
+
+    // 3. Sous-menus catégories (header + mobile-menu)
+    const navScope = document.querySelector("header") || document.body;
+    navScope.querySelectorAll("button, [role='button']").forEach((btn) => {
+      if (btn.id === "lang-menu-button" || btn.id === "mobile-menu-button") return;
+      const controls = btn.getAttribute("aria-controls");
+      let panel = controls ? document.getElementById(controls) : null;
+      if (!panel && btn.parentElement) {
+        panel = btn.parentElement.querySelector("[data-dropdown-menu], .dropdown-menu, ul, div.hidden, div.absolute");
+      }
+      if (!panel) return;
+      btn.addEventListener("click", (e) => {
+        const href = btn.getAttribute("href");
+        if (!href || href === "#") e.preventDefault();
+        e.stopPropagation();
+        const isHidden = panel.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!isHidden));
+      });
+    });
 
     function render() {
       const q = (searchEl.value || "").trim().toLowerCase();
@@ -350,7 +389,7 @@
         return `
           <article class="group rounded-2xl overflow-hidden border border-sable/20 bg-white shadow-sm flex flex-col">
             <a href="${esc(a.href)}" class="block aspect-[16/10] bg-creme overflow-hidden">
-              <img src="${esc(a.hero)}" alt="${esc(a.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.closest('a').style.display='none'" />
+              <img src="${esc(a.hero)}" alt="${esc(a.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.closest('a').style.display='none'" />
             </a>
             <div class="p-5 flex-grow flex flex-col space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-sable">
@@ -377,8 +416,8 @@
       tagsWrap.querySelectorAll(".mtm-tag").forEach((b) => {
         const on = (b.dataset.tag || "") === activeTag;
         b.className = on
-          ? "mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-[#185336] text-white border-[#185336]"
-          : "mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]";
+          ? "mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-vert text-creme border-vert"
+          : "mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert";
       });
       render();
     });

@@ -295,8 +295,41 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
     // 1. Menu langue (capture pour prendre le dessus sur d'anciens handlers si besoin)
     const langBtn = document.getElementById("lang-menu-button");
     const langDd = document.getElementById("lang-menu-dropdown");
-    const curLang = document.getElementById("current-lang");
+    const curLang = document.getElementById("current-lang-label") || document.getElementById("current-lang");
     if (curLang) curLang.textContent = data.label;
+
+    const NAV = {{
+      fr: {{"nav.destinations":"Destinations","nav.cities":"Villes & Destinations","nav.categories":"Cat\u00e9gories","nav.blog":"Blog","nav.contact":"Contact","nav.cat_stays":"H\u00e9bergements & Riads","nav.cat_gastronomy":"Gastronomie","nav.cat_experiences":"Exp\u00e9riences","nav.cat_museums":"Monuments & Mus\u00e9es","nav.cat_transport":"Transport & Location","nav.cat_itineraries":"Itin\u00e9raires","nav.cat_guides":"Guides de voyage"}},
+      en: {{"nav.destinations":"Destinations","nav.cities":"Cities & Destinations","nav.categories":"Categories","nav.blog":"Blog","nav.contact":"Contact","nav.cat_stays":"Stays & Riads","nav.cat_gastronomy":"Gastronomy","nav.cat_experiences":"Experiences","nav.cat_museums":"Monuments & Museums","nav.cat_transport":"Transport & Rental","nav.cat_itineraries":"Itineraries","nav.cat_guides":"Travel Guides"}},
+      es: {{"nav.destinations":"Destinos","nav.cities":"Ciudades y Destinos","nav.categories":"Categor\u00edas","nav.blog":"Blog","nav.contact":"Contacto","nav.cat_stays":"Alojamientos y Riads","nav.cat_gastronomy":"Gastronom\u00eda","nav.cat_experiences":"Experiencias","nav.cat_museums":"Monumentos y Museos","nav.cat_transport":"Transporte y Alquiler","nav.cat_itineraries":"Itinerarios","nav.cat_guides":"Gu\u00edas de viaje"}},
+      ar: {{"nav.destinations":"\u0627\u0644\u0648\u062c\u0647\u0627\u062a","nav.cities":"\u0627\u0644\u0645\u062f\u0646 \u0648\u0627\u0644\u0648\u062c\u0647\u0627\u062a","nav.categories":"\u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a","nav.blog":"\u0627\u0644\u0645\u062f\u0648\u0646\u0629","nav.contact":"\u0627\u062a\u0635\u0644 \u0628\u0646\u0627","nav.cat_stays":"\u0627\u0644\u0625\u0642\u0627\u0645\u0629 \u0648\u0627\u0644\u0631\u064a\u0627\u0636","nav.cat_gastronomy":"\u0627\u0644\u0045\u0637\u0628\u062e","nav.cat_experiences":"\u0627\u0644\u062a\u062c\u0627\u0631\u0628","nav.cat_museums":"\u0627\u0644\u0645\u0639\u0627\u0644\u0645 \u0648\u0627\u0644\u0645\u062a\u0627\u062d\u0641","nav.cat_transport":"\u0627\u0644\u0646\u0642\u0644 \u0648\u0627\u0644\u0643\u0631\u0627\u0621","nav.cat_itineraries":"\u0627\u0644\u0628\u0631\u0627\u0645\u062c","nav.cat_guides":"\u0623\u062f\u0644\u0629 \u0627\u0644\u0633\u0641\u0631"}}
+    }};
+    const dict = NAV[data.lang] || NAV.fr;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {{
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    }});
+
+    window.toggleMobileCategories = function () {{
+      const dd = document.getElementById("mobile-categories-dropdown");
+      const btn = document.getElementById("mobile-categories-btn");
+      const arrow = document.getElementById("categories-arrow");
+      if (!dd) return;
+      const hidden = dd.classList.toggle("hidden");
+      if (btn) btn.setAttribute("aria-expanded", String(!hidden));
+      if (arrow) arrow.classList.toggle("rotate-180", !hidden);
+    }};
+
+    const catContainer = document.getElementById("categories-menu-container");
+    const catDd = document.getElementById("categories-menu-dropdown");
+    if (catContainer && catDd) {{
+      document.addEventListener("click", (e) => {{
+        if (!catContainer.contains(e.target)) catDd.classList.add("hidden");
+      }});
+    }}
+
+    const langBtn = document.getElementById("lang-menu-button");
+    const langDd = document.getElementById("lang-menu-dropdown");
     if (langBtn && langDd) {{
       langBtn.addEventListener("click", (e) => {{
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
@@ -323,7 +356,6 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
       }});
     }}
 
-    // 2. Menu hamburger mobile
     const mobBtn = document.getElementById("mobile-menu-button");
     const mobMenu = document.getElementById("mobile-menu");
     if (mobBtn && mobMenu) {{
@@ -333,25 +365,6 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
         mobBtn.setAttribute("aria-expanded", String(!isHidden));
       }}, true);
     }}
-
-    // 3. Sous-menus catégories (header + mobile-menu)
-    const navScope = document.querySelector("header") || document.body;
-    navScope.querySelectorAll("button, [role='button']").forEach((btn) => {{
-      if (btn.id === "lang-menu-button" || btn.id === "mobile-menu-button") return;
-      const controls = btn.getAttribute("aria-controls");
-      let panel = controls ? document.getElementById(controls) : null;
-      if (!panel && btn.parentElement) {{
-        panel = btn.parentElement.querySelector("[data-dropdown-menu], .dropdown-menu, ul, div.hidden, div.absolute");
-      }}
-      if (!panel) return;
-      btn.addEventListener("click", (e) => {{
-        const href = btn.getAttribute("href");
-        if (!href || href === "#") e.preventDefault();
-        e.stopPropagation();
-        const isHidden = panel.classList.toggle("hidden");
-        btn.setAttribute("aria-expanded", String(!isHidden));
-      }});
-    }});
 
     function render() {{
       const q = (searchEl.value || "").trim().toLowerCase();

@@ -394,8 +394,6 @@ def main():
     loaded = _load_articles_from_json(ROOT)
     if loaded:
         globals()["ARTICLES"] = loaded
-    if DATA_ARTICLES_BY_LANG:
-        globals()["ARTICLES"] = DATA_ARTICLES_BY_LANG
     articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     ref_text = REF_HTML.read_text(encoding="utf-8") if REF_HTML.exists() else ""
     shell = extract_shell(ref_text)

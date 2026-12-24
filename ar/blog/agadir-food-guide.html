@@ -358,9 +358,8 @@
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
-    <div>
-      <h2 class="text-2xl font-extrabold text-vert mb-5">4 نصائح عملية</h2>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-10" style="gap:2.5rem;">
+    <div class="flex flex-col mt-8 lg:mt-0" style="margin-top:2rem;"><h2 class="text-2xl font-extrabold text-vert mb-5 text-start w-full">4 نصائح عملية</h2>
       <div class="flex flex-col gap-4" style="gap:1rem;">
         <div class="bg-white rounded-2xl border border-sable/20 p-5 shadow-sm flex items-start gap-4">
           <span class="w-8 h-8 rounded-full bg-vert text-creme font-bold text-sm flex items-center justify-center shrink-0">1</span>
@@ -395,8 +394,7 @@
         </div>
         </div>
     </div>
-    <div>
-      <h2 class="text-2xl font-extrabold text-vert mb-5">الأسئلة الشائعة</h2>
+    <div class="flex flex-col mt-8 lg:mt-0" style="margin-top:2rem;"><h2 class="text-2xl font-extrabold text-vert mb-5 text-start w-full">الأسئلة الشائعة</h2>
       <div class="flex flex-col gap-3.5" style="gap:0.875rem;">
         <details class="bg-white rounded-2xl border border-sable/15 p-5 shadow-sm group">
           <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
@@ -490,50 +488,104 @@
   <script id="mtm-blog-data" type="application/json">{"lang": "ar", "base": "/Moroccotripmap", "slug": "agadir-food-guide"}</script>
   <script src="../../js/blog-nav.js"></script>
 
+
+
+
 <script id="mtm-lang-stay-on-article">
 (function () {
-  var targetFile = "agadir-food-guide.html";
-  var langs = ["fr", "en", "es", "ar"];
-  function buildTargetUrl(lang) {
-    var loc = window.location;
-    var parts = loc.pathname.split("/").filter(Boolean);
-    var idx = parts.findIndex(function (p) { return langs.indexOf(p) !== -1; });
-    var base = idx > 0 ? "/" + parts.slice(0, idx).join("/") : "";
-    return base + "/" + lang + "/blog/" + targetFile + (loc.hash || "");
+  var TARGET_FILE = "agadir-food-guide.html";
+  var LANGS = ["fr", "en", "es", "ar"];
+
+  function getBasePrefix() {
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    var idx = parts.findIndex(function (p) { return LANGS.indexOf(p) !== -1; });
+    return idx > 0 ? "/" + parts.slice(0, idx).join("/") : "";
   }
-  function wireSwitcher() {
-    document.querySelectorAll("header a, nav a, [data-lang], select").forEach(function (el) {
-      if (el.tagName === "A") {
-        var href = el.getAttribute("href") || "";
-        var m = href.match(/(?:^|\/)?(fr|en|es|ar)(?:\/blog\/?|\/index\.html|\/|$)/);
-        if (m && (href.includes("blog") || el.closest("[class*='lang'],[id*='lang'],[data-lang-switcher]"))) {
-          var lang = m[1];
-          el.setAttribute("href", buildTargetUrl(lang));
-          el.addEventListener("click", function (e) {
+
+  function buildUrl(lang) {
+    return getBasePrefix() + "/" + lang + "/blog/" + TARGET_FILE + (window.location.hash || "");
+  }
+
+  function detectLang(str) {
+    if (!str) return null;
+    var s = String(str).toLowerCase().trim();
+    if (LANGS.indexOf(s) !== -1) return s;
+    var m = s.match(/(?:^|[\/_-])(fr|en|es|ar)(?:[\/_-]|$)/);
+    return m ? m[1] : null;
+  }
+
+  function go(lang) {
+    var url = buildUrl(lang);
+    try { sessionStorage.setItem("mtm_desired_lang", lang); } catch (e) {}
+    window.location.assign(url);
+  }
+
+  function patchControls() {
+    // 1. Liens de langue
+    document.querySelectorAll("header a, nav a, [data-lang], [data-locale]").forEach(function (a) {
+      if (a.tagName !== "A") return;
+      var lang = detectLang(a.getAttribute("data-lang") || a.getAttribute("data-locale") || a.getAttribute("href"));
+      if (!lang) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("/blog") !== -1 || a.closest("[class*='lang'],[id*='lang'],[data-lang-switcher]")) {
+        a.setAttribute("href", buildUrl(lang));
+        if (!a.dataset.mtmBound) {
+          a.dataset.mtmBound = "1";
+          a.addEventListener("click", function (e) {
             e.preventDefault();
-            window.location.href = buildTargetUrl(lang);
+            e.stopImmediatePropagation();
+            go(lang);
           }, true);
         }
-      } else if (el.tagName === "SELECT") {
-        el.addEventListener("change", function () {
-          var val = (el.value || "").toLowerCase();
-          var m = val.match(/\b(fr|en|es|ar)\b/);
-          if (m) {
-            setTimeout(function () {
-              if (!window.location.pathname.endsWith(targetFile)) {
-                window.location.replace(buildTargetUrl(m[1]));
-              }
-            }, 60);
-          }
+      }
+    });
+
+    // 2. Select / dropdown de langue
+    document.querySelectorAll("header select, nav select, select[id*='lang'], select[class*='lang']").forEach(function (sel) {
+      Array.prototype.forEach.call(sel.options, function (opt) {
+        var lang = detectLang(opt.value) || detectLang(opt.getAttribute("data-url")) || detectLang(opt.textContent);
+        if (lang && (opt.value.indexOf("/blog") !== -1 || opt.value.indexOf("index.html") !== -1 || LANGS.indexOf(opt.value.toLowerCase()) !== -1)) {
+          opt.setAttribute("data-mtm-lang", lang);
+        }
+      });
+      if (!sel.dataset.mtmBound) {
+        sel.dataset.mtmBound = "1";
+        sel.addEventListener("change", function (e) {
+          var opt = sel.options[sel.selectedIndex];
+          var lang = (opt && opt.getAttribute("data-mtm-lang")) || detectLang(sel.value) || (opt && detectLang(opt.textContent));
+          if (!lang) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          go(lang);
         }, true);
       }
     });
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", wireSwitcher);
-  } else {
-    wireSwitcher();
+
+  // Garde-fou si un script externe tente de renvoyer vers /blog/ ou /blog/index.html
+  var origAssign = window.location.assign.bind(window.location);
+  var origReplace = window.location.replace.bind(window.location);
+  function guardUrl(url) {
+    try {
+      var u = new URL(url, window.location.origin);
+      var m = u.pathname.match(/^(\/[^/]+)?\/(fr|en|es|ar)\/blog\/?(?:index\.html)?$/);
+      if (m) {
+        return (m[1] || "") + "/" + m[2] + "/blog/" + TARGET_FILE + u.search + u.hash;
+      }
+    } catch (e) {}
+    return url;
   }
+  try {
+    window.location.assign = function (u) { return origAssign(guardUrl(u)); };
+    window.location.replace = function (u) { return origReplace(guardUrl(u)); };
+  } catch (e) {}
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", patchControls);
+  } else {
+    patchControls();
+  }
+  window.addEventListener("pageshow", patchControls);
 })();
 </script>
 

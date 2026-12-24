@@ -327,7 +327,7 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
       </div>
     </section>
 
-    <section id="mtm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+    <section id="mtm-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
   </main>
 
   {footer_html}

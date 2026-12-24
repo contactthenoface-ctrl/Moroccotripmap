@@ -42,16 +42,18 @@
     if (!gridEl) return;
     const items = getFilteredArticles();
     const labels = (data && data.labels) || {};
-    const readMore = esc(labels.read_more || "Read article");
+    const isAr = (data && data.lang) === "ar" || document.documentElement.dir === "rtl";
+    const readMore = esc(isAr ? "اقرأ المقال" : (labels.read_more || "Read article"));
     const cityMap = (data && data.cities) || {};
 
     if (countEl) {
-      const tpl = labels.showing || "articles shown";
-      countEl.textContent = `${items.length} ${tpl}`;
+      const isAr = (data && data.lang) === "ar" || document.documentElement.dir === "rtl";
+      const tpl = isAr ? "مقالات معروضة" : (labels.showing || "articles shown");
+      countEl.textContent = isAr ? `${tpl} ${items.length}` : `${items.length} ${tpl}`;
     }
 
     if (!items.length) {
-      gridEl.innerHTML = `<p class="col-span-full text-center text-texte/70 py-8">${esc(labels.empty || "No articles match these filters.")}</p>`;
+      gridEl.innerHTML = `<p class="col-span-full text-center text-texte/70 py-8">${esc(isAr ? "لا توجد مقالات مطابقة لهذه الفلاتر." : (labels.empty || "No articles match these filters."))}</p>`;
       return;
     }
 
@@ -81,7 +83,7 @@
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-sable/20 text-xs">
               <span class="text-texte/60">${readTime}</span>
-              <a href="${href}" class="font-semibold text-terracotta hover:underline">${readMore} →</a>
+              <a href="${href}" class="font-semibold text-terracotta hover:underline">${isAr ? "← " + readMore : readMore + " →"}</a>
             </div>
           </div>
         </article>

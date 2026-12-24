@@ -1118,7 +1118,7 @@
 };
 
   function getLang() {
-    var pathMatch = location.pathname.match(/\/(ar|fr|es|en)\//);
+    var pathMatch = (window.location || {}).pathname.match(/\/(ar|fr|es|en)\//);
     if (pathMatch) return pathMatch[1];
     var l = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
     if (l.indexOf("ar") === 0) return "ar";

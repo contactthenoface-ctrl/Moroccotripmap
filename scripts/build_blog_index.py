@@ -327,7 +327,8 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
       </div>
     </section>
 
-    <section id="mtm-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+    <div class="max-w-7xl mx-auto px-4 pt-6"><div class="relative overflow-hidden rounded-2xl aspect-[21/9] bg-sombre shadow-sm"><img src="{prefix}/images/blog-hero.webp" alt="MoroccoTripMap Blog" class="w-full h-full object-cover" loading="eager" /></div></div>
+<section id="mtm-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
   </main>
 
   {footer_html}

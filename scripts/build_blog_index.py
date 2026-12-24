@@ -169,6 +169,9 @@ def extract_shell(ref_text: str):
     footer_html = footer_m.group(0) if footer_m else ""
     return extra_head, header_html, drawer_html, footer_html
 
+def strip_switch_language(block: str) -> str:
+    return re.sub(r'onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']', r'data-lang="\1"', block, flags=re.I)
+
 def rewrite_rel_paths(block: str, prefix: str) -> str:
     if not block:
         return ""
@@ -212,8 +215,9 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
             f'<button type="button" data-tag="{html.escape(k)}" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">{html.escape(label)}</button>'
         )
 
-    header_html = rewrite_rel_paths(ref_header, prefix)
-    drawer_html = rewrite_rel_paths(ref_drawer, prefix)
+    header_html = re.sub(r"""onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']""", r'data-lang="\1"', rewrite_rel_paths(ref_header, prefix), flags=re.I)
+    drawer_html = strip_switch_language(rewrite_rel_paths(ref_drawer, prefix))
+    drawer_html = strip_switch_language(rewrite_rel_paths(ref_drawer, prefix))
     footer_html = rewrite_rel_paths(ref_footer, prefix)
 
     payload = json.dumps({
@@ -235,6 +239,7 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(cfg['title'])}</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{prefix}/css/style.css" />
   {extra_head}
 </head>
 <body class="min-h-screen flex flex-col bg-creme text-sombre font-sans antialiased">

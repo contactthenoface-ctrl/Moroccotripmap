@@ -24,8 +24,6 @@ def _load_articles_from_json(root: Path, base_url: str = "/Moroccotripmap"):
         hero = item.get("hero", f"{base_url}/images/logo.webp")
         translations = item.get("translations", {})
         for lang in "fr", "en", "es", "ar":
-            if DATA_ARTICLES_BY_LANG and lang in DATA_ARTICLES_BY_LANG:
-                lang_articles = DATA_ARTICLES_BY_LANG[lang]
             tr = translations.get(lang) or translations.get("en") or next(iter(translations.values()), {})
             by_lang[lang].append({
                 "slug": slug,
@@ -41,7 +39,6 @@ def _load_articles_from_json(root: Path, base_url: str = "/Moroccotripmap"):
     return by_lang
 
 
-DATA_ARTICLES_BY_LANG = _load_articles_from_json(ROOT)
 DATA_PATH = ROOT / "blog" / "articles.json"
 REF_HTML = ROOT / "index.html"
 BASE = "/Moroccotripmap"
@@ -394,6 +391,9 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
 
 
 def main():
+    loaded = _load_articles_from_json(ROOT)
+    if loaded:
+        globals()["ARTICLES"] = loaded
     if DATA_ARTICLES_BY_LANG:
         globals()["ARTICLES"] = DATA_ARTICLES_BY_LANG
     articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))

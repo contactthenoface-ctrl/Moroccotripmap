@@ -197,7 +197,7 @@
 
   <main class="flex-grow" dir="ltr">
   <section class="relative bg-vert text-creme overflow-hidden">
-    <img src="../../images/agadir/agadir-food-guide-hero.webp" alt="Où manger à Agadir : Le guide ultime pour savourer la perle côtière du Maroc" class="absolute inset-0 w-full h-full object-cover opacity-25" />
+    <img src="../../images/agadir/agadir-food-guide-hero.webp" alt="Où manger à Agadir : Le guide ultime pour savourer la perle côtière du Maroc" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0" style="background:linear-gradient(135deg,rgba(24,83,54,0.93) 0%,rgba(14,56,35,0.84) 55%,rgba(24,83,54,0.70) 100%);"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
       <div class="flex items-center gap-2 text-xs font-semibold text-sable mb-4 uppercase tracking-wider">
         <a href="../index.html" class="hover:text-white transition">Blog</a>
@@ -225,7 +225,7 @@
       <span class="text-xs font-bold text-sable uppercase tracking-widest">À goûter absolument</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">Plats incontournables à Agadir</h2>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="gap:1.5rem;">
         <article class="bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between group">
           <div>
             <div class="relative h-52 w-full overflow-hidden bg-creme">
@@ -290,7 +290,7 @@
         <span class="text-xs font-bold text-sable uppercase tracking-widest">Ambiances & budgets</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-vert mt-1">Les meilleurs quartiers où manger</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" style="gap:1.5rem;">
         <article class="bg-white rounded-3xl overflow-hidden border border-sable/20 shadow-sm hover:shadow-xl transition duration-300 flex flex-col justify-between">
           <div>
             <div class="relative h-48 w-full overflow-hidden bg-creme">
@@ -361,7 +361,7 @@
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
     <div>
       <h2 class="text-2xl font-extrabold text-vert mb-5">4 conseils pratiques</h2>
-      <div class="space-y-4">
+      <div class="flex flex-col gap-4" style="gap:1rem;">
         <div class="bg-white rounded-2xl border border-sable/20 p-5 shadow-sm flex items-start gap-4">
           <span class="w-8 h-8 rounded-full bg-vert text-creme font-bold text-sm flex items-center justify-center shrink-0">1</span>
           <div>
@@ -397,7 +397,7 @@
     </div>
     <div>
       <h2 class="text-2xl font-extrabold text-vert mb-5">Questions fréquentes (FAQ)</h2>
-      <div class="space-y-3">
+      <div class="flex flex-col gap-3.5" style="gap:0.875rem;">
         <details class="bg-white rounded-2xl border border-sable/15 p-5 shadow-sm group">
           <summary class="flex items-center justify-between cursor-pointer font-bold text-sombre text-base">
             <span>Quelle est la spécialité la plus célèbre d'Agadir ?</span>
@@ -489,5 +489,53 @@
 
   <script id="mtm-blog-data" type="application/json">{"lang": "fr", "base": "/Moroccotripmap", "slug": "agadir-food-guide"}</script>
   <script src="../../js/blog-nav.js"></script>
+
+<script id="mtm-lang-stay-on-article">
+(function () {
+  var targetFile = "agadir-food-guide.html";
+  var langs = ["fr", "en", "es", "ar"];
+  function buildTargetUrl(lang) {
+    var loc = window.location;
+    var parts = loc.pathname.split("/").filter(Boolean);
+    var idx = parts.findIndex(function (p) { return langs.indexOf(p) !== -1; });
+    var base = idx > 0 ? "/" + parts.slice(0, idx).join("/") : "";
+    return base + "/" + lang + "/blog/" + targetFile + (loc.hash || "");
+  }
+  function wireSwitcher() {
+    document.querySelectorAll("header a, nav a, [data-lang], select").forEach(function (el) {
+      if (el.tagName === "A") {
+        var href = el.getAttribute("href") || "";
+        var m = href.match(/(?:^|\/)?(fr|en|es|ar)(?:\/blog\/?|\/index\.html|\/|$)/);
+        if (m && (href.includes("blog") || el.closest("[class*='lang'],[id*='lang'],[data-lang-switcher]"))) {
+          var lang = m[1];
+          el.setAttribute("href", buildTargetUrl(lang));
+          el.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.location.href = buildTargetUrl(lang);
+          }, true);
+        }
+      } else if (el.tagName === "SELECT") {
+        el.addEventListener("change", function () {
+          var val = (el.value || "").toLowerCase();
+          var m = val.match(/\b(fr|en|es|ar)\b/);
+          if (m) {
+            setTimeout(function () {
+              if (!window.location.pathname.endsWith(targetFile)) {
+                window.location.replace(buildTargetUrl(m[1]));
+              }
+            }, 60);
+          }
+        }, true);
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireSwitcher);
+  } else {
+    wireSwitcher();
+  }
+})();
+</script>
+
 </body>
 </html>

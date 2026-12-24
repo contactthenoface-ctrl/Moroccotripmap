@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA_ARTICLES_BY_LANG = _load_articles_from_json(ROOT)
 DATA_PATH = ROOT / "blog" / "articles.json"
 REF_HTML = ROOT / "index.html"
 BASE = "/Moroccotripmap"
@@ -353,6 +354,40 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
 </html>
 """
     out_path.write_text(doc, encoding="utf-8")
+
+
+def _load_articles_from_json(root: Path, base_url: str = "/Moroccotripmap"):
+    json_path = root / "data/blog_articles.json"
+    if not json_path.exists():
+        return None
+    import json
+    raw = json.loads(json_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list) or not raw:
+        return None
+    by_lang = {"fr": [], "en": [], "es": [], "ar": []}
+    for item in raw:
+        slug = item.get("slug", "")
+        if not slug:
+            continue
+        city_key = item.get("city_key", "")
+        tags_key = item.get("tags", [])
+        date = item.get("date", "")
+        hero = item.get("hero", f"{base_url}/images/logo.webp")
+        translations = item.get("translations", {})
+        for lang in ("fr", "en", "es", "ar"):
+            tr = translations.get(lang) or translations.get("en") or next(iter(translations.values()), {})
+            by_lang[lang].append({
+                "slug": slug,
+                "href": f"{slug}.html",
+                "city_key": city_key,
+                "tags_key": tags_key,
+                "date": date,
+                "hero": hero,
+                "title": tr.get("title", slug),
+                "excerpt": tr.get("excerpt", ""),
+                "read_time": tr.get("read_time", ""),
+            })
+    return by_lang
 
 def main():
     articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))

@@ -195,6 +195,27 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
+    try {
+      localStorage.setItem("mtm_lang", lang);
+      localStorage.setItem("lang", lang);
+      document.cookie = "mtm_lang=" + lang + ";path=/;max-age=2592000;SameSite=Lax";
+    } catch (_) {}
+
+    const base = getBlogMeta().base;
+    document.querySelectorAll('a[data-i18n="nav.home"], a[href="/Moroccotripmap/"], a[href="/Moroccotripmap"]').forEach((a) => {
+      // Si la page d'accueil localisée existe, on y pointe ; sinon on garde la racine avec langue mémorisée
+      const homeLink = a.closest("a") || a;
+      if (homeLink && homeLink.getAttribute("data-home-bound") !== "1") {
+        homeLink.setAttribute("data-home-bound", "1");
+        homeLink.addEventListener("click", () => {
+          try {
+            localStorage.setItem("mtm_lang", lang);
+            localStorage.setItem("lang", lang);
+          } catch (_) {}
+        });
+      }
+    });
+
     const dict = I18N[lang];
     if (!dict) return;
 

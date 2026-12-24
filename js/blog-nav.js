@@ -83,7 +83,7 @@
       "footer.link_restaurants": "Moroccan Gastronomy & Food",
       "footer.link_experiences": "Desert Tours & Activities",
       "footer.link_transport": "Transport & Rental Cars",
-      "footer.link_itineraries": "Circuits & Itinéraires",
+      "footer.link_itineraries": "Circuits & Itineraries",
       "footer.connect_title": "Connect",
       "footer.youtube_text": "Follow our YouTube channel for video travel guides:",
       "footer.copyright": "© MoroccoTripMap. All rights reserved."
@@ -186,6 +186,15 @@
     };
   }
 
+  function persistLang(lang) {
+    try {
+      localStorage.setItem("mtm_lang", lang);
+      localStorage.setItem("lang", lang);
+      localStorage.setItem("preferred_lang", lang);
+      document.cookie = "mtm_lang=" + lang + ";path=/;max-age=2592000;SameSite=Lax";
+    } catch (_) {}
+  }
+
   function syncLangUI(lang) {
     const labelEl = document.getElementById("current-lang-label");
     const flagEl = document.getElementById("current-flag");
@@ -194,48 +203,22 @@
 
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    persistLang(lang);
 
-    try {
-      localStorage.setItem("mtm_lang", lang);
-      localStorage.setItem("lang", lang);
-      localStorage.setItem("preferred_lang", lang);
-      document.cookie = "mtm_lang=" + lang + ";path=/;max-age=2592000;SameSite=Lax";
-    } catch (_) {}
+    const dict = I18N[lang];
+    if (dict) {
+      document.querySelectorAll("header [data-i18n], #mobile-menu [data-i18n], footer [data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && dict[key]) el.textContent = dict[key];
+      });
+    }
 
-    const base = getBlogMeta().base;
     document.querySelectorAll('a[data-i18n="nav.home"], a[href="/Moroccotripmap/"], a[href="/Moroccotripmap"]').forEach((a) => {
-      // Si la page d'accueil localisée existe, on y pointe ; sinon on garde la racine avec langue mémorisée
-      const homeLink = a.closest("a") || a;
-      if (homeLink && homeLink.getAttribute("data-home-bound") !== "1") {
-        homeLink.setAttribute("data-home-bound", "1");
-        homeLink.addEventListener("click", () => {
-          try {
-            localStorage.setItem("mtm_lang", lang);
-            localStorage.setItem("lang", lang);
-      localStorage.setItem("preferred_lang", lang);
-          } catch (_) {}
-        });
-      }
-    });
-
-    const base = getBlogMeta().base;
-    document.querySelectorAll('a[data-i18n="nav.home"], a[href="/Moroccotripmap/"], a[href="/Moroccotripmap"]').forEach((a) => {
-      if (a.getAttribute("data-home-href-bound") === "1") return;
-      a.setAttribute("data-home-href-bound", "1");
       try {
         const u = new URL(a.href, location.origin);
         u.searchParams.set("lang", lang);
         a.href = u.pathname + u.search;
       } catch (_) {}
-    });
-
-    const dict = I18N[lang];
-    if (!dict) return;
-
-    document.querySelectorAll("header [data-i18n], #mobile-menu [data-i18n], footer [data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (!key || !dict[key]) return;
-      el.textContent = dict[key];
     });
   }
 
@@ -269,6 +252,7 @@
       e.preventDefault();
       const code = langChoice.getAttribute("data-lang");
       if (code) {
+        persistLang(code);
         window.location.href = getBlogMeta().base + "/" + code + "/blog/";
       }
       return;

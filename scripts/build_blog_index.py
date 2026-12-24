@@ -306,227 +306,46 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({{ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }}[c]));
 
     // 1. Menu langue (capture pour prendre le dessus sur d'anciens handlers si besoin)
-    const langBtn = document.getElementById("lang-menu-button");
-    const langDd = document.getElementById("lang-menu-dropdown");
-    const curLang = document.getElementById("current-lang-label") || document.getElementById("current-lang");
-    if (curLang) curLang.textContent = data.label;
+    if (!window.__mtmNavInit) {{
+        window.__mtmNavInit = true;
+        const langBtn = document.getElementById("lang-menu-button");
+        const langDrop = document.getElementById("lang-menu-dropdown");
+        const mobBtn = document.getElementById("mobile-menu-button");
+        const mobMenu = document.getElementById("mobile-menu");
+        const base = (typeof data !== "undefined" && data && data.base) ? data.base : "/Moroccotripmap";
 
-    const NAV = {{
-      fr: {{"nav.destinations":"Destinations","nav.cities":"Villes & Destinations","nav.categories":"Cat\u00e9gories","nav.blog":"Blog","nav.contact":"Contact","nav.cat_stays":"H\u00e9bergements & Riads","nav.cat_gastronomy":"Gastronomie","nav.cat_experiences":"Exp\u00e9riences","nav.cat_museums":"Monuments & Mus\u00e9es","nav.cat_transport":"Transport & Location","nav.cat_itineraries":"Itin\u00e9raires","nav.cat_guides":"Guides de voyage"}},
-      en: {{"nav.destinations":"Destinations","nav.cities":"Cities & Destinations","nav.categories":"Categories","nav.blog":"Blog","nav.contact":"Contact","nav.cat_stays":"Stays & Riads","nav.cat_gastronomy":"Gastronomy","nav.cat_experiences":"Experiences","nav.cat_museums":"Monuments & Museums","nav.cat_transport":"Transport & Rental","nav.cat_itineraries":"Itineraries","nav.cat_guides":"Travel Guides"}},
-      es: {{"nav.destinations":"Destinos","nav.cities":"Ciudades y Destinos","nav.categories":"Categor\u00edas","nav.blog":"Blog","nav.contact":"Contacto","nav.cat_stays":"Alojamientos y Riads","nav.cat_gastronomy":"Gastronom\u00eda","nav.cat_experiences":"Experiencias","nav.cat_museums":"Monumentos y Museos","nav.cat_transport":"Transporte y Alquiler","nav.cat_itineraries":"Itinerarios","nav.cat_guides":"Gu\u00edas de viaje"}},
-      ar: {{"nav.destinations":"\u0627\u0644\u0648\u062c\u0647\u0627\u062a","nav.cities":"\u0627\u0644\u0645\u062f\u0646 \u0648\u0627\u0644\u0648\u062c\u0647\u0627\u062a","nav.categories":"\u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a","nav.blog":"\u0627\u0644\u0645\u062f\u0648\u0646\u0629","nav.contact":"\u0627\u062a\u0635\u0644 \u0628\u0646\u0627","nav.cat_stays":"\u0627\u0644\u0625\u0642\u0627\u0645\u0629 \u0648\u0627\u0644\u0631\u064a\u0627\u0636","nav.cat_gastronomy":"\u0627\u0644\u0045\u0637\u0628\u062e","nav.cat_experiences":"\u0627\u0644\u062a\u062c\u0627\u0631\u0628","nav.cat_museums":"\u0627\u0644\u0645\u0639\u0627\u0644\u0645 \u0648\u0627\u0644\u0645\u062a\u0627\u062d\u0641","nav.cat_transport":"\u0627\u0644\u0646\u0642\u0644 \u0648\u0627\u0644\u0643\u0631\u0627\u0621","nav.cat_itineraries":"\u0627\u0644\u0628\u0631\u0627\u0645\u062c","nav.cat_guides":"\u0623\u062f\u0644\u0629 \u0627\u0644\u0633\u0641\u0631"}}
-    }};
-    const dict = NAV[data.lang] || NAV.fr;
-    const FOOTER = {{
-      fr: {{"footer.rights":"Tous droits r\u00e9serv\u00e9s","footer.legal":"Mentions l\u00e9gales","footer.privacy":"Confidentialit\u00e9","footer.contact":"Contact","footer.blog":"Blog"}},
-      en: {{"footer.rights":"All rights reserved","footer.legal":"Legal Notice","footer.privacy":"Privacy Policy","footer.contact":"Contact","footer.blog":"Blog"}},
-      es: {{"footer.rights":"Todos los derechos reservados","footer.legal":"Aviso legal","footer.privacy":"Privacidad","footer.contact":"Contacto","footer.blog":"Blog"}},
-      ar: {{"footer.rights":"\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629","footer.legal":"\u0627\u0644\u0625\u0634\u0639\u0627\u0631 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064a","footer.privacy":"\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629","footer.contact":"\u0627\u062a\u0635\u0644 \u0628\u0646\u0627","footer.blog":"\u0627\u0644\u0645\u062f\u0648\u0646\u0629"}}
-    }};
-    const fdict = FOOTER[data.lang] || FOOTER.fr;
-    document.querySelectorAll("footer [data-i18n]").forEach((el) => {{
-      const k = el.getAttribute("data-i18n");
-      if (fdict[k]) el.textContent = fdict[k];
-    }});
-    document.querySelectorAll('a[href$="/blog/"], a[href$="/blog"], a[href="blog/"], a[href="blog"]').forEach((a) => {{
-      a.setAttribute("href", `${{data.base}}/${{data.lang}}/blog/`);
-    }});
-    if (!window.__mtmMenuBound) {{
-      window.__mtmMenuBound = true;
-      const langBtn = document.getElementById("lang-menu-button");
-      const langDrop = document.getElementById("lang-menu-dropdown");
-      const mobBtn = document.getElementById("mobile-menu-button");
-      const mobMenu = document.getElementById("mobile-menu");
-      if (langBtn && langDrop) {{
-        langBtn.addEventListener("click", (e) => {{
-          e.stopPropagation();
-          langDrop.classList.toggle("hidden");
-        }});
-      }}
-      if (mobBtn && mobMenu) {{
-        mobBtn.addEventListener("click", (e) => {{
-          e.stopPropagation();
-          mobMenu.classList.toggle("hidden");
-        }});
-      }}
-      document.addEventListener("click", () => {{
-        if (langDrop) langDrop.classList.add("hidden");
-      }});
-      document.querySelectorAll("[data-lang]").forEach((btn) => {{
-        btn.addEventListener("click", () => {{
-          const targetLang = btn.getAttribute("data-lang");
-          if (targetLang) {{
-            window.location.href = `${{data.base}}/${{targetLang}}/blog/`;
-          }}
-        }});
-      }});
-    }}
-    document.querySelectorAll("[data-i18n]").forEach((el) => {{
-      const k = el.getAttribute("data-i18n");
-      if (dict[k]) el.textContent = dict[k];
-    }});
-
-    window.toggleMobileCategories = function () {{
-      const dd = document.getElementById("mobile-categories-dropdown");
-      const btn = document.getElementById("mobile-categories-btn");
-      const arrow = document.getElementById("categories-arrow");
-      if (!dd) return;
-      const hidden = dd.classList.toggle("hidden");
-      if (btn) btn.setAttribute("aria-expanded", String(!hidden));
-      if (arrow) arrow.classList.toggle("rotate-180", !hidden);
-    }};
-
-    const catContainer = document.getElementById("categories-menu-container");
-    const catDd = document.getElementById("categories-menu-dropdown");
-    if (catContainer && catDd) {{
-      document.addEventListener("click", (e) => {{
-        if (!catContainer.contains(e.target)) catDd.classList.add("hidden");
-      }});
-    }}
-
-    const langBtn = document.getElementById("lang-menu-button");
-    const langDd = document.getElementById("lang-menu-dropdown");
-    if (langBtn && langDd) {{
-      langBtn.addEventListener("click", (e) => {{
-        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-        const isHidden = langDd.classList.toggle("hidden");
-        langBtn.setAttribute("aria-expanded", String(!isHidden));
-      }}, true);
-      document.addEventListener("click", (e) => {{
-        if (!langDd.contains(e.target) && !langBtn.contains(e.target)) {{
-          langDd.classList.add("hidden");
-          langBtn.setAttribute("aria-expanded", "false");
-        }}
-      }});
-      langDd.querySelectorAll("a, button").forEach((el) => {{
-        const raw = (el.getAttribute("data-lang") || el.getAttribute("href") || el.textContent || "").toLowerCase();
-        const code = ["fr","en","es","ar"].find((c) => new RegExp(`(^|[^a-z])${{c}}([^a-z]|$)`).test(raw));
-        if (!code) return;
-        const target = `${{data.base}}/${{code}}/blog/`;
-        if (el.tagName === "A") el.setAttribute("href", target);
-        el.addEventListener("click", (e) => {{
-          e.preventDefault();
-          try {{ localStorage.setItem("mtm_lang", code); }} catch (_) {{}}
-          window.location.href = target;
-        }}, true);
-      }});
-    }}
-
-    const mobBtn = document.getElementById("mobile-menu-button");
-    const mobMenu = document.getElementById("mobile-menu");
-    if (mobBtn && mobMenu) {{
-      mobBtn.addEventListener("click", (e) => {{
-        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-        const isHidden = mobMenu.classList.toggle("hidden");
-        mobBtn.setAttribute("aria-expanded", String(!isHidden));
-      }}, true);
-    }}
-
-    function render() {{
-      const q = (searchEl.value || "").trim().toLowerCase();
-      const city = cityEl.value || "";
-
-      const list = data.articles.filter((a) => {{
-        if (city && a.city_key !== city) return false;
-        if (activeTag && !(a.tags_key || []).includes(activeTag)) return false;
-        if (q) {{
-          const hay = [a.title, a.excerpt, data.cities[a.city_key] || "", a.slug].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }}
-        return true;
-      }});
-
-      countEl.textContent = `${{list.length}} / ${{data.articles.length}} ${{data.showing}}`;
-
-      if (!list.length) {{
-        gridEl.innerHTML = `<div class="col-span-full rounded-2xl border border-sable/20 bg-white p-10 text-center text-sm text-sombre/70">${{esc(data.empty)}}</div>`;
-        return;
-      }}
-
-      gridEl.innerHTML = list.map((a) => {{
-        const cityLabel = data.cities[a.city_key] || a.city_key;
-        const badges = (a.tags_key || []).map((t) => `<span class="rounded-full bg-creme px-2.5 py-0.5 text-[11px] font-semibold text-vert">${{esc(data.tags[t] || t)}}</span>`).join("");
-        const meta = [a.date, a.read_time].filter(Boolean).join(" · ");
-        return `
-          <article class="group rounded-2xl overflow-hidden border border-sable/20 bg-white shadow-sm flex flex-col">
-            <a href="${{esc(a.href)}}" class="block aspect-[16/10] bg-creme overflow-hidden">
-              <img src="${{esc(a.hero)}}" alt="${{esc(a.title)}}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.closest('a').style.display='none'" />
-            </a>
-            <div class="p-5 flex-grow flex flex-col space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-sable">
-                <span>${{esc(cityLabel)}}</span>
-                <span class="text-sombre/60 font-normal">${{esc(meta)}}</span>
-              </div>
-              <h2 class="text-lg font-bold leading-snug text-sombre">
-                <a href="${{esc(a.href)}}" class="hover:text-vert transition">${{esc(a.title)}}</a>
-              </h2>
-              <p class="text-sm text-sombre/80 line-clamp-3 flex-grow">${{esc(a.excerpt)}}</p>
-              <div class="flex flex-wrap gap-1.5 pt-1">${{badges}}</div>
-              <div class="pt-2">
-                <a href="${{esc(a.href)}}" class="inline-flex items-center text-sm font-bold text-vert hover:underline">${{esc(data.read_more)}} →</a>
-              </div>
-            </div>
-          </article>`;
-      }}).join("");
-    }}
-
-    tagsWrap.addEventListener("click", (e) => {{
-      const btn = e.target.closest(".mtm-tag");
-      if (!btn) return;
-      activeTag = btn.dataset.tag || "";
-      tagsWrap.querySelectorAll(".mtm-tag").forEach((b) => {{
-        const on = (b.dataset.tag || "") === activeTag;
-        b.className = on
-          ? "mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-vert text-creme border-vert"
-          : "mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert";
-      }});
-      render();
-    }});
-
-    
-            if (!window.__mtmBlogNavBound) {{
-        window.__mtmBlogNavBound = true;
-        document.addEventListener("click", (e) => {{
-          const langBtn = e.target.closest("#lang-menu-button, [data-lang-toggle]");
-          const langDrop = document.getElementById("lang-menu-dropdown");
-          const mobBtn = e.target.closest("#mobile-menu-button, [data-mobile-menu-toggle]");
-          const mobMenu = document.getElementById("mobile-menu");
-
-          const langChoice = e.target.closest("[data-lang]");
-          if (langChoice) {{
-            e.preventDefault();
-            const code = langChoice.getAttribute("data-lang");
-            const base = (data && data.base) ? data.base : "/Moroccotripmap";
-            if (code) window.location.href = `${{base}}/${{code}}/blog/`;
-            return;
-          }}
-
-          if (langBtn && langDrop) {{
+        if (langBtn && langDrop) {{
+          langBtn.addEventListener("click", (e) => {{
             e.preventDefault();
             e.stopPropagation();
             langDrop.classList.toggle("hidden");
             if (mobMenu) mobMenu.classList.add("hidden");
-            return;
-          }}
+          }});
+        }}
 
-          if (mobBtn && mobMenu) {{
+        if (mobBtn && mobMenu) {{
+          mobBtn.addEventListener("click", (e) => {{
             e.preventDefault();
             e.stopPropagation();
             mobMenu.classList.toggle("hidden");
             if (langDrop) langDrop.classList.add("hidden");
-            return;
-          }}
+          }});
+        }}
 
-          if (langDrop && !e.target.closest("#lang-menu-dropdown")) {{
+        document.querySelectorAll("[data-lang]").forEach((btn) => {{
+          btn.addEventListener("click", (e) => {{
+            e.preventDefault();
+            const code = btn.getAttribute("data-lang");
+            if (code) window.location.href = `${{base}}/${{code}}/blog/`;
+          }});
+        }});
+
+        document.addEventListener("click", (e) => {{
+          if (langDrop && !langDrop.contains(e.target) && (!langBtn || !langBtn.contains(e.target))) {{
             langDrop.classList.add("hidden");
           }}
-        }}, true);
+        }});
       }}
-      searchEl.addEventListener("input", render);
-    cityEl.addEventListener("change", render);
-    render();
-  }})();
   </script>
 </body>
 </html>

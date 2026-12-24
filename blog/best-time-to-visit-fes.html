@@ -702,7 +702,7 @@
 
       var savedLang = 'en';
       try {
-        savedLang = localStorage.getItem('preferred_lang') || localStorage.getItem('mtm_lang') || 'en';
+        var pm = location.pathname.match(/\/(ar|fr|es|en)\//); savedLang = pm ? pm[1] : (localStorage.getItem('preferred_lang') || localStorage.getItem('mtm_lang') || 'en');
       } catch (e) {}
       switchLanguage(savedLang);
     });
@@ -1166,11 +1166,14 @@
 };
 
   function getLang() {
-    var l = (document.documentElement.getAttribute("lang") || "fr").toLowerCase();
+    var pathMatch = location.pathname.match(/\/(ar|fr|es|en)\//);
+    if (pathMatch) return pathMatch[1];
+    var l = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
     if (l.indexOf("ar") === 0) return "ar";
     if (l.indexOf("en") === 0) return "en";
     if (l.indexOf("es") === 0) return "es";
-    return "fr";
+    if (l.indexOf("fr") === 0) return "fr";
+    return "en";
   }
 
   function isExcludedHero(el, src) {
@@ -1224,7 +1227,7 @@
     if (!box) return;
 
     var lc = getLang();
-    var pack = MONTHS_I18N[lc] || MONTHS_I18N.fr;
+    var pack = MONTHS_I18N[lc] || MONTHS_I18N.en;
     if (h2) h2.textContent = pack.heading;
     if (sel) {
       sel.setAttribute("dir", lc === "ar" ? "rtl" : "ltr");

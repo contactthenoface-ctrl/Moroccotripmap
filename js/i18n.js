@@ -269,6 +269,22 @@ window.i18n = {
    ========================================================= */
 
 function buildTargetLangUrl(targetLang) {
+  // mtmKeepArticle
+  const loc = window.location;
+  const pathname = loc.pathname || '/';
+  const parts = pathname.split('/').filter(Boolean);
+  const langs = (typeof SUPPORTED_LANGS !== 'undefined' && Array.isArray(SUPPORTED_LANGS))
+    ? SUPPORTED_LANGS.map(s => String(s).toLowerCase())
+    : ['fr', 'en', 'es', 'ar'];
+  const tLang = String(targetLang || '').toLowerCase();
+  if (!langs.includes(tLang)) return null;
+  const langIdx = parts.findIndex(seg => langs.includes(seg.toLowerCase()));
+  if (langIdx !== -1) {
+    const nextParts = parts.slice();
+    nextParts[langIdx] = tLang;
+    return '/' + nextParts.join('/') + (loc.search || '') + (loc.hash || '');
+  }
+
     if (!SUPPORTED_LANGS.includes(targetLang)) return null;
     const pathname = window.location.pathname || '/';
     const parts = pathname.split('/').filter(Boolean);

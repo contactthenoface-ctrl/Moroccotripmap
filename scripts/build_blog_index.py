@@ -1,14 +1,17 @@
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "blog" / "articles.json"
+REF_HTML = ROOT / "index.html"
 BASE = "/Moroccotripmap"
 
 UI = {
     "fr": {
         "dir": "ltr",
+        "label": "FR",
         "title": "Blog Voyage Maroc | MoroccoTripMap",
         "hero_badge": "Blog & Guides",
         "h1": "Blog Voyage Maroc",
@@ -22,7 +25,6 @@ UI = {
         "showing": "articles affichés",
         "empty": "Aucun article ne correspond à ces filtres.",
         "read_more": "Lire l'article",
-        "prefix": "../..",
         "cities": {
             "agadir": "Agadir",
             "marrakech": "Marrakech",
@@ -40,6 +42,7 @@ UI = {
     },
     "en": {
         "dir": "ltr",
+        "label": "EN",
         "title": "Morocco Travel Blog | MoroccoTripMap",
         "hero_badge": "Blog & Guides",
         "h1": "Morocco Travel Blog",
@@ -53,7 +56,6 @@ UI = {
         "showing": "articles shown",
         "empty": "No articles match these filters.",
         "read_more": "Read article",
-        "prefix": "../..",
         "cities": {
             "agadir": "Agadir",
             "marrakech": "Marrakech",
@@ -71,6 +73,7 @@ UI = {
     },
     "es": {
         "dir": "ltr",
+        "label": "ES",
         "title": "Blog de Viajes a Marruecos | MoroccoTripMap",
         "hero_badge": "Blog y Guías",
         "h1": "Blog de Viajes a Marruecos",
@@ -84,7 +87,6 @@ UI = {
         "showing": "artículos mostrados",
         "empty": "Ningún artículo coincide con estos filtros.",
         "read_more": "Leer artículo",
-        "prefix": "../..",
         "cities": {
             "agadir": "Agadir",
             "marrakech": "Marrakech",
@@ -102,6 +104,7 @@ UI = {
     },
     "ar": {
         "dir": "rtl",
+        "label": "AR",
         "title": "مدونة السفر إلى المغرب | MoroccoTripMap",
         "hero_badge": "المدونة والأدلة",
         "h1": "مدونة السفر إلى المغرب",
@@ -115,7 +118,6 @@ UI = {
         "showing": "مقالات معروضة",
         "empty": "لا توجد مقالات مطابقة لهذه الفلاتر.",
         "read_more": "اقرأ المقال",
-        "prefix": "../..",
         "cities": {
             "agadir": "أكادير",
             "marrakech": "مراكش",
@@ -133,8 +135,55 @@ UI = {
     },
 }
 
-def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None:
+def extract_balanced_div(text: str, start_idx: int) -> str:
+    tag_re = re.compile(r"<(/?)div\b[^>]*>", re.I)
+    depth = 0
+    first_end = None
+    for m in tag_re.finditer(text, start_idx):
+        if m.group(1) == "":
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                first_end = m.end()
+                break
+    return text[start_idx:first_end] if first_end else ""
+
+def extract_shell(ref_text: str):
+    tw_cfg = ""
+    m_cfg = re.search(r"<script[^>]*>\s*tailwind\.config\s*=.*?</script>", ref_text, flags=re.S | re.I)
+    if m_cfg:
+        tw_cfg = m_cfg.group(0)
+
+    header_m = re.search(r"<header\b[^>]*>.*?</header>", ref_text, flags=re.S | re.I)
+    header_html = header_m.group(0) if header_m else ""
+
+    drawer_html = ""
+    if header_m and 'id="mobile-menu"' not in header_html and "id='mobile-menu'" not in header_html:
+        after = ref_text[header_m.end():header_m.end() + 25000]
+        m_mob = re.search(r'<div\b[^>]*id=["\']mobile-menu["\'][^>]*>', after, flags=re.I)
+        if m_mob:
+            drawer_html = extract_balanced_div(after, m_mob.start())
+
+    footer_m = re.search(r"<footer\b[^>]*>.*?</footer>", ref_text, flags=re.S | re.I)
+    footer_html = footer_m.group(0) if footer_m else ""
+
+    return tw_cfg, header_html, drawer_html, footer_html
+
+def rewrite_rel_paths(block: str, prefix: str) -> str:
+    if not block:
+        return ""
+    def repl(m):
+        attr, val = m.group(1), m.group(2)
+        if val.startswith(("http://", "https://", "/", "#", "mailto:", "tel:", "data:", "javascript:")):
+            return m.group(0)
+        return f'{attr}="{prefix}/{val.lstrip("./")}"'
+    return re.sub(r'\b(href|src)=["\']([^"\']+)["\']', repl, block)
+
+def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: tuple) -> None:
+    tw_cfg, ref_header, ref_drawer, ref_footer = shell
     cfg = UI[lang]
+
     cards_data = []
     for a in articles:
         loc = a["i18n"].get(lang) or a["i18n"]["fr"]
@@ -150,6 +199,8 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
             "read_time": loc.get("read_time", ""),
         })
 
+    hero_img = cards_data[0]["hero"] if cards_data and cards_data[0].get("hero") else f"{BASE}/images/home/city-marrakech.webp"
+
     city_options = ['<option value="">' + html.escape(cfg["all_cities"]) + "</option>"]
     for k, label in cfg["cities"].items():
         city_options.append(f'<option value="{html.escape(k)}">{html.escape(label)}</option>')
@@ -162,14 +213,14 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
             f'<button type="button" data-tag="{html.escape(k)}" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">{html.escape(label)}</button>'
         )
 
-    lang_links = []
-    for code, name in [("fr", "FR"), ("en", "EN"), ("es", "ES"), ("ar", "AR")]:
-        href = f"{BASE}/{code}/blog/"
-        active = "bg-[#185336] text-white" if code == lang else "bg-[#f3efe6] text-[#1f2937] hover:bg-[#e7e0d2]"
-        lang_links.append(f'<a href="{href}" class="px-2.5 py-1 rounded-md text-xs font-bold {active}">{name}</a>')
+    header_html = rewrite_rel_paths(ref_header, prefix)
+    drawer_html = rewrite_rel_paths(ref_drawer, prefix)
+    footer_html = rewrite_rel_paths(ref_footer, prefix)
 
     payload = json.dumps({
         "lang": lang,
+        "label": cfg["label"],
+        "base": BASE,
         "articles": cards_data,
         "cities": cfg["cities"],
         "tags": cfg["tags"],
@@ -185,33 +236,31 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(cfg['title'])}</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  {tw_cfg}
 </head>
-<body class="min-h-screen flex flex-col bg-[#faf7f2] text-[#1f2937]">
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e5dfd3]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="{prefix}/index.html" class="font-extrabold tracking-tight text-[#185336] text-lg">MoroccoTripMap</a>
-      <nav class="flex items-center gap-1">{"".join(lang_links)}</nav>
-    </div>
-  </header>
+<body class="min-h-screen flex flex-col bg-creme text-sombre">
+  {header_html}
+  {drawer_html}
 
-  <section class="bg-[#185336] text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <p class="text-xs font-bold uppercase tracking-widest text-[#d4a86a] mb-2">{html.escape(cfg['hero_badge'])}</p>
+  <section class="relative w-full bg-vert text-creme overflow-hidden">
+    <img src="{html.escape(hero_img)}" alt="{html.escape(cfg['h1'])}" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <p class="text-xs font-bold uppercase tracking-widest text-sable mb-2">{html.escape(cfg['hero_badge'])}</p>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">{html.escape(cfg['h1'])}</h1>
-      <p class="text-white/90 max-w-2xl text-sm sm:text-base">{html.escape(cfg['subtitle'])}</p>
+      <p class="text-creme/90 max-w-2xl text-sm sm:text-lg">{html.escape(cfg['subtitle'])}</p>
     </div>
   </section>
 
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-4 sm:p-6 shadow-sm space-y-4">
+    <section class="bg-white rounded-2xl border border-sable/20 p-4 sm:p-6 shadow-sm space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="md:col-span-2">
-          <label for="mtm-search" class="block text-xs font-bold uppercase tracking-wider text-[#57534e] mb-1.5">{html.escape(cfg['search_label'])}</label>
-          <input id="mtm-search" type="search" placeholder="{html.escape(cfg['search_placeholder'])}" class="w-full rounded-xl border border-[#d6cfc2] bg-[#faf7f2] px-4 py-2.5 text-sm focus:outline-none focus:border-[#185336]" />
+          <label for="mtm-search" class="block text-xs font-bold uppercase tracking-wider text-sombre/70 mb-1.5">{html.escape(cfg['search_label'])}</label>
+          <input id="mtm-search" type="search" placeholder="{html.escape(cfg['search_placeholder'])}" class="w-full rounded-xl border border-sable/30 bg-creme px-4 py-2.5 text-sm focus:outline-none focus:border-vert" />
         </div>
         <div>
-          <label for="mtm-city" class="block text-xs font-bold uppercase tracking-wider text-[#57534e] mb-1.5">{html.escape(cfg['city_label'])}</label>
-          <select id="mtm-city" class="w-full rounded-xl border border-[#d6cfc2] bg-[#faf7f2] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#185336]">
+          <label for="mtm-city" class="block text-xs font-bold uppercase tracking-wider text-sombre/70 mb-1.5">{html.escape(cfg['city_label'])}</label>
+          <select id="mtm-city" class="w-full rounded-xl border border-sable/30 bg-creme px-3.5 py-2.5 text-sm focus:outline-none focus:border-vert">
             {"".join(city_options)}
           </select>
         </div>
@@ -219,19 +268,17 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div class="flex flex-wrap items-center gap-2" id="mtm-tags">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#57534e] me-1">{html.escape(cfg['tags_label'])}:</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-sombre/70 me-1">{html.escape(cfg['tags_label'])}:</span>
           {"".join(tag_buttons)}
         </div>
-        <span id="mtm-count" class="text-xs font-semibold text-[#57534e]"></span>
+        <span id="mtm-count" class="text-xs font-semibold text-sombre/70"></span>
       </div>
     </section>
 
     <section id="mtm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
   </main>
 
-  <footer class="border-t border-[#e5dfd3] bg-white py-6 text-center text-xs text-[#57534e]">
-    MoroccoTripMap · <a href="{prefix}/index.html" class="underline hover:text-[#185336]">Site</a>
-  </footer>
+  {footer_html}
 
   <script id="mtm-blog-data" type="application/json">{payload}</script>
   <script>
@@ -245,6 +292,39 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
     let activeTag = "";
 
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({{ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }}[c]));
+
+    const langBtn = document.getElementById("lang-menu-button");
+    const langDd = document.getElementById("lang-menu-dropdown");
+    const curLang = document.getElementById("current-lang");
+    if (curLang) curLang.textContent = data.label;
+    if (langBtn && langDd) {{
+      langBtn.addEventListener("click", (e) => {{
+        e.preventDefault(); e.stopPropagation();
+        const open = langDd.classList.toggle("hidden");
+        langBtn.setAttribute("aria-expanded", String(!open));
+      }});
+      document.addEventListener("click", (e) => {{
+        if (!langDd.contains(e.target) && !langBtn.contains(e.target)) {{
+          langDd.classList.add("hidden");
+          langBtn.setAttribute("aria-expanded", "false");
+        }}
+      }});
+      langDd.querySelectorAll("a").forEach((a) => {{
+        const raw = (a.getAttribute("data-lang") || a.getAttribute("href") || a.textContent || "").toLowerCase();
+        const code = ["fr","en","es","ar"].find((c) => new RegExp(`(^|[^a-z])${{c}}([^a-z]|$)`).test(raw));
+        if (code) a.setAttribute("href", `${{data.base}}/${{code}}/blog/`);
+      }});
+    }}
+
+    const mobBtn = document.getElementById("mobile-menu-button");
+    const mobMenu = document.getElementById("mobile-menu");
+    if (mobBtn && mobMenu) {{
+      mobBtn.addEventListener("click", (e) => {{
+        e.preventDefault(); e.stopPropagation();
+        const isHidden = mobMenu.classList.toggle("hidden");
+        mobBtn.setAttribute("aria-expanded", String(!isHidden));
+      }});
+    }}
 
     function render() {{
       const q = (searchEl.value || "").trim().toLowerCase();
@@ -263,31 +343,31 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
       countEl.textContent = `${{list.length}} / ${{data.articles.length}} ${{data.showing}}`;
 
       if (!list.length) {{
-        gridEl.innerHTML = `<div class="col-span-full rounded-2xl border border-[#e5dfd3] bg-white p-10 text-center text-sm text-[#57534e]">${{esc(data.empty)}}</div>`;
+        gridEl.innerHTML = `<div class="col-span-full rounded-2xl border border-sable/20 bg-white p-10 text-center text-sm text-sombre/70">${{esc(data.empty)}}</div>`;
         return;
       }}
 
       gridEl.innerHTML = list.map((a) => {{
         const cityLabel = data.cities[a.city_key] || a.city_key;
-        const badges = (a.tags_key || []).map((t) => `<span class="rounded-full bg-[#f3efe6] px-2.5 py-0.5 text-[11px] font-semibold text-[#185336]">${{esc(data.tags[t] || t)}}</span>`).join("");
+        const badges = (a.tags_key || []).map((t) => `<span class="rounded-full bg-creme px-2.5 py-0.5 text-[11px] font-semibold text-vert">${{esc(data.tags[t] || t)}}</span>`).join("");
         const meta = [a.date, a.read_time].filter(Boolean).join(" · ");
         return `
-          <article class="group rounded-2xl overflow-hidden border border-[#e5dfd3] bg-white shadow-sm flex flex-col">
-            <a href="${{esc(a.href)}}" class="block aspect-[16/10] bg-[#ece6da] overflow-hidden">
+          <article class="group rounded-2xl overflow-hidden border border-sable/20 bg-white shadow-sm flex flex-col">
+            <a href="${{esc(a.href)}}" class="block aspect-[16/10] bg-creme overflow-hidden">
               <img src="${{esc(a.hero)}}" alt="${{esc(a.title)}}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.closest('a').style.display='none'" />
             </a>
             <div class="p-5 flex-grow flex flex-col space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#9a6b2f]">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-sable">
                 <span>${{esc(cityLabel)}}</span>
-                <span class="text-[#78716c] font-normal">${{esc(meta)}}</span>
+                <span class="text-sombre/60 font-normal">${{esc(meta)}}</span>
               </div>
-              <h2 class="text-lg font-bold leading-snug text-[#1f2937]">
-                <a href="${{esc(a.href)}}" class="hover:text-[#185336] transition">${{esc(a.title)}}</a>
+              <h2 class="text-lg font-bold leading-snug text-sombre">
+                <a href="${{esc(a.href)}}" class="hover:text-vert transition">${{esc(a.title)}}</a>
               </h2>
-              <p class="text-sm text-[#57534e] line-clamp-3 flex-grow">${{esc(a.excerpt)}}</p>
+              <p class="text-sm text-sombre/80 line-clamp-3 flex-grow">${{esc(a.excerpt)}}</p>
               <div class="flex flex-wrap gap-1.5 pt-1">${{badges}}</div>
               <div class="pt-2">
-                <a href="${{esc(a.href)}}" class="inline-flex items-center text-sm font-bold text-[#185336] hover:underline">${{esc(data.read_more)}} →</a>
+                <a href="${{esc(a.href)}}" class="inline-flex items-center text-sm font-bold text-vert hover:underline">${{esc(data.read_more)}} →</a>
               </div>
             </div>
           </article>`;
@@ -319,9 +399,11 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str) -> None
 
 def main():
     articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    ref_text = REF_HTML.read_text(encoding="utf-8") if REF_HTML.exists() else ""
+    shell = extract_shell(ref_text)
     for lang in ("fr", "en", "es", "ar"):
-        render_index(lang, articles, ROOT / lang / "blog" / "index.html", "../..")
-    render_index("fr", articles, ROOT / "blog" / "index.html", "..")
+        render_index(lang, articles, ROOT / lang / "blog" / "index.html", "../..", shell)
+    render_index("fr", articles, ROOT / "blog" / "index.html", "..", shell)
     print(f"OK: {len(articles)} articles -> 5 index générés")
 
 if __name__ == "__main__":

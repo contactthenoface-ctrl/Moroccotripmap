@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Morocco Travel Blog | MoroccoTripMap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#faf7f2] text-[#1f2937]">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#e5dfd3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../../index.html" class="font-extrabold tracking-tight text-[#185336] text-lg">MoroccoTripMap</a>
+      <nav class="flex items-center gap-1"><a href="/Moroccotripmap/fr/blog/" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#f3efe6] text-[#1f2937] hover:bg-[#e7e0d2]">FR</a><a href="/Moroccotripmap/en/blog/" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#185336] text-white">EN</a><a href="/Moroccotripmap/es/blog/" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#f3efe6] text-[#1f2937] hover:bg-[#e7e0d2]">ES</a><a href="/Moroccotripmap/ar/blog/" class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#f3efe6] text-[#1f2937] hover:bg-[#e7e0d2]">AR</a></nav>
+    </div>
+  </header>
+
+  <section class="bg-[#185336] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#d4a86a] mb-2">Blog &amp; Guides</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3">Morocco Travel Blog</h1>
+      <p class="text-white/90 max-w-2xl text-sm sm:text-base">City guides, local food, and practical tips to plan your trip.</p>
+    </div>
+  </section>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <section class="bg-white rounded-2xl border border-[#e5dfd3] p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2">
+          <label for="mtm-search" class="block text-xs font-bold uppercase tracking-wider text-[#57534e] mb-1.5">Search</label>
+          <input id="mtm-search" type="search" placeholder="Search an article, dish, or city..." class="w-full rounded-xl border border-[#d6cfc2] bg-[#faf7f2] px-4 py-2.5 text-sm focus:outline-none focus:border-[#185336]" />
+        </div>
+        <div>
+          <label for="mtm-city" class="block text-xs font-bold uppercase tracking-wider text-[#57534e] mb-1.5">City</label>
+          <select id="mtm-city" class="w-full rounded-xl border border-[#d6cfc2] bg-[#faf7f2] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#185336]">
+            <option value="">All cities</option><option value="agadir">Agadir</option><option value="marrakech">Marrakech</option><option value="fes">Fes</option><option value="casablanca">Casablanca</option><option value="chefchaouen">Chefchaouen</option><option value="tanger">Tangier</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-2" id="mtm-tags">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#57534e] me-1">Tags:</span>
+          <button type="button" data-tag="" class="mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-[#185336] text-white border-[#185336]">All</button><button type="button" data-tag="gastronomie" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Gastronomy</button><button type="button" data-tag="guides" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Travel Guides</button><button type="button" data-tag="itineraires" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Itineraries</button><button type="button" data-tag="culture" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]">Culture &amp; Heritage</button>
+        </div>
+        <span id="mtm-count" class="text-xs font-semibold text-[#57534e]"></span>
+      </div>
+    </section>
+
+    <section id="mtm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+  </main>
+
+  <footer class="border-t border-[#e5dfd3] bg-white py-6 text-center text-xs text-[#57534e]">
+    MoroccoTripMap · <a href="../../index.html" class="underline hover:text-[#185336]">Site</a>
+  </footer>
+
+  <script id="mtm-blog-data" type="application/json">{"lang": "en", "articles": [{"slug": "agadir-food-guide", "href": "agadir-food-guide.html", "city_key": "agadir", "tags_key": ["gastronomie", "guides"], "date": "2026-12-24", "hero": "/Moroccotripmap/images/agadir/agadir-food-guide-hero.webp", "title": "Agadir Food Guide: Grilled Fish, Tagine & Amlou", "excerpt": "Port-grilled sardines, saffron fish tagine, Friday couscous, and Souss argan amlou.", "read_time": "6 min read"}, {"slug": "marrakech-food-guide", "href": "marrakech-food-guide.html", "city_key": "marrakech", "tags_key": ["gastronomie", "guides"], "date": "2026-12-24", "hero": "/Moroccotripmap/images/marrakech/marrakech-food-guide-hero.webp", "title": "Marrakech Food Guide: Tanjia, Mechoui & Street Food", "excerpt": "From slow-cooked tanjia to evening stalls and Gueliz tables, with practical notes.", "read_time": "7 min read"}], "cities": {"agadir": "Agadir", "marrakech": "Marrakech", "fes": "Fes", "casablanca": "Casablanca", "chefchaouen": "Chefchaouen", "tanger": "Tangier"}, "tags": {"gastronomie": "Gastronomy", "guides": "Travel Guides", "itineraires": "Itineraries", "culture": "Culture & Heritage"}, "showing": "articles shown", "empty": "No articles match these filters.", "read_more": "Read article"}</script>
+  <script>
+  (function () {
+    const data = JSON.parse(document.getElementById("mtm-blog-data").textContent);
+    const searchEl = document.getElementById("mtm-search");
+    const cityEl = document.getElementById("mtm-city");
+    const tagsWrap = document.getElementById("mtm-tags");
+    const gridEl = document.getElementById("mtm-grid");
+    const countEl = document.getElementById("mtm-count");
+    let activeTag = "";
+
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function render() {
+      const q = (searchEl.value || "").trim().toLowerCase();
+      const city = cityEl.value || "";
+
+      const list = data.articles.filter((a) => {
+        if (city && a.city_key !== city) return false;
+        if (activeTag && !(a.tags_key || []).includes(activeTag)) return false;
+        if (q) {
+          const hay = [a.title, a.excerpt, data.cities[a.city_key] || "", a.slug].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${list.length} / ${data.articles.length} ${data.showing}`;
+
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="col-span-full rounded-2xl border border-[#e5dfd3] bg-white p-10 text-center text-sm text-[#57534e]">${esc(data.empty)}</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = list.map((a) => {
+        const cityLabel = data.cities[a.city_key] || a.city_key;
+        const badges = (a.tags_key || []).map((t) => `<span class="rounded-full bg-[#f3efe6] px-2.5 py-0.5 text-[11px] font-semibold text-[#185336]">${esc(data.tags[t] || t)}</span>`).join("");
+        const meta = [a.date, a.read_time].filter(Boolean).join(" · ");
+        return `
+          <article class="group rounded-2xl overflow-hidden border border-[#e5dfd3] bg-white shadow-sm flex flex-col">
+            <a href="${esc(a.href)}" class="block aspect-[16/10] bg-[#ece6da] overflow-hidden">
+              <img src="${esc(a.hero)}" alt="${esc(a.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.closest('a').style.display='none'" />
+            </a>
+            <div class="p-5 flex-grow flex flex-col space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#9a6b2f]">
+                <span>${esc(cityLabel)}</span>
+                <span class="text-[#78716c] font-normal">${esc(meta)}</span>
+              </div>
+              <h2 class="text-lg font-bold leading-snug text-[#1f2937]">
+                <a href="${esc(a.href)}" class="hover:text-[#185336] transition">${esc(a.title)}</a>
+              </h2>
+              <p class="text-sm text-[#57534e] line-clamp-3 flex-grow">${esc(a.excerpt)}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">${badges}</div>
+              <div class="pt-2">
+                <a href="${esc(a.href)}" class="inline-flex items-center text-sm font-bold text-[#185336] hover:underline">${esc(data.read_more)} →</a>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    tagsWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mtm-tag");
+      if (!btn) return;
+      activeTag = btn.dataset.tag || "";
+      tagsWrap.querySelectorAll(".mtm-tag").forEach((b) => {
+        const on = (b.dataset.tag || "") === activeTag;
+        b.className = on
+          ? "mtm-tag active rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-[#185336] text-white border-[#185336]"
+          : "mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-[#1f2937] border-[#d6cfc2] hover:border-[#185336]";
+      });
+      render();
+    });
+
+    searchEl.addEventListener("input", render);
+    cityEl.addEventListener("change", render);
+    render();
+  })();
+  </script>
+</body>
+</html>

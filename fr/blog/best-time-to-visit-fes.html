@@ -327,15 +327,23 @@
 
     <section id="fes-month-guide-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sable/15 shadow-sm">
-          <h2 id="bt-month-heading" class="text-2xl sm:text-3xl font-bold text-vert mb-4" data-i18n="best_time_fes.months_guide.heading">Month-by-Month Fes Guide</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-vert mb-4" data-i18n="best_time_fes.months_guide.heading">Month-by-Month Fes Guide</h2>
           <div class="mb-6">
             <select id="fes-month-filter" class="w-full px-4 py-3 rounded-xl border border-sable/25 bg-creme/40 text-sombre font-medium focus:outline-none focus:border-vert">
-              <option value="all">All 12 Months</option>
-              <option value="spring">Spring</option>
-              <option value="summer">Summer</option>
-              <option value="autumn">Autumn</option>
-              <option value="winter">Winter</option>
-            
+              <option value="all" data-i18n="best_time_fes.months_guide.all_months">Tous les mois (12)</option>
+              <option value="jan">Janvier</option>
+              <option value="feb">Février</option>
+              <option value="mar">Mars</option>
+              <option value="apr">Avril</option>
+              <option value="may">Mai</option>
+              <option value="jun">Juin</option>
+              <option value="jul">Juillet</option>
+              <option value="aug">Août</option>
+              <option value="sep">Septembre</option>
+              <option value="oct">Octobre</option>
+              <option value="nov">Novembre</option>
+              <option value="dec">Décembre</option>
+            </select>
           </div>
           <div class="space-y-4">
             <div id="bt-months-container" class="space-y-4"></div>
@@ -1174,7 +1182,7 @@
 
   function renderMonths() {
     var box = document.getElementById("bt-months-container");
-    var sel = document.getElementById("bt-season-filter") || document.getElementById("fes-month-filter");
+    var sel = document.getElementById("bt-season-filter");
     var h2 = document.getElementById("bt-month-heading");
     if (!box) return;
 
@@ -1191,11 +1199,8 @@
     }
 
     var filterVal = (sel && sel.value) || "all";
-    var list = (pack.rows || []).filter(function (r, idx) {
-      if (filterVal === "all") return true;
-      if (r.s === filterVal) return true;
-      var months = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
-      return (r.m || r.month || months[idx]) === filterVal;
+    var list = (pack.rows || []).filter(function (r) {
+      return filterVal === "all" || r.s === filterVal;
     });
 
     var arrowSvg = '<svg data-bt-arrow class="w-5 h-5 text-vert shrink-0" style="color:#1b4332;transition:transform 200ms ease;" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>';
@@ -1228,7 +1233,7 @@
   function boot() {
     rotateContentHero();
     renderMonths();
-    var sel = document.getElementById("bt-season-filter") || document.getElementById("fes-month-filter");
+    var sel = document.getElementById("bt-season-filter");
     if (sel && !sel.dataset.btBound) {
       sel.dataset.btBound = "1";
       sel.addEventListener("change", renderMonths);
@@ -1478,7 +1483,6 @@
     fr: "Fès",
     es: "Fez"
   };
-  window.MONTHS_I18N = MONTHS_I18N;
 
   function getCurrentLang() {
     var htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();

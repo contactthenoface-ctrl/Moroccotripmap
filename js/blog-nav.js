@@ -198,6 +198,7 @@
     try {
       localStorage.setItem("mtm_lang", lang);
       localStorage.setItem("lang", lang);
+      localStorage.setItem("preferred_lang", lang);
       document.cookie = "mtm_lang=" + lang + ";path=/;max-age=2592000;SameSite=Lax";
     } catch (_) {}
 
@@ -211,9 +212,21 @@
           try {
             localStorage.setItem("mtm_lang", lang);
             localStorage.setItem("lang", lang);
+      localStorage.setItem("preferred_lang", lang);
           } catch (_) {}
         });
       }
+    });
+
+    const base = getBlogMeta().base;
+    document.querySelectorAll('a[data-i18n="nav.home"], a[href="/Moroccotripmap/"], a[href="/Moroccotripmap"]').forEach((a) => {
+      if (a.getAttribute("data-home-href-bound") === "1") return;
+      a.setAttribute("data-home-href-bound", "1");
+      try {
+        const u = new URL(a.href, location.origin);
+        u.searchParams.set("lang", lang);
+        a.href = u.pathname + u.search;
+      } catch (_) {}
     });
 
     const dict = I18N[lang];

@@ -233,6 +233,9 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
 
     cards_data = []
     for a in articles:
+        if isinstance(a, dict) and "translations" in a:
+            tr = a["translations"].get(lang) or a["translations"].get("en") or next(iter(a["translations"].values()), {})
+            a = {**a, "title": tr.get("title", a.get("title", "")), "excerpt": tr.get("excerpt", a.get("excerpt", "")), "read_time": tr.get("read_time", a.get("read_time", ""))}
         loc = a["i18n"].get(lang) or a["i18n"]["fr"]
         cards_data.append({
             "slug": a["slug"],
@@ -394,7 +397,25 @@ def main():
     loaded = _load_articles_from_json(ROOT)
     if loaded:
         globals()["ARTICLES"] = loaded
-    articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    if loaded:
+        articles = []
+        for item in loaded:
+            tr = item.get("translations", {})
+            tr_en = tr.get("en") or next(iter(tr.values()), {})
+            articles.append({
+                "slug": item["slug"],
+                "href": f"{item['slug']}.html",
+                "city_key": item.get("city_key", ""),
+                "tags_key": item.get("tags", []),
+                "date": item.get("date", ""),
+                "hero": item.get("hero", "/Moroccotripmap/images/logo.webp"),
+                "title": tr_en.get("title", item["slug"]),
+                "excerpt": tr_en.get("excerpt", ""),
+                "read_time": tr_en.get("read_time", ""),
+                "translations": tr,
+            })
+    else:
+        articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     ref_text = REF_HTML.read_text(encoding="utf-8") if REF_HTML.exists() else ""
     shell = extract_shell(ref_text)
     for lang in ("fr", "en", "es", "ar"):

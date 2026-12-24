@@ -398,22 +398,56 @@ def main():
     if loaded:
         globals()["ARTICLES"] = loaded
     if loaded:
-        articles = []
-        for item in loaded:
-            tr = item.get("translations", {})
-            tr_en = tr.get("en") or next(iter(tr.values()), {})
-            articles.append({
-                "slug": item["slug"],
-                "href": f"{item['slug']}.html",
-                "city_key": item.get("city_key", ""),
-                "tags_key": item.get("tags", []),
-                "date": item.get("date", ""),
-                "hero": item.get("hero", "/Moroccotripmap/images/logo.webp"),
-                "title": tr_en.get("title", item["slug"]),
-                "excerpt": tr_en.get("excerpt", ""),
-                "read_time": tr_en.get("read_time", ""),
-                "translations": tr,
-            })
+        if isinstance(loaded, dict):
+            by_slug = {}
+            for lang_code, items in loaded.items():
+                if not isinstance(items, list):
+                    continue
+                for it in items:
+                    if not isinstance(it, dict) or not it.get("slug"):
+                        continue
+                    slug = it["slug"]
+                    entry = by_slug.setdefault(slug, {
+                        "slug": slug,
+                        "href": f"{slug}.html",
+                        "city_key": it.get("city_key", ""),
+                        "tags_key": it.get("tags_key") or it.get("tags", []),
+                        "date": it.get("date", ""),
+                        "hero": it.get("hero", "/Moroccotripmap/images/logo.webp"),
+                        "translations": {},
+                    })
+                    entry["translations"][lang_code] = {
+                        "title": it.get("title", slug),
+                        "excerpt": it.get("excerpt", ""),
+                        "read_time": it.get("read_time", ""),
+                    }
+            articles = []
+            for slug, entry in by_slug.items():
+                tr = entry["translations"]
+                tr_en = tr.get("en") or next(iter(tr.values()), {})
+                entry["title"] = tr_en.get("title", slug)
+                entry["excerpt"] = tr_en.get("excerpt", "")
+                entry["read_time"] = tr_en.get("read_time", "")
+                articles.append(entry)
+        else:
+            articles = []
+            for item in loaded:
+                if not isinstance(item, dict):
+                    continue
+                tr = item.get("translations", {})
+                tr_en = tr.get("en") or next(iter(tr.values()), {}) if isinstance(tr, dict) and tr else {}
+                articles.append({
+                    "slug": item["slug"],
+                    "href": f"{item['slug']}.html",
+                    "city_key": item.get("city_key", ""),
+                    "tags_key": item.get("tags", []),
+                    "date": item.get("date", ""),
+                    "hero": item.get("hero", "/Moroccotripmap/images/logo.webp"),
+                    "title": tr_en.get("title", item["slug"]),
+                    "excerpt": tr_en.get("excerpt", ""),
+                    "read_time": tr_en.get("read_time", ""),
+                    "translations": tr if isinstance(tr, dict) else {},
+                })
     else:
         articles = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     ref_text = REF_HTML.read_text(encoding="utf-8") if REF_HTML.exists() else ""

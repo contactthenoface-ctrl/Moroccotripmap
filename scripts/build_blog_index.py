@@ -485,45 +485,44 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
     }});
 
     
-      if (!window.__mtmBlogNavBound) {
+            if (!window.__mtmBlogNavBound) {{
         window.__mtmBlogNavBound = true;
-        document.addEventListener("click", (e) => {
+        document.addEventListener("click", (e) => {{
           const langBtn = e.target.closest("#lang-menu-button, [data-lang-toggle]");
           const langDrop = document.getElementById("lang-menu-dropdown");
           const mobBtn = e.target.closest("#mobile-menu-button, [data-mobile-menu-toggle]");
           const mobMenu = document.getElementById("mobile-menu");
 
           const langChoice = e.target.closest("[data-lang]");
-          if (langChoice) {
+          if (langChoice) {{
             e.preventDefault();
             const code = langChoice.getAttribute("data-lang");
             const base = (data && data.base) ? data.base : "/Moroccotripmap";
-            if (code) window.location.href = `${base}/${code}/blog/`;
+            if (code) window.location.href = `${{base}}/${{code}}/blog/`;
             return;
-          }
+          }}
 
-          if (langBtn && langDrop) {
+          if (langBtn && langDrop) {{
             e.preventDefault();
             e.stopPropagation();
             langDrop.classList.toggle("hidden");
             if (mobMenu) mobMenu.classList.add("hidden");
             return;
-          }
+          }}
 
-          if (mobBtn && mobMenu) {
+          if (mobBtn && mobMenu) {{
             e.preventDefault();
             e.stopPropagation();
             mobMenu.classList.toggle("hidden");
             if (langDrop) langDrop.classList.add("hidden");
             return;
-          }
+          }}
 
-          if (langDrop && !e.target.closest("#lang-menu-dropdown")) {
+          if (langDrop && !e.target.closest("#lang-menu-dropdown")) {{
             langDrop.classList.add("hidden");
-          }
-        }, true);
-      }
-
+          }}
+        }}, true);
+      }}
       searchEl.addEventListener("input", render);
     cityEl.addEventListener("change", render);
     render();

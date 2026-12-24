@@ -172,7 +172,11 @@ def extract_shell(ref_text: str):
 
 def fix_blog_links(html: str, prefix: str, lang: str) -> str:
     target = f"{prefix}/{lang}/blog/" if lang else f"{prefix}/blog/"
-    html = re.sub(r'href=["\'](?:\.\./)*(?:fr|en|es|ar)?/?blog/?(?:index\.html)?["\']', f'href="{target}"', html)
+    html = re.sub(
+        r'href=["\'](?:\./|\.\./)*(?:fr|en|es|ar)?/?blog(?:/index\.html|/)?["\']',
+        f'href="{target}"',
+        html,
+    )
     return html
 
 def strip_switch_language(block: str) -> str:
@@ -221,7 +225,7 @@ def render_index(lang: str, articles: list, out_path: Path, prefix: str, shell: 
             f'<button type="button" data-tag="{html.escape(k)}" class="mtm-tag rounded-full px-3.5 py-1.5 text-xs font-semibold border bg-white text-sombre border-sable/30 hover:border-vert">{html.escape(label)}</button>'
         )
 
-    header_html = re.sub(r"""onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']""", r'data-lang="\1"', rewrite_rel_paths(ref_header, prefix), flags=re.I)
+    header_html = fix_blog_links(re.sub(r"""onclick=["\']switchLanguage\(["\']([a-z]{2})["\']\)["\']""", r'data-lang="\1"', rewrite_rel_paths(ref_header, prefix), flags=re.I), prefix, lang)
     drawer_html = fix_blog_links(strip_switch_language(rewrite_rel_paths(ref_drawer, prefix)), prefix, lang)
     drawer_html = fix_blog_links(strip_switch_language(rewrite_rel_paths(ref_drawer, prefix)), prefix, lang)
     footer_html = fix_blog_links(rewrite_rel_paths(ref_footer, prefix), prefix, lang)

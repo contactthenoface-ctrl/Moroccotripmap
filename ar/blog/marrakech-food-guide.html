@@ -398,14 +398,22 @@
 
 <script id="mtm-blog-index-fix">
 (function () {
-  var target = "../../ar/blog/index.html";
+  var lang = "ar";
+  function getBlogIndexUrl() {
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    var idx = parts.findIndex(function (p) { return ["fr","en","es","ar"].indexOf(p) !== -1; });
+    var prefix = idx > 0 ? "/" + parts.slice(0, idx).join("/") : "";
+    return window.location.origin + prefix + "/" + lang + "/blog/index.html";
+  }
   document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[data-i18n="nav.blog"]') : null;
+    var el = e.target && e.target.closest ? e.target.closest('a[data-i18n="nav.blog"], [data-i18n="nav.blog"]') : null;
+    var a = el && el.tagName === "A" ? el : (el && el.closest ? el.closest("a") : null);
     if (!a) return;
+    if (a.getAttribute("data-i18n") !== "nav.blog" && !(a.querySelector && a.querySelector('[data-i18n="nav.blog"]'))) return;
     if (!a.closest("#mobile-menu, header, nav")) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    window.location.assign(target);
+    window.location.href = getBlogIndexUrl();
   }, true);
 })();
 </script>

@@ -301,7 +301,7 @@
     </div>
 </footer>
 
-  <script id="mtm-blog-data" type="application/json">{"lang": "fr", "base": "/Moroccotripmap", "slug": "agadir-food-guide"}</script>
+  <script id="mtm-blog-data" type="application/json">{"lang": "fr", "base": "/Moroccotripmap", "slug": "marrakech-food-guide"}</script>
   <script src="../../js/blog-nav.js"></script>
 
 
@@ -381,16 +381,7 @@
   // Garde-fou si un script externe tente de renvoyer vers /blog/ ou /blog/index.html
   var origAssign = window.location.assign.bind(window.location);
   var origReplace = window.location.replace.bind(window.location);
-  function guardUrl(url) {
-    try {
-      var u = new URL(url, window.location.origin);
-      var m = u.pathname.match(/^(\/[^/]+)?\/(fr|en|es|ar)\/blog\/?(?:index\.html)?$/);
-      if (m) {
-        return (m[1] || "") + "/" + m[2] + "/blog/" + TARGET_FILE + u.search + u.hash;
-      }
-    } catch (e) {}
-    return url;
-  }
+  function guardUrl(url) { return url; }
   try {
     window.location.assign = function (u) { return origAssign(guardUrl(u)); };
     window.location.replace = function (u) { return origReplace(guardUrl(u)); };

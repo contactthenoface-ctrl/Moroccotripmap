@@ -253,7 +253,10 @@
       const code = langChoice.getAttribute("data-lang");
       if (code) {
         persistLang(code);
-        window.location.href = getBlogMeta().base + "/" + code + "/blog/";
+        const meta = getBlogMeta();
+        const m = window.location.pathname.match(/\/blog\/([^/?#]+\.html)$/i);
+        const target = m ? `${meta.base}/${code}/blog/${m[1]}` : `${meta.base}/${code}/blog/`;
+        window.location.href = target + (window.location.search || "") + (window.location.hash || "");
       }
       return;
     }

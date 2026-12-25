@@ -23,6 +23,7 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style id="marrakech-font-sync">html, body, main, section, article, h1, h2, h3, h4, p, a, li, button, summary, details { font-family: 'Outfit', system-ui, -apple-system, sans-serif; }</style>
+<style id="mtm-summary-reset">summary.list-none::-webkit-details-marker{display:none;}</style>
 </head>
 <body class="bg-creme text-sombre antialiased">
   <header class="sticky top-0 z-50 bg-creme/90 backdrop-blur-md border-b border-sable/10 transition-all">
@@ -337,27 +338,39 @@
 
       <div class="flex flex-col mt-0" style="margin-top:0;">
         <h2 class="text-2xl font-extrabold text-vert mb-3 text-left w-full" style="margin:0 0 0.75rem 0;padding:0;">Frequently Asked Questions</h2>
-        <div class="flex flex-col gap-3">
-          <details class="bg-white rounded-2xl border border-sable/20 p-4 shadow-sm" open>
-            <summary class="cursor-pointer font-bold text-sombre text-sm">What is the #1 dish to try in Marrakech?</summary>
-            <p class="text-sm text-sombre/80 mt-2">Tangia marrakchia is Marrakech's quintessential dish—slow-cooked in a clay urn buried in the embers of a public hammam furnace for an unmatched, silky texture.</p>
+        <div class="flex flex-col gap-3.5" style="gap:0.875rem;">
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 shadow-sm group" open>
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sombre text-base list-none">
+              <span>What is the #1 dish to try in Marrakech?</span>
+              <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed">Tangia marrakchia is Marrakech's quintessential dish—slow-cooked in a clay urn buried in the embers of a public hammam furnace for an unmatched, silky texture.</p>
           </details>
-          <details class="bg-white rounded-2xl border border-sable/20 p-4 shadow-sm">
-            <summary class="cursor-pointer font-bold text-sombre text-sm">How much does food cost in Marrakech?</summary>
-            <ul class="text-sm text-sombre/80 mt-2 space-y-1 list-disc pl-5">
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 shadow-sm group">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sombre text-base list-none">
+              <span>How much does food cost in Marrakech?</span>
+              <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </summary>
+            <ul class="text-sm text-sombre/75 mt-3 space-y-1 list-disc pl-5 leading-relaxed">
               <li>Street food &amp; casual snacks: 30–70 MAD ($3–$7)</li>
               <li>Traditional sit-down Medina eateries: 80–150 MAD ($8–$15)</li>
               <li>Trendy rooftops &amp; modern bistros: 180–350 MAD ($18–$35)</li>
               <li>Fine dining &amp; luxury lounges: 400+ MAD ($40+)</li>
             </ul>
           </details>
-          <details class="bg-white rounded-2xl border border-sable/20 p-4 shadow-sm">
-            <summary class="cursor-pointer font-bold text-sombre text-sm">Is it easy to eat vegetarian or vegan in Marrakech?</summary>
-            <p class="text-sm text-sombre/80 mt-2">Yes. Moroccan cuisine offers plenty of naturally plant-based dishes: zaalouk, taktouka, vegetable tagines, lentil stews, and Friday seven-vegetable couscous (ask without meat broth).</p>
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 shadow-sm group">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sombre text-base list-none">
+              <span>Is it easy to eat vegetarian or vegan in Marrakech?</span>
+              <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed">Yes. Moroccan cuisine offers plenty of naturally plant-based dishes: zaalouk, taktouka, vegetable tagines, lentil stews, and Friday seven-vegetable couscous (ask without meat broth).</p>
           </details>
-          <details class="bg-white rounded-2xl border border-sable/20 p-4 shadow-sm">
-            <summary class="cursor-pointer font-bold text-sombre text-sm">What time do people eat dinner in Marrakech?</summary>
-            <p class="text-sm text-sombre/80 mt-2">Lunch is served between 12:30 PM and 3:00 PM. Dinner opens around 7:00 PM, with local crowds arriving between 8:30 PM and 10:00 PM.</p>
+          <details class="bg-white rounded-2xl border border-sable/15 p-5 shadow-sm group">
+            <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sombre text-base list-none">
+              <span>What time do people eat dinner in Marrakech?</span>
+              <svg class="w-5 h-5 text-sable shrink-0 group-open:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            </summary>
+            <p class="text-sm text-sombre/75 mt-3 leading-relaxed">Lunch is served between 12:30 PM and 3:00 PM. Dinner opens around 7:00 PM, with local crowds arriving between 8:30 PM and 10:00 PM.</p>
           </details>
         </div>
       </div>

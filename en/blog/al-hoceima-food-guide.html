@@ -64,7 +64,7 @@
             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
         </button>
         
-        <div id="lang-menu-dropdown" class="hidden absolute right-0 mt-2 w-32 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden">
+        <div id="lang-menu-dropdown" class="hidden absolute top-full mt-2 w-36 bg-white border border-sable/20 rounded-xl shadow-lg z-50 overflow-hidden end-0">
             <button data-lang="en" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-sombre hover:bg-creme transition text-left">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t2"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
                 English
@@ -422,6 +422,69 @@
     e.stopImmediatePropagation();
     window.location.href = getBlogIndexUrl();
   }, true);
+})();
+</script>
+<script id="mtm-header-footer-sync">
+(function() {
+  
+const FLAGS = {
+  en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="20" height="15" class="rounded-sm shadow-sm"><clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="t"><path d="M30,15 h30 v15 z v-15 h-30 z h-30 v-15 z v15 h30 z"/></clipPath><g clip-path="url(#s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+  fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="20" height="15" class="rounded-sm shadow-sm"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>',
+  es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 500" width="20" height="15" class="rounded-sm shadow-sm"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>',
+  ar: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="20" height="15" class="rounded-sm shadow-sm"><rect width="900" height="600" fill="#c1272d"/><polygon fill="none" stroke="#006233" stroke-width="15" points="450,170 361,441 593,273 307,273 639,441"/></svg>'
+};
+
+  const pageLang = "en";
+  const flagEl = document.getElementById("current-flag");
+  const labelEl = document.getElementById("current-lang-label");
+  if (flagEl && FLAGS[pageLang]) flagEl.innerHTML = FLAGS[pageLang];
+  if (labelEl) labelEl.textContent = pageLang.toUpperCase();
+
+  const langBtn = document.getElementById("lang-menu-button");
+  const langDrop = document.getElementById("lang-menu-dropdown");
+  if (langBtn && langDrop) {
+    langBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const willOpen = langDrop.classList.contains("hidden");
+      langDrop.classList.toggle("hidden", !willOpen);
+      langBtn.setAttribute("aria-expanded", String(willOpen));
+    }, true);
+
+    langDrop.querySelectorAll("[data-lang]").forEach(function(btn) {
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const target = btn.getAttribute("data-lang");
+        if (!target) return;
+        const parts = window.location.pathname.split("/");
+        const idx = parts.findIndex(function(x) { return ["fr", "en", "es", "ar"].includes(x); });
+        if (idx !== -1) {
+          parts[idx] = target;
+          window.location.pathname = parts.join("/");
+        }
+      }, true);
+    });
+  }
+
+  const mobBtn = document.getElementById("mobile-menu-button");
+  const mobMenu = document.getElementById("mobile-menu");
+  if (mobBtn && mobMenu) {
+    mobBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const willOpen = mobMenu.classList.contains("hidden");
+      mobMenu.classList.toggle("hidden", !willOpen);
+      mobBtn.setAttribute("aria-expanded", String(willOpen));
+    }, true);
+  }
+
+  document.addEventListener("click", function(e) {
+    if (langDrop && langBtn && !langDrop.contains(e.target) && !langBtn.contains(e.target)) {
+      langDrop.classList.add("hidden");
+      langBtn.setAttribute("aria-expanded", "false");
+    }
+  });
 })();
 </script>
 </body>
